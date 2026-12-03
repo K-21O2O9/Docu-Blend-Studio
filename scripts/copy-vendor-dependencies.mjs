@@ -1,20 +1,43 @@
+
 import { cp, copyFile, mkdir, access } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const exists = async (p) => { try { await access(path.join(root, p)); return true; } catch { return false; } };
-const ensureDir = async (p) => mkdir(path.join(root, p), { recursive: true });
+
+const exists = async (p) => {
+  try {
+    await access(path.join(root, p));
+    return true;
+  } catch {
+    return false;
+  }
+};
+
+const ensureDir = async (p) =>
+  mkdir(path.join(root, p), { recursive: true });
+
 const copy = async (from, to) => {
   const src = path.join(root, from);
-  if (!(await exists(from))) throw new Error(`Missing dependency file: ${from}. Run npm install in the project folder first.`);
+
+  if (!(await exists(from))) {
+    throw new Error(`Missing dependency file: ${from}. Run npm install first.`);
+  }
+
   await ensureDir(path.dirname(to));
   await copyFile(src, path.join(root, to));
 };
+
 const copyDir = async (from, to) => {
-  if (!(await exists(from))) throw new Error(`Missing dependency directory: ${from}. Run npm install in the project folder first.`);
+  if (!(await exists(from))) {
+    throw new Error(`Missing dependency directory: ${from}.`);
+  }
+
   await ensureDir(to);
-  await cp(path.join(root, from), path.join(root, to), { recursive: true, force: true });
+  await cp(path.join(root, from), path.join(root, to), {
+    recursive: true,
+    force: true
+  });
 };
 
 const files = [
@@ -27,18 +50,23 @@ const files = [
   ['node_modules/xlsx/dist/xlsx.full.min.js', 'public/vendor/xlsx/xlsx.full.min.js'],
   ['node_modules/mammoth/mammoth.browser.min.js', 'public/vendor/mammoth/mammoth.browser.min.js'],
   ['node_modules/pptxgenjs/dist/pptxgen.bundle.js', 'public/vendor/pptxgenjs/pptxgen.bundle.js'],
-  ['node_modules/utif/UTIF.min.js', 'public/vendor/utif/UTIF.min.js'],
+
+  // UTIF 3.1.0 publishes UTIF.js, not UTIF.min.js.
+  ['node_modules/utif/UTIF.js', 'public/vendor/utif/UTIF.min.js'],
+
   ['node_modules/tesseract.js/dist/tesseract.min.js', 'public/vendor/tesseract/tesseract.min.js'],
   ['node_modules/tesseract.js/dist/worker.min.js', 'public/vendor/tesseract/worker.min.js']
 ];
-for (const [from, to] of files) await copy(from, to);
 
-// Tesseract and ONNX ship companion worker/WASM files; preserve their complete
-// upstream folders so SIMD/non-SIMD browser selection remains available.
+for (const [from, to] of files) {
+  await copy(from, to);
+}
+
 await copyDir('node_modules/tesseract.js-core', 'public/vendor/tesseract-core');
 await copyDir('node_modules/onnxruntime-web/dist', 'public/vendor/onnxruntime');
 await copyDir('node_modules/@fortawesome/fontawesome-free/css', 'public/vendor/fontawesome/css');
 await copyDir('node_modules/@fortawesome/fontawesome-free/webfonts', 'public/vendor/fontawesome/webfonts');
+
 await ensureDir('public/src/utils');
 await copy('src/utils/assetProxy.js', 'public/src/utils/assetProxy.js');
 
