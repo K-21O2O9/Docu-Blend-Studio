@@ -1,0 +1,14 @@
+[build]
+  command = "npm run build"
+  publish = "public"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[[edge_functions]]
+  function = "proxy"
+  path = "/api/proxy"
+
+[[edge_functions]]
+  function = "tessdata"
+  path = "/api/tessdata/*"
