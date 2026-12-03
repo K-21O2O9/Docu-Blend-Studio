@@ -6,6 +6,7 @@ PageCraft is a single-page browser document workspace deployed as a **Cloudflare
 
 - `public/index.html` — the PageCraft browser application.
 - `public/vendor/` — browser libraries generated during the build.
+- The ONNX Runtime copy step omits the unused `*.asyncify.wasm` WebGPU/WebNN variant. PageCraft loads `ort.min.js` and explicitly selects the WASM execution provider, so it uses the standard WASM binary instead.
 - `src/worker.js` — Worker entrypoint that routes API requests and serves the static asset binding.
 - `functions/api/proxy.js` — shared handler for `/api/proxy?url=...`, including URL validation, redirect checks, MIME checks, and response-size limits.
 - `functions/api/tessdata/[lang].js` — shared handler for `/api/tessdata/<language>.traineddata.gz`.
