@@ -36,7 +36,11 @@ const copyDir = async (from, to) => {
   await ensureDir(to);
   await cp(path.join(root, from), path.join(root, to), {
     recursive: true,
-    force: true
+    force: true,
+    // PageCraft uses ort.min.js with the WASM execution provider only.
+    // Asyncify is the larger WebGPU/WebNN runtime variant and is not selected
+    // by this app; omitting it keeps every deployed asset below Workers limits.
+    filter: (source) => !source.endsWith('.asyncify.wasm')
   });
 };
 
