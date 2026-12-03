@@ -3,7 +3,7 @@ import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const checks = ['functions/api/proxy.js', 'functions/api/tessdata/[lang].js', 'src/utils/assetProxy.js', 'scripts/copy-vendor-dependencies.mjs', 'scripts/prepare-public.mjs'];
+const checks = ['src/worker.js', 'functions/api/proxy.js', 'functions/api/tessdata/[lang].js', 'src/utils/assetProxy.js', 'scripts/copy-vendor-dependencies.mjs', 'scripts/prepare-public.mjs'];
 for (const file of checks) {
   const result = spawnSync(process.execPath, ['--check', path.join(root, file)], { encoding: 'utf8' });
   if (result.status !== 0) {
