@@ -1,0 +1,108 @@
+import { createServer } from "node:http";
+import { createReadStream, existsSync, statSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { onRequest as proxyHandler } from "./functions/api/proxy.js";
+import { onRequest as tessdataHandler } from "./functions/api/tessdata/[lang].js";
+
+const root = path.dirname(fileURLToPath(import.meta.url));
+const publicDir = path.join(root, "public");
+const port = Number(process.env.PORT || 3000);
+const host = process.env.HOST || "0.0.0.0";
+
+const mimeTypes = {
+  ".html": "text/html; charset=utf-8",
+  ".js": "text/javascript; charset=utf-8",
+  ".mjs": "text/javascript; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
+  ".svg": "image/svg+xml",
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".gif": "image/gif",
+  ".webp": "image/webp",
+  ".ico": "image/x-icon",
+  ".woff": "font/woff",
+  ".woff2": "font/woff2",
+  ".ttf": "font/ttf",
+  ".wasm": "application/wasm",
+  ".gz": "application/gzip",
+  ".onnx": "application/octet-stream"
+};
+
+async function sendApiResponse(response, res) {
+  res.writeHead(response.status, Object.fromEntries(response.headers.entries()));
+  if (response.body) {
+    const bytes = Buffer.from(await response.arrayBuffer());
+    res.end(bytes);
+  } else {
+    res.end();
+  }
+}
+
+async function handleApi(req, res, url) {
+  const request = new Request(url, {
+    method: req.method,
+    headers: req.headers
+  });
+  const env = { ASSET_PROXY_ALLOWED_HOSTS: process.env.ASSET_PROXY_ALLOWED_HOSTS || "" };
+
+  if (url.pathname === "/api/proxy") {
+    const response = await proxyHandler({ request, env, params: {} });
+    return sendApiResponse(response, res);
+  }
+
+  const match = /^\/api\/tessdata\/([^/]+)$/.exec(url.pathname);
+  if (match) {
+    const response = await tessdataHandler({
+      request,
+      env,
+      params: { lang: match[1] }
+    });
+    return sendApiResponse(response, res);
+  }
+
+  res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
+  res.end("Not found");
+}
+
+const server = createServer(async (req, res) => {
+  try {
+    const url = new URL(req.url || "/", `http://${req.headers.host || "localhost"}`);
+
+    if (url.pathname.startsWith("/api/")) {
+      return await handleApi(req, res, url);
+    }
+
+    let relative = decodeURIComponent(url.pathname);
+    if (relative === "/") relative = "/index.html";
+    const filePath = path.resolve(publicDir, "." + relative);
+
+    if (!filePath.startsWith(publicDir + path.sep) && filePath !== path.join(publicDir, "index.html")) {
+      res.writeHead(403);
+      return res.end("Forbidden");
+    }
+
+    if (!existsSync(filePath) || !statSync(filePath).isFile()) {
+      res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
+      return res.end("Not found");
+    }
+
+    const headers = {
+      "Content-Type": mimeTypes[path.extname(filePath).toLowerCase()] || "application/octet-stream",
+      "X-Content-Type-Options": "nosniff"
+    };
+    res.writeHead(200, headers);
+    if (req.method === "HEAD") return res.end();
+    createReadStream(filePath).pipe(res);
+  } catch (error) {
+    console.error("PageCraft request failed:", error);
+    if (!res.headersSent) res.writeHead(500, { "Content-Type": "text/plain; charset=utf-8" });
+    res.end("Internal server error");
+  }
+});
+
+server.listen(port, host, () => {
+  console.log(`PageCraft is running at http://localhost:${port}`);
+});
