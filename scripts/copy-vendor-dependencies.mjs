@@ -1,5 +1,5 @@
 
-import { cp, copyFile, mkdir, access } from 'node:fs/promises';
+import { cp, copyFile, mkdir, access, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -33,6 +33,9 @@ const copyDir = async (from, to) => {
     throw new Error(`Missing dependency directory: ${from}.`);
   }
 
+  // Remove the previous output first: otherwise a file excluded by `filter`
+  // can survive from an earlier build or from a tracked public/vendor folder.
+  await rm(path.join(root, to), { recursive: true, force: true });
   await ensureDir(to);
   await cp(path.join(root, from), path.join(root, to), {
     recursive: true,
