@@ -1,128 +1,70 @@
-# PageCraft on Cloudflare Workers
+# PageCraft on Netlify
 
-PageCraft is a single-page browser document workspace deployed as a **Cloudflare Worker with Static Assets**. The original HTML editor remains in `public/index.html`; this deployment setup does not migrate the app to React or Vite.
+PageCraft is a single-page browser document workspace. The editor and document processing run in the visitor's browser; Netlify serves the built static application and provides two Edge Function API routes used for external assets and OCR language data.
 
-## What is included
+## Included deployment architecture
 
 - `public/index.html` — the PageCraft browser application.
 - `public/vendor/` — browser libraries generated during the build.
-- The ONNX Runtime copy step omits the unused `*.asyncify.wasm` WebGPU/WebNN variant. PageCraft loads `ort.min.js` and explicitly selects the WASM execution provider, so it uses the standard WASM binary instead.
-- `src/worker.js` — Worker entrypoint that routes API requests and serves the static asset binding.
-- `functions/api/proxy.js` — shared handler for `/api/proxy?url=...`, including URL validation, redirect checks, MIME checks, and response-size limits.
-- `functions/api/tessdata/[lang].js` — shared handler for `/api/tessdata/<language>.traineddata.gz`.
-- `src/utils/assetProxy.js` — browser helpers for same-origin external asset loading.
-- `scripts/prepare-public.mjs` and `scripts/copy-vendor-dependencies.mjs` — prepare the static folders and copy pinned browser builds from `node_modules` into `public/vendor`.
-- `src/tailwind.css` + `tailwind.config.cjs` — compile the current Tailwind utility classes.
-- `wrangler.jsonc` — Worker name, entrypoint, static asset directory, and API routing configuration.
+- `netlify/edge-functions/proxy.js` — Netlify Edge Function for `/api/proxy`.
+- `netlify/edge-functions/tessdata.js` — Netlify Edge Function for `/api/tessdata/*`.
+- `functions/api/` — shared request handlers used by the Netlify Edge Functions.
+- `src/utils/assetProxy.js` — browser-side same-origin asset proxy helper.
+- `scripts/prepare-public.mjs` and `scripts/copy-vendor-dependencies.mjs` — prepare static folders and copy pinned browser builds from `node_modules`.
+- `netlify.toml` — Netlify build, publish, and Edge Function route configuration.
 
-## 1. Requirements
+## Deploy to Netlify
 
-Use Node.js 20 or newer and npm 10 or newer. The production editor and document processing run in each visitor's browser. Node/npm are used to install dependencies and prepare the static files.
+Connect this GitHub repository to Netlify and use these settings:
 
-## 2. Install and build
+| Setting | Value |
+|---|---|
+| Base directory | Leave blank (repository root) |
+| Build command | `npm run build` |
+| Publish directory | `public` |
+| Functions directory | Not required; this project uses Edge Functions |
+| Node version | `20` or newer |
+
+The included `netlify.toml` already defines the build command, publish directory, and both API routes. Netlify should detect these settings automatically.
+
+Do not use Wrangler, Cloudflare Pages commands, or a Cloudflare Worker deploy command for this project.
+
+## Local development
+
+Requirements: Node.js 20+ and npm 10+.
 
 ```bash
 npm install
 npm run build
-```
-
-The build copies pinned browser libraries into `public/vendor` and compiles Tailwind CSS. Keep `node_modules` until the build finishes.
-
-## 3. Test locally
-
-```bash
+npm run check
 npm run dev
 ```
 
-Open `http://localhost:17675`. Wrangler runs the Worker and its Static Assets configuration locally. The `/api/*` routes are sent to the Worker; ordinary files are served from `public`.
+Netlify CLI starts the local site and routes the API paths through the Edge Functions. Open the local URL printed by the CLI.
 
-## 4. Deploy to the existing Cloudflare Worker
+## API routes
 
-This repository targets a **Worker**, not a Pages project. The Worker name is configured as `page-craft-pro` in `wrangler.jsonc`.
+- `GET /api/proxy?url=<encoded-url>` — retrieves supported public image, font, CSS, WebAssembly, and binary assets. It validates the destination and redirects, rejects local/private-looking hosts and IP literals, and enforces a response-size limit.
+- `GET /api/tessdata/<language>.traineddata.gz` — retrieves the requested Tesseract OCR language pack from the configured upstream source.
 
-For a Cloudflare Workers Git build, use:
+The optional `ASSET_PROXY_ALLOWED_HOSTS` environment variable restricts the asset proxy to a comma-separated list of hostnames (including their subdomains). If you set it, add it in Netlify's environment-variable settings and make it available to Functions/Edge Functions. Do not put secrets in `netlify.toml` or commit them to Git.
 
-| Setting | Value |
-|---|---|
-| Build command | `npm run build` |
-| Deploy command | `npx wrangler deploy` |
-| Root directory | `/` |
-| Worker name | `page-craft-pro` |
+If the variable is unset, the proxy retains its built-in URL validation but accepts public hostnames. For a public production service, setting a narrow allowlist is safer where the app's expected external asset hosts are known.
 
-Do not use `wrangler pages deploy`, `wrangler pages dev`, or `wrangler preview` for this Worker deployment.
+## Build and application notes
 
-For a local terminal deployment:
+The build compiles Tailwind CSS and copies the pinned browser libraries into `public/vendor`. It does not bundle or rewrite the main HTML application.
 
-```bash
-npx wrangler login
-npm run deploy
-```
+Keep `node_modules` available until the build completes. The app's document editing and exports are performed client-side; large files, OCR, and complex presentations still depend on the visitor's browser and device memory.
 
-The deploy script builds the app and then runs `wrangler deploy`. Cloudflare will publish the Worker and the contents of `public` together.
+## Post-deployment checks
 
-## 5. API routing
+After the first successful deploy, verify:
 
-The Worker routes:
+1. The site root loads the PageCraft interface.
+2. `/api/proxy` returns a JSON message saying the `url` parameter is missing (HTTP 400). This confirms the route is active.
+3. `/api/tessdata/eng.traineddata.gz` returns a gzip OCR language file.
+4. PDF, DOCX, PPTX, and spreadsheet import/export flows work.
+5. External image/font loading works and the browser console has no missing `/vendor/` assets.
 
-- `/api/proxy` to `functions/api/proxy.js`.
-- `/api/tessdata/<language>.traineddata.gz` to `functions/api/tessdata/[lang].js`.
-- Unknown `/api/*` paths return a 404.
-- Other requests are served through the `ASSETS` binding.
-
-The handlers are reused directly so their existing validation, CORS, caching, and response behavior are retained. The `run_worker_first` setting is limited to `/api/*`, allowing normal static files to be served directly by Cloudflare's asset layer.
-
-## 6. Where to edit PageCraft
-
-- Main app UI, editor behavior, menus, and document features: `public/index.html`.
-- Worker routing: `src/worker.js`.
-- Asset URL routing and browser helpers: `src/utils/assetProxy.js`.
-- External asset proxy rules: `functions/api/proxy.js`.
-- OCR language data route: `functions/api/tessdata/[lang].js`.
-- Browser dependency versions and scripts: `package.json`.
-- Dependency copy paths: `scripts/copy-vendor-dependencies.mjs`.
-- Tailwind build configuration: `src/tailwind.css` and `tailwind.config.cjs`.
-- Cloudflare deployment configuration: `wrangler.jsonc`.
-
-After editing the app or dependency versions, run `npm run build`. Run `npm run dev` to test locally before deploying.
-
-### Updating an app feature safely
-
-1. Make a commit before changing code.
-2. Find the relevant feature in `public/index.html`.
-3. Change only the relevant handler or style rule; avoid replacing the entire application with a partial snippet.
-4. Run `npm run build` and `npm run check`.
-5. Test on a phone-sized viewport and desktop, including the affected import/edit/export workflow.
-6. Deploy only after the checks pass.
-
-## 7. Proxy behavior and security notes
-
-The asset proxy:
-
-- accepts only `GET`, `HEAD`, and CORS preflight `OPTIONS`;
-- accepts only HTTP(S), rejects URL credentials, non-standard ports, IP-literal hosts, local/private-looking hostnames, and common internal suffixes;
-- manually validates each redirect hop, with a maximum of three redirects;
-- only returns image, font, CSS, WebAssembly, and generic binary asset MIME types;
-- enforces a 25 MiB maximum response size;
-- does not forward browser cookies or authorization headers to remote asset hosts;
-- returns cache headers so Cloudflare can cache repeat requests.
-
-`ASSET_PROXY_ALLOWED_HOSTS` is an optional comma-separated Worker environment variable. Set it in the Worker settings to restrict the proxy to selected hostnames, including their subdomains. Leave it unset only when users need assets from arbitrary public websites.
-
-A public arbitrary-URL proxy cannot be guaranteed abuse-proof. Hostname checks block obvious private/local destinations, but a strict hostname allowlist and Cloudflare rate-limiting rules are recommended for a heavily used public service.
-
-The proxy cannot make an unavailable or access-controlled third-party URL work. Some remote sites block automated fetches, hotlinking, or downloads. In those cases users should upload the asset directly.
-
-## 8. Compatibility and limits
-
-- Cloudflare serves the Worker and static assets from its edge network.
-- The editor and document processing run in each user's browser. The asset proxy does not upload the user's whole document for editing.
-- Large presentations, scans, OCR language packs, and image exports still depend on the user's device memory, browser support, source file complexity, and external asset availability.
-- Tesseract language data is loaded lazily through `/api/tessdata/<language>`. The ONNX handwriting model is loaded only when that feature is used.
-
-## 9. Quick checks after deployment
-
-- `/` — PageCraft application.
-- `/api/proxy` — should return a JSON error explaining that the `url` parameter is missing. This confirms the route exists.
-- `/api/tessdata/eng.traineddata.gz` — should return OCR language data; this is a large download and is normally requested only when OCR is used.
-
-Then test PDF, DOCX, PPTX, workbook imports, external image insertion, and exports. Also check the browser console for failed `/vendor/` requests.
+If a route returns HTML instead of its API response, check that Netlify deployed the Edge Functions listed in `netlify.toml`.
