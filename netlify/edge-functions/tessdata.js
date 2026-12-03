@@ -88,6 +88,3 @@ export default async function tessdata(request) {
   }
 }
 
-export const config = {
-  path: "/api/tessdata/*"
-};
