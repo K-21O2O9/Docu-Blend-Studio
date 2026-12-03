@@ -6,7 +6,6 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const checks = [
   'functions/api/proxy.js',
-  'functions/api/tessdata/[lang].js',
   'netlify/edge-functions/proxy.js',
   'netlify/edge-functions/tessdata.js',
   'src/utils/assetProxy.js',
