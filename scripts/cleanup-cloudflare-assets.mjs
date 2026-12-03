@@ -40,7 +40,7 @@ await auditDirectory(publicRoot);
 if (oversized.length) {
   const details = oversized
     .map((item) => `- ${item.file}: ${item.sizeMiB} MiB`)
-    .join('\\n');
+    .join('\n');
   throw new Error(
     `Cloudflare asset audit failed: files exceed 25 MiB.\\n${details}`
   );
