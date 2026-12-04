@@ -116,7 +116,7 @@ if (!html.includes("const local=typeof rawProgress==='number'&&Number.isFinite(r
 }
 
 
-if (!html.includes("const targetHandle=null;") || !html.includes("const deliveryState=delivery.method==='file-system'?'Saved and verified: ':'Download button ready: ';")) {
+if ((html.match(/const targetHandle=null;/g)||[]).length!==2 || !html.includes("const deliveryState=delivery.method==='file-system'?'Saved and verified: ':'Download button ready: ';")) {
   throw new Error("Every multi-format Save As must use the visible Download Manager button and must not reference an undeclared file handle.");
 }
 if (!html.includes("bind('pc-pptx-add-image','click',()=>$('pc-pptx-image-file').click())") ||
