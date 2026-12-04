@@ -84,6 +84,28 @@ if (!html.includes("confidence>=86") || !html.includes("await disposePaddleEngin
   throw new Error("The second-model OCR cross-check and low-memory model release are missing.");
 }
 
+const progressUiChecks = [
+  "const PageCraftTaskProgress = (() => {",
+  "track.setAttribute('role','progressbar')",
+  "PageCraftTaskProgress.start('Download Manager'",
+  "async function verifyDownloadPayload(blob,name,onProgress)",
+  "const expectedSize=blob.size,chunkSize=4*1024*1024",
+  "supportsSavePicker()",
+  "activeWorkerLogger=typeof logger==='function'?logger:null;",
+  "logger:dynamicLogger",
+  "PageCraftTaskProgress.start('OCR Progress','Preparing PDF page '",
+  "const combined=Number.isFinite(p)?((page-1+Math.max(0,Math.min(1,p)))/pageCount):null;",
+  "PageCraftTaskProgress.start('OCR Progress','Preparing image for text recognition…')",
+  "PageCraftTaskProgress.update('Image OCR complete · '+result.total+' text lines detected')"
+];
+for (const token of progressUiChecks) {
+  if (!html.includes(token)) throw new Error("Download/OCR progress regression guard is missing " + token);
+}
+if (!html.includes("const mobile=/Android|iPhone|iPad|iPod/i.test(ua)||touchMac;") ||
+    !html.includes("progress:null")) {
+  throw new Error("Mobile exports must avoid unsupported save-picker writes and unsupported OCR percentages must remain indeterminate.");
+}
+
 const paddleStart = html.indexOf("paddleBest={lines,score:scoreOcrResult(lines)");
 const tesseractStart = html.indexOf("let best=null;", paddleStart);
 if (paddleStart < 0 || tesseractStart < 0 ||
