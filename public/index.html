@@ -6440,12 +6440,18 @@
           const expectedImages=expectedObjects.filter(o=>o.type==='image');
           const actualImages=actualObjects.filter(o=>o.type==='image');
           // Text boxes can be split into multiple Open XML runs by PowerPoint.
-          // Validate editable content and media semantically rather than requiring
-          // the same internal object count across different authoring applications.
+          // A visual-delta slide deliberately stores all changed/new objects in one
+          // composed, transparent PNG; validate that composite and its media part,
+          // rather than demanding one imported native object per original edit.
           const expectedSemanticObjects=expectedObjects.filter(o=>['text','shape','image'].includes(o.type));
           const actualSemanticObjects=actualObjects.filter(o=>['text','shape','image'].includes(o.type));
-          if(actualSemanticObjects.length<expectedSemanticObjects.length)throw new Error('PowerPoint round-trip check failed on slide '+(i+1)+': '+actualSemanticObjects.length+' of '+expectedSemanticObjects.length+' editable objects were recovered.');
-          if(actualImages.length<expectedImages.length)throw new Error('PowerPoint round-trip check failed on slide '+(i+1)+': one or more images were not embedded.');
+          if(!hasVisualDelta){
+            if(actualSemanticObjects.length<expectedSemanticObjects.length)throw new Error('PowerPoint round-trip check failed on slide '+(i+1)+': '+actualSemanticObjects.length+' of '+expectedSemanticObjects.length+' editable objects were recovered.');
+            if(actualImages.length<expectedImages.length)throw new Error('PowerPoint round-trip check failed on slide '+(i+1)+': one or more images were not embedded.');
+          }else{
+            const deltaImage=actualImages.find(o=>/^PageCraft Edited Elements - Slide /i.test(String(o.name||'')));
+            if(!deltaImage)throw new Error('PowerPoint round-trip check failed on slide '+(i+1)+': the composed edited-content image layer is missing.');
+          }
           for(const imageObj of actualImages){
             if(imageObj.mediaExternal)continue;
             if(!imageObj.mediaPath||!findPptxMediaEntry(zip,normalizePptxMediaPath(imageObj.mediaPath)))throw new Error('PowerPoint round-trip check failed on slide '+(i+1)+': an image relationship points to missing media.');
