@@ -1,13 +1,13 @@
 {
-  "name": "pagecraft-netlify",
+  "name": "pagecraft",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "PageCraft single-page document workspace deployed to Netlify with Edge Functions and static assets.",
+  "description": "PageCraft document editor source code and local Node.js runtime.",
   "scripts": {
     "build": "node ./scripts/prepare-public.mjs && tailwindcss -c tailwind.config.cjs -i ./src/tailwind.css -o ./public/vendor/tailwind.css --minify && node ./scripts/copy-vendor-dependencies.mjs",
-    "dev": "npm run build && netlify dev",
-    "preview": "npm run build && netlify dev",
+    "dev": "npm run build && node server.mjs",
+    "start": "node server.mjs",
     "check": "node ./scripts/check-project.mjs"
   },
   "dependencies": {
@@ -26,7 +26,6 @@
     "xlsx": "0.18.5"
   },
   "devDependencies": {
-    "netlify-cli": "^23.0.0",
     "tailwindcss": "3.4.17"
   },
   "engines": {
