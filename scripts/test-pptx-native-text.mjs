@@ -25,7 +25,7 @@ const pptxWriterStart = html.indexOf("async function makePPTX");
 assert.ok(textExportStart >= 0 && svgExportStart > textExportStart, "the shared plain-text export helper must be available before slide rasterization");
 const svgExport = html.slice(svgExportStart, html.indexOf("async function svgToPngBlob", svgExportStart));
 assert.ok(svgExport.includes("const objectText=pptxPlainTextForExport(obj)"), "slide rasterization must use the canonical editor text");
-assert.ok(svgExport.includes("(obj.type==='text'||obj.type==='shape')&&objectText"), "text attached to text boxes and shapes must be rendered");
+assert.ok(svgExport.includes("(obj.type==='text'||(robustText&&obj.type==='shape'))&&objectText"), "text attached to text boxes and shapes must be rendered in robust presentation exports");
 assert.ok(!svgExport.includes("textTemplate.innerText"), "detached innerText must not be used as the primary export text source");
 assert.ok(html.includes("const shapeText=pptxPlainTextForExport(obj);if(shapeText)slide.addText(shapeText"), "compatibility PPTX export must preserve text attached to shapes");
 assert.ok(html.includes("wrap:true,fit:'shrink'"), "compatibility PPTX text must wrap and shrink to its saved bounds");
