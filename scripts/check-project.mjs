@@ -169,7 +169,7 @@ if (multiFormatExportStart < 0 || multiFormatExportEnd < 0 ||
   throw new Error("Every non-PDF format must pass through the shared verified Save As delivery path.");
 }
 const pdfExportStart = html.indexOf("async exportPDF(options = {})");
-const pdfExportEnd = html.indexOf("renderMissingPdfTextEdits", pdfExportStart);
+const pdfExportEnd = html.indexOf("      renderMissingPdfTextEdits(", pdfExportStart);
 const pdfExport = html.slice(pdfExportStart, pdfExportEnd);
 if (pdfExportStart < 0 || pdfExportEnd < 0 || !pdfExport.includes("deliverExport(outputBlob,outputName,targetHandle")) {
   throw new Error("PDF must pass through the same verified Download Manager as every other format.");
