@@ -89,7 +89,7 @@ const progressUiChecks = [
   "track.setAttribute('role','progressbar')",
   "PageCraftTaskProgress.start('Download Manager'",
   "async function verifyDownloadPayload(blob,name,onProgress)",
-  "const expectedSize=blob.size,chunkSize=4*1024*1024",
+  "const expectedSize=blob.size,parts=[],chunkSize=4*1024*1024",
   "supportsSavePicker()",
   "activeWorkerLogger=typeof logger==='function'?logger:null;",
   "logger:dynamicLogger",
