@@ -63,6 +63,35 @@ if (!html.includes("Share / Save to Files") || !html.includes("navigator.canShar
 if (!html.includes("verifyDownloadPayload") || !html.includes("PDFDocument.load(await verifiedBlob.arrayBuffer())") || !html.includes("byte for byte") || !html.includes("Integrity.blobsEqual(blob,verifiedBlob)")) {
   throw new Error("Export payload verification and PDF reparsing are missing.");
 }
+const persistentDownloadChecks = [
+  "function offerDownload(url,name,size,onDismiss)",
+  "PageCraftTaskProgress.offerDownload(url,safeName,blob.size,dismissDownload)",
+  "Tap Download below.",
+  "if(panel&&!downloadActions)panel.hidden=true;",
+  "PageCraftTaskProgress.clearDownload(url)"
+];
+for (const token of persistentDownloadChecks) {
+  if (!html.includes(token)) throw new Error("Completed download manager behaviour is missing " + token);
+}
+if (html.includes("function hide(){if(panel)panel.hidden=true;fill?.classList.remove('pc-task-progress-indeterminate');}")) {
+  throw new Error("The progress panel must not disappear immediately after preparing a download.");
+}
+const pptxRecoveryChecks = [
+  "const isPptxBlob=String(blob.type||'').split(';')[0].toLowerCase()",
+  "if(!isPptxBlob)",
+  "const approved=confirm('PageCraft could not apply the native PowerPoint update:",
+  "const rebuilt=await makePPTX(c.slides||[],c.slideSettings||{})",
+  "mergePptxSlidesPreservingSource(c.pptxBuffer,rebuilt)",
+  "A standalone compatibility deck was generated.",
+  "warnings.push('Slide '+(i+1)+': the browser importer recovered "
+];
+for (const token of pptxRecoveryChecks) {
+  if (!html.includes(token)) throw new Error("PowerPoint export recovery guard is missing " + token);
+}
+if (!html.includes("PowerPoint validation failed: ") || !html.includes("PowerPoint ZIP end-of-central-directory record is missing")) {
+  throw new Error("PPTX package and internal relationship validation must remain mandatory.");
+}
+
 const nonEmptyExportChecks = [
   "const generatedBytes=await blob.arrayBuffer();",
   "generatedBytes.byteLength!==blob.size",
