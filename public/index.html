@@ -7938,7 +7938,7 @@
         if(!shape)return false;
         const txBody=[...shape.children].find(node=>node.localName==='txBody');if(!txBody)return false;
         const paragraphs=[...txBody.children].filter(node=>node.localName==='p');
-        const nextParagraphs=String(currentObject?.text??'').replace(/\\r\\n?/g,'\\n').split('\\n');
+        const nextParagraphs=String(currentObject?.text??'').replace(/\r\n?/g,'\n').split('\n');
         if(!paragraphs.length||paragraphs.length!==nextParagraphs.length)return false;
         const updates=[];
         for(let i=0;i<paragraphs.length;i++){
@@ -7958,7 +7958,7 @@
         // individual formatting properties remain intact; only a:t values change.
         for(const update of updates)for(let i=0;i<update.textNodes.length;i++){
           const value=update.values[i]??'';update.textNodes[i].textContent=value;
-          if(/^\\s|\\s$/.test(value))update.textNodes[i].setAttributeNS('http://www.w3.org/XML/1998/namespace','xml:space','preserve');
+          if(/^\s|\s$/.test(value))update.textNodes[i].setAttributeNS('http://www.w3.org/XML/1998/namespace','xml:space','preserve');
           else update.textNodes[i].removeAttributeNS('http://www.w3.org/XML/1998/namespace','space');
         }
         return true;
