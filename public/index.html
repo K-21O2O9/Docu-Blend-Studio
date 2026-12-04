@@ -7334,6 +7334,25 @@
         });
         return template.innerHTML;
       }
+      function pptxPlainTextForExport(obj){
+        const stored=String(obj?.text??'').replace(/\u00a0/g,' ').replace(/\r\n?/g,'\n');
+        if(stored.trim())return stored;
+        const template=document.createElement('template');
+        template.innerHTML=resolvePptxTextHtml(obj?.textHtml||'');
+        const output=[];
+        const walk=node=>{
+          if(node.nodeType===Node.TEXT_NODE){output.push(node.nodeValue||'');return;}
+          if(node.nodeType!==Node.ELEMENT_NODE)return;
+          const tag=String(node.tagName||'').toUpperCase();
+          if(tag==='BR'){output.push('\n');return;}
+          const block=tag==='P'||tag==='DIV'||tag==='LI';
+          if(block&&output.length&&output[output.length-1]!=='\n')output.push('\n');
+          for(const child of node.childNodes)walk(child);
+          if(block&&output.length&&output[output.length-1]!=='\n')output.push('\n');
+        };
+        for(const child of template.content.childNodes)walk(child);
+        return output.join('').replace(/\u00a0/g,' ').replace(/[\t ]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
+      }
       async function slideToSvg(slide, width=1920) {
         const c=S.current,ratio=num(c?.slideSettings?.widthEmu,12192000)/num(c?.slideSettings?.heightEmu,6858000),height=Math.round(width/ratio);
         const esc=value=>String(value??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');
@@ -7358,10 +7377,12 @@
             else if(obj.type==='shape'&&obj.shapeType==='triangle')parts.push('<polygon points="'+cx+','+y+' '+(x+w)+','+(y+h)+' '+x+','+(y+h)+'" fill="'+esc(fill)+'" stroke="'+esc(stroke)+'" stroke-width="'+sw+'"/>');
             else if(obj.type==='shape'&&obj.shapeType==='line')parts.push('<line x1="'+x+'" y1="'+y+'" x2="'+(x+w)+'" y2="'+(y+h)+'" stroke="'+esc(stroke||fill)+'" stroke-width="'+Math.max(1,sw)+'"/>');
             else parts.push('<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+esc(fill)+'" stroke="'+esc(stroke)+'" stroke-width="'+sw+'"/>');
-            if(obj.type==='text'){
-              // Measure real font metrics instead of estimating a character count. This
-              // keeps wrapped lines inside the exported PowerPoint text box on browsers
-              // with different fonts, and explicitly clips anything beyond its bounds.
+            const objectText=pptxPlainTextForExport(obj);
+            if((obj.type==='text'||obj.type==='shape')&&objectText){
+              // Use the editor's canonical plain-text value first. innerText is
+              // unreliable on detached DOM fragments (notably on mobile Chromium),
+              // which previously let shape/image rendering succeed while every
+              // text line silently vanished from exported slide images.
               const font=Math.max(6,num(obj.fontSize,18)*width/1280*96/72);
               const pad=obj.inset||{l:8,r:8,t:6,b:6};
               const tx=x+num(pad.l)*width/1280,ty=y+num(pad.t)*width/1280;
@@ -7369,9 +7390,7 @@
               const th=Math.max(1,h-(num(pad.t)+num(pad.b))*width/1280);
               const align=String(obj.align||'left').toLowerCase();
               const anchor=align==='center'?'middle':(align==='right'?'end':'start');
-              const textTemplate=document.createElement('div');
-              textTemplate.innerHTML=resolvePptxTextHtml(obj.textHtml||esc(obj.text||''));
-              const rawText=String(textTemplate.innerText||textTemplate.textContent||'').replace(/\r/g,'').replace(/[\t ]+/g,' ').replace(/\n{3,}/g,'\n\n').trim();
+              const rawText=objectText.replace(/[\t ]+/g,' ').replace(/\n{3,}/g,'\n\n').trim();
               const weight=/<(b|strong)\b/i.test(String(obj.textHtml||''))?'bold':'normal';
               const italic=/<(i|em)\b/i.test(String(obj.textHtml||''))?'italic':'normal';
               const fontFamily=canvasSafeFontFamily(obj.fontFace||'Arial');
