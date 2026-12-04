@@ -120,6 +120,8 @@ const saveAsDeliveryChecks = [
   "await PageCraftFileIO.chooseSave(outputName,'pdf')",
   "await PageCraftFileIO.chooseSave(saveName,actualOutputExt)",
   "await PageCraftFileIO.write(targetHandle,verifiedBlob,(stage,p)=>",
+  "const downloadBytes=await downloadBlob(verifiedBlob,name)",
+  "return {method:'download',bytes:downloadBytes,savedBytes:bytes,savedAlso:true}",
   "await Integrity.blobsEqual(blob,savedFile)",
   "deliverExport(outputBlob,outputName,targetHandle,(stage,p)=>",
   "deliverExport(blob,name,targetHandle,(stage,p)=>",
