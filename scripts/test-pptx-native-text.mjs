@@ -19,6 +19,17 @@ assert.deepEqual(Array.from(distributeText(["Hello ", "world"], "Hello there")),
 assert.deepEqual(Array.from(distributeText(["A", "B", "C"], "XYZ")), ["XYZ", "", ""]);
 assert.deepEqual(Array.from(distributeText(["alpha", " beta"], "alpha beta")), ["alpha", " beta"]);
 assert.ok(html.includes("update.textNodes[i].textContent=value"), "existing OOXML text nodes must be replaced");
+const textExportStart = html.indexOf("function pptxPlainTextForExport");
+const svgExportStart = html.indexOf("async function slideToSvg");
+const pptxWriterStart = html.indexOf("async function makePPTX");
+assert.ok(textExportStart >= 0 && svgExportStart > textExportStart, "the shared plain-text export helper must be available before slide rasterization");
+const svgExport = html.slice(svgExportStart, html.indexOf("async function svgToPngBlob", svgExportStart));
+assert.ok(svgExport.includes("const objectText=pptxPlainTextForExport(obj)"), "slide rasterization must use the canonical editor text");
+assert.ok(svgExport.includes("(obj.type==='text'||obj.type==='shape')&&objectText"), "text attached to text boxes and shapes must be rendered");
+assert.ok(!svgExport.includes("textTemplate.innerText"), "detached innerText must not be used as the primary export text source");
+assert.ok(html.includes("const shapeText=pptxPlainTextForExport(obj);if(shapeText)slide.addText(shapeText"), "compatibility PPTX export must preserve text attached to shapes");
+assert.ok(html.includes("wrap:true,fit:'shrink'"), "compatibility PPTX text must wrap and shrink to its saved bounds");
+
 assert.ok(html.includes("original text was not hidden and no duplicate overlay was created"), "unsafe paragraph mapping must fail closed");
 const saveBody = html.slice(save, save + 14000);
 const nativeCall = saveBody.indexOf("pptxPatchNativeTextShape(slideDoc,shapeId,oldObjects[0],currentObjects[0],i+1)");
