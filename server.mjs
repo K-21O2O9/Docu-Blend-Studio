@@ -119,5 +119,7 @@ const server = createServer(async (req, res) => {
 });
 
 server.listen(port, host, () => {
-  console.log(`PageCraft is running at http://localhost:${port}`);
+  const address = server.address();
+  const activePort = typeof address === "object" && address ? address.port : port;
+  console.log(`PageCraft is running at http://${host}:${activePort}`);
 });
