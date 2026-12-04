@@ -7118,17 +7118,24 @@
         if(!file||!slide){alert('Open a PowerPoint slide before adding an image.');return;}
         const extension=String(file.name||'').split('.').pop().toLowerCase();
         const mimeByExtension={png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',svg:'image/svg+xml',webp:'image/webp'};
-        const mime=String(file.type||mimeByExtension[extension]||'').toLowerCase();
-        if(!/^image\/(png|jpeg|gif|svg\+xml|webp)$/.test(mime)){alert('Choose a PNG, JPG, GIF, SVG or WebP image.');return;}
+        const allowedMime=/^image\/(png|jpeg|gif|svg\+xml|webp)$/i;
+        // Android and some mobile file providers report application/octet-stream
+        // even for real images. Accept a recognised image extension as a safe fallback.
+        const declaredMime=String(file.type||'').toLowerCase().replace(/^image\/jpg$/,'image/jpeg');
+        const mime=allowedMime.test(declaredMime)?declaredMime:(mimeByExtension[extension]||'');
+        if(!mime){alert('Choose a PNG, JPG, GIF, SVG or WebP image.');return;}
         const imageLimit=(navigator.deviceMemory||4)<=3?8*1024*1024:25*1024*1024;
         if(!Number.isFinite(file.size)||file.size<=0){alert('The selected image file is empty. Choose another image.');return;}
         if(file.size>imageLimit){alert('This image exceeds the '+Math.round(imageLimit/1048576)+' MB safety limit for this device. Resize a copy and try again.');return;}
+        const targetDocument=c,targetSlide=slide,targetSlideIndex=S.activeSlide;
         const reader=new FileReader();
         reader.onload=()=>{
           const dataUrl=String(reader.result||'');
           if(!dataUrl.startsWith('data:image/')){alert('The selected image could not be converted into embedded image data.');return;}
+          if(S.current!==targetDocument||targetDocument.slides?.[targetSlideIndex]!==targetSlide)return;
           const image=new Image();
           image.onload=()=>{
+            if(S.current!==targetDocument||targetDocument.slides?.[targetSlideIndex]!==targetSlide)return;
             if(!image.naturalWidth||!image.naturalHeight){alert('The selected image contains no readable pixels.');return;}
             recordCurrentUndo();
             const selected=slide.objects.find(o=>o.id===S.selectedSlideObjectId&&o.type==='image');
@@ -7896,18 +7903,12 @@
         if(shareButton.style.display!=='none')panel.append(shareButton);
         panel.append(close);
         PageCraftTaskProgress.offerDownload(url,safeName,blob.size,dismissDownload);
-        // Save As is a single action: once the export is fully generated and
-        // byte-verified, start the browser download immediately. Keep the visible
-        // link as a retry action, but do not make users tap it a second time.
-        message.textContent='Verified file · '+blob.size.toLocaleString()+' bytes. Starting download…';
-        try{
-          link.click();
-          message.textContent='Download started · '+safeName+' · '+blob.size.toLocaleString()+' bytes. If your browser blocked it, tap Download below.';
-          setStatus('Download started · '+safeName+' · '+blob.size.toLocaleString()+' bytes');
-        }catch(downloadError){
-          message.textContent='File is ready · '+safeName+'. Tap Download below to save it.';
-          console.warn('Automatic browser download was blocked; manual download remains available.',downloadError);
-        }
+        // Export generation happens asynchronously, so a scripted anchor click
+        // is no longer inside the browser's original user gesture and is routinely
+        // blocked by mobile browsers. Keep a real, visible, user-activated Download
+        // link instead of claiming that an automatic download has started.
+        message.textContent='Verified file · '+blob.size.toLocaleString()+' bytes. Tap Download to save '+safeName+'.';
+        setStatus('Download button ready · '+safeName+' · '+blob.size.toLocaleString()+' bytes');
         panel.scrollIntoView?.({block:'nearest'});
         panel.focus({preventScroll:true});
         if(previousUrl&&previousUrl!==url){try{URL.revokeObjectURL(previousUrl);}catch(_){}}
