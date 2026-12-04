@@ -71,8 +71,8 @@ if (html.includes("PageCraftTaskProgress.offerDownload") || html.includes("PageC
 if (!html.includes("original PDF data is missing from this editing session")) {
   throw new Error("PDF export must explain missing source data instead of silently returning.");
 }
-if (!html.includes("link.addEventListener('click'") || !html.includes("Download requested · '+safeName") || !html.includes("link.click();") || !html.includes("If your browser blocks it, tap Download below.") || !html.includes("link.remove();")) {
-  throw new Error("Save As must request an automatic download and retain the visible Download button as a browser-block fallback.");
+if (!html.includes("link.addEventListener('click'") || !html.includes("Download requested · '+safeName") || !html.includes("Tap Download to save the edited file.") || html.includes("link.click();") || html.includes("link.remove();")) {
+  throw new Error("Save As must retain a visible, user-activated Download button and must not rely on an asynchronous synthetic click.");
 }
 if (!html.includes("Share / Save to Files") || !html.includes("navigator.canShare({files:[shareFile]})")) {
   throw new Error("The supported mobile share/save fallback is missing.");
