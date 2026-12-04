@@ -12,7 +12,7 @@ const context = { escapeHTML, TextDecoder, Uint8Array };
 vm.runInNewContext(source + "\nglobalThis.convert = rtfToHtml;", context);
 const convert = context.convert;
 
-const rtf = String.raw`{\rtf1\ansi{\fonttbl{\f0 Arial;}}\bBold\b0 plain\par\iItalic\i0\par Unicode \u233? and \'e9 plus \{braces\}}`;
+const rtf = String.raw`{\rtf1\ansi{\fonttbl{\f0 Arial;}}\b Bold\b0 plain\par\i Italic\i0\par Unicode \u233? and \'e9 plus \{braces\}}`;
 const converted = convert(rtf);
 assert.match(converted, /font-weight:700/, "bold formatting must survive RTF import");
 assert.match(converted, /Italic/, "italic text must survive RTF import");
