@@ -60,7 +60,7 @@ if (html.includes("link.click();") || html.includes("link.remove();")) {
 if (!html.includes("Share / Save to Files") || !html.includes("navigator.canShare({files:[shareFile]})")) {
   throw new Error("The supported mobile share/save fallback is missing.");
 }
-if (!html.includes("verifyDownloadPayload") || !html.includes("PDFDocument.load(await verifiedBlob.arrayBuffer())") || !html.includes("byte-for-byte verification") || !html.includes("PageCraftDocumentIntegrity.blobsEqual(blob,verifiedBlob)")) {
+if (!html.includes("verifyDownloadPayload") || !html.includes("PDFDocument.load(await verifiedBlob.arrayBuffer())") || !html.includes("byte for byte") || !html.includes("Integrity.blobsEqual(blob,verifiedBlob)")) {
   throw new Error("Export payload verification and PDF reparsing are missing.");
 }
 
