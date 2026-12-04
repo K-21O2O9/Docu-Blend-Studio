@@ -7916,9 +7916,29 @@
         const before=originalObjects[0],after=currentObjects[0];
         if(before?.type!=='text'||after?.type!=='text')return false;
         if(!before.sourceShapeId||before.sourceShapeId!==after.sourceShapeId||before.sourcePart!==after.sourcePart)return false;
+        // Compare every non-text visual property. Contenteditable is allowed to
+        // normalize/rebuild inline HTML wrappers while the user edits plain text.
         const comparable=obj=>{const copy={...obj};delete copy.text;delete copy.textHtml;return pptxVisualObjectFingerprint(copy);};
-        if(comparable(before)!==comparable(after))return false;
-        return pptxTextMarkupStyleFingerprint(before.textHtml)===pptxTextMarkupStyleFingerprint(after.textHtml);
+        return comparable(before)===comparable(after);
+      }
+      function pptxSplitTextPreservingRunBoundaries(value,weights){
+        const text=String(value??''),total=weights.reduce((sum,n)=>sum+n,0);
+        if(weights.length<=1)return [text];
+        if(!total)return [text,...weights.slice(1).map(()=> '')];
+        const result=[];let previous=0,cumulative=0;
+        for(let i=0;i<weights.length-1;i++){
+          cumulative+=weights[i];
+          let target=Math.round(text.length*cumulative/total);
+          if(target>previous&&target<text.length){
+            const left=text.lastIndexOf(' ',target),right=text.indexOf(' ',target);
+            const candidates=[left>=previous?left+1:-1,right>previous?right:-1].filter(n=>n>=previous&&n<=text.length);
+            if(candidates.length)target=candidates.sort((a,b)=>Math.abs(a-target)-Math.abs(b-target))[0];
+          }
+          target=Math.max(previous,Math.min(text.length,target));
+          result.push(text.slice(previous,target));previous=target;
+        }
+        result.push(text.slice(previous));
+        return result;
       }
       function pptxPatchNativeTextShape(slideDoc,shapeId,originalObject,currentObject,slideNumber){
         const matches=[...slideDoc.getElementsByTagName('*')].filter(node=>node.localName==='cNvPr'&&String(node.getAttribute('id')||'')===String(shapeId));
@@ -7929,33 +7949,33 @@
         const txBody=[...shape.children].find(node=>node.localName==='txBody');
         if(!txBody)return false;
         const paragraphs=[...txBody.children].filter(node=>node.localName==='p');
-        const template=document.createElement('template');
-        template.innerHTML=String(currentObject?.textHtml||'');
-        const htmlParagraphs=[...template.content.children];
-        if(!paragraphs.length||paragraphs.length!==htmlParagraphs.length)return false;
+        if(!paragraphs.length)return false;
+        const editedText=String(currentObject?.text??'').replace(/\r\n?/g,'\n');
+        const editedParagraphs=editedText.split('\n');
+        if(editedParagraphs.length!==paragraphs.length)return false;
+        const plan=[];
         for(let i=0;i<paragraphs.length;i++){
-          const paragraph=paragraphs[i],htmlParagraph=htmlParagraphs[i];
-          if(htmlParagraph.localName!=='div')return false;
-          if([...paragraph.children].some(node=>node.localName==='fld'))return false;
+          const paragraph=paragraphs[i];
+          if([...paragraph.children].some(node=>node.localName==='fld'||node.localName==='br'||node.localName==='tab'))return false;
           const runs=[...paragraph.children].filter(node=>node.localName==='r');
-          const spans=[...htmlParagraph.querySelectorAll('span:not([aria-hidden="true"])')];
-          if(runs.length!==spans.length)return false;
-          for(let j=0;j<runs.length;j++){
-            const textNode=[...runs[j].children].find(node=>node.localName==='t')||[...runs[j].getElementsByTagName('*')].find(node=>node.localName==='t');
+          if(!runs.length)return false;
+          const entries=[];
+          for(const run of runs){
+            const textNode=[...run.children].find(node=>node.localName==='t')||[...run.getElementsByTagName('*')].find(node=>node.localName==='t');
             if(!textNode)return false;
+            entries.push({textNode,weight:String(textNode.textContent||'').length});
           }
+          const values=pptxSplitTextPreservingRunBoundaries(editedParagraphs[i],entries.map(entry=>entry.weight));
+          plan.push(entries.map((entry,j)=>({textNode:entry.textNode,value:values[j]??''})));
         }
-        // Validate the complete mapping before mutating any XML node. Each HTML run
-        // maps one-to-one to its original a:r/a:t, preserving run properties, theme
-        // formatting, paragraph properties, bullets, spacing and native editability.
-        for(let i=0;i<paragraphs.length;i++){
-          const runs=[...paragraphs[i].children].filter(node=>node.localName==='r');
-          const spans=[...htmlParagraphs[i].querySelectorAll('span:not([aria-hidden="true"])')];
-          for(let j=0;j<runs.length;j++){
-            const textNode=[...runs[j].children].find(node=>node.localName==='t')||[...runs[j].getElementsByTagName('*')].find(node=>node.localName==='t');
-            textNode.textContent=spans[j].textContent||'';
-            if(/^\\s|\\s$/.test(textNode.textContent))textNode.setAttributeNS('http://www.w3.org/XML/1998/namespace','xml:space','preserve');
-            else textNode.removeAttributeNS('http://www.w3.org/XML/1998/namespace','space');
+        // All paragraphs/runs are validated before the first mutation. Existing
+        // a:rPr/a:pPr nodes are retained, so text is replaced in-place rather than
+        // being painted over the original shape with a second slide object.
+        for(const paragraphPlan of plan){
+          for(const entry of paragraphPlan){
+            entry.textNode.textContent=entry.value;
+            if(/^\\s|\\s$/.test(entry.value))entry.textNode.setAttributeNS('http://www.w3.org/XML/1998/namespace','xml:space','preserve');
+            else entry.textNode.removeAttributeNS('http://www.w3.org/XML/1998/namespace','space');
           }
         }
         return true;
