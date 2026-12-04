@@ -89,6 +89,12 @@ for (const removedSaveControl of ['id="pc-save-file"','id="uf-save"','id="btn-dr
 if (!html.includes('id="pc-save-as"') || html.includes("exportCurrent({save:true}")) {
   throw new Error("All formats must use the single Save As flow.");
 }
+
+if (!html.includes("const deltaImage=actualImages.find(o=>/^PageCraft Edited Elements - Slide /i.test(String(o.name||'')))") ||
+    !html.includes("composed edited-content image layer is missing.") ||
+    !html.includes("if(!hasVisualDelta){")) {
+  throw new Error("PPTX round-trip validation must support slides containing multiple images in one composed edit layer.");
+}
 for (const token of ["await writable.write(outputBytes)","outputBytes.byteLength!==expectedSize","outputBlob.size!==outputBytes.byteLength"]) {
   if (!html.includes(token)) throw new Error("Export byte-integrity protection is missing " + token);
 }
