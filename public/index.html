@@ -5551,6 +5551,7 @@
           const committed=commitPendingEditorChanges(c,{silent:true});
           if(committed)c._saveRevision=(Number(c._saveRevision)||0)+1;
           const revision=Number(c._saveRevision)||0;
+          if(Number.isFinite(c._savedRevision)&&c._savedRevision===revision)return true;
           const payload={format:c.ext,name:c.name,kind:c.kind,updatedAt:Date.now(),revision,sourceFormat:c.sourceFormat||c.ext,lossyExport:!!c.lossyExport,warning:c.warning||'',editorSettings:c.editorSettings||{},typingStyle:c.typingStyle||{},typingOverrides:c.typingOverrides||{},typingOverridesPending:!!c.typingOverridesPending,paragraphTypingStyle:c.paragraphTypingStyle||{},slideSettings:c.slideSettings||{},sheetSettings:c.sheetSettings||{},codeSettings:c.codeSettings||{},imageQuality:c.imageQuality??0.92};
           if(c.kind==='word')payload.content=c.content;
           else if(c.kind==='code'||c.kind==='web'||c.kind==='markdown'||c.kind==='svg')payload.content=c.content;
@@ -8887,7 +8888,7 @@
           const Integrity=window.PageCraftDocumentIntegrity;
           const result=await recognize(canvas,{logger:m=>{if(m.status==='recognizing text'&&Number.isFinite(m.progress))setStatus('Image OCR '+Math.round(m.progress*100)+'%');}});
           const entries=oldRegions.map((record,index)=>({id:record.id||String(index),record}));
-          const nextRegions=[],used=new Set();let matched=0;
+          const nextRegions=[],used=new Set();let matched=0,newCount=0;
           for(const line of result.lines){
             const b=line.bbox,candidate={text:line.text,bbox:b};
             const prior=Integrity.findMatchingOcrRecord(entries,candidate);
@@ -8907,13 +8908,14 @@
               fontSize:Math.max(7,(b.y1-b.y0)*.8),fontFamily:'Arial',color:'#202020',
               background:sampleBackground(canvas,b),confidence,needsReview:confidence<65,edited:false
             });
+            newCount++;
           }
           if(oldTransformIsCurrent){
             for(const record of oldRegions)if(record.edited&&!used.has(record.id))nextRegions.push(record);
           }
           c.imageOcrRegions=nextRegions;c.imageOcrTransformSignature=imageTransformSignature(c);
           renderImageOcrOverlays();scheduleSave();
-          return {total:c.imageOcrRegions.length,matched,newCount:Math.max(0,c.imageOcrRegions.length-oldRegions.length+matched),
+          return {total:c.imageOcrRegions.length,matched,newCount,
             low:c.imageOcrRegions.filter(region=>region.needsReview).length};
         }
         async function shutdown(){await recognitionQueue.catch(()=>{});if(worker){try{await worker.terminate();}catch(_){}worker=null;workerLanguage='';}}
