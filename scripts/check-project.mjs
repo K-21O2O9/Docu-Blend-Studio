@@ -170,6 +170,25 @@ if (!html.includes('id="pc-save-as"') || html.includes("exportCurrent({save:true
   throw new Error("All formats must use the single Save As flow.");
 }
 
+if (html.includes("if(options.saveAs && PageCraftFileIO.supportsSavePicker())") ||
+    html.includes("await PageCraftFileIO.chooseSave(outputName,'pdf')") ||
+    html.includes("await PageCraftFileIO.chooseSave(saveName,actualOutputExt)")) {
+  throw new Error("Save As must consistently show the verified Download Manager button instead of bypassing it with a native picker.");
+}
+const pptxImageChecks = [
+  "function insertPptxImage(file)",
+  "mimeByExtension={png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',svg:'image/svg+xml',webp:'image/webp'}",
+  "bind('pc-pptx-image-file','change'",
+  "dataUrl.startsWith('data:image/')",
+  "selected.dataUrl=dataUrl",
+  "pptxMarkChanged();renderSlides();renderSlideProperties();scheduleSave();",
+  "Choose a PNG, JPG, GIF, SVG or WebP image."
+];
+for (const token of pptxImageChecks) {
+  if (!html.includes(token)) throw new Error("PowerPoint image insertion or persistence is missing " + token);
+}
+
+
 if (!html.includes("const deltaImage=actualImages.find(o=>/^PageCraft Edited Elements - Slide /i.test(String(o.name||'')))") ||
     !html.includes("PageCraft visual edit layer by name") ||
     !html.includes("if(!hasVisualDelta){")) {
