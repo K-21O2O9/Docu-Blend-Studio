@@ -1,0 +1,20 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+const html = await readFile(new URL("../public/index.html", import.meta.url), "utf8");
+const nativeCandidate = html.indexOf("function pptxCanApplyNativeTextEdit");
+const nativePatch = html.indexOf("function pptxPatchNativeTextShape");
+const save = html.indexOf("async function applyPptxEditsToOriginal");
+assert.ok(nativeCandidate >= 0, "native text edit eligibility check must exist");
+assert.ok(nativePatch > nativeCandidate, "native OOXML patcher must follow the eligibility check");
+assert.ok(html.includes("pptxTextMarkupStyleFingerprint(before.textHtml)===pptxTextMarkupStyleFingerprint(after.textHtml)"), "rich-text structure must be unchanged before using the native text path");
+assert.ok(html.includes("textNode.textContent=spans[j].textContent||''"), "the editor's text runs must be written into their matching OOXML text runs");
+assert.ok(html.includes("xml:space"), "leading and trailing spaces must be preserved in OOXML");
+assert.ok(save > nativePatch, "native text patch must be defined before the export function");
+const saveBody = html.slice(save, save + 12000);
+const nativeCall = saveBody.indexOf("pptxPatchNativeTextShape(slideDoc,shapeId,oldObjects[0],currentObjects[0],i+1)");
+const hideCall = saveBody.indexOf("pptxHideShapeById(slideDoc,shapeId,i+1)");
+assert.ok(nativeCall >= 0 && hideCall > nativeCall, "native text updates must be attempted before the legacy hide-and-overlay fallback");
+assert.ok(saveBody.slice(nativeCall, hideCall).includes("changedCount++;continue"), "successfully patched native text must skip overlay reconstruction");
+assert.ok(html.includes("written directly into the original PowerPoint text runs"), "the importer must describe the native text-edit behavior accurately");
+console.log("Native PowerPoint text-edit regression checks passed.");

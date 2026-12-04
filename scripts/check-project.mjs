@@ -11,6 +11,7 @@ const checks = [
   "functions/api/tessdata/[lang].js",
   "src/utils/assetProxy.js",
   "public/src/utils/assetProxy.js",
+  "scripts/test-pptx-native-text.mjs",
   "scripts/test-pptx-assets.mjs",
   "scripts/test-pptx-resource-guard.mjs",
   "scripts/test-server-integration.mjs",
