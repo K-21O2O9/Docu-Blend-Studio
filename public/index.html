@@ -4434,7 +4434,7 @@
           }
           const finalBlob=await (await fetch(outputDataUrl)).blob();
           if(window.PageCraftExportReliabilityEngine)await window.PageCraftExportReliabilityEngine.validateArtifact(finalBlob,'png');
-          downloadBlob(finalBlob,'PageCraft_Image.png');
+          await downloadBlob(finalBlob,'PageCraft_Image.png');
         }catch(error){
           const tainted=error?.name==='SecurityError'||/tainted canvas|origin-clean/i.test(String(error?.message||''));
           const message=tainted?'Image export was blocked because an inserted image is restricted by browser cross-origin rules. Reinsert that asset from a local file, then retry.':(error?.message||'The image could not be exported.');
@@ -7746,8 +7746,8 @@
         const safeName=String(name||'PageCraft_Export').replace(/[\\/:*?"<>|]+/g,'_');
         const url=URL.createObjectURL(blob);
         if(!url||url==='null')throw new Error('The browser refused to create the download URL.');
+        const previousUrl=pageCraftActiveDownloadUrl;
         pageCraftActiveDownloadUrl=url;
-        // Keep each pending download URL alive until its own manager is dismissed.
         let panel=document.getElementById('pc-download-fallback');
         if(!panel){panel=document.createElement('section');panel.id='pc-download-fallback';}
         panel.setAttribute('role','region');
@@ -7798,7 +7798,7 @@
         panel.append(close);
         panel.scrollIntoView?.({block:'nearest'});
         panel.focus({preventScroll:true});
-        // Do not revoke another pending download when a new export is prepared.
+        if(previousUrl&&previousUrl!==url){try{URL.revokeObjectURL(previousUrl);}catch(_){}}
         return blob.size;
       }
       async function verifyDownloadPayload(blob,name,onProgress){
@@ -7847,7 +7847,7 @@
             return {method:'download',bytes,fallbackError:error?.message||String(error)};
           }
         }
-        const bytes=downloadBlob(verifiedBlob,name);
+        const bytes=await downloadBlob(verifiedBlob,name);
         onProgress?.('Verified download is ready · '+bytes.toLocaleString()+' bytes',1);
         return {method:'download',bytes,requiresUserTap:true};
       }
