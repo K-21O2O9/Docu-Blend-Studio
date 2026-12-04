@@ -45,11 +45,25 @@ for (const [index, [, , source]] of inlineScripts.entries()) {
 if (html.includes('id="pc-engine-report"')) {
   throw new Error("The internal format-engine diagnostic panel must not appear in the user interface.");
 }
-if (!html.includes("pc-download-fallback") || !html.includes("panel.append(managerHeading,managerTrack,message,link)") || !html.includes("link.download=safeName") || !html.includes("link.textContent='Download '+safeName")) {
-  throw new Error("The verified, visible Download Manager button is missing.");
+const visibleDownloadManagerChecks = [
+  "let pageCraftActiveDownloadUrl=null;",
+  "const url=URL.createObjectURL(downloadPayload);",
+  "panel.append(close);",
+  "link.href=url;",
+  "link.download=safeName;",
+  "link.textContent='Download '+safeName",
+  "panel.hidden=false;",
+  "z-index:2147483647!important",
+  "visibility:visible!important",
+  "panel.focus({preventScroll:true})",
+  "link.addEventListener('click'",
+  "Download requested · '+safeName"
+];
+for (const token of visibleDownloadManagerChecks) {
+  if (!html.includes(token)) throw new Error("The single visible Save As Download Manager is missing " + token);
 }
-if (!html.includes("z-index:2147483647!important") || !html.includes("visibility:visible!important") || !html.includes("panel.focus({preventScroll:true})")) {
-  throw new Error("The download panel must remain visible and accessible above editor overlays.");
+if (html.includes("PageCraftTaskProgress.offerDownload") || html.includes("PageCraftTaskProgress.clearDownload")) {
+  throw new Error("Save As must not create a second competing download panel or link owner.");
 }
 if (!html.includes("original PDF data is missing from this editing session")) {
   throw new Error("PDF export must explain missing source data instead of silently returning.");
@@ -63,18 +77,18 @@ if (!html.includes("Share / Save to Files") || !html.includes("navigator.canShar
 if (!html.includes("verifyDownloadPayload") || !html.includes("PDFDocument.load(await verifiedBlob.arrayBuffer())") || !html.includes("byte for byte") || !html.includes("Integrity.blobsEqual(blob,verifiedBlob)")) {
   throw new Error("Export payload verification and PDF reparsing are missing.");
 }
-const persistentDownloadChecks = [
-  "function offerDownload(url,name,size,onDismiss)",
-  "PageCraftTaskProgress.offerDownload(url,safeName,blob.size,dismissDownload)",
-  "Tap Download below.",
-  "if(panel&&!downloadActions)panel.hidden=true;",
-  "PageCraftTaskProgress.clearDownload(url)"
+const progressPanelChecks = [
+  "const PageCraftTaskProgress = (() => {",
+  "function finish(message)",
+  "function hide(){",
+  "if(panel)panel.hidden=true;",
+  "return Object.freeze({start,update,finish,fail,hide});"
 ];
-for (const token of persistentDownloadChecks) {
-  if (!html.includes(token)) throw new Error("Completed download manager behaviour is missing " + token);
+for (const token of progressPanelChecks) {
+  if (!html.includes(token)) throw new Error("The export/OCR progress panel is missing " + token);
 }
-if (html.includes("function hide(){if(panel)panel.hidden=true;fill?.classList.remove('pc-task-progress-indeterminate');}")) {
-  throw new Error("The progress panel must not disappear immediately after preparing a download.");
+if (!html.includes("function hide(){fill?.classList.remove('pc-task-progress-indeterminate');if(panel)panel.hidden=true;}")) {
+  throw new Error("The temporary progress panel must close independently without hiding the completed download manager.");
 }
 const pptxRecoveryChecks = [
   "const isPptxBlob=String(blob.type||'').split(';')[0].toLowerCase()",
@@ -137,6 +151,30 @@ const saveAsDeliveryChecks = [
 ];
 for (const token of saveAsDeliveryChecks) {
   if (!html.includes(token)) throw new Error("Verified Save As delivery is missing " + token);
+}
+const supportedSaveAsFormats = [
+  "pdf","docx","odt","rtf","txt","md","xlsx","xls","xlsm","csv","tsv","ods",
+  "pptx","odp","html","htm","css","xml","json","png","jpg","jpeg","webp","bmp","svg","tif","tiff"
+];
+const extensionDeclaration = html.match(/const EXTENSIONS = \\[([^\\]]+)\\]/);
+if (!extensionDeclaration) throw new Error("The supported format registry is missing.");
+const registeredFormats = new Set([...extensionDeclaration[1].matchAll(/'([a-z0-9]+)'/g)].map(match => match[1]));
+for (const extension of supportedSaveAsFormats) {
+  if (!registeredFormats.has(extension)) throw new Error("Save As does not register the " + extension.toUpperCase() + " format.");
+}
+const multiFormatExportStart = html.indexOf("async function exportCurrent(options={})");
+const multiFormatExportEnd = html.indexOf("async function restoreSession", multiFormatExportStart);
+const multiFormatExport = html.slice(multiFormatExportStart, multiFormatExportEnd);
+if (multiFormatExportStart < 0 || multiFormatExportEnd < 0 ||
+    !multiFormatExport.includes("deliverExport(blob,name,targetHandle") ||
+    !multiFormatExport.includes("await ExportReliabilityEngine.validateArtifact(blob,outputExtension)")) {
+  throw new Error("Every non-PDF format must pass through the shared verified Save As delivery path.");
+}
+const pdfExportStart = html.indexOf("async exportPDF(options = {})");
+const pdfExportEnd = html.indexOf("renderMissingPdfTextEdits", pdfExportStart);
+const pdfExport = html.slice(pdfExportStart, pdfExportEnd);
+if (pdfExportStart < 0 || pdfExportEnd < 0 || !pdfExport.includes("deliverExport(outputBlob,outputName,targetHandle")) {
+  throw new Error("PDF must pass through the same verified Download Manager as every other format.");
 }
 if (html.includes("Download started:")) {
   throw new Error("The UI must not claim a browser download has started before the user taps the download link.");
