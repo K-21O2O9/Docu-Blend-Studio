@@ -5034,6 +5034,8 @@
         if (!AppState.pdfBlob) { alert('PDF export could not start because the original PDF data is missing from this editing session. Reopen the PDF, then choose Save As again.'); return; }
         this.isExporting = true;
         const outputName=(AppState.currentFileName||'PageCraft_Document.pdf').replace(/\.[^.]+$/,'')+'_Edited.pdf';
+        // PDF Save As uses the same visible Download Manager on every browser.
+        const targetHandle=null;
         // Save As always uses the verified Download Manager. This keeps the
         // same visible Download button on desktop and mobile instead of silently
         // writing directly through a browser-specific file picker.
