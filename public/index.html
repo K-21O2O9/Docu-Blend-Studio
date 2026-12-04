@@ -8292,15 +8292,18 @@
         let targetHandle=null;
         try{
           const isPptxDocument=c.kind==='slides'&&c.ext==='pptx';
-          if(options.saveAs)targetHandle=await PageCraftFileIO.chooseSave(c.name.replace(/\.[^.]+$/,'_Edited.'+c.ext),c.ext);
-          else if(options.save){
+          const actualOutputExt=!isPptxDocument&&c.kind==='image'&&['bmp','tif','tiff'].includes(c.ext)?'png':c.ext;
+          const saveName=c.name.replace(/\.[^.]+$/,'_Edited.'+actualOutputExt);
+          if(options.saveAs){
+            targetHandle=await PageCraftFileIO.chooseSave(isPptxDocument?c.name.replace(/\.[^.]+$/,'_Edited.'+c.ext):saveName,isPptxDocument?c.ext:actualOutputExt);
+          }else if(options.save){
             if(isPptxDocument){
               // Preserve the existing PPTX file-target behaviour.
               targetHandle=c.fileHandle||S.sourceFileHandle;
               if(!targetHandle)targetHandle=await PageCraftFileIO.chooseSave(c.name.replace(/\.[^.]+$/,'_Edited.'+c.ext),c.ext);
             }else{
               targetHandle=window.PageCraftDocumentIntegrity.resolveSaveTarget(c);
-              if(!targetHandle)targetHandle=await PageCraftFileIO.chooseSave(c.name.replace(/\.[^.]+$/,'_Edited.'+c.ext),c.ext);
+              if(!targetHandle)targetHandle=await PageCraftFileIO.chooseSave(saveName,actualOutputExt);
             }
           }
           if(isPptxDocument&&targetHandle&&c.lossyExport&&c.fileHandle&&((targetHandle===c.fileHandle)||(typeof targetHandle.isSameEntry==='function'&&await targetHandle.isSameEntry(c.fileHandle))))throw new Error('This format is edited through a conversion/reconstruction adapter. Saving over the original could discard unsupported content. Choose Save As and use a different filename.');
