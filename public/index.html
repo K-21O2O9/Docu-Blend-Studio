@@ -8210,7 +8210,7 @@
                 const shape=shapeMap[obj.shapeType]||obj.shapeType||'rect';const opts={...common,line:obj.stroke?{color:pptColor(obj.stroke),width:num(obj.strokeWidth,1),transparency:Math.round((1-num(obj.line?.opacity,1))*100)}:{color:'FFFFFF',transparency:100},fill:obj.fill&&obj.fill!=='transparent'?{color:pptColor(obj.fill),transparency:common.transparency}:{color:'FFFFFF',transparency:100}};
                 const resolvedShape=pptx.ShapeType?.[shape];
                 if(resolvedShape)slide.addShape(resolvedShape,opts);else slide.addText('[Unsupported shape: '+String(shape)+']',{...common,fontFace:'Arial',fontSize:9,color:'9A3412',fill:{color:'FFF7ED'},line:{color:'C2410C',dash:'dash',width:1},margin:.05,breakLine:false});
-                if(obj.text)slide.addText(obj.text,{...common,fontFace:obj.fontFace||themeFace,fontSize:num(obj.fontSize,16),color:pptColor(obj.fontColor),bold:!!obj.bold,italic:!!obj.italic,margin:0.05,breakLine:false,fit:'shrink',valign:obj.verticalAlign==='top'?'top':obj.verticalAlign==='bottom'?'bottom':'mid'});
+                const shapeText=pptxPlainTextForExport(obj);if(shapeText)slide.addText(shapeText,{...common,fontFace:obj.fontFace||themeFace,fontSize:num(obj.fontSize,16),color:pptColor(obj.fontColor),bold:!!obj.bold,italic:!!obj.italic,margin:0.05,breakLine:false,wrap:true,fit:'shrink',valign:obj.verticalAlign==='top'?'top':obj.verticalAlign==='bottom'?'bottom':'mid'});
               }else if(obj.type==='text'){
                 const content=TextFormattingEngine.sanitizeMarkup(obj.textHtml||escapeHTML(obj.text||''));
                 const holder=document.createElement('div');holder.innerHTML=content;
