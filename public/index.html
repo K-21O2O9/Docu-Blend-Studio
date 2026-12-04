@@ -8862,7 +8862,7 @@
           if(paddleEngine&&paddleEngineLanguage===lang)return paddleEngine;
           if(paddleEnginePromise)await paddleEnginePromise;
           if(paddleEngine&&paddleEngineLanguage!==lang)await disposePaddleEngine();
-          if(!paddleModulePromise)paddleModulePromise=import(PADDLE_MODULE_URL);
+          if(!paddleModulePromise)paddleModulePromise=import(PADDLE_MODULE_URL).catch(error=>{paddleModulePromise=null;throw error;});
           const module=await paddleModulePromise;
           const PaddleOCR=module?.PaddleOCR||module?.default?.PaddleOCR;
           if(!PaddleOCR||typeof PaddleOCR.create!=='function')throw new Error('The browser OCR module did not expose PaddleOCR.create().');
@@ -8961,6 +8961,7 @@
           if(!source||!source.width||!source.height)throw new Error('The OCR source image is empty.');
           const run=async()=>{
             const lang=options.language||language(),paddleLang=paddleLanguageCode(lang);
+            let paddleBest=null;
             if(paddleLang){
               try{
                 options.logger?.({status:'loading on-device PaddleOCR',progress:0});
@@ -8969,17 +8970,17 @@
                 const prediction=(await engine.predict(source,{textDetBoxThresh:.45,textRecScoreThresh:0}))?.[0];
                 const lines=extractPaddleLines(prediction);
                 if(lines.length){
-                  options.logger?.({status:'recognizing text',progress:1});
-                  return {
-                    lines,
-                    score:scoreOcrResult(lines),
-                    confidence:lines.reduce((sum,line)=>sum+line.confidence,0)/lines.length,
-                    language:lang,
-                    raw:prediction||{},
-                    engine:'PaddleOCR PP-OCRv6'
-                  };
+                  const confidence=lines.reduce((sum,line)=>sum+line.confidence,0)/lines.length;
+                  paddleBest={lines,score:scoreOcrResult(lines),confidence,language:lang,raw:prediction||{},engine:'PaddleOCR PP-OCRv6'};
+                  if(confidence>=72){
+                    options.logger?.({status:'recognizing text',progress:1});
+                    return paddleBest;
+                  }
+                  console.info('PaddleOCR confidence was '+Math.round(confidence)+'%; cross-checking with Tesseract.js.');
+                  options.logger?.({status:'cross-checking low-confidence OCR',progress:0});
+                }else{
+                  console.warn('PaddleOCR returned no text regions; trying Tesseract.js.');
                 }
-                console.warn('PaddleOCR returned no text regions; trying Tesseract.js.');
               }catch(error){
                 console.warn('PaddleOCR could not initialise or recognise this document; using Tesseract.js instead.',error);
                 options.logger?.({status:'switching to Tesseract fallback',progress:0});
@@ -9009,7 +9010,9 @@
                 if(lines.length&&score>=65&&attempt===0)break;
               }finally{if(prepared?.canvas){prepared.canvas.width=0;prepared.canvas.height=0;}}
             }
-            return best||{lines:[],score:0,confidence:0,language:lang,raw:{},engine:'Tesseract.js fallback'};
+            const tesseractBest=best||{lines:[],score:0,confidence:0,language:lang,raw:{},engine:'Tesseract.js fallback'};
+            if(paddleBest&&(!best||paddleBest.score>=best.score))return paddleBest;
+            return tesseractBest;
           };
           const pending=recognitionQueue.catch(()=>{}).then(run);recognitionQueue=pending.catch(()=>{});return pending;
         }
