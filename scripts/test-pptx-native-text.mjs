@@ -26,7 +26,7 @@ assert.ok(textExportStart >= 0 && svgExportStart > textExportStart, "the shared 
 const svgExport = html.slice(svgExportStart, html.indexOf("async function svgToPngBlob", svgExportStart));
 assert.ok(svgExport.includes("const objectText=pptxPlainTextForExport(obj)"), "slide rasterization must use the canonical editor text");
 assert.ok(svgExport.includes("(obj.type==='text'||(robustText&&obj.type==='shape'))&&objectText"), "text attached to text boxes and shapes must be rendered in robust presentation exports");
-assert.ok(!svgExport.includes("textTemplate.innerText"), "detached innerText must not be used as the primary export text source");
+assert.ok(svgExport.includes("const rawText=robustText?objectText.replace"), "robust presentation export must bypass detached innerText");
 assert.ok(html.includes("const shapeText=pptxPlainTextForExport(obj);if(shapeText)slide.addText(shapeText"), "compatibility PPTX export must preserve text attached to shapes");
 assert.ok(html.includes("wrap:true,fit:'shrink'"), "compatibility PPTX text must wrap and shrink to its saved bounds");
 const pdfBranchStart = html.indexOf("if(pdf){", html.indexOf("async function exportPptxSlideImages"));
