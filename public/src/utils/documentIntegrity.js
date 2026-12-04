@@ -30,7 +30,7 @@ function findMatchingOcrRecord(records,candidate){
   let best=null,bestScore=0;
   for(const entry of entries){
     const record=entry.record||entry[1]||{};
-    if(!record.ocr)continue;
+    if(!record.ocr&&!String(entry.id??entry[0]??record.id??'').startsWith('img-ocr-'))continue;
     const bbox=record.bbox||{x0:record.left,y0:record.top,x1:Number(record.left||0)+Number(record.width||0),y1:Number(record.top||0)+Number(record.height||0)};
     const overlap=boxIoU(bbox,candidate.bbox),similarity=Math.max(textSimilarity(record.text,candidate.text),textSimilarity(record.originalText,candidate.text));
     const score=overlap*.7+similarity*.3;
