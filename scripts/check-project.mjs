@@ -77,6 +77,33 @@ for (const token of assetChecks) {
 if (!html.includes("Carlito") || !html.includes("Arimo") || !html.includes("Caladea") || !html.includes("Cousine")) {
   throw new Error("Metric-compatible PowerPoint font fallback mappings are incomplete.");
 }
+
+const reliabilityChecks = [
+  "for (const pageNumber of modifiedSet)",
+  "lastValidationWarning",
+  "lastValidationError",
+  "PDF export failed: ",
+  "PADDLE_MODULE_URL",
+  "PP-OCRv6_tiny_det",
+  "ocrVersion:'PP-OCRv6'",
+  "Tesseract.js fallback",
+  "function insertPptxImage(file)",
+  "field('Width (%)','w'",
+  "field('Height (%)','h'",
+  "objectImageDataUrl(obj,{required:true",
+  "pptxAddDeltaPicture",
+  "textMeasure.measureText",
+  "pcSlideTextClip"
+];
+for (const token of reliabilityChecks) {
+  if (!html.includes(token)) throw new Error("Document export/recognition regression guard is missing " + token);
+}
+if (html.includes("for (let pageNumber = 1; pageNumber <= verificationDoc.numPages; pageNumber++)")) {
+  throw new Error("PDF export verification must not rasterize every unchanged page.");
+}
+if (html.includes('alert("Export failed. Your work is saved locally.");')) {
+  throw new Error("PDF export errors must show the actual failure instead of a generic alert.");
+}
 const proxySource = await readFile(path.join(root, "functions/api/proxy.js"), "utf8");
 const serverSource = await readFile(path.join(root, "server.mjs"), "utf8");
 const assetSource = await readFile(path.join(root, "src/utils/assetProxy.js"), "utf8");
