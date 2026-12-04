@@ -7,8 +7,11 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const checks = [
   "server.mjs",
   "functions/api/proxy.js",
+  "functions/api/proxy-image.js",
   "functions/api/tessdata/[lang].js",
   "src/utils/assetProxy.js",
+  "public/src/utils/assetProxy.js",
+  "scripts/test-pptx-assets.mjs",
   "scripts/copy-vendor-dependencies.mjs",
   "scripts/prepare-public.mjs"
 ];
@@ -50,6 +53,29 @@ if (!html.includes("ZIP end-of-central-directory record is missing") || !html.in
 }
 for (const required of ["/api/proxy?url=", "/vendor/pdfjs/pdf.worker.min.js", "/api/tessdata/", "PageCraftAssetProxy"]) {
   if (!html.includes(required)) throw new Error(`The HTML integration is missing ${required}`);
+}
+
+
+const assetChecks = [
+  "materializeExternalPptxImages",
+  "extractPptxMediaAssets",
+  "PageCraftPptxFonts",
+  "inlineCssFonts",
+  "mediaRelId",
+  "injectPptxFontsIntoSvg",
+  "resolvePptxTextHtml"
+];
+for (const token of assetChecks) {
+  if (!html.includes(token)) throw new Error("PowerPoint automatic resource pipeline is missing " + token);
+}
+if (!html.includes("Carlito") || !html.includes("Arimo") || !html.includes("Caladea") || !html.includes("Cousine")) {
+  throw new Error("Metric-compatible PowerPoint font fallback mappings are incomplete.");
+}
+const proxySource = await readFile(path.join(root, "functions/api/proxy.js"), "utf8");
+const serverSource = await readFile(path.join(root, "server.mjs"), "utf8");
+const assetSource = await readFile(path.join(root, "src/utils/assetProxy.js"), "utf8");
+if (!proxySource.includes("ASSET_PROXY_IMAGE_ONLY") || !serverSource.includes("/api/proxy-image") || !assetSource.includes("toProxiedImageUrl")) {
+  throw new Error("The same-origin image-only proxy is not fully wired.");
 }
 
 console.log("PageCraft source checks passed.");

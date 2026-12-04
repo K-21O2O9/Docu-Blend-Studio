@@ -167,6 +167,7 @@ export async function onRequest(context) {
       if (!response.ok) return json({ error: 'Upstream asset request failed.' }, response.status, cors);
       const mime = allowedContentType(response.headers.get('content-type'), target);
       if (!mime) return json({ error: 'The upstream resource is not an allowed asset type.' }, 415, cors);
+      if (env?.ASSET_PROXY_IMAGE_ONLY && !mime.startsWith('image/')) return json({ error: 'This endpoint only accepts image assets.' }, 415, cors);
       const headers = new Headers({ ...cors, 'Content-Type': mime, 'Cache-Control': 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800', 'X-Content-Type-Options': 'nosniff' });
       const length = response.headers.get('content-length');
       if (length) headers.set('Content-Length', length);
@@ -178,6 +179,7 @@ export async function onRequest(context) {
 
     const mime = allowedContentType(upstream.headers.get('content-type'), finalTarget);
     if (!mime) return json({ error: 'The upstream resource is not an allowed asset type.' }, 415, cors);
+    if (env?.ASSET_PROXY_IMAGE_ONLY && !mime.startsWith('image/')) return json({ error: 'This endpoint only accepts image assets.' }, 415, cors);
 
     let bytes;
     try { bytes = await readLimited(upstream, MAX_BYTES); }

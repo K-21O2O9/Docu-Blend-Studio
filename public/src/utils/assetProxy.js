@@ -7,6 +7,7 @@
   'use strict';
 
   const PROXY_PATH = '/api/proxy';
+  const IMAGE_PROXY_PATH = '/api/proxy-image';
 
   function toProxiedUrl(value) {
     if (typeof value !== 'string') return value;
@@ -28,13 +29,25 @@
     return PROXY_PATH + '?url=' + encodeURIComponent(parsed.href);
   }
 
+  function toProxiedImageUrl(value) {
+    if (typeof value !== 'string') return value;
+    const raw = value.trim();
+    if (!raw || /^(?:data:|blob:|javascript:|mailto:|tel:|about:)/i.test(raw)) return raw;
+    let parsed;
+    try { parsed = new URL(raw, global.location.href); } catch (_) { return raw; }
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return raw;
+    if (parsed.origin === global.location.origin) return raw;
+    return IMAGE_PROXY_PATH + '?url=' + encodeURIComponent(parsed.href);
+  }
+
   async function urlToBase64(value, options) {
     if (typeof value !== 'string' || !value.trim()) {
       throw new TypeError('A non-empty asset URL is required.');
     }
     if (/^data:/i.test(value)) return value;
 
-    const response = await fetch(toProxiedUrl(value), {
+    const imageOnly = !!(options && options.imageOnly);
+    const response = await fetch(imageOnly ? toProxiedImageUrl(value) : toProxiedUrl(value), {
       method: 'GET',
       credentials: 'omit',
       cache: (options && options.cache) || 'force-cache',
@@ -91,6 +104,8 @@
     toProxiedUrl,
     urlToBase64,
     inlineCssFonts,
-    proxyPath: PROXY_PATH
+    toProxiedImageUrl,
+    proxyPath: PROXY_PATH,
+    imageProxyPath: IMAGE_PROXY_PATH
   });
 })(window);

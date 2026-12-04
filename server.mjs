@@ -53,6 +53,11 @@ async function handleApi(req, res, url) {
     return sendApiResponse(response, res);
   }
 
+  if (url.pathname === "/api/proxy-image") {
+    const response = await proxyHandler({ request, env: { ...env, ASSET_PROXY_IMAGE_ONLY: "1" }, params: {} });
+    return sendApiResponse(response, res);
+  }
+
   const match = /^\/api\/tessdata\/([^/]+)$/.exec(url.pathname);
   if (match) {
     const response = await tessdataHandler({

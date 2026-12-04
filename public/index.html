@@ -18,7 +18,7 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="/api/proxy?url=https%3A%2F%2Ffonts.googleapis.com%2Fcss2%3Ffamily%3DDancing%2BScript%3Awght%40400%3B500%3B600%3B700%26family%3DCaveat%3Awght%40400%3B500%3B600%3B700%26family%3DPatrick%2BHand%26family%3DIndie%2BFlower%26family%3DKalam%3Awght%40300%3B400%3B700%26family%3DInter%3Awght%40400%3B500%3B600%3B700%26family%3DJetBrains%2BMono%3Awght%40400%3B500%3B700%26family%3DSpace%2BGrotesk%3Awght%40400%3B500%3B600%3B700%26family%3DPlus%2BJakarta%2BSans%3Awght%40400%3B500%3B600%3B700%26display%3Dswap" rel="stylesheet">
+  <link href="/api/proxy?url=https%3A%2F%2Ffonts.googleapis.com%2Fcss2%3Ffamily%3DDancing%2BScript%3Awght%40400%3B500%3B600%3B700%26family%3DCaveat%3Awght%40400%3B500%3B600%3B700%26family%3DPatrick%2BHand%26family%3DIndie%2BFlower%26family%3DKalam%3Awght%40300%3B400%3B700%26family%3DInter%3Awght%40400%3B500%3B600%3B700%26family%3DJetBrains%2BMono%3Awght%40400%3B500%3B700%26family%3DSpace%2BGrotesk%3Awght%40400%3B500%3B600%3B700%26family%3DPlus%2BJakarta%2BSans%3Awght%40400%3B500%3B600%3B700%26display%3Dswap" rel="stylesheet" crossorigin="anonymous">
   
   <!-- Core Engines -->
   <script src="/vendor/pdfjs/pdf.min.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js'"></script>
@@ -5073,7 +5073,7 @@
           try{
             const controller=typeof AbortController==='function'?new AbortController():null;
             const timeout=controller?setTimeout(()=>controller.abort(),25000):null;
-            const fetchUrl=window.PageCraftAssetProxy?.toProxiedUrl(raw)||raw;
+            const fetchUrl=window.PageCraftAssetProxy?.toProxiedImageUrl(raw)||window.PageCraftAssetProxy?.toProxiedUrl(raw)||raw;
             try{response=await fetch(fetchUrl,{mode:'cors',credentials:'omit',redirect:'follow',signal:controller?.signal});}
             finally{if(timeout)clearTimeout(timeout);}
           }catch(error){
@@ -5120,6 +5120,11 @@
         async function preflight(current){
           const report={format:current?.ext||'',checks:[],warnings:[]};
           if(!current)throw new Error('There is no active document to inspect.');
+          if(current.kind==='slides'){
+            const fontResult=await PageCraftPptxFonts.ensure(current.slides||[],current.slideSettings?.themeFonts||{});
+            report.checks.push('automatic PowerPoint font resolution');
+            if(fontResult.failures.length)report.warnings.push('Some display fonts could not be downloaded; PageCraft will use safe system fallbacks. Original PowerPoint font names remain unchanged in the package.');
+          }
           if(document.fonts?.ready){
             try{await Promise.race([document.fonts.ready,new Promise(resolve=>setTimeout(resolve,2500))]);report.checks.push('font readiness');}
             catch(_){report.warnings.push('One or more fonts may not finish loading before export; the receiving application may substitute a font.');}
@@ -5491,6 +5496,18 @@
           }
           return attr(node, 'r:embed', '') || attr(node, 'embed', '');
         }
+        function linkId(node) {
+          if (!node) return '';
+          const fromNs = node.getAttributeNS?.(REL_NS, 'link');
+          if (fromNs) return fromNs;
+          if (node.attributes) {
+            for (const a of Array.from(node.attributes)) {
+              const local = a.localName || String(a.name || '').split(':').pop();
+              if (local === 'link') return a.value || '';
+            }
+          }
+          return attr(node, 'r:link', '') || '';
+        }
         function parseXml(xml, label='PowerPoint part') {
           const d = new DOMParser().parseFromString(xml, 'application/xml');
           if (d.querySelector('parsererror')) throw new Error(label + ' contains invalid XML.');
@@ -5706,10 +5723,10 @@
         function backgroundImageObject(bgNode, rels, id, sourcePart='') {
           const blip=bgNode && desc(bgNode,'blip');
           if(!blip)return null;
-          const rid=embedId(blip);
+          const rid=embedId(blip)||linkId(blip);
           const rel=rid?rels[rid]:null;
-          if(!rel || rel.external || !rel.target)return null;
-          return {id,name:'Slide background image',type:'image',x:0,y:0,w:100,h:100,rotation:0,mediaPath:rel.target,mediaExternal:false,crop:null,fill:'transparent',backgroundImage:true,sourceKind:'backgroundImage',sourcePart:sourcePart||'',sourceShapeId:''};
+          if(!rel || !rel.target)return null;
+          return {id,name:'Slide background image',type:'image',x:0,y:0,w:100,h:100,rotation:0,mediaPath:rel.target,mediaExternal:!!rel.external,mediaRelId:rid||'',crop:null,fill:'transparent',backgroundImage:true,sourceKind:'backgroundImage',sourcePart:sourcePart||'',sourceShapeId:''};
         }
         function runCss(rPr, theme) {
           const styles=[];
@@ -5911,10 +5928,10 @@
           const line=getLine(node,theme);
           if(tag==='pic'){
             const blip=desc(node,'blip');
-            const relId=embedId(blip);
+            const relId=embedId(blip)||linkId(blip);
             const rel=relId?rels[relId]:null;
             const crop=desc(node,'srcRect');
-            return tagObjects([{id,name:meta.name || 'Image',type:'image',...bounds,rotation:t.rotation,flipH:t.flipH,flipV:t.flipV,mediaPath:rel?.target || null,mediaExternal:!!rel?.external,crop:crop?{l:num(attr(crop,'l'))/100000,r:num(attr(crop,'r'))/100000,t:num(attr(crop,'t'))/100000,b:num(attr(crop,'b'))/100000}:null,fill:'transparent',stroke:null}]);
+            return tagObjects([{id,name:meta.name || 'Image',type:'image',...bounds,rotation:t.rotation,flipH:t.flipH,flipV:t.flipV,mediaPath:rel?.target || null,mediaExternal:!!rel?.external,mediaRelId:relId||'',crop:crop?{l:num(attr(crop,'l'))/100000,r:num(attr(crop,'r'))/100000,t:num(attr(crop,'t'))/100000,b:num(attr(crop,'b'))/100000}:null,fill:'transparent',stroke:null}]);
           }
           const body=textBody(node,theme,slideW,slideH);
           const isLine=tag==='cxnSp' || geometry==='line';
@@ -6036,7 +6053,7 @@
           if(slides.some(x=>x.transition)) warnings.push('Slide transitions were detected. They are not reproduced in the editing canvas or reconstructed export.');
           if(images) warnings.push('Embedded images are loaded on demand to reduce memory use.');
           warnings.push('PowerPoint save uses the original package as its foundation. Untouched slide elements, masters, layouts, themes, fonts, media and other package parts stay in the source file. Objects edited or added in PageCraft are reconstructed as high-resolution transparent slide overlays; their appearance is retained, but those changed objects are not individually editable as native PowerPoint shapes and their object-specific animations/effects are not retained. Unsupported chart/embedded-object edits and shared master/layout edits stop the save rather than silently damaging the presentation.');
-          return {zip,slides,settings:{widthEmu:slideW,heightEmu:slideH,ratio:ratio,themeFonts:{},sourceLayout:'custom'},warnings,stats:{slides:slides.length,texts,shapes,images,unsupported}};
+          return {zip,slides,settings:{widthEmu:slideW,heightEmu:slideH,ratio:ratio,themeFonts:{major:theme.__majorFont||'Arial',minor:theme.__minorFont||'Arial'},sourceLayout:'custom'},warnings,stats:{slides:slides.length,texts,shapes,images,unsupported}};
         }
         function ensureModel(c) {
           c.slideSettings=c.slideSettings||{};
@@ -6201,7 +6218,7 @@
       function slideObjectCss(obj) {
         const c=S.current, slideW=1280;
         const pxPt=(num(obj.fontSize,18)*96/72);
-        const fontFamily=String(obj.fontFace||'Arial').replace(/[\"'\\;]/g,' ').replace(/[\r\n]/g,' ').replace(/\s+/g,' ').trim()||'Arial';
+        const fontFamily=canvasSafeFontFamily(obj.fontFace||'Arial');
         const inset=obj.inset||{l:6,r:6,t:3,b:3};
         let shape='';
         const kind=String(obj.shapeType||'rect').toLowerCase();
@@ -6279,12 +6296,12 @@
         }else if(obj.type==='text' || (obj.type==='shape' && (String(obj.text||'').replace(/\u00a0/g,' ').trim() || String(obj.textHtml||'').replace(/<[^>]*>/g,'').replace(/&nbsp;/g,' ').replace(/\u00a0/g,' ').trim()))){
           // Render text for dedicated text boxes and for shapes that carry real text.
           let html='';
-          try{html=obj.textHtml ? TextFormattingEngine.sanitizeMarkup(obj.textHtml) : '';}catch(_){html='';}
+          try{html=obj.textHtml ? resolvePptxTextHtml(obj.textHtml) : '';}catch(_){html='';}
           if(!html || !html.replace(/<[^>]*>/g,'').replace(/&nbsp;/g,' ').trim()){
             html=escapeHTML(obj.text||'').replace(/\r?\n/g,'<div><br></div>');
           }
           const fontPx=Math.max(1,num(obj.fontSize,18)*96/72);
-          const fontFamily=String(obj.fontFace||'Arial').replace(/[\"'\\;]/g,' ').replace(/[\r\n]/g,' ').replace(/\s+/g,' ').trim()||'Arial';
+          const fontFamily=canvasSafeFontFamily(obj.fontFace||'Arial');
           const safeColor=(obj.fontColor&&obj.fontColor!=='transparent'&&obj.fontColor!=='none')?obj.fontColor:'#202020';
           const textStyle='color:'+escapeHTML(safeColor)+';font-family:\''+escapeHTML(fontFamily)+'\',Arial,Helvetica,sans-serif;font-size:'+fontPx+'px;line-height:1.25;overflow:visible;max-width:100%;max-height:100%;';
           const editable=(!thumb&&!S.presentationMode)?'contenteditable="true" spellcheck="true"':'';
@@ -6505,7 +6522,7 @@
                 if(!img.isConnected||S.current!==c)return;
                 const ext=(normalized.split('.').pop()||'').toLowerCase();
                 const mimeMap={png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',svg:'image/svg+xml',webp:'image/webp',bmp:'image/bmp',tif:'image/tiff',tiff:'image/tiff'};
-                const typedBlob=blob.type?blob:new Blob([blob],{type:mimeMap[ext]||'application/octet-stream'});
+                const typedBlob=new Blob([blob],{type:mimeMap[ext]||blob.type||'application/octet-stream'});
                 const url=URL.createObjectURL(typedBlob);
                 S.pptxMediaUrls[normalized]=url;img.src=url;
               }
@@ -6631,7 +6648,7 @@
               if(S.current!==c||S.pptxMediaUrls[normalized])return;
               const ext=(normalized.split('.').pop()||'').toLowerCase();
               const mimeMap={png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',svg:'image/svg+xml',webp:'image/webp',bmp:'image/bmp'};
-              const typed=blob.type?blob:new Blob([blob],{type:mimeMap[ext]||'application/octet-stream'});
+              const typed=new Blob([blob],{type:mimeMap[ext]||blob.type||'application/octet-stream'});
               S.pptxMediaUrls[normalized]=URL.createObjectURL(typed);
             }).catch(()=>{});
           });
@@ -6699,22 +6716,107 @@
        * SVGs rasterized through canvas must be self-contained: one remote image, CSS
        * background or web-font reference can taint the canvas and make toBlob fail.
        */
-      function canvasSafeFontFamily(value){
-        const requested=String(value||'Arial').replace(/[\"']/g,'').split(',')[0].trim(),key=requested.toLowerCase();
-        const local={
-          'arial':'Arial','arial narrow':'Arial Narrow','calibri':'Calibri','cambria':'Cambria',
-          'georgia':'Georgia','times new roman':'Times New Roman','verdana':'Verdana',
-          'tahoma':'Tahoma','trebuchet ms':'Trebuchet MS','courier new':'Courier New',
-          'consolas':'Consolas','aptos':'Arial','aptos display':'Arial','inter':'Arial',
-          'space grotesk':'Arial','plus jakarta sans':'Arial','jetbrains mono':'Courier New',
-          'dancing script':'Comic Sans MS','caveat':'Comic Sans MS','patrick hand':'Comic Sans MS',
-          'indie flower':'Comic Sans MS','kalam':'Comic Sans MS'
-        };
-        const chosen=local[key];
-        if(chosen==='Courier New'||chosen==='Consolas')return '"'+chosen+'",monospace';
-        if(chosen==='Georgia'||chosen==='Cambria'||chosen==='Times New Roman')return '"'+chosen+'",serif';
-        if(chosen==='Comic Sans MS')return '"Comic Sans MS",cursive';
-        return '"'+(chosen||'Arial')+'",sans-serif';
+      const PPTX_FONT_FALLBACKS = Object.freeze({
+        'arial':'Arimo','arial narrow':'Roboto Condensed','helvetica':'Arimo','helvetica neue':'Arimo',
+        'calibri':'Carlito','calibri light':'Carlito','aptos':'Carlito','aptos display':'Carlito',
+        'cambria':'Caladea','times new roman':'Tinos','georgia':'Lora',
+        'courier new':'Cousine','consolas':'Cousine','lucida console':'Cousine',
+        'segoe ui':'Arimo','segoe ui light':'Lato','segoe ui semibold':'Lato',
+        'tahoma':'Arimo','verdana':'Arimo','trebuchet ms':'Lato',
+        'century gothic':'Montserrat','palatino linotype':'Lora','book antiqua':'Lora',
+        'impact':'Oswald','comic sans ms':'Comic Neue',
+        'dancing script':'Dancing Script','caveat':'Caveat','patrick hand':'Patrick Hand',
+        'indie flower':'Indie Flower','kalam':'Kalam','inter':'Inter',
+        'space grotesk':'Space Grotesk','plus jakarta sans':'Plus Jakarta Sans',
+        'jetbrains mono':'JetBrains Mono'
+      });
+      const PPTX_GOOGLE_FONTS = new Set([
+        'Arimo','Roboto Condensed','Carlito','Caladea','Tinos','Lora','Cousine','Lato',
+        'Montserrat','Oswald','Comic Neue','Dancing Script','Caveat','Patrick Hand',
+        'Indie Flower','Kalam','Inter','Space Grotesk','Plus Jakarta Sans','JetBrains Mono',
+        'Open Sans','Roboto','Merriweather','Source Sans 3','Source Serif 4','Fira Sans',
+        'Fira Code','Nunito','Nunito Sans','Libre Franklin','Work Sans','Poppins',
+        'Raleway','Ubuntu','Noto Sans','Noto Serif','PT Sans','PT Serif'
+      ]);
+      const PPTX_FONT_CSS = new Map();
+      function resolvePptxFontName(value){
+        const requested=String(value||'Arial').replace(/["']/g,'').split(',')[0].trim();
+        const key=requested.toLowerCase();
+        if(PPTX_FONT_FALLBACKS[key])return PPTX_FONT_FALLBACKS[key];
+        for(const family of PPTX_GOOGLE_FONTS)if(family.toLowerCase()===key)return family;
+        return 'Arimo';
+      }
+      function canvasSafeFontFamily(value){return resolvePptxFontName(value);}
+      function resolvePptxTextHtml(markup){
+        const template=document.createElement('template');
+        template.innerHTML=TextFormattingEngine.sanitizeMarkup(String(markup||''));
+        template.content.querySelectorAll('[style]').forEach(node=>{
+          const family=node.style?.fontFamily;
+          if(family)node.style.fontFamily=canvasSafeFontFamily(family);
+        });
+        template.content.querySelectorAll('[face]').forEach(node=>node.setAttribute('face',canvasSafeFontFamily(node.getAttribute('face'))));
+        return template.innerHTML;
+      }
+      function extractPptxFontFaceRules(cssText,family){
+        const rules=[];
+        for(const match of String(cssText||'').matchAll(/@font-face\s*\{([\s\S]*?)\}/gi)){
+          const body=match[1];
+          const source=body.match(/src\s*:\s*url\(\s*(["']?)(data:(?:font\/|application\/(?:font|x-font|octet-stream))[^)'"]*;base64,[A-Za-z0-9+/=\s]+)\1\s*\)/i);
+          if(!source)continue;
+          const dataUrl=source[2].replace(/\s/g,'');
+          if(!/^data:(?:font\/|application\/(?:font|x-font|octet-stream))/i.test(dataUrl))continue;
+          const weight=body.match(/font-weight\s*:\s*([^;}]+)/i)?.[1]?.trim()||'400';
+          const style=body.match(/font-style\s*:\s*([^;}]+)/i)?.[1]?.trim()||'normal';
+          if(!/^(?:normal|italic|oblique)$/.test(style))continue;
+          const unicode=body.match(/unicode-range\s*:\s*([^;}]+)/i)?.[1]?.trim()||'';
+          rules.push('@font-face{font-family:"'+family.replace(/["\\]/g,'')+'";src:url("'+dataUrl+'");font-weight:'+weight+';font-style:'+style+';font-display:swap;'+(unicode?'unicode-range:'+unicode+';':'')+'}');
+        }
+        if(!rules.length)throw new Error('Google Fonts returned no CORS-safe embedded font files for '+family+'.');
+        return rules.join('\n');
+      }
+      const PageCraftPptxFonts = Object.freeze({
+        async ensure(slides,themeFonts={}){
+          const originals=new Set([themeFonts?.major,themeFonts?.minor].filter(Boolean));
+          const runPattern=/font-family\s*:\s*(?:"([^"]+)"|'([^']+)'|([^;}{]+))/gi;
+          for(const slide of slides||[])for(const obj of slide.objects||[]){
+            if(obj.fontFace)originals.add(obj.fontFace);
+            const markup=String(obj.textHtml||'');let match;
+            while((match=runPattern.exec(markup)))if(match[1]||match[2]||match[3])originals.add((match[1]||match[2]||match[3]).trim());
+            runPattern.lastIndex=0;
+          }
+          const families=new Set([...originals].map(resolvePptxFontName));
+          families.add('Arimo');
+          const failures=[];
+          for(const family of families){
+            if(PPTX_FONT_CSS.has(family))continue;
+            try{
+              if(!window.PageCraftAssetProxy?.inlineCssFonts)throw new Error('The same-origin font asset proxy is unavailable.');
+              const familyParam=encodeURIComponent(family).replace(/%20/g,'+');
+              const cssUrl='https://fonts.googleapis.com/css2?family='+familyParam+':wght@400;700&display=swap';
+              const embeddedCss=await window.PageCraftAssetProxy.inlineCssFonts(cssUrl,{cache:'force-cache'});
+              PPTX_FONT_CSS.set(family,extractPptxFontFaceRules(embeddedCss,family));
+            }catch(error){
+              failures.push(family);
+              console.warn('PageCraft could not load a local, CORS-safe fallback font for '+family+'. A system sans-serif fallback will be used.',error);
+            }
+          }
+          let style=document.getElementById('pc-pptx-embedded-fonts');
+          if(!style){style=document.createElement('style');style.id='pc-pptx-embedded-fonts';document.head.appendChild(style);}
+          style.textContent=[...PPTX_FONT_CSS.values()].join('\n');
+          if(document.fonts?.load){
+            for(const family of families){
+              try{await Promise.race([document.fonts.load('400 14px "'+family+'"'),new Promise(resolve=>setTimeout(resolve,1800))]);}catch(_){}
+            }
+          }
+          return {families:[...families],failures};
+        },
+        svgCss(){return [...PPTX_FONT_CSS.values()].join('\n');}
+      });
+      function injectPptxFontsIntoSvg(svg){
+        const css=PageCraftPptxFonts.svgCss();
+        if(!css)return svg;
+        const safeCss=css.replace(/<\/style/gi,'<\\/style');
+        return String(svg).replace(/(<svg\b[^>]*>)/i,'$1<defs><style type="text/css"><![CDATA['+safeCss+']]></style></defs>');
       }
       function sanitizeCanvasSvgCss(css){
         let value=String(css||'').replace(/@import\b[^;]*;?/gi,'').replace(/@font-face\s*\{[^}]*\}/gi,'');
@@ -6791,7 +6893,7 @@
         const data=makeSafe(await toDataUrl(typed));S.pptxMediaData[key]=data;return data;
       }
       function slideHtmlForSvg(html) {
-        const clean=TextFormattingEngine.sanitizeMarkup(html||''),template=document.createElement('template');
+        const clean=resolvePptxTextHtml(html||''),template=document.createElement('template');
         template.innerHTML=clean;
         template.content.querySelectorAll('script,style,iframe,object,embed,link,meta,base,img,video,audio,source,canvas').forEach(node=>node.remove());
         template.content.querySelectorAll('*').forEach(node=>{
@@ -6842,7 +6944,7 @@
       async function svgToPngBlob(svg,width,height,{transparent=false,context='slide'}={}) {
         // Sanitize a second time at the final canvas boundary so no caller can
         // accidentally pass SVG containing linked images, stylesheets or fonts.
-        const safeSvg=sanitizeCanvasSvgResources(svg);
+        const safeSvg=injectPptxFontsIntoSvg(sanitizeCanvasSvgResources(svg));
         const url=URL.createObjectURL(new Blob([safeSvg],{type:'image/svg+xml;charset=utf-8'}));
         let canvas=null;
         try{
@@ -7087,15 +7189,29 @@
               Object.values(S.pptxMediaUrls||{}).forEach(url=>{try{URL.revokeObjectURL(url);}catch(_){}});
               S.pptxMediaUrls={};S.pptxMediaData={};
               const parsed=await PCPptx.importPresentation(buffer,zip);
-              slides=parsed.slides;c.pptxZip=parsed.zip;c.pptxBuffer=buffer;c.pptxChanged=false;
+              slides=parsed.slides;
+              const externalMedia=await materializeExternalPptxImages(parsed.zip,slides);
+              const mediaAssets=await extractPptxMediaAssets(parsed.zip);
+              c.pptxZip=parsed.zip;c.pptxBuffer=buffer.slice(0);c.pptxChanged=false;
+              if(externalMedia.embedded){
+                const localizedBuffer=await parsed.zip.generateAsync({type:'arraybuffer',compression:'DEFLATE',compressionOptions:{level:5},streamFiles:false});
+                if(!(localizedBuffer instanceof ArrayBuffer)||localizedBuffer.byteLength<22)throw new Error('PageCraft could not package the localized image assets into the original PowerPoint file.');
+                c.pptxBuffer=localizedBuffer;
+              }
               c.slideSettings={...(c.slideSettings||{}),...parsed.settings};
               c.slides=slides;PCPptx.ensureModel(c);slides=c.slides;
+              const fontResult=await PageCraftPptxFonts.ensure(slides,c.slideSettings.themeFonts||{});
               c.pptxBaselineSignature=pptxModelSignature(slides,c.slideSettings);
-              c.pptxImportWarnings=parsed.warnings||[];
-              // Keep the editor clean: long engine/import notes go to status, not the yellow banner.
+              c.pptxImportWarnings=[...(parsed.warnings||[]),...(externalMedia.warnings||[]),...(mediaAssets.warnings||[])];
               c.warning='';
-              setStatus('Opened '+parsed.stats.slides+' slides · '+parsed.stats.texts+' text · '+parsed.stats.shapes+' shapes · '+parsed.stats.images+' images');
-              await DBManager.set('pptxSourceBytes',buffer);
+              const resourceStatus=externalMedia.warnings.length
+                ? ' · '+externalMedia.warnings.length+' linked image(s) need attention'
+                : ' · embedded media localized';
+              const fontStatus=fontResult.failures.length
+                ? ' · system font fallback active'
+                : ' · fonts prepared';
+              setStatus('Opened '+parsed.stats.slides+' slides · '+parsed.stats.texts+' text · '+parsed.stats.shapes+' shapes · '+parsed.stats.images+' images'+resourceStatus+fontStatus);
+              await DBManager.set('pptxSourceBytes',c.pptxBuffer.slice(0));
             }else{
               const xml=await zip.file('content.xml')?.async('string');if(!xml)throw new Error('This ODP package is missing content.xml.');const d=new DOMParser().parseFromString(xml,'application/xml');const pages=[...d.getElementsByTagName('*')].filter(n=>n.localName==='page');slides=pages.map(p=>({text:[...p.getElementsByTagName('*')].filter(n=>n.localName==='p').map(n=>n.textContent).join('\n')||'New slide'}));
               c.warning='OpenDocument presentation is imported as editable slide text. Some advanced layouts, shapes, transitions, animations and embedded media may not round-trip.';
@@ -7593,6 +7709,83 @@
         }
         sourceZip.file('[Content_Types].xml',new XMLSerializer().serializeToString(contentTypes));
         return await generatePptxBlobFromZip(sourceZip,'Merged PowerPoint archive',sourceSlides.length);
+      }
+
+
+      function pptxMediaMimeByExtension(ext){
+        return ({png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',webp:'image/webp',avif:'image/avif',svg:'image/svg+xml',bmp:'image/bmp',tif:'image/tiff',tiff:'image/tiff'})[String(ext||'').toLowerCase()]||'';
+      }
+      function pptxExtensionByMime(mime){
+        return ({'image/png':'png','image/jpeg':'jpg','image/gif':'gif','image/webp':'webp','image/avif':'avif','image/svg+xml':'svg','image/bmp':'bmp','image/tiff':'tif'})[String(mime||'').split(';')[0].toLowerCase()]||'';
+      }
+      async function extractPptxMediaAssets(zip){
+        const warnings=[];let extracted=0,totalBytes=0;
+        const media=Object.keys(zip?.files||{}).filter(path=>/^ppt\/media\//i.test(path)&&!zip.files[path]?.dir);
+        for(const path of media){
+          const ext=(path.split('.').pop()||'').toLowerCase(),mime=pptxMediaMimeByExtension(ext);
+          if(!mime)continue;
+          try{
+            const blob=await zip.file(path).async('blob');
+            if(!blob.size){warnings.push('An empty embedded image was skipped ('+path+').');continue;}
+            totalBytes+=blob.size;
+            if(totalBytes>180*1024*1024){warnings.push('The embedded media cache reached its 180 MB safety limit; remaining media will be loaded on demand.');break;}
+            const typed=new Blob([blob],{type:mime}),key=normalizePptxMediaPath(path);
+            if(S.pptxMediaUrls[key])URL.revokeObjectURL(S.pptxMediaUrls[key]);
+            S.pptxMediaUrls[key]=URL.createObjectURL(typed);extracted++;
+          }catch(error){warnings.push('An embedded image could not be prepared ('+path+'): '+(error?.message||'unknown error'));}
+        }
+        return {extracted,totalBytes,warnings};
+      }
+      async function materializeExternalPptxImages(zip,slides){
+        const warnings=[],items=[];
+        for(const slide of slides||[])for(const obj of slide.objects||[]){
+          if(obj?.type==='image'&&obj.mediaExternal&&/^https?:\/\//i.test(String(obj.mediaPath||'')))items.push({obj});
+        }
+        if(!items.length)return {embedded:0,warnings};
+        const ctEntry=zip.file('[Content_Types].xml');
+        if(!ctEntry)throw new Error('Cannot localize linked PowerPoint images because [Content_Types].xml is missing.');
+        const contentTypes=new DOMParser().parseFromString(await ctEntry.async('string'),'application/xml');
+        if(contentTypes.querySelector('parsererror'))throw new Error('PowerPoint content types XML is malformed; linked images cannot be embedded safely.');
+        const addedExtensions=new Set(),urlToPart=new Map();let embedded=0,sequence=0,changedTypes=false;
+        for(const item of items){
+          const obj=item.obj,url=String(obj.mediaPath||'').trim(),sourcePart=String(obj.sourcePart||''),relId=String(obj.mediaRelId||'');
+          try{
+            if(!sourcePart||!relId)throw new Error('The external image has no editable package relationship; it will remain linked.');
+            const relPath=pptxRelsPartPath(sourcePart),relEntry=zip.file(relPath);
+            if(!relEntry)throw new Error('The source image relationship part is missing ('+relPath+').');
+            const relDoc=new DOMParser().parseFromString(await relEntry.async('string'),'application/xml');
+            if(relDoc.querySelector('parsererror'))throw new Error('The source image relationship XML is malformed ('+relPath+').');
+            const relation=[...relDoc.getElementsByTagName('*')].find(node=>node.localName==='Relationship'&&node.getAttribute('Id')===relId);
+            if(!relation)throw new Error('The source image relationship '+relId+' could not be located.');
+            let mediaPart=urlToPart.get(url);
+            if(!mediaPart){
+              const resource=await ExportReliabilityEngine.fetchImageBlob(url,'linked PowerPoint image '+(obj.name||''));
+              const ext=pptxExtensionByMime(resource.mime||resource.blob.type);
+              if(!ext)throw new Error('The linked image format cannot be embedded in PowerPoint ('+(resource.mime||resource.blob.type||'unknown')+').');
+              const bytes=new Uint8Array(await resource.blob.arrayBuffer());
+              if(!bytes.byteLength)throw new Error('The linked image returned zero bytes.');
+              const fileName='pagecraft-linked-'+Date.now().toString(36)+'-'+(++sequence)+'.'+ext;
+              mediaPart='ppt/media/'+fileName;zip.file(mediaPart,bytes,{binary:true});urlToPart.set(url,mediaPart);
+              const exists=[...contentTypes.getElementsByTagName('*')].some(node=>node.localName==='Default'&&String(node.getAttribute('Extension')||'').toLowerCase()===ext);
+              if(!exists&&!addedExtensions.has(ext)){
+                const root=contentTypes.documentElement,def=contentTypes.createElementNS(root.namespaceURI||null,'Default');
+                def.setAttribute('Extension',ext);def.setAttribute('ContentType',resource.mime||pptxMediaMimeByExtension(ext));
+                root.appendChild(def);addedExtensions.add(ext);changedTypes=true;
+              }
+            }
+            const sourceDir=sourcePart.split('/').slice(0,-1),targetParts=mediaPart.split('/');let common=0;
+            while(common<sourceDir.length&&common<targetParts.length&&sourceDir[common]===targetParts[common])common++;
+            const relativeTarget=[...Array(sourceDir.length-common).fill('..'),...targetParts.slice(common)].join('/');
+            relation.setAttribute('Target',relativeTarget);relation.removeAttribute('TargetMode');
+            zip.file(relPath,new XMLSerializer().serializeToString(relDoc));
+            obj.mediaPath=mediaPart;obj.mediaExternal=false;obj.dataUrl=null;embedded++;
+          }catch(error){
+            warnings.push('Slide image "'+(obj.name||'Image')+'" could not be localized automatically: '+(error?.message||'unknown error'));
+            console.warn('PageCraft could not embed an external PowerPoint image:',url,error);
+          }
+        }
+        if(changedTypes)zip.file('[Content_Types].xml',new XMLSerializer().serializeToString(contentTypes));
+        return {embedded,warnings};
       }
 
       function pptxVisualObjectFingerprint(obj){
