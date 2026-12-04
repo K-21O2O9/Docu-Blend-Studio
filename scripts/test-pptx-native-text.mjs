@@ -38,6 +38,7 @@ assert.ok(html.includes("slideToSvg(safeSlides[i],widthPx,{robustText:true})"), 
 
 
 assert.ok(html.includes("original text was not hidden and no duplicate overlay was created"), "unsafe paragraph mapping must fail closed");
+assert.ok(html.includes("nonVisual&&['1','true'].includes(String(attr(nonVisual,'hidden','')).toLowerCase()))return []"), "PowerPoint importer must ignore source shapes hidden behind reconstructed visual layers");
 const saveBody = html.slice(save, save + 14000);
 const nativeCall = saveBody.indexOf("pptxPatchNativeTextShape(slideDoc,shapeId,oldObjects[0],currentObjects[0],i+1)");
 const hideCall = saveBody.indexOf("pptxHideShapeById(slideDoc,shapeId,i+1)");
