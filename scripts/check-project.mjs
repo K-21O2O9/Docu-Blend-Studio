@@ -83,6 +83,14 @@ if (html.includes("Download started:")) {
 if (!html.includes("confidence>=86") || !html.includes("await disposePaddleEngine()")) {
   throw new Error("The second-model OCR cross-check and low-memory model release are missing.");
 }
+
+const paddleStart = html.indexOf("paddleBest={lines,score:scoreOcrResult(lines)");
+const tesseractStart = html.indexOf("let best=null;", paddleStart);
+if (paddleStart < 0 || tesseractStart < 0 ||
+    html.slice(paddleStart, tesseractStart).includes("return paddleBest;") ||
+    !html.slice(paddleStart, tesseractStart).includes("cross-checking OCR with a second model")) {
+  throw new Error("PaddleOCR must be independently cross-checked with Tesseract.js before returning a result.");
+}
 for (const removedSaveControl of ['id="pc-save-file"','id="uf-save"','id="btn-drawer-export"']) {
   if (html.includes(removedSaveControl)) throw new Error("A duplicate Save/Export control remains: " + removedSaveControl);
 }
