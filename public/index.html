@@ -2208,7 +2208,6 @@
 
     const PageCraftTaskProgress = (() => {
       let panel=null,heading=null,detail=null,track=null,fill=null,percent=null,lastPercent=0;
-      let operationActive=false,downloadActions=null,downloadUrl='';
       function ensure(){
         if(panel&&panel.isConnected)return;
         if(!document.getElementById('pc-task-progress-style')){
@@ -2246,18 +2245,8 @@
         panel.append(top,track,detail);
         document.body.appendChild(panel);
       }
-      function clearDownload(url){
-        if(url&&downloadUrl&&url!==downloadUrl)return false;
-        downloadActions?.remove();
-        downloadActions=null;
-        downloadUrl='';
-        if(!operationActive&&panel)panel.hidden=true;
-        return true;
-      }
       function start(title,message){
         ensure();
-        clearDownload();
-        operationActive=true;
         lastPercent=0;
         heading.textContent=title||'PageCraft';
         panel.hidden=false;
@@ -2280,61 +2269,19 @@
         }
       }
       function finish(message){
-        operationActive=false;
-        update((message||'Complete')+(downloadActions?' · Tap Download below.':''),1);
-        if(downloadActions&&panel)panel.hidden=false;
+        update(message||'Complete',1);
+        if(panel)panel.hidden=false;
       }
       function fail(message){
-        operationActive=false;
         ensure();
         heading.textContent='Could not complete';
         update(message||'The operation failed.',null);
       }
-      function offerDownload(url,name,size,onDismiss){
-        if(!url||!name||!Number.isFinite(Number(size))||Number(size)<=0)throw new Error('A verified, non-empty download is required before showing the Download button.');
-        ensure();
-        clearDownload();
-        downloadUrl=url;
-        const actions=document.createElement('div');
-        actions.style.cssText='display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:11px;';
-        const link=document.createElement('a');
-        link.href=url;
-        link.download=String(name);
-        link.rel='noopener';
-        link.textContent='Download '+String(name);
-        link.setAttribute('aria-label','Download '+String(name));
-        link.style.cssText='display:inline-flex;align-items:center;justify-content:center;flex:1 1 210px;min-height:48px;padding:11px 16px;border-radius:10px;background:#be123c;color:#fff;font-size:14px;font-weight:800;text-align:center;text-decoration:none;overflow-wrap:anywhere;touch-action:manipulation;cursor:pointer;';
-        link.addEventListener('click',()=>{
-          if(downloadUrl!==url)return;
-          detail.textContent='Download requested · '+String(name)+' · '+Number(size).toLocaleString()+' bytes. Your browser controls the final save location.';
-        });
-        const dismiss=document.createElement('button');
-        dismiss.type='button';
-        dismiss.textContent='Dismiss';
-        dismiss.setAttribute('aria-label','Dismiss download manager');
-        dismiss.style.cssText='min-height:44px;padding:9px 12px;border:1px solid #62505a;border-radius:9px;background:#30262d;color:#fff;font-size:12px;font-weight:700;touch-action:manipulation;cursor:pointer;';
-        dismiss.addEventListener('click',()=>{
-          if(downloadUrl!==url)return;
-          clearDownload(url);
-          try{onDismiss?.();}catch(error){console.warn('Download dismissal cleanup failed:',error);}
-        });
-        actions.append(link,dismiss);
-        downloadActions=actions;
-        panel.appendChild(actions);
-        heading.textContent='Download ready';
-        panel.hidden=false;
-        update('File prepared and verified · '+Number(size).toLocaleString()+' bytes. Tap Download to save your edited file.',1);
-        operationActive=false;
-        return true;
-      }
       function hide(){
-        operationActive=false;
         fill?.classList.remove('pc-task-progress-indeterminate');
-        // A completed download remains actionable until the user taps Download
-        // or explicitly dismisses it. Failed and non-download tasks still close.
-        if(panel&&!downloadActions)panel.hidden=true;
+        if(panel)panel.hidden=true;
       }
-      return Object.freeze({start,update,finish,fail,hide,offerDownload,clearDownload});
+      return Object.freeze({start,update,finish,fail,hide});
     })();
 
     /** IndexedDB Storage & Autosave */
@@ -7835,8 +7782,6 @@
       let pageCraftActiveDownloadUrl=null;
       async function downloadBlob(blob,name){
         if(!(blob instanceof Blob)||!Number.isFinite(blob.size)||blob.size<=0)throw new Error('The export did not produce a non-empty file, so no download was prepared.');
-        // Re-read the exact payload immediately before creating its download URL.
-        // Never offer a download if the generated Blob cannot return real bytes.
         if(typeof blob.slice!=='function'||typeof blob.arrayBuffer!=='function')throw new Error('The generated export cannot be read by this browser.');
         const downloadBytes=await blob.slice(0,Math.min(blob.size,64)).arrayBuffer();
         if(!downloadBytes.byteLength)throw new Error('The generated export contains no readable bytes. The download was cancelled rather than saving a 0-byte file.');
@@ -7848,71 +7793,87 @@
         const url=URL.createObjectURL(downloadPayload);
         if(!url||url==='null')throw new Error('The browser refused to create the download URL.');
         const previousUrl=pageCraftActiveDownloadUrl;
-        pageCraftActiveDownloadUrl=url;
-        let panel=document.getElementById('pc-download-fallback');
-        if(!panel){panel=document.createElement('section');panel.id='pc-download-fallback';}
-        panel.setAttribute('role','region');
-        panel.setAttribute('aria-label','Completed document download');
-        panel.setAttribute('aria-live','polite');
-        panel.tabIndex=-1;
-        panel.style.cssText='position:fixed!important;left:max(10px,env(safe-area-inset-left,0px))!important;right:max(10px,env(safe-area-inset-right,0px))!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;top:auto!important;z-index:2147483647!important;display:flex!important;visibility:visible!important;opacity:1!important;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;max-height:55vh;max-height:55dvh;overflow:auto;padding:14px;border:2px solid #fb7185;border-radius:14px;background:#171217;color:#fff;box-shadow:0 12px 40px rgba(0,0,0,.65);font:600 14px/1.45 Inter,system-ui,sans-serif;pointer-events:auto!important;isolation:isolate';
-        if(!panel.isConnected)document.body.appendChild(panel);
-        panel.replaceChildren();
-        const managerHeading=document.createElement('strong');
-        managerHeading.textContent='Download Manager';
-        managerHeading.style.cssText='display:block;flex:1 1 100%;text-align:center;color:#fff;font-size:14px;';
-        const managerTrack=document.createElement('div');
-        managerTrack.setAttribute('role','progressbar');managerTrack.setAttribute('aria-label','Export preparation progress');
-        managerTrack.setAttribute('aria-valuemin','0');managerTrack.setAttribute('aria-valuemax','100');managerTrack.setAttribute('aria-valuenow','100');
-        managerTrack.style.cssText='height:8px;flex:1 1 100%;width:100%;overflow:hidden;border-radius:999px;background:#3f2934;';
-        const managerFill=document.createElement('div');
-        managerFill.style.cssText='height:100%;width:100%;border-radius:999px;background:linear-gradient(90deg,#be123c,#fb7185);';
-        managerTrack.appendChild(managerFill);
-        const message=document.createElement('strong');
-        message.textContent='File prepared and verified · '+blob.size.toLocaleString()+' bytes. Tap Download to save the edited file.';
-        message.style.cssText='display:block;flex:1 1 100%;text-align:center;overflow-wrap:anywhere;color:#fff;font-size:12px;font-weight:600;';
-        const link=document.createElement('a');
-        link.href=url;
-        link.setAttribute('href',url);
-        link.setAttribute('download',safeName);
-        link.download=safeName;
-        link.rel='noopener';
-        link.textContent='Download '+safeName;
-        link.setAttribute('aria-label','Download '+safeName);
-        link.style.cssText='display:inline-flex!important;visibility:visible!important;opacity:1!important;align-items:center;justify-content:center;min-height:52px;min-width:180px;max-width:100%;padding:12px 20px;border-radius:10px;background:#be123c;color:#fff;font-size:15px;font-weight:800;text-align:center;text-decoration:none;overflow-wrap:anywhere;touch-action:manipulation;cursor:pointer;position:relative;z-index:1';
-        link.addEventListener('click',()=>{
-          if(!downloadPayload.size){message.textContent='Download cancelled: the prepared file contains no data.';return;}
-          message.textContent='Download requested · '+safeName+' · '+downloadPayload.size.toLocaleString()+' bytes. Your browser controls the final save location.';
-          setStatus('Download requested · '+safeName+' · '+downloadPayload.size.toLocaleString()+' bytes');
-        });
-        const shareButton=document.createElement('button');
-        shareButton.type='button';shareButton.textContent='Share / Save to Files';
-        shareButton.style.cssText='display:none;align-items:center;justify-content:center;min-height:48px;padding:10px 14px;border:1px solid rgba(255,255,255,.28);border-radius:9px;background:#30262d;color:#fff;font-size:13px;font-weight:700;touch-action:manipulation;cursor:pointer';
         try{
-          if(typeof File==='function'&&typeof navigator.share==='function'&&typeof navigator.canShare==='function'){
-            const shareFile=new File([blob],safeName,{type:blob.type||'application/octet-stream',lastModified:Date.now()});
-            if(navigator.canShare({files:[shareFile]})){shareButton.style.display='inline-flex';shareButton.addEventListener('click',async()=>{try{await navigator.share({files:[shareFile],title:safeName});message.textContent='Shared '+safeName+'. Choose Save to Files or another destination from your device share sheet.';}catch(error){if(error?.name!=='AbortError')message.textContent='Sharing was unavailable. Tap Download instead.';}});}
-          }
-        }catch(_){shareButton.style.display='none';}
-        const close=document.createElement('button');
-        close.type='button';close.textContent='×';close.setAttribute('aria-label','Dismiss download panel');
-        close.style.cssText='min-width:42px;min-height:42px;border:0;border-radius:8px;background:#30262d;color:#fff;font-size:22px;touch-action:manipulation;cursor:pointer';
-        const dismissDownload=()=>{PageCraftTaskProgress.clearDownload(url);if(panel.isConnected)panel.remove();try{URL.revokeObjectURL(url);}catch(_){}if(pageCraftActiveDownloadUrl===url)pageCraftActiveDownloadUrl=null;};
-        close.addEventListener('click',dismissDownload);
-        panel.append(managerHeading,managerTrack,message,link);
-        if(shareButton.style.display!=='none')panel.append(shareButton);
-        panel.append(close);
-        PageCraftTaskProgress.offerDownload(url,safeName,blob.size,dismissDownload);
-        // Export generation happens asynchronously, so a scripted anchor click
-        // is no longer inside the browser's original user gesture and is routinely
-        // blocked by mobile browsers. Keep a real, visible, user-activated Download
-        // link instead of claiming that an automatic download has started.
-        message.textContent='Verified file · '+blob.size.toLocaleString()+' bytes. Tap Download to save '+safeName+'.';
-        setStatus('Download button ready · '+safeName+' · '+blob.size.toLocaleString()+' bytes');
-        panel.scrollIntoView?.({block:'nearest'});
-        panel.focus({preventScroll:true});
-        if(previousUrl&&previousUrl!==url){try{URL.revokeObjectURL(previousUrl);}catch(_){}}
-        return blob.size;
+          let panel=document.getElementById('pc-download-fallback');
+          if(!panel){panel=document.createElement('section');panel.id='pc-download-fallback';}
+          panel.setAttribute('role','region');
+          panel.setAttribute('aria-label','Completed document download');
+          panel.setAttribute('aria-live','polite');
+          panel.tabIndex=-1;
+          panel.style.cssText='position:fixed!important;left:max(10px,env(safe-area-inset-left,0px))!important;right:max(10px,env(safe-area-inset-right,0px))!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;top:auto!important;z-index:2147483647!important;display:flex!important;visibility:visible!important;opacity:1!important;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;max-height:55vh;max-height:55dvh;overflow:auto;padding:14px;border:2px solid #fb7185;border-radius:14px;background:#171217;color:#fff;box-shadow:0 12px 40px rgba(0,0,0,.65);font:600 14px/1.45 Inter,system-ui,sans-serif;pointer-events:auto!important;isolation:isolate';
+          const managerHeading=document.createElement('strong');
+          managerHeading.textContent='Download Manager';
+          managerHeading.style.cssText='display:block;flex:1 1 100%;text-align:center;color:#fff;font-size:14px;';
+          const managerTrack=document.createElement('div');
+          managerTrack.setAttribute('role','progressbar');managerTrack.setAttribute('aria-label','Export preparation progress');
+          managerTrack.setAttribute('aria-valuemin','0');managerTrack.setAttribute('aria-valuemax','100');managerTrack.setAttribute('aria-valuenow','100');
+          managerTrack.style.cssText='height:8px;flex:1 1 100%;width:100%;overflow:hidden;border-radius:999px;background:#3f2934;';
+          const managerFill=document.createElement('div');
+          managerFill.style.cssText='height:100%;width:100%;border-radius:999px;background:linear-gradient(90deg,#be123c,#fb7185);';
+          managerTrack.appendChild(managerFill);
+          const message=document.createElement('strong');
+          message.textContent='File prepared and verified · '+blob.size.toLocaleString()+' bytes. Tap Download to save the edited file.';
+          message.style.cssText='display:block;flex:1 1 100%;text-align:center;overflow-wrap:anywhere;color:#fff;font-size:12px;font-weight:600;';
+          const link=document.createElement('a');
+          link.href=url;
+          link.download=safeName;
+          link.rel='noopener';
+          link.textContent='Download '+safeName;
+          link.setAttribute('aria-label','Download '+safeName);
+          link.style.cssText='display:inline-flex!important;visibility:visible!important;opacity:1!important;align-items:center;justify-content:center;min-height:52px;min-width:180px;max-width:100%;padding:12px 20px;border-radius:10px;background:#be123c;color:#fff;font-size:15px;font-weight:800;text-align:center;text-decoration:none;overflow-wrap:anywhere;touch-action:manipulation;cursor:pointer;position:relative;z-index:1';
+          link.addEventListener('click',(event)=>{
+            if(pageCraftActiveDownloadUrl!==url||downloadPayload.size!==blob.size){
+              event.preventDefault();
+              message.textContent='This download link is no longer current. Run Save As again to prepare a fresh file.';
+              return;
+            }
+            message.textContent='Download requested · '+safeName+' · '+downloadPayload.size.toLocaleString()+' bytes. Your browser controls the final save location.';
+            setStatus('Download requested · '+safeName+' · '+downloadPayload.size.toLocaleString()+' bytes');
+          });
+          const shareButton=document.createElement('button');
+          shareButton.type='button';shareButton.textContent='Share / Save to Files';
+          shareButton.style.cssText='display:none;align-items:center;justify-content:center;min-height:48px;padding:10px 14px;border:1px solid rgba(255,255,255,.28);border-radius:9px;background:#30262d;color:#fff;font-size:13px;font-weight:700;touch-action:manipulation;cursor:pointer';
+          try{
+            if(typeof File==='function'&&typeof navigator.share==='function'&&typeof navigator.canShare==='function'){
+              const shareFile=new File([downloadPayload],safeName,{type:downloadPayload.type||'application/octet-stream',lastModified:Date.now()});
+              if(navigator.canShare({files:[shareFile]})){
+                shareButton.style.display='inline-flex';
+                shareButton.addEventListener('click',async()=>{
+                  try{
+                    await navigator.share({files:[shareFile],title:safeName});
+                    message.textContent='Shared '+safeName+'. Choose Save to Files or another destination from your device share sheet.';
+                  }catch(error){
+                    if(error?.name!=='AbortError')message.textContent='Sharing was unavailable. Tap Download instead.';
+                  }
+                });
+              }
+            }
+          }catch(_){shareButton.style.display='none';}
+          const close=document.createElement('button');
+          close.type='button';close.textContent='×';close.setAttribute('aria-label','Dismiss download panel');
+          close.style.cssText='min-width:42px;min-height:42px;border:0;border-radius:8px;background:#30262d;color:#fff;font-size:22px;touch-action:manipulation;cursor:pointer';
+          const dismissDownload=()=>{
+            if(panel.isConnected)panel.remove();
+            try{URL.revokeObjectURL(url);}catch(_){}
+            if(pageCraftActiveDownloadUrl===url)pageCraftActiveDownloadUrl=null;
+          };
+          close.addEventListener('click',dismissDownload);
+          panel.replaceChildren(managerHeading,managerTrack,message,link);
+          if(shareButton.style.display!=='none')panel.append(shareButton);
+          panel.append(close);
+          if(!panel.isConnected)document.body.appendChild(panel);
+          panel.hidden=false;
+          panel.removeAttribute('hidden');
+          pageCraftActiveDownloadUrl=url;
+          setStatus('Download button ready · '+safeName+' · '+blob.size.toLocaleString()+' bytes');
+          try{panel.scrollIntoView?.({block:'nearest'});}catch(_){}
+          try{panel.focus({preventScroll:true});}catch(_){try{panel.focus();}catch(__){}}
+          if(previousUrl&&previousUrl!==url){try{URL.revokeObjectURL(previousUrl);}catch(_){}}
+          return blob.size;
+        }catch(error){
+          try{URL.revokeObjectURL(url);}catch(_){}
+          throw error;
+        }
       }
       async function verifyDownloadPayload(blob,name,onProgress){
         if(!(blob instanceof Blob)||!Number.isFinite(blob.size)||blob.size<=0)throw new Error('The export did not produce a non-empty file.');
