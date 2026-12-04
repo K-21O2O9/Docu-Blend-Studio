@@ -6746,7 +6746,14 @@
         for(const family of PPTX_GOOGLE_FONTS)if(family.toLowerCase()===key)return family;
         return 'Arimo';
       }
-      function canvasSafeFontFamily(value){return resolvePptxFontName(value);}
+      // SVGs loaded through Image() are isolated documents. Keep their fonts local so
+      // the canvas export never depends on a remote font face or a cross-origin CSS rule.
+      function canvasSafeFontFamily(value){
+        const family=String(value||'').replace(/[\"']/g,'').split(',')[0].trim().toLowerCase();
+        if(/courier|consolas|mono|code/.test(family))return 'monospace';
+        if(/times|cambria|georgia|palatino|serif/.test(family))return 'Georgia, serif';
+        return 'Arial, Helvetica, sans-serif';
+      }
       function resolvePptxTextHtml(markup){
         const template=document.createElement('template');
         template.innerHTML=TextFormattingEngine.sanitizeMarkup(String(markup||''));
@@ -6812,12 +6819,6 @@
         },
         svgCss(){return [...PPTX_FONT_CSS.values()].join('\n');}
       });
-      function injectPptxFontsIntoSvg(svg){
-        const css=PageCraftPptxFonts.svgCss();
-        if(!css)return svg;
-        const safeCss=css.replace(/<\/style/gi,'<\\/style');
-        return String(svg).replace(/(<svg\b[^>]*>)/i,'$1<defs><style type="text/css"><![CDATA['+safeCss+']]></style></defs>');
-      }
       function sanitizeCanvasSvgCss(css){
         let value=String(css||'').replace(/@import\b[^;]*;?/gi,'').replace(/@font-face\s*\{[^}]*\}/gi,'');
         value=value.replace(/url\(([^)]*)\)/gi,(match,raw)=>{
@@ -6872,6 +6873,35 @@
           });
         });
         return new XMLSerializer().serializeToString(doc.documentElement);
+      }
+      // Final, independent check at the canvas boundary. Sanitization should remove
+      // every remote reference; this guard catches anything a future importer adds.
+      function inspectCanvasSvgResources(markup){
+        const doc=new DOMParser().parseFromString(String(markup||''),'image/svg+xml');
+        if(doc.querySelector('parsererror'))return ['SVG could not be parsed for resource inspection'];
+        const findings=[];
+        const safeReference=value=>/^(?:#|data:image\/(?:png|jpe?g|gif|webp|bmp|svg\+xml)(?:[;,]))/i.test(String(value||'').trim());
+        const check=(where,value)=>{
+          const ref=String(value||'').trim().replace(/^['\"]|['\"]$/g,'');
+          if(ref&&!safeReference(ref))findings.push(where+' → '+ref.slice(0,180));
+        };
+        [doc.documentElement,...doc.querySelectorAll('*')].forEach(node=>{
+          [...node.attributes].forEach(attr=>{
+            const name=String(attr.name||'').toLowerCase();
+            if(['href','xlink:href','src','poster','data'].includes(name))check(node.localName+'['+name+']',attr.value);
+            if(name==='style'){
+              const css=String(attr.value||'');
+              for(const match of css.matchAll(/url\(\s*(['\"]?)([^)'\"]+)\1\s*\)/gi))check(node.localName+'[style]',match[2]);
+              if(/@import\b/i.test(css))findings.push(node.localName+'[style] contains @import');
+            }
+          });
+        });
+        doc.querySelectorAll('style').forEach(node=>{
+          const css=String(node.textContent||'');
+          for(const match of css.matchAll(/url\(\s*(['\"]?)([^)'\"]+)\1\s*\)/gi))check('<style>',match[2]);
+          if(/@import\b/i.test(css))findings.push('<style> contains @import');
+        });
+        return [...new Set(findings)];
       }
       async function objectImageDataUrl(obj,options={}) {
         const required=!!options.required,context=options.slideNumber?' on slide '+options.slideNumber:'';
@@ -6944,7 +6974,9 @@
       async function svgToPngBlob(svg,width,height,{transparent=false,context='slide'}={}) {
         // Sanitize a second time at the final canvas boundary so no caller can
         // accidentally pass SVG containing linked images, stylesheets or fonts.
-        const safeSvg=injectPptxFontsIntoSvg(sanitizeCanvasSvgResources(svg));
+        const safeSvg=sanitizeCanvasSvgResources(svg);
+        const unresolved=inspectCanvasSvgResources(safeSvg);
+        if(unresolved.length)throw new Error('The '+context+' still contains external SVG resources after sanitization: '+unresolved.slice(0,5).join('; ')+'. Reinsert the affected asset as a local file and retry.');
         const url=URL.createObjectURL(new Blob([safeSvg],{type:'image/svg+xml;charset=utf-8'}));
         let canvas=null;
         try{
@@ -6957,7 +6989,11 @@
           const blob=await new Promise((resolve,reject)=>{
             try{canvas.toBlob(value=>value&&value.size?resolve(value):reject(new Error('The '+context+' image could not be encoded. The browser may have blocked a linked image or font; use local images and system fonts, then retry.')),'image/png');}
             catch(error){
-              if(error?.name==='SecurityError'||/tainted canvas/i.test(String(error?.message||'')))reject(new Error('PowerPoint export stopped because '+context+' still contains a browser-blocked external image or font. PageCraft removed remote SVG/HTML references it could identify, but this resource is protected by browser cross-origin rules. Reinsert that resource from a local image file, then save again.'));
+              if(error?.name==='SecurityError'||/tainted canvas/i.test(String(error?.message||''))){
+                const refs=inspectCanvasSvgResources(safeSvg);
+                const detail=refs.length?' Remaining references: '+refs.slice(0,5).join('; '):' No remote image, stylesheet or font URL remains in the sanitized SVG; this browser rejected the SVG rasterization itself. The export renderer is using local system-font fallbacks.';
+                reject(new Error('PowerPoint export could not rasterize '+context+' because the browser marked its SVG canvas as cross-origin restricted.'+detail+' Keep the editing session open and retry in a current Chrome or Edge browser.'));
+              }
               else reject(error);
             }
           });
