@@ -52,6 +52,9 @@ const visibleDownloadManagerChecks = [
   "link.href=url;",
   "link.download=safeName;",
   "link.textContent='Download '+safeName",
+  "openLink.target='_blank';",
+  "openLink.textContent='Open / Save copy';",
+  "link.setAttribute('type',downloadPayload.type||'application/octet-stream');",
   "panel.hidden=false;",
   "z-index:2147483647!important",
   "visibility:visible!important",
@@ -118,8 +121,11 @@ const nonEmptyExportChecks = [
 for (const token of nonEmptyExportChecks) {
   if (!html.includes(token)) throw new Error("Non-empty export byte-attachment guard is missing " + token);
 }
-if (!html.includes("Download Manager") || !html.includes("Download '+safeName") || !html.includes("panel.replaceChildren(managerHeading,managerTrack,message,link)")) {
-  throw new Error("The visible Download Manager and Download button are missing.");
+if (!html.includes("Download Manager") || !html.includes("Download '+safeName") ||
+    !html.includes("Open / Save copy") ||
+    !html.includes("panel.replaceChildren(managerHeading,managerTrack,message,link,openLink)") ||
+    !html.includes("if(!panel.isConnected||!link.isConnected||!openLink.isConnected||link.href!==url||link.download!==safeName)")) {
+  throw new Error("The visible Download Manager, primary Download button, and cross-browser Open / Save fallback are missing.");
 }
 if (!html.includes("const local=typeof rawProgress==='number'&&Number.isFinite(rawProgress)?rawProgress:null") ||
     !html.includes("PageCraftTaskProgress.update(status,typeof p==='number'&&Number.isFinite(p)?p:null)")) {
