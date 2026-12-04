@@ -4434,7 +4434,7 @@
           }
           const finalBlob=await (await fetch(outputDataUrl)).blob();
           if(window.PageCraftExportReliabilityEngine)await window.PageCraftExportReliabilityEngine.validateArtifact(finalBlob,'png');
-          await downloadBlob(finalBlob,'PageCraft_Image.png');
+          await await downloadBlob(finalBlob,'PageCraft_Image.png');
         }catch(error){
           const tainted=error?.name==='SecurityError'||/tainted canvas|origin-clean/i.test(String(error?.message||''));
           const message=tainted?'Image export was blocked because an inserted image is restricted by browser cross-origin rules. Reinsert that asset from a local file, then retry.':(error?.message||'The image could not be exported.');
@@ -7834,7 +7834,15 @@
       async function deliverExport(blob,name,targetHandle=null,onProgress){
         // Never create a download link or write a file until the generated Blob has
         // a non-zero payload, can be read in full, and matches a second Blob copy.
-        const verifiedBlob=await verifyDownloadPayload(blob,name,(stage,p)=>onProgress?.(stage,Number.isFinite(p)?p*.82:null));
+        const extension=(String(name||'').split('.').pop()||'').toLowerCase();
+        // Validate the actual format/package before creating any URL or Save As file.
+        // This catches structurally empty or incomplete Office/OpenDocument exports,
+        // not merely Blobs whose byte length happens to be non-zero.
+        if(window.PageCraftExportReliabilityEngine){
+          onProgress?.('Validating '+extension.toUpperCase()+' document structure…',.04);
+          await window.PageCraftExportReliabilityEngine.validateArtifact(blob,extension);
+        }
+        const verifiedBlob=await verifyDownloadPayload(blob,name,(stage,p)=>onProgress?.(stage,Number.isFinite(p)?(.08+p*.74):null));
         if(targetHandle){
           try{
             const bytes=await PageCraftFileIO.write(targetHandle,verifiedBlob,(stage,p)=>onProgress?.(stage,.82+Math.max(0,Math.min(1,Number(p)||0))*.16));
