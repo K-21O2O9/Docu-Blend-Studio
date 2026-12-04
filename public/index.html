@@ -8247,7 +8247,7 @@
                 const textFill=obj.fill&&obj.fill!=='transparent'?{color:pptColor(obj.fill),transparency:common.transparency}:{color:'FFFFFF',transparency:100};
                 const textLine=obj.stroke?{color:pptColor(obj.stroke),width:num(obj.strokeWidth,1),transparency:Math.round((1-num(obj.line?.opacity,1))*100)}:{color:'FFFFFF',transparency:100};
                 const shapeMap={rect:'rect',roundRect:'roundRect',ellipse:'ellipse',triangle:'triangle',line:'line',diamond:'diamond',parallelogram:'parallelogram',hexagon:'hexagon',pentagon:'pentagon',chevron:'chevron',star5:'star5'};
-                const textOptions={...common,fill:textFill,line:textLine,fontFace:obj.fontFace||themeFace,fontSize:num(obj.fontSize,18),color:pptColor(obj.fontColor),bold:!!obj.bold,italic:!!obj.italic,margin,breakLine:false,valign:obj.verticalAlign==='top'?'top':obj.verticalAlign==='bottom'?'bottom':'mid',align:holder.querySelector('div,p')?.style.textAlign||obj.align||'left',paraSpaceAfterPt:0,wrap:true};
+                const textOptions={...common,fill:textFill,line:textLine,fontFace:obj.fontFace||themeFace,fontSize:num(obj.fontSize,18),color:pptColor(obj.fontColor),bold:!!obj.bold,italic:!!obj.italic,margin,breakLine:false,valign:obj.verticalAlign==='top'?'top':obj.verticalAlign==='bottom'?'bottom':'mid',align:holder.querySelector('div,p')?.style.textAlign||obj.align||'left',paraSpaceAfterPt:0,wrap:true,fit:'shrink'};
                 if(obj.shapeType&&obj.shapeType!=='rect'){
                   const shapeName=shapeMap[obj.shapeType]||obj.shapeType,resolvedShape=pptx.ShapeType?.[shapeName];
                   if(resolvedShape)slide.addShape(resolvedShape,{...common,fill:textFill,line:textLine});
