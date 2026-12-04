@@ -6209,6 +6209,12 @@
           };
         }
         function objectFromNode(node, slideW, slideH, theme, rels, group=null, sequence={n:0}, chartModels={}, sourcePart='') {
+          // PageCraft may preserve an original shape but mark it hidden when its edited
+          // replacement is stored in a transparent slide reconstruction image. Respect
+          // the OOXML non-visual hidden flag on re-import or the original text is drawn
+          // again underneath the replacement and appears duplicated.
+          const nonVisual=desc(node,'cNvPr');
+          if(nonVisual&&['1','true'].includes(String(attr(nonVisual,'hidden','')).toLowerCase()))return [];
           const tag=lname(node);
           let rawTransform=shapeTransform(node);
           // Placeholders frequently omit xfrm on the slide and rely on layout/master
