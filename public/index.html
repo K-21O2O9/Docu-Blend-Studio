@@ -9126,10 +9126,12 @@
                   await disposePaddleEngine();
                 }else{
                   console.warn('PaddleOCR returned no text regions; trying Tesseract.js.');
+                  await disposePaddleEngine();
                 }
               }catch(error){
                 console.warn('PaddleOCR could not initialise or recognise this document; using Tesseract.js instead.',error);
                 options.logger?.({status:'switching to Tesseract fallback',progress:0});
+                await disposePaddleEngine();
               }
             }
             let best=null;
