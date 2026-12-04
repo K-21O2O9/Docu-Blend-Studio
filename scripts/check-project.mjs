@@ -132,8 +132,8 @@ const saveAsDeliveryChecks = [
   "Save As always delivers through the verified Download Manager",
   "deliverExport(outputBlob,outputName,targetHandle,(stage,p)=>",
   "deliverExport(blob,name,targetHandle,(stage,p)=>",
-  "automatic:true",
-  "Download started · '+safeName"
+  "userActionRequired:true",
+  "Download requested · '+safeName"
 ];
 for (const token of saveAsDeliveryChecks) {
   if (!html.includes(token)) throw new Error("Verified Save As delivery is missing " + token);
