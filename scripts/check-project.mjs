@@ -12,6 +12,7 @@ const checks = [
   "src/utils/assetProxy.js",
   "public/src/utils/assetProxy.js",
   "scripts/test-pptx-assets.mjs",
+  "scripts/test-pptx-resource-guard.mjs",
   "scripts/copy-vendor-dependencies.mjs",
   "scripts/prepare-public.mjs"
 ];
