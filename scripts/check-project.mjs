@@ -63,6 +63,26 @@ if (!html.includes("Share / Save to Files") || !html.includes("navigator.canShar
 if (!html.includes("verifyDownloadPayload") || !html.includes("PDFDocument.load(returnedBytes)") || !html.includes("byte-for-byte verification")) {
   throw new Error("Export payload verification and PDF reparsing are missing.");
 }
+
+const saveAsDeliveryChecks = [
+  "await PageCraftFileIO.chooseSave(outputName,'pdf')",
+  "await PageCraftFileIO.chooseSave(saveName,actualOutputExt)",
+  "await PageCraftFileIO.write(targetHandle,verifiedBlob)",
+  "await Integrity.blobsEqual(blob,savedFile)",
+  "deliverExport(outputBlob,outputName,targetHandle)",
+  "deliverExport(blob,name,targetHandle)",
+  "requiresUserTap:true",
+  "Verified export ready:"
+];
+for (const token of saveAsDeliveryChecks) {
+  if (!html.includes(token)) throw new Error("Verified Save As delivery is missing " + token);
+}
+if (html.includes("Download started:")) {
+  throw new Error("The UI must not claim a browser download has started before the user taps the download link.");
+}
+if (!html.includes("confidence>=86") || !html.includes("await disposePaddleEngine()")) {
+  throw new Error("The second-model OCR cross-check and low-memory model release are missing.");
+}
 for (const removedSaveControl of ['id="pc-save-file"','id="uf-save"','id="btn-drawer-export"']) {
   if (html.includes(removedSaveControl)) throw new Error("A duplicate Save/Export control remains: " + removedSaveControl);
 }
