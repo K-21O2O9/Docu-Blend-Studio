@@ -996,7 +996,7 @@
               </select>
             </label>
           </div>
-          <p class="text-[9px] leading-relaxed text-neutral-500">Click existing PDF text to edit it directly. OCR is for scanned/image-only pages and downloads language data on first use.</p>
+          <p class="text-[9px] leading-relaxed text-neutral-500">Text-based PDFs keep direct text editing. Scanned pages use in-browser PaddleOCR for English, French, German and Spanish, with Tesseract fallback for mixed/other languages or model-loading failures. OCR models download on first use; page images are processed in this browser.</p>
         </div>
 
         <!-- Tool Properties -->
@@ -4876,6 +4876,8 @@
     /** Export Engine */
     const ExportEngine = {
       isExporting: false,
+      lastValidationWarning: '',
+      lastValidationError: '',
       async exportPDF(options = {}) {
         if (!AppState.pdfBlob || this.isExporting) return;
         let targetHandle=null;
@@ -5023,7 +5025,7 @@
             }
           }
           
-          if (!isValid) throw new Error("Generated PDF failed final validation checks");
+          if (!isValid) throw new Error(this.lastValidationError || "Generated PDF failed final validation checks.");
           
           // Save to the selected local file when supported; otherwise retain download export.
           const outputName=(AppState.currentFileName||'PageCraft_Document.pdf').replace(/\.[^.]+$/,'')+'_Edited.pdf';
@@ -5032,10 +5034,13 @@
           const delivery=await deliverExport(outputBlob,outputName,targetHandle);
           if(delivery.method==='file'){AppState.sourceFileHandle=targetHandle;const state=document.getElementById('pc-desktop-file-state');if(state)state.textContent='Saved: '+targetHandle.name;}
           else if(delivery.method==='download-fallback')alert('The selected save location could not confirm a complete write. A separate PDF download copy is ready in the download link. Details: '+(delivery.error?.message||delivery.error));
+          if(this.lastValidationWarning){console.warn('PageCraft PDF export validation note:',this.lastValidationWarning);setStatus('PDF exported · visual check skipped');}
           
         } catch (e) {
-          console.error("Export Error:", e);
-          alert("Export failed. Your work is saved locally.");
+          const detail = e?.message || String(e || 'Unknown PDF export error');
+          console.error("PDF Export Error:", e);
+          setStatus('PDF export failed · edits retained');
+          alert("PDF export failed: " + detail + "\n\nYour document and current edits remain open. Correct the reported issue and export again.");
         } finally {
           this.isExporting = false;
           DrawerController.hideLoading();
@@ -5082,55 +5087,112 @@
 
       // 3. Post-Export PDF Validation
       async validatePDF(bytes, expectedPageCount, modifiedPages = []) {
-        if (!bytes || !bytes.length) return false;
-        let verificationDoc = null, outputCanvas = null, originalCanvas = null;
+        this.lastValidationWarning = '';
+        this.lastValidationError = '';
+        if (!bytes || !bytes.length) {
+          this.lastValidationError = 'The generated PDF is empty.';
+          return false;
+        }
+
+        // Structural validation is mandatory. A saved PDF must reopen with pdf-lib
+        // and retain its original page count before it can be offered to the user.
         try {
           const header = new TextDecoder('ascii').decode(bytes.subarray(0, 5));
-          if (header !== '%PDF-') return false;
+          if (header !== '%PDF-') {
+            this.lastValidationError = 'The generated file does not have a valid PDF header.';
+            return false;
+          }
           const tail = new TextDecoder('ascii').decode(bytes.subarray(Math.max(0, bytes.length - 1024)));
-          if (!tail.includes('%%EOF')) return false;
+          if (!tail.includes('%%EOF')) {
+            this.lastValidationError = 'The generated PDF is missing its end-of-file record.';
+            return false;
+          }
           const testDoc = await PDFLib.PDFDocument.load(bytes, { ignoreEncryption: true });
-          if (testDoc.getPageCount() !== expectedPageCount) return false;
-          if (!window.pdfjsLib || typeof pdfjsLib.getDocument !== 'function') return false;
+          if (testDoc.getPageCount() !== expectedPageCount) {
+            this.lastValidationError = 'The generated PDF page count does not match the source document.';
+            return false;
+          }
+        } catch (error) {
+          this.lastValidationError = 'The generated PDF could not be reopened: ' + (error?.message || error);
+          console.error('PDF structural validation failed:', error);
+          return false;
+        }
+
+        // Only pages that PageCraft actually changed need pixel verification.
+        // Re-rendering every page caused avoidable memory pressure on long PDFs and
+        // low-memory phones, even when just one page had been edited.
+        const modifiedSet = new Set((modifiedPages || [])
+          .map(Number)
+          .filter(page => Number.isInteger(page) && page >= 1 && page <= expectedPageCount));
+        if (!modifiedSet.size) return true;
+
+        // PDF.js visual verification is an additional check, not a requirement for
+        // a structurally valid export. Some browsers cannot render particular PDFs
+        // after re-serialization; do not discard a valid file for that limitation.
+        if (!window.pdfjsLib || typeof pdfjsLib.getDocument !== 'function') {
+          this.lastValidationWarning = 'Structural validation passed; visual verification was unavailable in this browser.';
+          return true;
+        }
+
+        let verificationDoc = null, outputCanvas = null, originalCanvas = null;
+        try {
           verificationDoc = await pdfjsLib.getDocument({ data: new Uint8Array(bytes) }).promise;
-          if (verificationDoc.numPages !== expectedPageCount) return false;
-          outputCanvas = document.createElement('canvas');originalCanvas = document.createElement('canvas');
-          const modifiedSet = new Set((modifiedPages || []).map(Number));
-          const pixelBudget = (navigator.deviceMemory || 4) <= 3 ? 450000 : 900000;
-          for (let pageNumber = 1; pageNumber <= verificationDoc.numPages; pageNumber++) {
+          if (verificationDoc.numPages !== expectedPageCount) {
+            this.lastValidationError = 'The generated PDF could not be reopened by the browser PDF renderer.';
+            return false;
+          }
+          outputCanvas = document.createElement('canvas');
+          originalCanvas = document.createElement('canvas');
+          const pixelBudget = (navigator.deviceMemory || 4) <= 3 ? 360000 : 650000;
+
+          for (const pageNumber of modifiedSet) {
             const outputPage = await verificationDoc.getPage(pageNumber);
             const baseViewport = outputPage.getViewport({ scale: 1 });
             const scale = Math.max(.08, Math.min(.45, Math.sqrt(pixelBudget / Math.max(1, baseViewport.width * baseViewport.height))));
             const viewport = outputPage.getViewport({ scale });
-            outputCanvas.width = Math.max(1, Math.ceil(viewport.width));outputCanvas.height = Math.max(1, Math.ceil(viewport.height));
-            const outputContext = outputCanvas.getContext('2d', { alpha: false, willReadFrequently: modifiedSet.has(pageNumber) });
-            if (!outputContext) return false;
+            outputCanvas.width = Math.max(1, Math.ceil(viewport.width));
+            outputCanvas.height = Math.max(1, Math.ceil(viewport.height));
+            const outputContext = outputCanvas.getContext('2d', { alpha: false, willReadFrequently: true });
+            if (!outputContext) throw new Error('The browser could not allocate a canvas for PDF verification.');
             await outputPage.render({ canvasContext: outputContext, viewport }).promise;
-            if (modifiedSet.has(pageNumber) && AppState.pdfDoc) {
-              const originalPage = await AppState.pdfDoc.getPage(pageNumber);
-              const originalViewport = originalPage.getViewport({ scale });
-              if (Math.abs(originalViewport.width - viewport.width) > 1 || Math.abs(originalViewport.height - viewport.height) > 1) return false;
-              originalCanvas.width = outputCanvas.width;originalCanvas.height = outputCanvas.height;
-              const originalContext = originalCanvas.getContext('2d', { alpha: false, willReadFrequently: true });
-              if (!originalContext) return false;
-              await originalPage.render({ canvasContext: originalContext, viewport: originalViewport }).promise;
-              const actual = outputContext.getImageData(0, 0, outputCanvas.width, outputCanvas.height).data;
-              const baseline = originalContext.getImageData(0, 0, originalCanvas.width, originalCanvas.height).data;
-              let differingPixels = 0;
-              const pixelCount = outputCanvas.width * outputCanvas.height;
-              for (let offset = 0; offset < actual.length; offset += 4) {
-                if (Math.abs(actual[offset] - baseline[offset]) > 12 ||
-                    Math.abs(actual[offset + 1] - baseline[offset + 1]) > 12 ||
-                    Math.abs(actual[offset + 2] - baseline[offset + 2]) > 12) differingPixels++;
-              }
-              if (differingPixels < Math.max(2, Math.floor(pixelCount * 0.00002))) {
-                throw new Error('PDF page ' + pageNumber + ' contains saved edits but its exported rendering does not differ from the original.');
-              }
+
+            if (!AppState.pdfDoc) {
+              this.lastValidationWarning = 'The PDF passed structural validation; the original page was unavailable for visual comparison.';
+              continue;
+            }
+            const originalPage = await AppState.pdfDoc.getPage(pageNumber);
+            const originalViewport = originalPage.getViewport({ scale });
+            if (Math.abs(originalViewport.width - viewport.width) > 1 || Math.abs(originalViewport.height - viewport.height) > 1) {
+              this.lastValidationWarning = 'The PDF passed structural validation; visual comparison was skipped because page geometry changed.';
+              continue;
+            }
+            originalCanvas.width = outputCanvas.width;
+            originalCanvas.height = outputCanvas.height;
+            const originalContext = originalCanvas.getContext('2d', { alpha: false, willReadFrequently: true });
+            if (!originalContext) throw new Error('The browser could not allocate a comparison canvas.');
+            await originalPage.render({ canvasContext: originalContext, viewport: originalViewport }).promise;
+
+            const actual = outputContext.getImageData(0, 0, outputCanvas.width, outputCanvas.height).data;
+            const baseline = originalContext.getImageData(0, 0, originalCanvas.width, originalCanvas.height).data;
+            let differingPixels = 0;
+            const pixelCount = outputCanvas.width * outputCanvas.height;
+            for (let offset = 0; offset < actual.length; offset += 4) {
+              if (Math.abs(actual[offset] - baseline[offset]) > 12 ||
+                  Math.abs(actual[offset + 1] - baseline[offset + 1]) > 12 ||
+                  Math.abs(actual[offset + 2] - baseline[offset + 2]) > 12) differingPixels++;
+            }
+            if (differingPixels < Math.max(2, Math.floor(pixelCount * 0.00002))) {
+              this.lastValidationError = 'PDF page ' + pageNumber + ' contains saved edits, but the exported page looks unchanged. The file was not downloaded.';
+              return false;
             }
           }
           return true;
         } catch (error) {
-          console.error('PDF export validation failed:', error);return false;
+          // If PDF.js itself cannot perform the optional visual check, keep the
+          // structurally verified PDF exportable and surface the limitation.
+          this.lastValidationWarning = 'Structural validation passed; browser visual verification could not complete: ' + (error?.message || error);
+          console.warn('PDF visual verification was skipped:', error);
+          return true;
         } finally {
           if (outputCanvas) { outputCanvas.width = 0; outputCanvas.height = 0; }
           if (originalCanvas) { originalCanvas.width = 0; originalCanvas.height = 0; }
@@ -7121,16 +7183,17 @@
         const esc=value=>String(value??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');
         const parts=['<svg xmlns="http://www.w3.org/2000/svg" xmlns:xhtml="http://www.w3.org/1999/xhtml" width="'+width+'" height="'+height+'" viewBox="0 0 '+width+' '+height+'">'];
         const rawBg=slide.backgroundColor||slide.background||'#FFFFFF',bg=/url\s*\(|https?:|javascript:/i.test(String(rawBg))?'#FFFFFF':rawBg;parts.push('<rect width="100%" height="100%" fill="'+esc(bg)+'"/>');
-        const defs=[];let gradientIndex=0;
+        const defs=[];let gradientIndex=0,textClipIndex=0;
+        const textMeasureCanvas=document.createElement('canvas'),textMeasure=textMeasureCanvas.getContext('2d');
         for(const obj of slide.objects||[])if(Array.isArray(obj.gradient)&&obj.gradient.length){const id='pcSlideGradient'+(++gradientIndex),stops=obj.gradient.map(stop=>'<stop offset="'+Math.max(0,Math.min(100,Number(stop.pos)||0))+'%" stop-color="'+esc(stop.color||'#808080')+'" stop-opacity="'+Math.max(0,Math.min(1,Number(stop.opacity??1)))+'"/>').join('');defs.push({obj,id,xml:'<linearGradient id="'+id+'" x1="0%" y1="0%" x2="100%" y2="0%">'+stops+'</linearGradient>'});}
         if(defs.length)parts.push('<defs>'+defs.map(x=>x.xml).join('')+'</defs>');
         for(const obj of slide.objects||[]){
           const x=num(obj.x)/100*width,y=num(obj.y)/100*height,w=num(obj.w)/100*width,h=num(obj.h)/100*height,rot=num(obj.rotation);
           const cx=x+w/2,cy=y+h/2;parts.push('<g transform="rotate('+rot+' '+cx+' '+cy+')" opacity="'+Math.max(0,Math.min(1,num(obj.opacity,1)))+'">');
           if(obj.type==='image'){
-            const data=await objectImageDataUrl(obj);
+            const data=await objectImageDataUrl(obj,{required:true,slideNumber:S.current?.slides?.indexOf(slide)+1});
             if(data){const crop=obj.crop||{},l=Math.max(0,Math.min(.94,Number(crop.l)||0)),r=Math.max(0,Math.min(.94-l,Number(crop.r)||0)),t=Math.max(0,Math.min(.94,Number(crop.t)||0)),b=Math.max(0,Math.min(.94-t,Number(crop.b)||0)),vw=Math.max(.06,1-l-r),vh=Math.max(.06,1-t-b);parts.push('<image x="'+(x-l/vw*w)+'" y="'+(y-t/vh*h)+'" width="'+(w/vw)+'" height="'+(h/vh)+'" href="'+esc(data)+'" preserveAspectRatio="none"/>');}
-            else parts.push('<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="#f4f4f5" stroke="#9f1239"/><text x="'+(x+10)+'" y="'+(y+22)+'" font-size="16" fill="#881337">Missing image</text>');
+            else throw new Error('An image on this slide could not be recovered for export. Reinsert the image and try again.');
           }else if(obj.type==='unsupported'){
             parts.push('<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="8" fill="#fff7ed" stroke="#c2410c" stroke-dasharray="7 5"/><text x="'+(x+12)+'" y="'+(y+24)+'" font-size="18" fill="#9a3412">'+esc(obj.unsupportedType||'Unsupported object')+'</text>');
           }else{
@@ -7140,8 +7203,9 @@
             else if(obj.type==='shape'&&obj.shapeType==='line')parts.push('<line x1="'+x+'" y1="'+y+'" x2="'+(x+w)+'" y2="'+(y+h)+'" stroke="'+esc(stroke||fill)+'" stroke-width="'+Math.max(1,sw)+'"/>');
             else parts.push('<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+esc(fill)+'" stroke="'+esc(stroke)+'" stroke-width="'+sw+'"/>');
             if(obj.type==='text'){
-              // Native SVG text avoids foreignObject, which can trigger browser
-              // origin-clean restrictions when an SVG image is drawn to canvas.
+              // Measure real font metrics instead of estimating a character count. This
+              // keeps wrapped lines inside the exported PowerPoint text box on browsers
+              // with different fonts, and explicitly clips anything beyond its bounds.
               const font=Math.max(6,num(obj.fontSize,18)*width/1280*96/72);
               const pad=obj.inset||{l:8,r:8,t:6,b:6};
               const tx=x+num(pad.l)*width/1280,ty=y+num(pad.t)*width/1280;
@@ -7149,21 +7213,44 @@
               const th=Math.max(1,h-(num(pad.t)+num(pad.b))*width/1280);
               const align=String(obj.align||'left').toLowerCase();
               const anchor=align==='center'?'middle':(align==='right'?'end':'start');
-              const textTemplate=document.createElement('template');
+              const textTemplate=document.createElement('div');
               textTemplate.innerHTML=resolvePptxTextHtml(obj.textHtml||esc(obj.text||''));
-              const rawText=(textTemplate.content.textContent||'').replace(/\\r/g,'').replace(/[\\t ]+/g,' ').trim();
-              const maxChars=Math.max(1,Math.floor(tw/(font*0.54))),lines=[];
-              for(const paragraph of rawText.split(/\\n+/)){
-                const words=paragraph.split(/\\s+/).filter(Boolean);let line='';
-                for(const word of words){const next=line?line+' '+word:word;if(line&&next.length>maxChars){lines.push(line);line=word;}else line=next;}
+              const rawText=String(textTemplate.innerText||textTemplate.textContent||'').replace(/\r/g,'').replace(/[\t ]+/g,' ').replace(/\n{3,}/g,'\n\n').trim();
+              const weight=/<(b|strong)\b/i.test(String(obj.textHtml||''))?'bold':'normal';
+              const italic=/<(i|em)\b/i.test(String(obj.textHtml||''))?'italic':'normal';
+              const fontFamily=canvasSafeFontFamily(obj.fontFace||'Arial');
+              if(textMeasure)textMeasure.font=(italic==='italic'?'italic ':'')+(weight==='bold'?'700 ':'400 ')+font+'px '+fontFamily;
+              const measureLine=value=>textMeasure?textMeasure.measureText(value).width:value.length*font*.54;
+              const lines=[];
+              const appendParagraph=paragraph=>{
+                const words=String(paragraph||'').trim().split(/\s+/).filter(Boolean);
+                if(!words.length){lines.push('');return;}
+                let line='';
+                for(const word of words){
+                  const candidate=line?line+' '+word:word;
+                  if(!line||measureLine(candidate)<=tw){line=candidate;continue;}
+                  lines.push(line);line='';
+                  if(measureLine(word)<=tw){line=word;continue;}
+                  // Break a single long URL/token at grapheme boundaries instead of
+                  // allowing it to overflow the right edge of a narrow text box.
+                  let chunk='';
+                  for(const character of Array.from(word)){
+                    if(chunk&&measureLine(chunk+character)>tw){lines.push(chunk);chunk=character;}
+                    else chunk+=character;
+                  }
+                  line=chunk;
+                }
                 if(line)lines.push(line);
-              }
+              };
+              for(const paragraph of rawText.split(/\n/))appendParagraph(paragraph);
               const lineHeight=font*1.15,maxLines=Math.max(1,Math.floor(th/lineHeight));
-              const visible=lines.slice(0,maxLines),startY=ty+font;
+              const visible=lines.slice(0,maxLines),blockHeight=visible.length?font+(visible.length-1)*lineHeight:0;
+              const vertical=String(obj.verticalAlign||'middle').toLowerCase();
+              const startY=vertical==='top'?ty+font:vertical==='bottom'?ty+th-blockHeight+font:ty+(th-blockHeight)/2+font;
+              const textClipId='pcSlideTextClip'+(++textClipIndex);
+              parts.push('<defs><clipPath id="'+textClipId+'" clipPathUnits="userSpaceOnUse"><rect x="'+tx+'" y="'+ty+'" width="'+tw+'" height="'+th+'"/></clipPath></defs>');
               const spans=visible.map((line,index)=>'<tspan x="'+(anchor==='middle'?tx+tw/2:anchor==='end'?tx+tw:tx)+'" y="'+(startY+index*lineHeight)+'">'+esc(line)+'</tspan>').join('');
-              const weight=/<(b|strong)\\b/i.test(String(obj.textHtml||''))?'bold':'normal';
-              const italic=/<(i|em)\\b/i.test(String(obj.textHtml||''))?'italic':'normal';
-              parts.push('<text font-family="'+esc(canvasSafeFontFamily(obj.fontFace||'Arial'))+'" font-size="'+font+'" font-weight="'+weight+'" font-style="'+italic+'" fill="'+esc(obj.fontColor||'#202020')+'" text-anchor="'+anchor+'" xml:space="preserve">'+spans+'</text>');
+              parts.push('<text clip-path="url(#'+textClipId+')" font-family="'+esc(fontFamily)+'" font-size="'+font+'" font-weight="'+weight+'" font-style="'+italic+'" fill="'+esc(obj.fontColor||'#202020')+'" text-anchor="'+anchor+'" xml:space="preserve">'+spans+'</text>');
             }
           }
           parts.push('</g>');
@@ -8709,6 +8796,8 @@
       }
       const PageCraftOCR = (() => {
         let worker=null,workerLanguage='',recognitionQueue=Promise.resolve();
+        let paddleEngine=null,paddleEngineLanguage='',paddleEnginePromise=null,paddleModulePromise=null;
+        const PADDLE_MODULE_URL='https://cdn.jsdelivr.net/npm/@paddleocr/paddleocr-js@0.4.2/+esm';
         const language=()=>document.getElementById('pc-ocr-language')?.value||'eng';
         function preprocess(source,mode='balanced'){
           const memory=Number(navigator.deviceMemory)||4,pixelBudget=memory<=3?4200000:8500000;
@@ -8757,6 +8846,66 @@
           }
           ctx.putImageData(image,0,0);
           return {canvas:out,scaleX:out.width/source.width,scaleY:out.height/source.height};
+        }
+        function paddleLanguageCode(selected){
+          const map={eng:'en',fra:'fr',deu:'de',spa:'es'};
+          return Object.prototype.hasOwnProperty.call(map,selected)?map[selected]:null;
+        }
+        async function disposePaddleEngine(){
+          const engine=paddleEngine;
+          paddleEngine=null;paddleEngineLanguage='';
+          if(engine&&typeof engine.dispose==='function'){
+            try{await engine.dispose();}catch(error){console.warn('PaddleOCR cleanup:',error);}
+          }
+        }
+        async function getPaddleEngine(lang){
+          if(paddleEngine&&paddleEngineLanguage===lang)return paddleEngine;
+          if(paddleEnginePromise)await paddleEnginePromise;
+          if(paddleEngine&&paddleEngineLanguage!==lang)await disposePaddleEngine();
+          if(!paddleModulePromise)paddleModulePromise=import(PADDLE_MODULE_URL);
+          const module=await paddleModulePromise;
+          const PaddleOCR=module?.PaddleOCR||module?.default?.PaddleOCR;
+          if(!PaddleOCR||typeof PaddleOCR.create!=='function')throw new Error('The browser OCR module did not expose PaddleOCR.create().');
+          const lowMemory=(Number(navigator.deviceMemory)||4)<=4;
+          const model=lowMemory
+            ?{textDetectionModelName:'PP-OCRv6_tiny_det',textRecognitionModelName:'PP-OCRv6_tiny_rec'}
+            :{lang,ocrVersion:'PP-OCRv6'};
+          const creation=PaddleOCR.create({
+            ...model,
+            textDetectionBatchSize:1,
+            textRecognitionBatchSize:1,
+            ortOptions:{
+              backend:'wasm',
+              wasmPaths:'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.24.3/dist/',
+              numThreads:1,
+              simd:true
+            }
+          });
+          paddleEnginePromise=creation;
+          try{
+            paddleEngine=await creation;
+            paddleEngineLanguage=lang;
+            return paddleEngine;
+          }finally{paddleEnginePromise=null;}
+        }
+        function extractPaddleLines(result){
+          const items=Array.isArray(result?.items)?result.items:[];
+          return items.map((item,index)=>{
+            const raw=item?.poly||item?.points||item?.box||[];
+            let points=[];
+            if(Array.isArray(raw)&&raw.length&&Array.isArray(raw[0])){
+              points=raw.map(point=>({x:Number(point[0]),y:Number(point[1])}));
+            }else if(Array.isArray(raw)&&raw.length>=8){
+              for(let i=0;i+1<raw.length;i+=2)points.push({x:Number(raw[i]),y:Number(raw[i+1])});
+            }
+            points=points.filter(point=>Number.isFinite(point.x)&&Number.isFinite(point.y));
+            if(!points.length)return null;
+            const bbox={x0:Math.min(...points.map(point=>point.x)),y0:Math.min(...points.map(point=>point.y)),x1:Math.max(...points.map(point=>point.x)),y1:Math.max(...points.map(point=>point.y))};
+            const text=String(item?.text||'').trim(),rawScore=Number(item?.score??item?.confidence);
+            if(!text||!Number.isFinite(rawScore))return null;
+            const confidence=Math.max(0,Math.min(100,rawScore<=1?rawScore*100:rawScore));
+            return {index,text,bbox,confidence,words:[],block:0,paragraph:0,line:index};
+          }).filter(Boolean);
         }
         async function getWorker(lang,logger){
           const Tesseract=await loadScript(['/vendor/tesseract/tesseract.min.js','https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js','https://unpkg.com/tesseract.js@5/dist/tesseract.min.js'],'Tesseract');
@@ -8811,7 +8960,32 @@
         async function recognize(source,options={}){
           if(!source||!source.width||!source.height)throw new Error('The OCR source image is empty.');
           const run=async()=>{
-            const lang=options.language||language();let best=null;
+            const lang=options.language||language(),paddleLang=paddleLanguageCode(lang);
+            if(paddleLang){
+              try{
+                options.logger?.({status:'loading on-device PaddleOCR',progress:0});
+                const engine=await getPaddleEngine(paddleLang);
+                options.logger?.({status:'recognizing text',progress:0});
+                const prediction=(await engine.predict(source,{textDetBoxThresh:.45,textRecScoreThresh:0}))?.[0];
+                const lines=extractPaddleLines(prediction);
+                if(lines.length){
+                  options.logger?.({status:'recognizing text',progress:1});
+                  return {
+                    lines,
+                    score:scoreOcrResult(lines),
+                    confidence:lines.reduce((sum,line)=>sum+line.confidence,0)/lines.length,
+                    language:lang,
+                    raw:prediction||{},
+                    engine:'PaddleOCR PP-OCRv6'
+                  };
+                }
+                console.warn('PaddleOCR returned no text regions; trying Tesseract.js.');
+              }catch(error){
+                console.warn('PaddleOCR could not initialise or recognise this document; using Tesseract.js instead.',error);
+                options.logger?.({status:'switching to Tesseract fallback',progress:0});
+              }
+            }
+            let best=null;
             for(let attempt=0;attempt<3;attempt++){
               if(attempt>0&&best&&best.lines.length){
                 const average=best.lines.reduce((sum,line)=>sum+(Number(line.confidence)||0),0)/best.lines.length;
@@ -8831,11 +9005,11 @@
                   return {...line,bbox,words};
                 });
                 const score=scoreOcrResult(lines);
-                if(!best||score>best.score)best={lines,score,confidence:Number(data.confidence)||0,language:lang,raw:data};
+                if(!best||score>best.score)best={lines,score,confidence:Number(data.confidence)||0,language:lang,raw:data,engine:'Tesseract.js fallback'};
                 if(lines.length&&score>=65&&attempt===0)break;
               }finally{if(prepared?.canvas){prepared.canvas.width=0;prepared.canvas.height=0;}}
             }
-            return best||{lines:[],score:0,confidence:0,language:lang,raw:{}};
+            return best||{lines:[],score:0,confidence:0,language:lang,raw:{},engine:'Tesseract.js fallback'};
           };
           const pending=recognitionQueue.catch(()=>{}).then(run);recognitionQueue=pending.catch(()=>{});return pending;
         }
@@ -8885,7 +9059,7 @@
             }
             PDFTextEditing.bindPage(pageNum,container);
             await DBManager.set('pdfTextEdits',AppState.pdfTextEdits);
-            return {added,matched,low,total:result.lines.length,confidence:result.confidence};
+            return {added,matched,low,total:result.lines.length,confidence:result.confidence,engine:result.engine};
           }finally{rendered.canvas.width=0;rendered.canvas.height=0;}
         }
         async function ocrImage(){
@@ -8922,10 +9096,10 @@
           }
           c.imageOcrRegions=nextRegions;c.imageOcrTransformSignature=imageTransformSignature(c);
           renderImageOcrOverlays();scheduleSave();
-          return {total:c.imageOcrRegions.length,matched,newCount,
+          return {total:c.imageOcrRegions.length,matched,newCount,engine:result.engine,
             low:c.imageOcrRegions.filter(region=>region.needsReview).length};
         }
-        async function shutdown(){await recognitionQueue.catch(()=>{});if(worker){try{await worker.terminate();}catch(_){}worker=null;workerLanguage='';}}
+        async function shutdown(){await recognitionQueue.catch(()=>{});await disposePaddleEngine();if(worker){try{await worker.terminate();}catch(_){}worker=null;workerLanguage='';}}
         return {recognize,recognizePdfPage,ocrImage,shutdown,language,preprocess};
       })();
       function imageTransformSignature(c){const t=c?.imageTransform||{};return [t.rotation||0,!!t.flipX,!!t.flipY,Math.round(t.width||0),Math.round(t.height||0)].join('|');}
@@ -8937,7 +9111,7 @@
           const result=await PageCraftOCR.recognizePdfPage(pageNum,p=>setStatus('OCR '+Math.round(p*100)+'%'));
           if(!result.added){setStatus('OCR complete · '+result.matched+' existing regions retained');PDFTextEditing.showTip('No additional text regions were needed. Existing OCR regions and your corrections were preserved.');return;}
           setStatus('OCR page '+pageNum+': '+result.added+' new lines, '+result.low+' need review');
-          PDFTextEditing.showTip('OCR added '+result.added+' new editable text lines. '+result.low+' low-confidence lines are marked for review. Existing OCR corrections were preserved.');
+          PDFTextEditing.showTip('OCR added '+result.added+' new editable text lines using '+(result.engine||'the browser OCR engine')+'. '+result.low+' low-confidence lines are marked for review. Existing OCR corrections were preserved.');
         }catch(error){console.error('PageCraft OCR:',error);alert('OCR could not complete: '+(error.message||error));}
         finally{hideLoading();}
       }
@@ -8979,7 +9153,7 @@
         if(S.current?.kind!=='image'){alert('Open a supported image first (PNG, JPG, WEBP, BMP or TIFF).');return;}
         if((S.current.imageOcrRegions||[]).length&&!confirm('Replace the current OCR regions with a fresh recognition pass?'))return;
         showLoading('Recognising image text…');
-        try{const result=await PageCraftOCR.ocrImage();setStatus('Image OCR: '+result.total+' lines · '+result.low+' need review');alert('OCR found '+result.total+' text lines. '+result.low+' have lower confidence and should be checked. Click a highlighted region to edit its text. Export will reconstruct edited regions using sampled background colours.');}
+        try{const result=await PageCraftOCR.ocrImage();setStatus('Image OCR: '+result.total+' lines · '+result.low+' need review');alert('OCR found '+result.total+' text lines using '+(result.engine||'the browser OCR engine')+'. '+result.low+' have lower confidence and should be checked. Click a highlighted region to edit its text. Export will reconstruct edited regions using sampled background colours.');}
         catch(error){alert('Image OCR failed: '+error.message);}finally{hideLoading();}
       }
       function bindDesktopControls(){
