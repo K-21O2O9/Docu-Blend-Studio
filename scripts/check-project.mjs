@@ -62,7 +62,7 @@ const assetChecks = [
   "PageCraftPptxFonts",
   "inlineCssFonts",
   "mediaRelId",
-  "injectPptxFontsIntoSvg",
+  "inspectCanvasSvgResources",
   "resolvePptxTextHtml"
 ];
 for (const token of assetChecks) {
