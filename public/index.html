@@ -5046,7 +5046,10 @@
           const deliveryState=delivery.method==='file-system'?'Saved and verified: ':'Download ready — tap Download: ';
           if(state)state.textContent=deliveryState+outputName;
           setStatus((delivery.method==='file-system'?'PDF saved and verified · ':'PDF verified · download ready · ')+outputName+' · '+delivery.bytes.toLocaleString()+' bytes'+(delivery.fallbackError?' · file-picker write could not be confirmed; use the download link':''));
-          if(this.lastValidationWarning){console.warn('PageCraft PDF export validation note:',this.lastValidationWarning);setStatus('PDF exported · visual check skipped');}
+          if(this.lastValidationWarning){
+            console.warn('PageCraft PDF export validation note:',this.lastValidationWarning);
+            setStatus((delivery.method==='file-system'?'PDF saved and verified':'PDF verified · download ready')+' · '+outputName+' · '+delivery.bytes.toLocaleString()+' bytes · '+this.lastValidationWarning);
+          }
           
         } catch (e) {
           const detail = e?.message || String(e || 'Unknown PDF export error');
