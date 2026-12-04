@@ -8665,7 +8665,7 @@
           if(!(generatedBytes instanceof ArrayBuffer)||generatedBytes.byteLength!==blob.size||generatedBytes.byteLength<=0)throw new Error('The '+c.ext.toUpperCase()+' export Blob could not be read back completely. The download was cancelled.');
           blob=new Blob([generatedBytes],{type:blob.type||MIME[c.ext]||'application/octet-stream'});
           if(blob.size!==generatedBytes.byteLength||blob.size<=0)throw new Error('The '+c.ext.toUpperCase()+' export lost bytes while attaching the generated data to its file.');
-          PageCraftTaskProgress.update('Export engine produced '+blob.size.toLocaleString()+' bytes · checking '+c.ext.toUpperCase()+' structure…',.58);
+          PageCraftTaskProgress.update('Export engine produced '+blob.size.toLocaleString()+' verified source bytes · checking '+c.ext.toUpperCase()+' structure…',.58);
           const outputExtension=(name.match(/\.([a-z0-9]+)$/i)||[])[1]?.toLowerCase()||c.ext;
           await ExportReliabilityEngine.validateArtifact(blob,outputExtension);
           PageCraftTaskProgress.update('Format validation passed · verifying final bytes…',.68);
