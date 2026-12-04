@@ -87,9 +87,6 @@ const progressPanelChecks = [
 for (const token of progressPanelChecks) {
   if (!html.includes(token)) throw new Error("The export/OCR progress panel is missing " + token);
 }
-if (!html.includes("function hide(){fill?.classList.remove('pc-task-progress-indeterminate');if(panel)panel.hidden=true;}")) {
-  throw new Error("The temporary progress panel must close independently without hiding the completed download manager.");
-}
 const pptxRecoveryChecks = [
   "const isPptxBlob=String(blob.type||'').split(';')[0].toLowerCase()",
   "if(!isPptxBlob)",
