@@ -4434,7 +4434,7 @@
           }
           const finalBlob=await (await fetch(outputDataUrl)).blob();
           if(window.PageCraftExportReliabilityEngine)await window.PageCraftExportReliabilityEngine.validateArtifact(finalBlob,'png');
-          await await downloadBlob(finalBlob,'PageCraft_Image.png');
+          await downloadBlob(finalBlob,'PageCraft_Image.png');
         }catch(error){
           const tainted=error?.name==='SecurityError'||/tainted canvas|origin-clean/i.test(String(error?.message||''));
           const message=tainted?'Image export was blocked because an inserted image is restricted by browser cross-origin rules. Reinsert that asset from a local file, then retry.':(error?.message||'The image could not be exported.');
