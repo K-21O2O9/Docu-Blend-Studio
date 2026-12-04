@@ -5402,6 +5402,22 @@
       function activateEditor(c){if(S.imageUrl){URL.revokeObjectURL(S.imageUrl);S.imageUrl=null;}S.imageSource=null;S.current=c;S.undo=[];S.redo=[];S.savedRichRange=null;S.toolbarRangeLocked=false;S.typingOverrides={};S.typingStyle={...(c.typingStyle||{})};S.typingOverrides={...(c.typingOverrides||{})};S.typingOverridesPending=!!c.typingOverridesPending;S.activeSheet=0;S.activeSlide=0;setChrome(false);setHeader(c.name,c.ext);setToolbar(c.kind);warn(c.warning||'');render();if(c.kind==='word'&&c.editorSettings){const ed=$('uf-rich');if(ed){if(c.editorSettings.paperWidth)ed.style.maxWidth=c.editorSettings.paperWidth==='100%'?'100%':c.editorSettings.paperWidth+'px';if(c.editorSettings.margins)ed.style.padding=c.editorSettings.margins;/* Legacy fontSize/lineHeight are migrated to typing attributes below, never applied to the whole document. */if(!Object.keys(S.typingStyle).length){if(c.editorSettings.fontSize){S.typingStyle.fontSize=Math.max(4,Math.min(96,parseFloat(c.editorSettings.fontSize)))+'px';S.typingOverrides.fontSize=S.typingStyle.fontSize;S.typingOverridesPending=true;}if(c.editorSettings.lineHeight)c.paragraphTypingStyle={lineHeight:c.editorSettings.lineHeight};}c.typingStyle={...S.typingStyle};c.typingOverrides={...S.typingOverrides};c.typingOverridesPending=!!S.typingOverridesPending;}}UniversalViewportEngine.onDocumentActivated(c.kind);setStatus('Ready');$('uf-memory-status').textContent=(navigator.deviceMemory&&navigator.deviceMemory<=3?'Low-memory mode':'Adaptive memory mode')+' • Local processing';}
       function resetToStart(){S.current=null;S.savedRichRange=null;S.typingStyle={};S.typingOverrides={};S.richHistoryPending=false;clearTimeout(S.richHistoryTimer);setChrome(false);$('universal-editor').classList.add('hidden');$('universal-editor').classList.remove('flex');$('drop-zone').classList.remove('hidden');$('document-wrapper').classList.add('hidden');$('bottom-nav').classList.add('hidden');$('pc-engine-report')?.classList.remove('visible');window.dispatchEvent(new CustomEvent('pagecraft:editor-activated',{detail:{kind:'none',ext:''}}));}
       function bytesToText(buffer){return new TextDecoder('utf-8',{fatal:false}).decode(buffer);}
+      function stableWorkbookEditSignature(book){
+        const stable=value=>{
+          if(value instanceof Date)return {$date:value.toISOString()};
+          if(ArrayBuffer.isView(value))return Array.from(value);
+          if(value instanceof ArrayBuffer)return Array.from(new Uint8Array(value));
+          if(Array.isArray(value))return value.map(stable);
+          if(value&&typeof value==='object'){
+            const out={};for(const key of Object.keys(value).sort())out[key]=stable(value[key]);return out;
+          }
+          return value;
+        };
+        return JSON.stringify((book?.SheetNames||[]).map(name=>{
+          const sheet=book.Sheets?.[name]||{};
+          return [name,Object.keys(sheet).sort().map(address=>[address,stable(sheet[address])])];
+        }));
+      }
       function rtfToText(rtf){let s=String(rtf||'').replace(/\\par[d]?\b/g,'\n').replace(/\\line\b/g,'\n').replace(/\\tab\b/g,'\t').replace(/\\'[0-9a-f]{2}/gi,'').replace(/\\[a-z]+-?\d* ?/gi,'').replace(/[{}]/g,'');return s.replace(/\\\\/g,'\\').replace(/\\[{}]/g,'');}
       function textToRTF(text){const pages=String(text||'').split('\f');const parts=pages.map(page=>page.split(/\r?\n/).map(x=>x.replace(/\\/g,'\\\\').replace(/{/g,'\\{').replace(/}/g,'\\}')).join('\\par\n'));return '{\\rtf1\\ansi\\deff0 {\\fonttbl {\\f0 Arial;}}\\f0\\fs22 '+parts.join('\\page\n')+'}';}
       function htmlToRTFText(html){const box=document.createElement('div');box.innerHTML=safeHtml(html);const pages=[...box.querySelectorAll('.uf-doc-page')];return pages.length?pages.map(p=>p.innerText||'').join('\f'):box.innerText||box.textContent||'';}
@@ -7218,6 +7234,7 @@
           await releasePDFWorkspace();
           const buffer=await file.arrayBuffer();let c={ext,name:file.name,kind:KIND[ext],sourceSize:file.size,warning:'',fileHandle:fileHandle||null,sourceFormat:ext,lossyExport:UniversalDocumentEngine.requiresSeparateCopy(ext)};S.sourceFileHandle=fileHandle||null;
           if(['docx','odt','rtf'].includes(ext)){
+            c.originalBuffer=buffer.slice(0);
             let html='';
             if(ext==='docx'){
               try{const mammoth=await needMammoth();const result=await mammoth.convertToHtml({arrayBuffer:buffer});html=safeHtml(result.value);c.warning='Word content is imported into an editable rich-text canvas. Advanced page layouts, headers/footers, tracked changes, floating objects, embedded media and some table styling may not round-trip. Keep the source file until you have checked the exported copy.';}
@@ -7232,7 +7249,7 @@
             if(ext==='xml'||ext==='svg'){const d=new DOMParser().parseFromString(c.content,'application/xml');if(d.querySelector('parsererror'))c.warning='XML syntax error detected. Correct the document and validate before exporting.';}
             if(ext==='svg')c.kind='svg';else if(ext==='html'||ext==='htm')c.kind='web';else if(ext==='md')c.kind='markdown';else c.kind='code';
           } else if(['xlsx','xls','xlsm','csv','tsv','ods'].includes(ext)){
-            const XLSX=await needXLSX();c.workbook=XLSX.read(buffer,{type:'array',cellStyles:true,cellDates:true,bookVBA:true,raw:false});
+            const XLSX=await needXLSX();c.workbook=XLSX.read(buffer,{type:'array',cellStyles:true,cellDates:true,bookVBA:true,raw:false});c.originalBuffer=buffer.slice(0);c.originalWorkbookSignature=stableWorkbookEditSignature(c.workbook);
             if(!c.workbook.SheetNames.length){c.workbook.SheetNames=['Sheet1'];c.workbook.Sheets.Sheet1={A1:{t:'s',v:''},'!ref':'A1'};}
             if(ext==='xlsm')c.warning=c.workbook.vbaraw?'VBA project data was detected. Macros are never executed in this browser editor. Verify the exported macro-enabled workbook in Microsoft Excel before replacing the original.':'No VBA project was detected. This editor does not execute macros; an original VBA project cannot be recovered if it was absent from the imported file.';
             if(['xlsx','xls','xlsm','ods'].includes(ext))c.warning=(c.warning?c.warning+' ':'')+'Workbook engine note: cells and supported formulas are editable, but charts, drawings, uncommon styles, custom XML and other advanced workbook features may not round-trip. Export to a separate copy and verify it in Excel or LibreOffice.';
@@ -7284,7 +7301,7 @@
             const png=await new Promise((resolve,reject)=>imageCanvas.toBlob(b=>b?resolve(b):reject(new Error('TIFF to PNG conversion failed.')),'image/png'));
             c.kind='image';c.sourceExt=ext;c.ext='png';c.name=basename(file.name)+'.png';c.originalBuffer=await png.arrayBuffer();c.mime='image/png';c.imageTransform={rotation:0,flipX:false,flipY:false,width:cw,height:ch};c.warning='TIFF was decoded and converted to PNG for editing. Multi-page TIFF files currently open only their first frame; the original TIFF is not modified.';imageCanvas.width=0;imageCanvas.height=0;
           }
-          activateEditor(c);if(c.kind==='image'){await setupImageEditor(c);bindImageEvents();scheduleSave();}else scheduleSave();
+          activateEditor(c);if(c.kind==='word'&&c.originalBuffer)c.originalEditorContent=$('uf-rich')?.innerHTML??c.content;if(c.kind==='image'){await setupImageEditor(c);bindImageEvents();scheduleSave();}else scheduleSave();
         }catch(e){console.error(e);alert('Could not open '+file.name+': '+(e.message||'Unsupported or damaged document.'));}finally{hideLoading();}
       }
       function render(){const c=S.current;if(!c)return;const host=$('uf-content');host.innerHTML='';
@@ -8126,6 +8143,7 @@
           // Commit active editor surfaces before reading the document model.
           commitPendingEditorChanges(c,{silent:true});
           if(c.kind==='word')c.content=$('uf-rich')?.innerHTML??c.content??'';
+          const unchangedSourceDocument=c.sourceFormat===c.ext&&!!c.originalBuffer&&((c.kind==='word'&&c.originalEditorContent===c.content)||(c.kind==='sheet'&&c.originalWorkbookSignature===stableWorkbookEditSignature(c.workbook)));
           const exportPreflight=await ExportReliabilityEngine.preflight(c);
           c.lastExportReport={format:c.ext,checks:exportPreflight.checks.slice(),warnings:exportPreflight.warnings.slice(),checkedAt:new Date().toISOString()};
           if(exportPreflight.warnings.length){warn('Export compatibility notes: '+exportPreflight.warnings.join(' '));setStatus('Preflight passed with '+exportPreflight.warnings.length+' compatibility note(s)');}
@@ -8143,13 +8161,14 @@
               const unsupported=(c.pptxImportWarnings||[]).filter(w=>/not fully reproduced|not reproduced|fallback|not directly editable|not retained/i.test(w));
               const detail=unsupported.length?'\n\nImport notes:\n• '+unsupported.join('\n• '):'';
               if(!confirm('This presentation will be generated from PageCraft’s editable slide model. Some advanced PowerPoint elements may be simplified or omitted.'+detail+'\n\nContinue?'))return;
-            }else if(!unchangedPptx&&!(c.kind==='slides'&&c.ext==='pptx')&&!options.confirmedLossy){
+            }else if(!unchangedPptx&&!unchangedSourceDocument&&!(c.kind==='slides'&&c.ext==='pptx')&&!options.confirmedLossy){
               if(!confirm('This format uses a conversion/reconstruction adapter. Some advanced content may not be preserved. Export a separate copy and keep the original?'))return;
             }
           }
           let blob,name=c.name.replace(/\.[^.]+$/,'')+'.'+c.ext;
           if(c.kind==='word'){
-            if(c.ext==='docx'){
+            if(unchangedSourceDocument)blob=new Blob([c.originalBuffer],{type:MIME[c.ext]});
+            else if(c.ext==='docx'){
               if(/data-uf-shape/.test(c.content||''))warn('DOCX export note: custom HTML drawing objects are not native Word DrawingML in this build and may require review. Images are embedded as Office picture objects.');
               blob=await makeDOCX(c.content);
             }else if(c.ext==='odt'){if(/data-uf-shape|<svg\b/i.test(c.content||''))warn('ODT export note: custom HTML/SVG drawing objects may need manual review; inline raster images are embedded.');const prepared=await prepareOfficeImages(c.content,'odt');blob=await makeODT(prepared.html,prepared.images);}
@@ -8164,6 +8183,8 @@
             blob=new Blob([c.content],{type:(MIME[c.ext]||'application/octet-stream')+';charset=utf-8'});
           }else if(c.kind==='sheet'){
             const XLSX=await needXLSX();
+            if(unchangedSourceDocument)blob=new Blob([c.originalBuffer],{type:MIME[c.ext]});
+            else{
             const bookType=c.ext==='xlsm'?'xlsm':c.ext==='xls'?'biff8':c.ext==='ods'?'ods':c.ext==='csv'?'csv':c.ext==='tsv'?'csv':'xlsx';
             if(c.ext==='csv'||c.ext==='tsv'){
               const worksheet=c.workbook.Sheets[c.workbook.SheetNames[0]];
@@ -8172,6 +8193,7 @@
             }else{
               const output=XLSX.write(c.workbook,{bookType,type:'array',cellStyles:true,bookVBA:true});
               blob=new Blob([output],{type:MIME[c.ext]});
+            }
             }
           }else if(c.kind==='slides'){
             if(c.ext==='pptx'){
