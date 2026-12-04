@@ -5031,7 +5031,7 @@
           const outputBlob=new Blob([outputBytes],{type:'application/pdf'});
           if(!outputBytes.byteLength||!outputBlob.size||outputBlob.size!==outputBytes.byteLength)throw new Error('The PDF bytes were lost while preparing the download. No empty file was saved.');
           if(window.PageCraftExportReliabilityEngine)await window.PageCraftExportReliabilityEngine.validateArtifact(outputBlob,'pdf');
-          DrawerController.showLoading('Downloading verified PDF…');
+          DrawerController.showLoading('Verifying final PDF data…');
           const delivery=await deliverExport(outputBlob,outputName);
           const state=document.getElementById('pc-desktop-file-state');if(state)state.textContent='Download started: '+outputName;
           if(this.lastValidationWarning){console.warn('PageCraft PDF export validation note:',this.lastValidationWarning);setStatus('PDF exported · visual check skipped');}
@@ -8525,7 +8525,7 @@
             if(c.ext==='xlsm'&&c.workbook.vbaraw&&!test.vbaraw)throw new Error('The VBA project could not be verified in the exported XLSM. The original has not been overwritten.');
           }
           if(['png','jpg','jpeg','webp'].includes(c.ext))await validateImageBlob(blob);
-          showLoading('Downloading verified '+c.ext.toUpperCase()+'…');
+          showLoading('Verifying final '+c.ext.toUpperCase()+' data…');
           const delivery=await deliverExport(blob,name);
           const state=$('pc-desktop-file-state');if(state)state.textContent='Download started: '+name;
           setStatus('Export verified · downloading '+name+' · '+delivery.bytes.toLocaleString()+' bytes');
