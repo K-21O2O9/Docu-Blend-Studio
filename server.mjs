@@ -7,7 +7,7 @@ import { onRequest as tessdataHandler } from "./functions/api/tessdata/[lang].js
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const publicDir = path.join(root, "public");
-const port = Number(process.env.PORT || 3000);
+const port = Number(process.env.PORT ?? 3000);
 const host = process.env.HOST || "0.0.0.0";
 
 const mimeTypes = {
@@ -75,6 +75,16 @@ async function handleApi(req, res, url) {
 const server = createServer(async (req, res) => {
   try {
     const url = new URL(req.url || "/", `http://${req.headers.host || "localhost"}`);
+
+    if (url.pathname === "/health") {
+      const ready = existsSync(path.join(publicDir, "index.html"));
+      res.writeHead(ready ? 200 : 503, {
+        "Content-Type": "application/json; charset=utf-8",
+        "Cache-Control": "no-store",
+        "X-Content-Type-Options": "nosniff"
+      });
+      return res.end(JSON.stringify({ status: ready ? "ok" : "degraded", service: "pagecraft", staticAssets: ready }));
+    }
 
     if (url.pathname.startsWith("/api/")) {
       return await handleApi(req, res, url);
