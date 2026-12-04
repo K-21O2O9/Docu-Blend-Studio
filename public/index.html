@@ -2147,6 +2147,12 @@
     // Browsers without it continue using the existing safe download workflow.
     const PageCraftFileIO = {
       mimeByExt: {pdf:'application/pdf',xls:'application/vnd.ms-excel',bmp:'image/bmp',tif:'image/tiff',tiff:'image/tiff',htm:'text/html',css:'text/css',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',odt:'application/vnd.oasis.opendocument.text',rtf:'application/rtf',txt:'text/plain',md:'text/markdown',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',xlsm:'application/vnd.ms-excel.sheet.macroEnabled.12',csv:'text/csv',tsv:'text/tab-separated-values',ods:'application/vnd.oasis.opendocument.spreadsheet',pptx:'application/vnd.openxmlformats-officedocument.presentationml.presentation',odp:'application/vnd.oasis.opendocument.presentation',html:'text/html',xml:'application/xml',json:'application/json',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp',svg:'image/svg+xml'},
+      supportsSavePicker() {
+        const ua=String(navigator.userAgent||'');
+        const touchMac=/Macintosh/i.test(ua)&&Number(navigator.maxTouchPoints||0)>1;
+        const mobile=/Android|iPhone|iPad|iPod/i.test(ua)||touchMac;
+        return typeof window.showSaveFilePicker==='function'&&!mobile;
+      },
       async chooseOpen() {
         if (!window.showOpenFilePicker) return null;
         const accept={}; for (const [ext,mime] of Object.entries(this.mimeByExt)) (accept[mime] ||= []).push('.'+ext);
@@ -2158,19 +2164,26 @@
         const mime=this.mimeByExt[ext]||'application/octet-stream';
         return await window.showSaveFilePicker({suggestedName:name,types:[{description:(ext||'Document').toUpperCase()+' file',accept:{[mime]:['.'+ext]}}]});
       },
-      async write(handle,blob) {
+      async write(handle,blob,onProgress) {
         if (!handle || typeof handle.createWritable!=='function') throw new Error('This browser cannot write to the selected file.');
-        if (!(blob instanceof Blob) || !blob.size) throw new Error('Refusing to save an empty export.');
+        if (!(blob instanceof Blob) || !Number.isFinite(blob.size) || blob.size<=0) throw new Error('Refusing to save an empty export.');
         let permission='granted';
         if (handle.queryPermission) permission=await handle.queryPermission({mode:'readwrite'});
         if (permission!=='granted' && handle.requestPermission) permission=await handle.requestPermission({mode:'readwrite'});
         if (permission!=='granted') throw new Error('Write permission was not granted. Use Export to download a separate copy.');
-        const expectedSize=blob.size;
-        const outputBytes=new Uint8Array(await blob.arrayBuffer());
-        if(outputBytes.byteLength!==expectedSize)throw new Error('The export bytes changed before the save operation.');
+        const expectedSize=blob.size,chunkSize=1024*1024;
         const writable=await handle.createWritable({keepExistingData:false});
         try {
-          await writable.write(outputBytes);
+          if(typeof writable.truncate==='function')await writable.truncate(0);
+          for(let offset=0;offset<expectedSize;offset+=chunkSize){
+            const end=Math.min(expectedSize,offset+chunkSize);
+            const bytes=new Uint8Array(await blob.slice(offset,end).arrayBuffer());
+            if(bytes.byteLength!==end-offset)throw new Error('The export bytes changed while the file was being written.');
+            await writable.write({type:'write',position:offset,data:bytes});
+            onProgress?.('Writing file · '+end.toLocaleString()+' of '+expectedSize.toLocaleString()+' bytes',end/expectedSize);
+            await new Promise(resolve=>setTimeout(resolve,0));
+          }
+          if(typeof writable.truncate==='function')await writable.truncate(expectedSize);
           await writable.close();
         } catch(error) {
           try { await writable.abort(); } catch(_) {}
@@ -2181,9 +2194,74 @@
         if(savedFile.size!==expectedSize)throw new Error('The browser saved '+savedFile.size+' bytes, but the export contains '+expectedSize+' bytes. A separate download copy will be offered.');
         const Integrity=window.PageCraftDocumentIntegrity;
         if(!Integrity||!(await Integrity.blobsEqual(blob,savedFile)))throw new Error('The saved file did not match the exported bytes. A separate download copy will be offered.');
+        onProgress?.('Saved file read back and verified · '+expectedSize.toLocaleString()+' bytes',1);
         return expectedSize;
       }
     };
+
+    const PageCraftTaskProgress = (() => {
+      let panel=null,heading=null,detail=null,track=null,fill=null,percent=null,lastPercent=0;
+      function ensure(){
+        if(panel&&panel.isConnected)return;
+        if(!document.getElementById('pc-task-progress-style')){
+          const style=document.createElement('style');
+          style.id='pc-task-progress-style';
+          style.textContent='@keyframes pcTaskProgressSlide{0%{transform:translateX(-115%)}100%{transform:translateX(330%)}}.pc-task-progress-indeterminate{width:34%!important;animation:pcTaskProgressSlide 1.05s ease-in-out infinite}';
+          document.head.appendChild(style);
+        }
+        panel=document.createElement('section');
+        panel.id='pc-task-progress';
+        panel.setAttribute('role','status');
+        panel.setAttribute('aria-live','polite');
+        panel.hidden=true;
+        panel.style.cssText='position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);left:12px;right:12px;margin-left:auto;width:min(440px,calc(100vw - 24px));z-index:2147483646;padding:13px 15px;border:1px solid rgba(251,113,133,.65);border-radius:14px;background:rgba(20,14,19,.97);color:#fff;box-shadow:0 12px 42px rgba(0,0,0,.58);font:600 13px/1.45 Inter,system-ui,sans-serif;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);';
+        const top=document.createElement('div');
+        top.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:7px;';
+        heading=document.createElement('strong');heading.textContent='PageCraft';
+        heading.style.cssText='font-size:13px;color:#fff;';
+        percent=document.createElement('span');percent.textContent='0%';
+        percent.style.cssText='font-size:12px;font-variant-numeric:tabular-nums;color:#fda4af;white-space:nowrap;';
+        top.append(heading,percent);
+        track=document.createElement('div');
+        track.setAttribute('role','progressbar');
+        track.setAttribute('aria-label','Operation progress');
+        track.setAttribute('aria-valuemin','0');
+        track.setAttribute('aria-valuemax','100');
+        track.setAttribute('aria-valuenow','0');
+        track.style.cssText='height:8px;width:100%;overflow:hidden;border-radius:999px;background:#3f2934;';
+        fill=document.createElement('div');
+        fill.style.cssText='height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#be123c,#fb7185);transition:width .16s ease;';
+        track.appendChild(fill);
+        detail=document.createElement('div');
+        detail.style.cssText='margin-top:7px;font-size:11px;font-weight:500;color:#d4d4d8;overflow-wrap:anywhere;';
+        detail.textContent='Preparing…';
+        panel.append(top,track,detail);
+        document.body.appendChild(panel);
+      }
+      function start(title,message){
+        ensure();lastPercent=0;heading.textContent=title||'PageCraft';panel.hidden=false;
+        update(message||'Preparing…',0);
+      }
+      function update(message,progress){
+        ensure();if(message)detail.textContent=String(message);
+        if(Number.isFinite(progress)){
+          lastPercent=Math.max(0,Math.min(100,Number(progress)*100));
+          fill.classList.remove('pc-task-progress-indeterminate');
+          fill.style.width=lastPercent+'%';
+          track.setAttribute('aria-valuenow',String(Math.round(lastPercent)));
+          percent.textContent=Math.round(lastPercent)+'%';
+        }else{
+          fill.classList.add('pc-task-progress-indeterminate');
+          fill.style.width='34%';
+          track.removeAttribute('aria-valuenow');
+          percent.textContent=lastPercent>0?Math.round(lastPercent)+'% · working':'Working…';
+        }
+      }
+      function finish(message){update(message||'Complete',1);}
+      function fail(message){ensure();heading.textContent='Could not complete';update(message||'The operation failed.',null);}
+      function hide(){if(panel)panel.hidden=true;fill?.classList.remove('pc-task-progress-indeterminate');}
+      return Object.freeze({start,update,finish,fail,hide});
+    })();
 
     /** IndexedDB Storage & Autosave */
     const DBManager = {
@@ -4883,7 +4961,7 @@
         this.isExporting = true;
         const outputName=(AppState.currentFileName||'PageCraft_Document.pdf').replace(/\.[^.]+$/,'')+'_Edited.pdf';
         let targetHandle=null;
-        if(options.saveAs && typeof window.showSaveFilePicker==='function'){
+        if(options.saveAs && PageCraftFileIO.supportsSavePicker()){
           try{
             targetHandle=await PageCraftFileIO.chooseSave(outputName,'pdf');
             if(!targetHandle){this.isExporting=false;return;}
@@ -4900,6 +4978,7 @@
           if (!window.fabric) await window.PageCraftLoadGlobal('fabric', ['/vendor/fabric/fabric.min.js','https://cdn.jsdelivr.net/npm/fabric@5.3.1/dist/fabric.min.js','https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js']);
         } catch (dependencyError) { this.isExporting=false; alert('PDF export dependencies are unavailable: '+dependencyError.message); return; }
         DrawerController.showLoading("Generating High-Quality PDF...");
+        PageCraftTaskProgress.start('Download Manager','Building the edited PDF…');
         const originalPageCount = AppState.numPages;
         
         try {
@@ -4915,6 +4994,7 @@
           if (!Integrity) throw new Error('Document integrity helpers could not be loaded.');
           const pageDataSnapshot = Integrity.snapshotPageData(AppState.pageData, activePageStates);
           const pdfTextEditsSnapshot = JSON.parse(JSON.stringify(AppState.pdfTextEdits || {}));
+          PageCraftTaskProgress.update('Document snapshot captured · preparing edited pages…',.12);
           const modifiedPageNumbers = [];
           for (let pageNum = 1; pageNum <= AppState.numPages; pageNum++) {
             const state = pageDataSnapshot[pageNum];
@@ -4936,7 +5016,10 @@
             const editRecords = pdfTextEditsSnapshot[pageNum] || {};
             const hasVisibleObjects = (stateObj.objects || []).some(object => !object.excludeFromExport && object.visible !== false && Number(object.opacity ?? 1) > 0);
             const hasEditedText = Object.values(editRecords).some(edit => edit && edit.edited);
-            if (!hasVisibleObjects && !hasEditedText) continue;
+            if (!hasVisibleObjects && !hasEditedText) {
+              PageCraftTaskProgress.update('Checking PDF page '+pageNum+' of '+AppState.numPages,.12+.58*(pageNum/Math.max(1,AppState.numPages)));
+              continue;
+            }
 
             const dim = AppState.pageDimensions[pageNum];
             if (!dim?.width || !dim?.height) throw new Error('PDF page ' + pageNum + ' has no valid export dimensions.');
@@ -5008,10 +5091,12 @@
               if (orientedCanvas) { orientedCanvas.width = 0; orientedCanvas.height = 0; }
               blob = null; arrayBuffer = null; pngImage = null;
             }
+            PageCraftTaskProgress.update('Rendered edited PDF page '+pageNum+' of '+AppState.numPages,.12+.58*(pageNum/Math.max(1,AppState.numPages)));
             await new Promise(resolve => setTimeout(resolve, 35));
           }
 
           // 5. Serialize PDF with strict compatibility checks
+          PageCraftTaskProgress.update('Serializing PDF document…',.74);
           let generatedBytes;
           let isValid = false;
           
@@ -5039,9 +5124,11 @@
           const outputBytes=generatedBytes instanceof Uint8Array?generatedBytes:new Uint8Array(generatedBytes||[]);
           const outputBlob=new Blob([outputBytes],{type:'application/pdf'});
           if(!outputBytes.byteLength||!outputBlob.size||outputBlob.size!==outputBytes.byteLength)throw new Error('The PDF bytes were lost while preparing the download. No empty file was saved.');
+          PageCraftTaskProgress.update('PDF generated · validating its pages and bytes…',.78);
           if(window.PageCraftExportReliabilityEngine)await window.PageCraftExportReliabilityEngine.validateArtifact(outputBlob,'pdf');
           DrawerController.showLoading('Checking final PDF bytes and edited pages…');
-          const delivery=await deliverExport(outputBlob,outputName,targetHandle);
+          const delivery=await deliverExport(outputBlob,outputName,targetHandle,(stage,p)=>PageCraftTaskProgress.update(stage,Number.isFinite(p)?.78+p*.2:null));
+          PageCraftTaskProgress.finish('PDF payload verified · '+delivery.bytes.toLocaleString()+' bytes · '+(delivery.method==='file-system'?'saved':'ready to download'));
           const state=document.getElementById('pc-desktop-file-state');
           const deliveryState=delivery.method==='file-system'?'Saved and verified: ':'Download ready — tap Download: ';
           if(state)state.textContent=deliveryState+outputName;
@@ -5053,12 +5140,14 @@
           
         } catch (e) {
           const detail = e?.message || String(e || 'Unknown PDF export error');
+          PageCraftTaskProgress.fail(detail);
           console.error("PDF Export Error:", e);
           setStatus('PDF export failed · edits retained');
           alert("PDF export failed: " + detail + "\n\nYour document and current edits remain open. Correct the reported issue and export again.");
         } finally {
           this.isExporting = false;
           DrawerController.hideLoading();
+          PageCraftTaskProgress.hide();
         }
       },
 
@@ -7663,9 +7752,19 @@
         panel.style.cssText='position:fixed!important;left:max(10px,env(safe-area-inset-left,0px))!important;right:max(10px,env(safe-area-inset-right,0px))!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;top:auto!important;z-index:2147483647!important;display:flex!important;visibility:visible!important;opacity:1!important;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;max-height:55vh;max-height:55dvh;overflow:auto;padding:14px;border:2px solid #fb7185;border-radius:14px;background:#171217;color:#fff;box-shadow:0 12px 40px rgba(0,0,0,.65);font:600 14px/1.45 Inter,system-ui,sans-serif;pointer-events:auto!important;isolation:isolate';
         if(!panel.isConnected)document.body.appendChild(panel);
         panel.replaceChildren();
+        const managerHeading=document.createElement('strong');
+        managerHeading.textContent='Download Manager';
+        managerHeading.style.cssText='display:block;flex:1 1 100%;text-align:center;color:#fff;font-size:14px;';
+        const managerTrack=document.createElement('div');
+        managerTrack.setAttribute('role','progressbar');managerTrack.setAttribute('aria-label','Export preparation progress');
+        managerTrack.setAttribute('aria-valuemin','0');managerTrack.setAttribute('aria-valuemax','100');managerTrack.setAttribute('aria-valuenow','100');
+        managerTrack.style.cssText='height:8px;flex:1 1 100%;width:100%;overflow:hidden;border-radius:999px;background:#3f2934;';
+        const managerFill=document.createElement('div');
+        managerFill.style.cssText='height:100%;width:100%;border-radius:999px;background:linear-gradient(90deg,#be123c,#fb7185);';
+        managerTrack.appendChild(managerFill);
         const message=document.createElement('strong');
-        message.textContent='Verified export ready: '+safeName+' · '+blob.size.toLocaleString()+' bytes. Tap Download to save the edited file.';
-        message.style.cssText='display:block;flex:1 1 100%;text-align:center;overflow-wrap:anywhere;color:#fff';
+        message.textContent='File prepared and verified · '+blob.size.toLocaleString()+' bytes. Tap Download to save the edited file.';
+        message.style.cssText='display:block;flex:1 1 100%;text-align:center;overflow-wrap:anywhere;color:#fff;font-size:12px;font-weight:600;';
         const link=document.createElement('a');
         link.href=url;
         link.setAttribute('href',url);
@@ -7689,7 +7788,7 @@
         close.type='button';close.textContent='×';close.setAttribute('aria-label','Dismiss download panel');
         close.style.cssText='min-width:42px;min-height:42px;border:0;border-radius:8px;background:#30262d;color:#fff;font-size:22px;touch-action:manipulation;cursor:pointer';
         close.addEventListener('click',()=>{panel.remove();if(pageCraftActiveDownloadUrl===url){URL.revokeObjectURL(url);pageCraftActiveDownloadUrl=null;}});
-        panel.append(message,link);
+        panel.append(managerHeading,managerTrack,message,link);
         if(shareButton.style.display!=='none')panel.append(shareButton);
         panel.append(close);
         panel.scrollIntoView?.({block:'nearest'});
@@ -7697,42 +7796,54 @@
         if(previousUrl&&previousUrl!==url){try{URL.revokeObjectURL(previousUrl);}catch(_){}}
         return blob.size;
       }
-      async function verifyDownloadPayload(blob,name){
+      async function verifyDownloadPayload(blob,name,onProgress){
         if(!(blob instanceof Blob)||!Number.isFinite(blob.size)||blob.size<=0)throw new Error('The export did not produce a non-empty file.');
-        const sourceBytes=await blob.arrayBuffer();
-        if(sourceBytes.byteLength!==blob.size||!sourceBytes.byteLength)throw new Error('The generated file could not be read back completely.');
-        const copiedBytes=new Uint8Array(sourceBytes.slice(0));
-        const verifiedBlob=new Blob([copiedBytes],{type:blob.type||'application/octet-stream'});
-        if(verifiedBlob.size!==copiedBytes.byteLength)throw new Error('The file data was lost while preparing the download.');
-        const returnedBytes=new Uint8Array(await verifiedBlob.arrayBuffer());
-        if(returnedBytes.byteLength!==copiedBytes.byteLength)throw new Error('The download payload failed its byte-count check.');
-        for(let i=0;i<copiedBytes.length;i++)if(copiedBytes[i]!==returnedBytes[i])throw new Error('The download payload failed byte-for-byte verification.');
+        const expectedSize=blob.size,parts=[],chunkSize=4*1024*1024;
+        let offset=0;
+        while(offset<expectedSize){
+          const end=Math.min(expectedSize,offset+chunkSize);
+          const bytes=new Uint8Array(await blob.slice(offset,end).arrayBuffer());
+          if(bytes.byteLength!==end-offset)throw new Error('The generated file could not be read back completely.');
+          parts.push(bytes);
+          offset=end;
+          onProgress?.('Verifying export data · '+offset.toLocaleString()+' of '+expectedSize.toLocaleString()+' bytes',offset/expectedSize);
+          await new Promise(resolve=>setTimeout(resolve,0));
+        }
+        const verifiedBlob=new Blob(parts,{type:blob.type||'application/octet-stream'});
+        if(!verifiedBlob.size||verifiedBlob.size!==expectedSize)throw new Error('The export data was lost while preparing the download.');
+        const Integrity=window.PageCraftDocumentIntegrity;
+        if(!Integrity||!(await Integrity.blobsEqual(blob,verifiedBlob)))throw new Error('The prepared download did not match the generated export byte for byte.');
         const ext=(String(name||'').split('.').pop()||'').toLowerCase();
         if(ext==='pdf'){
-          const signature=new TextDecoder().decode(returnedBytes.subarray(0,8));
+          const signature=new TextDecoder().decode(await verifiedBlob.slice(0,8).arrayBuffer());
           if(!signature.startsWith('%PDF-'))throw new Error('The prepared PDF is missing its PDF signature.');
-          if(!/%%EOF\s*$/.test(new TextDecoder().decode(returnedBytes.subarray(Math.max(0,returnedBytes.length-2048)))))throw new Error('The prepared PDF is missing its final end-of-file marker.');
-          if(!window.PDFLib)throw new Error('The PDF parser is unavailable for final download verification.');
-          const parsedPdf=await window.PDFLib.PDFDocument.load(returnedBytes);
+          const tail=new TextDecoder().decode(await verifiedBlob.slice(Math.max(0,verifiedBlob.size-2048)).arrayBuffer());
+          if(!/%%EOF\s*$/.test(tail))throw new Error('The prepared PDF is missing its final end-of-file marker.');
+          if(!window.PDFLib)await window.PageCraftLoadGlobal('PDFLib',['/vendor/pdf-lib/pdf-lib.min.js','https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js','https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js']);
+          const parsedPdf=await window.PDFLib.PDFDocument.load(await verifiedBlob.arrayBuffer());
           if(!parsedPdf.getPageCount())throw new Error('The prepared PDF contains no pages.');
         }
+        onProgress?.('File data passed byte-for-byte verification · '+expectedSize.toLocaleString()+' bytes',1);
         return verifiedBlob;
       }
-      async function deliverExport(blob,name,targetHandle=null){
-        // Do not announce a download or write a file until the exact output Blob
-        // has been read back and parsed/validated for its selected file format.
-        const verifiedBlob=await verifyDownloadPayload(blob,name);
+      async function deliverExport(blob,name,targetHandle=null,onProgress){
+        // Never create a download link or write a file until the generated Blob has
+        // a non-zero payload, can be read in full, and matches a second Blob copy.
+        const verifiedBlob=await verifyDownloadPayload(blob,name,(stage,p)=>onProgress?.(stage,Number.isFinite(p)?p*.82:null));
         if(targetHandle){
           try{
-            const bytes=await PageCraftFileIO.write(targetHandle,verifiedBlob);
+            const bytes=await PageCraftFileIO.write(targetHandle,verifiedBlob,(stage,p)=>onProgress?.(stage,.82+Math.max(0,Math.min(1,Number(p)||0))*.16));
+            onProgress?.('Saved file read back and verified · '+bytes.toLocaleString()+' bytes',1);
             return {method:'file-system',bytes};
           }catch(error){
             console.warn('PageCraft could not verify the Save As file write; offering the verified download payload instead.',error);
             const bytes=downloadBlob(verifiedBlob,name);
+            onProgress?.('Verified download is ready · '+bytes.toLocaleString()+' bytes',1);
             return {method:'download',bytes,fallbackError:error?.message||String(error)};
           }
         }
         const bytes=downloadBlob(verifiedBlob,name);
+        onProgress?.('Verified download is ready · '+bytes.toLocaleString()+' bytes',1);
         return {method:'download',bytes,requiresUserTap:true};
       }
       async function zipBlob(files){const JSZip=await needZip();const zip=new JSZip();for(const [name,data] of Object.entries(files))zip.file(name,data);return await zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:6}});}
@@ -8446,7 +8557,7 @@
         const actualOutputExt=!isPptxDocument&&c.kind==='image'&&['bmp','tif','tiff'].includes(c.ext)?'png':c.ext;
         const saveName=c.name.replace(/\.[^.]+$/,'_Edited.'+actualOutputExt);
         let targetHandle=null;
-        if(options.saveAs && typeof window.showSaveFilePicker==='function'){
+        if(options.saveAs && PageCraftFileIO.supportsSavePicker()){
           try{
             targetHandle=await PageCraftFileIO.chooseSave(saveName,actualOutputExt);
             if(!targetHandle){S.isExporting=false;return;}
@@ -8458,11 +8569,13 @@
           }
         }
         showLoading('Preparing '+c.ext.toUpperCase()+' export…');
+        PageCraftTaskProgress.start('Download Manager','Preparing '+c.ext.toUpperCase()+' export…');
         try{
           // Commit active editor surfaces before reading the document model.
           commitPendingEditorChanges(c,{silent:true});
           if(c.kind==='word')c.content=$('uf-rich')?.innerHTML??c.content??'';
           const exportPreflight=await ExportReliabilityEngine.preflight(c);
+          PageCraftTaskProgress.update('Preflight passed · '+exportPreflight.checks.length+' document checks completed…',.12);
           c.lastExportReport={format:c.ext,checks:exportPreflight.checks.slice(),warnings:exportPreflight.warnings.slice(),checkedAt:new Date().toISOString()};
           if(exportPreflight.warnings.length){warn('Export compatibility notes: '+exportPreflight.warnings.join(' '));setStatus('Preflight passed with '+exportPreflight.warnings.length+' compatibility note(s)');}
           else{if($('uf-warning')?.textContent?.startsWith('Export compatibility notes:'))warn('');setStatus('Preflight passed · resources and document model checked');}
@@ -8525,9 +8638,11 @@
             }else blob=await makeImageBlob(c);
             if(['bmp','tif','tiff'].includes(c.ext))name=name.replace(/\.(bmp|tif|tiff)$/i,'.png');
           }
-          if(!blob||!blob.size)throw new Error('The export engine did not produce a file.');
+          if(!blob||!(blob instanceof Blob)||!Number.isFinite(blob.size)||blob.size<=0)throw new Error('The export engine did not produce a non-empty Blob. The file was not downloaded or saved.');
+          PageCraftTaskProgress.update('Export engine produced '+blob.size.toLocaleString()+' bytes · checking '+c.ext.toUpperCase()+' structure…',.58);
           const outputExtension=(name.match(/\.([a-z0-9]+)$/i)||[])[1]?.toLowerCase()||c.ext;
           await ExportReliabilityEngine.validateArtifact(blob,outputExtension);
+          PageCraftTaskProgress.update('Format validation passed · verifying final bytes…',.68);
           if(['docx','odt','odp'].includes(c.ext)){
             const JSZip=await needZip(),zip=await JSZip.loadAsync(blob);
             if(!Object.keys(zip.files).some(path=>!zip.files[path].dir))throw new Error('Exported document package is empty.');
@@ -8577,16 +8692,18 @@
           }
           if(['png','jpg','jpeg','webp'].includes(c.ext))await validateImageBlob(blob);
           showLoading('Checking final '+c.ext.toUpperCase()+' bytes and document structure…');
-          const delivery=await deliverExport(blob,name,targetHandle);
+          const delivery=await deliverExport(blob,name,targetHandle,(stage,p)=>PageCraftTaskProgress.update(stage,Number.isFinite(p)?.68+p*.31:null));
+          PageCraftTaskProgress.finish('Verified '+c.ext.toUpperCase()+' · '+delivery.bytes.toLocaleString()+' bytes · '+(delivery.method==='file-system'?'saved':'ready to download'));
           const state=$('pc-desktop-file-state');
           const deliveryState=delivery.method==='file-system'?'Saved and verified: ':'Download ready — tap Download: ';
           if(state)state.textContent=deliveryState+name;
           setStatus((delivery.method==='file-system'?'Saved and verified · ':'Export verified · download ready · ')+name+' · '+delivery.bytes.toLocaleString()+' bytes'+(delivery.fallbackError?' · file-picker write could not be confirmed; use the download link':''));
           try{await saveSession();}catch(saveError){console.warn('Export completed, but the local session could not be refreshed:',saveError);setStatus('Export completed and validated; local autosave could not be refreshed.');}
         }catch(error){
+          PageCraftTaskProgress.fail(error?.message||'Export failed.');
           console.error('Export error',error);setStatus('Export failed — changes retained');
           alert('Export failed: '+(error.message||'The generated file did not pass validation.')+'\n\nNo file was reported as saved. Your current editing session and changes remain open.');
-        }finally{S.isExporting=false;hideLoading();}
+        }finally{S.isExporting=false;hideLoading();PageCraftTaskProgress.hide();}
       }
       async function restoreSession(){const saved=await DBManager.get('multiDocument');if(!saved)return false;const c={ext:saved.format,name:saved.name,kind:saved.kind,warning:saved.warning||'',sourceFileHandle:null,saveTargetHandle:null,fileHandle:null,sourceFormat:saved.sourceFormat||saved.format,lossyExport:saved.lossyExport??UniversalDocumentEngine.requiresSeparateCopy(saved.sourceFormat||saved.format),editorSettings:saved.editorSettings||{},typingStyle:saved.typingStyle||{},typingOverrides:saved.typingOverrides||{},typingOverridesPending:!!saved.typingOverridesPending,paragraphTypingStyle:saved.paragraphTypingStyle||{},slideSettings:saved.slideSettings||{},pptxBaselineSignature:saved.pptxBaselineSignature||'',pptxImportWarnings:saved.pptxImportWarnings||[],sheetSettings:saved.sheetSettings||{},codeSettings:saved.codeSettings||{},imageQuality:saved.imageQuality??0.92};if(c.kind==='word'||c.kind==='code'||c.kind==='web'||c.kind==='markdown'||c.kind==='svg')c.content=saved.content||'';else if(c.kind==='slides'){c.slides=saved.slides||[{text:'New slide'}];c.pptxChanged=!!saved.pptxChanged;if(c.ext==='pptx'){const source=await DBManager.get('pptxSourceBytes');if(source){c.pptxBuffer=source;const JSZip=await needZip();c.pptxZip=await JSZip.loadAsync(source);if(!c.pptxBaselineSignature){const original=await PCPptx.importPresentation(source,c.pptxZip),baselineModel={slides:original.slides,slideSettings:{...(c.slideSettings||{}),...(original.settings||{})}};PCPptx.ensureModel(baselineModel);c.pptxBaselineSignature=pptxModelSignature(baselineModel.slides,baselineModel.slideSettings);if(!c.pptxChanged&&pptxModelSignature(c.slides,c.slideSettings||{})!==c.pptxBaselineSignature)c.pptxChanged=true;} }else if(c.slides.some(sl=>sl.objects?.some(o=>o.mediaPath)))c.warning=(c.warning||'')+' The original embedded media package could not be restored from local storage; reopen the source PPTX to recover images.';}}else if(c.kind==='sheet'){const XLSX=await needXLSX();c.workbook=XLSX.read(saved.workbook,{type:'base64',bookVBA:true});}else if(c.kind==='image'){c.originalBuffer=saved.imageBuffer;c.imageTransform=saved.imageTransform||{rotation:0,flipX:false,flipY:false};c.mime=saved.mime||MIME[c.ext];c.imageOcrRegions=saved.imageOcrRegions||[];c.imageOcrTransformSignature=saved.imageOcrTransformSignature||'';}else return false;activateEditor(c);if(c.kind==='image'){await setupImageEditor(c);bindImageEvents();}return true;}
       function openNewDialog(){const modal=$('new-document-modal');modal.classList.remove('hidden');modal.classList.add('flex');$('new-format').value='';$('new-quantity').value=10;$('new-format-help').textContent='Choose a format to see its native starting structure.';$('new-image-settings').classList.add('hidden');$('new-quantity-wrap').classList.remove('hidden');}
@@ -8837,7 +8954,7 @@
         alert(count+' replacement(s) made.');
       }
       const PageCraftOCR = (() => {
-        let worker=null,workerLanguage='',recognitionQueue=Promise.resolve();
+        let worker=null,workerLanguage='',activeWorkerLogger=null,recognitionQueue=Promise.resolve();
         let paddleEngine=null,paddleEngineLanguage='',paddleEnginePromise=null,paddleModulePromise=null;
         const PADDLE_MODULE_URL='https://cdn.jsdelivr.net/npm/@paddleocr/paddleocr-js@0.4.2/+esm';
         const PADDLE_MODEL_CACHE='pagecraft-paddleocr-models-v1';
@@ -9050,11 +9167,13 @@
           }).filter(Boolean);
         }
         async function getWorker(lang,logger){
+          activeWorkerLogger=typeof logger==='function'?logger:null;
+          const dynamicLogger=message=>{if(typeof activeWorkerLogger==='function')activeWorkerLogger(message);};
           const Tesseract=await loadScript(['/vendor/tesseract/tesseract.min.js','https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js','https://unpkg.com/tesseract.js@5/dist/tesseract.min.js'],'Tesseract');
           if(worker&&workerLanguage!==lang){try{await worker.terminate();}catch(_){}worker=null;workerLanguage='';}
           if(!worker){
-            if(typeof Tesseract.createWorker!=='function')return {recognize:canvas=>Tesseract.recognize(canvas,lang,{logger}),terminate:async()=>{},setParameters:async()=>{}};
-            worker=await Tesseract.createWorker(lang,1,{workerPath:'/vendor/tesseract/worker.min.js',corePath:'/vendor/tesseract-core/',langPath:'/api/tessdata/',gzip:true,logger});
+            if(typeof Tesseract.createWorker!=='function')return {recognize:canvas=>Tesseract.recognize(canvas,lang,{logger:dynamicLogger}),terminate:async()=>{},setParameters:async()=>{}};
+            worker=await Tesseract.createWorker(lang,1,{workerPath:'/vendor/tesseract/worker.min.js',corePath:'/vendor/tesseract-core/',langPath:'/api/tessdata/',gzip:true,logger:dynamicLogger});
             workerLanguage=lang;
           }
           return worker;
@@ -9108,7 +9227,7 @@
               try{
                 options.logger?.({status:'loading on-device PaddleOCR',progress:0});
                 const engine=await getPaddleEngine(paddleLang,options.logger);
-                options.logger?.({status:'recognizing text',progress:0});
+                options.logger?.({status:'PaddleOCR analyzing image · engine does not expose inference percentage',progress:null});
                 const prediction=(await engine.predict(source,{textDetBoxThresh:.4,textRecScoreThresh:0}))?.[0];
                 const lines=extractPaddleLines(prediction);
                 if(lines.length){
@@ -9213,12 +9332,12 @@
             return {added,matched,low,total:result.lines.length,confidence:result.confidence,engine:result.engine};
           }finally{rendered.canvas.width=0;rendered.canvas.height=0;}
         }
-        async function ocrImage(){
+        async function ocrImage(options={}){
           const c=S.current,canvas=$('uf-image-canvas');if(!c||c.kind!=='image'||!canvas)throw new Error('Open an image first.');
           const oldRegions=Array.isArray(c.imageOcrRegions)?c.imageOcrRegions:[];
           const oldTransformIsCurrent=c.imageOcrTransformSignature===imageTransformSignature(c);
           const Integrity=window.PageCraftDocumentIntegrity;
-          const result=await recognize(canvas,{logger:m=>{if(m.status==='recognizing text'&&Number.isFinite(m.progress))setStatus('Image OCR '+Math.round(m.progress*100)+'%');}});
+          const result=await recognize(canvas,{logger:m=>options.reportProgress?.(m.status,Number.isFinite(m.progress)?m.progress:null)});
           const entries=oldRegions.map((record,index)=>({id:record.id||String(index),record}));
           const nextRegions=[],used=new Set();let matched=0,newCount=0;
           for(const line of result.lines){
@@ -9250,7 +9369,7 @@
           return {total:c.imageOcrRegions.length,matched,newCount,engine:result.engine,
             low:c.imageOcrRegions.filter(region=>region.needsReview).length};
         }
-        async function shutdown(){await recognitionQueue.catch(()=>{});await disposePaddleEngine();if(worker){try{await worker.terminate();}catch(_){}worker=null;workerLanguage='';}}
+        async function shutdown(){await recognitionQueue.catch(()=>{});await disposePaddleEngine();if(worker){try{await worker.terminate();}catch(_){}worker=null;workerLanguage='';}activeWorkerLogger=null;}
         return {recognize,recognizePdfPage,ocrImage,shutdown,language,preprocess};
       })();
       function imageTransformSignature(c){const t=c?.imageTransform||{};return [t.rotation||0,!!t.flipX,!!t.flipY,Math.round(t.width||0),Math.round(t.height||0)].join('|');}
@@ -9258,34 +9377,45 @@
         if(!AppState.pdfDoc){alert('Open a PDF first.');return;}
         const pageNum=Math.max(1,Math.min(AppState.numPages,AppState.currentPage||1));
         showLoading('Preparing high-resolution page '+pageNum+' for OCR…');
+        PageCraftTaskProgress.start('OCR Progress','Preparing PDF page '+pageNum+'…');
         try{
-          const result=await PageCraftOCR.recognizePdfPage(pageNum,(status,p)=>setStatus((status||'OCR')+(Number.isFinite(p)?' '+Math.round(p*100)+'%':'')));
+          const result=await PageCraftOCR.recognizePdfPage(pageNum,(status,p)=>PageCraftTaskProgress.update(status,Number.isFinite(p)?p:null));
+          PageCraftTaskProgress.finish('OCR page '+pageNum+' processed · '+result.total+' text lines detected');
           if(!result.total){setStatus('OCR found no readable text on page '+pageNum);PDFTextEditing.showTip('No text lines were detected. Check the selected OCR language, scan contrast, page orientation and image clarity, then try OCR again.');return;}
           ToolController.setActiveTool('text-select');
           if(!result.added){setStatus('OCR complete · '+result.matched+' existing regions retained');PDFTextEditing.showTip('Recognised text is already present. Select PDF Text mode is active; tap a highlighted OCR line to correct it.');return;}
           setStatus('OCR page '+pageNum+': '+result.added+' new lines, '+result.low+' need review');
           PDFTextEditing.showTip('OCR added '+result.added+' editable lines using '+(result.engine||'the browser OCR engine')+'. Select PDF Text mode is active: tap any highlighted line to correct it. '+result.low+' lines have lower confidence and should be reviewed.');
         }catch(error){console.error('PageCraft OCR:',error);alert('OCR could not complete: '+(error.message||error));}
-        finally{hideLoading();}
+        finally{hideLoading();PageCraftTaskProgress.hide();}
       }
       async function runPdfOCRAll(){
         if(!AppState.pdfDoc){alert('Open a PDF first.');return;}
         if(AppState.numPages>35&&!confirm('This PDF has '+AppState.numPages+' pages. Full-document OCR can use significant memory and time. Continue?'))return;
         let total=0,detected=0,low=0,failed=[];
         showLoading('Starting OCR for '+AppState.numPages+' pages…');
+        PageCraftTaskProgress.start('OCR Progress','Starting OCR for '+AppState.numPages+' pages…');
         try{
           for(let page=1;page<=AppState.numPages;page++){
             $('loading-text').textContent='Recognising page '+page+' of '+AppState.numPages+'…';
-            try{const result=await PageCraftOCR.recognizePdfPage(page,(status,p)=>setStatus('Page '+page+'/'+AppState.numPages+' · '+(status||'OCR')+(Number.isFinite(p)?' '+Math.round(p*100)+'%':'')));total+=result.added;detected+=result.total;low+=result.low;}
-            catch(err){failed.push('Page '+page+': '+err.message);}
+            const pageCount=Math.max(1,AppState.numPages);
+            try{
+              const result=await PageCraftOCR.recognizePdfPage(page,(status,p)=>{
+                const combined=Number.isFinite(p)?((page-1+Math.max(0,Math.min(1,p)))/pageCount):null;
+                PageCraftTaskProgress.update('Page '+page+'/'+pageCount+' · '+(status||'OCR'),combined);
+              });
+              total+=result.added;detected+=result.total;low+=result.low;
+            }catch(err){failed.push('Page '+page+': '+err.message);}
+            PageCraftTaskProgress.update('Finished page '+page+' of '+pageCount,(page/pageCount));
             await new Promise(resolve=>setTimeout(resolve,0));
           }
           await DBManager.set('pdfTextEdits',AppState.pdfTextEdits);
           if(detected)ToolController.setActiveTool('text-select');
+          PageCraftTaskProgress.finish('Document OCR complete · '+detected+' lines detected');
           setStatus(detected?'Document OCR complete: '+total+' new lines':'OCR found no readable text');
           PDFTextEditing.showTip(detected?'OCR finished. '+total+' new text lines were added ('+detected+' detected); '+low+' need review'+(failed.length?'; '+failed.length+' pages could not be processed':'')+'. Select PDF Text mode is active: tap a highlighted line to edit it.':'No readable lines were detected. Try the correct language, a clearer scan or higher contrast.'+(failed.length?' '+failed.length+' pages could not be processed.':''));
           if(failed.length)alert('OCR completed with some page errors:\n'+failed.slice(0,10).join('\n'));
-        }catch(error){alert('Full document OCR failed: '+error.message);}finally{hideLoading();}
+        }catch(error){PageCraftTaskProgress.fail(error?.message||'Full-document OCR failed.');alert('Full document OCR failed: '+error.message);}finally{hideLoading();PageCraftTaskProgress.hide();}
       }
       function renderImageOcrOverlays(){
         const c=S.current,canvas=$('uf-image-canvas'),overlay=$('uf-image-ocr-overlay');if(!c||c.kind!=='image'||!canvas||!overlay)return;
@@ -9307,8 +9437,13 @@
         if(S.current?.kind!=='image'){alert('Open a supported image first (PNG, JPG, WEBP, BMP or TIFF).');return;}
         if((S.current.imageOcrRegions||[]).length&&!confirm('Replace the current OCR regions with a fresh recognition pass?'))return;
         showLoading('Recognising image text…');
-        try{const result=await PageCraftOCR.ocrImage();setStatus('Image OCR: '+result.total+' lines · '+result.low+' need review');alert('OCR found '+result.total+' text lines using '+(result.engine||'the browser OCR engine')+'. '+result.low+' have lower confidence and should be checked. Click a highlighted region to edit its text. Export will reconstruct edited regions using sampled background colours.');}
-        catch(error){alert('Image OCR failed: '+error.message);}finally{hideLoading();}
+        PageCraftTaskProgress.start('OCR Progress','Preparing image for text recognition…');
+        try{
+          const result=await PageCraftOCR.ocrImage({reportProgress:(status,p)=>PageCraftTaskProgress.update(status,Number.isFinite(p)?p:null)});
+          PageCraftTaskProgress.finish('Image OCR complete · '+result.total+' text lines detected');
+          setStatus('Image OCR: '+result.total+' lines · '+result.low+' need review');
+          alert('OCR found '+result.total+' text lines using '+(result.engine||'the browser OCR engine')+'. '+result.low+' have lower confidence and should be checked. Click a highlighted region to edit its text. Export will reconstruct edited regions using sampled background colours.');
+        }catch(error){PageCraftTaskProgress.fail(error?.message||'Image OCR failed.');alert('Image OCR failed: '+error.message);}finally{hideLoading();PageCraftTaskProgress.hide();}
       }
       function bindDesktopControls(){
         $('pc-open-file')?.addEventListener('click',async()=>{try{const handle=await PageCraftFileIO.chooseOpen();if(handle){const file=await handle.getFile();await importFile(file,handle);}else $('pdf-upload').click();}catch(e){if(e?.name!=='AbortError'){console.warn(e);$('pdf-upload').click();}}});
