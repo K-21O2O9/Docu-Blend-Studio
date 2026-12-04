@@ -29,6 +29,13 @@ assert.ok(svgExport.includes("(obj.type==='text'||obj.type==='shape')&&objectTex
 assert.ok(!svgExport.includes("textTemplate.innerText"), "detached innerText must not be used as the primary export text source");
 assert.ok(html.includes("const shapeText=pptxPlainTextForExport(obj);if(shapeText)slide.addText(shapeText"), "compatibility PPTX export must preserve text attached to shapes");
 assert.ok(html.includes("wrap:true,fit:'shrink'"), "compatibility PPTX text must wrap and shrink to its saved bounds");
+const pdfBranchStart = html.indexOf("if(pdf){", html.indexOf("async function exportPptxSlideImages"));
+const pdfBranchEnd = html.indexOf("}else if(zipMode)", pdfBranchStart);
+assert.ok(pdfBranchStart >= 0 && pdfBranchEnd > pdfBranchStart, "the slide PDF export branch must remain identifiable");
+assert.ok(!html.slice(pdfBranchStart, pdfBranchEnd).includes("robustText:true"), "the PDF export path must remain untouched");
+assert.ok(html.includes("slideToSvg({background:'transparent',backgroundColor:'transparent',objects:deltaObjects},renderWidth,{robustText:true})"), "edited PowerPoint visual layers must use reliable text rendering");
+assert.ok(html.includes("slideToSvg(safeSlides[i],widthPx,{robustText:true})"), "OpenDocument presentation export must preserve wrapped text");
+
 
 assert.ok(html.includes("original text was not hidden and no duplicate overlay was created"), "unsafe paragraph mapping must fail closed");
 const saveBody = html.slice(save, save + 14000);
