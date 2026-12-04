@@ -9115,11 +9115,14 @@
                   const confidence=lines.reduce((sum,line)=>sum+line.confidence,0)/lines.length;
                   paddleBest={lines,score:scoreOcrResult(lines),confidence,language:lang,raw:prediction||{},engine:'PaddleOCR PP-OCRv6'};
                   if(confidence>=86){
-                    options.logger?.({status:'recognizing text',progress:1});
-                    return paddleBest;
+                    console.info('PaddleOCR confidence was '+Math.round(confidence)+'%; independently checking the result with Tesseract.js.');
+                  }else{
+                    console.info('PaddleOCR confidence was '+Math.round(confidence)+'%; checking with Tesseract.js for a better result.');
                   }
-                  console.info('PaddleOCR confidence was '+Math.round(confidence)+'%; cross-checking with Tesseract.js.');
                   options.logger?.({status:'cross-checking OCR with a second model',progress:0});
+                  // Always compare independent recognition results; never accept Paddle
+                  // solely because its own confidence score is high. Release its model
+                  // before Tesseract starts so low-memory devices do not hold both.
                   await disposePaddleEngine();
                 }else{
                   console.warn('PaddleOCR returned no text regions; trying Tesseract.js.');
