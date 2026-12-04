@@ -9281,8 +9281,12 @@
                 prepared=preprocess(source,strategy.mode);
                 const attemptLogger=message=>{
                   if(typeof options.logger!=='function')return;
-                  const local=Number(message?.progress);
-                  const overall=Number.isFinite(local)
+                  const rawProgress=message?.progress;
+                  // Tesseract may emit null while a worker is loading or switching stages.
+                  // Number(null) is 0, which falsely reports a real 0% measurement.
+                  // Only accept an actual finite numeric worker measurement.
+                  const local=typeof rawProgress==='number'&&Number.isFinite(rawProgress)?rawProgress:null;
+                  const overall=local!==null
                     ? Math.min(.94,.08+attempt*.29+Math.max(0,Math.min(1,local))*.29)
                     : null;
                   options.logger({status:'OCR pass '+(attempt+1)+' of 3 · '+(message?.status||'recognising text'),progress:overall});
