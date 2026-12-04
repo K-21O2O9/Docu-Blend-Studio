@@ -118,7 +118,7 @@ const nonEmptyExportChecks = [
 for (const token of nonEmptyExportChecks) {
   if (!html.includes(token)) throw new Error("Non-empty export byte-attachment guard is missing " + token);
 }
-if (!html.includes("Download Manager") || !html.includes("Download '+safeName") || !html.includes("panel.append(managerHeading,managerTrack,message,link)")) {
+if (!html.includes("Download Manager") || !html.includes("Download '+safeName") || !html.includes("panel.replaceChildren(managerHeading,managerTrack,message,link)")) {
   throw new Error("The visible Download Manager and Download button are missing.");
 }
 if (!html.includes("const local=typeof rawProgress==='number'&&Number.isFinite(rawProgress)?rawProgress:null") ||
