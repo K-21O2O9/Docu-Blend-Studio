@@ -5535,7 +5535,7 @@
               const props={},paragraph={};
               for(const child of [...node.children]){
                 if(child.localName==='text-properties'){
-                  for(const key of ['font-weight','font-style','color','font-size','font-family','background-color','text-underline-style','text-line-through-style']){const value=attr(child,FO,key)||attr(child,STYLE,key);if(value)props[key]=value;}
+                  for(const key of ['font-weight','font-style','color','font-size','font-family','font-name','background-color','text-underline-style','text-line-through-style']){const value=attr(child,FO,key)||attr(child,STYLE,key);if(value)props[key]=value;}
                 }else if(child.localName==='paragraph-properties'){
                   for(const key of ['text-align','margin-left','margin-right','margin-top','margin-bottom','text-indent','line-height']){const value=attr(child,FO,key);if(value)paragraph[key]=value;}
                 }
@@ -5552,9 +5552,8 @@
         };
         const cssValue=(element,name,ns=FO)=>attr(element,ns,name);
         const styleText=(node)=>{
-          const props={...cssFor(attr(node,TEXT,'style-name'))};
-          const direct=node.getElementsByTagName?null:null;
-          const map={'font-weight':'font-weight','font-style':'font-style','color':'color','font-size':'font-size','font-family':'font-family','background-color':'background-color','text-align':'text-align','margin-left':'margin-left','margin-right':'margin-right','margin-top':'margin-top','margin-bottom':'margin-bottom','text-indent':'text-indent','line-height':'line-height'};
+          const props={...cssFor(attr(node,TEXT,'style-name')||attr(node,TABLE,'style-name')||attr(node,STYLE,'name'))};
+          const map={'font-weight':'font-weight','font-style':'font-style','color':'color','font-size':'font-size','font-family':'font-family','font-name':'font-family','background-color':'background-color','text-align':'text-align','margin-left':'margin-left','margin-right':'margin-right','margin-top':'margin-top','margin-bottom':'margin-bottom','text-indent':'text-indent','line-height':'line-height'};
           const parts=[];for(const [key,value] of Object.entries(props)){const target=map[key];if(target&&value)parts.push(target+':'+value);}
           return parts.length?' style="'+escapeHTML(parts.join(';'))+'"':'';
         };
