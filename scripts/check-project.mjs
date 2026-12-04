@@ -66,7 +66,7 @@ if (!html.includes("verifyDownloadPayload") || !html.includes("PDFDocument.load(
 const nonEmptyExportChecks = [
   "const generatedBytes=await blob.arrayBuffer();",
   "generatedBytes.byteLength!==blob.size",
-  "The export Blob could not be read back completely",
+  "could not be read back completely. The download was cancelled.",
   "new Blob([generatedBytes],{type:blob.type||MIME[c.ext]||'application/octet-stream'})",
   "const downloadPayload=blob.slice(0,blob.size,blob.type||'application/octet-stream')",
   "URL.createObjectURL(downloadPayload)",
