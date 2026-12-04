@@ -30,4 +30,8 @@ const pdf=await PDFDocument.create(),page=pdf.addPage([400,600]),font=await pdf.
 page.drawText('PageCraft export verification',{x:32,y:560,size:14,font});
 const bytes=await pdf.save({useObjectStreams:false}),reopened=await PDFDocument.load(bytes);
 assert.equal(reopened.getPageCount(),1);assert.deepEqual(reopened.getPage(0).getSize(),{width:400,height:600});
+const exportedBlob=new Blob([bytes],{type:'application/pdf'});
+assert.ok(exportedBlob.size>0,'A PDF export Blob must contain bytes.');
+assert.equal(exportedBlob.size,bytes.byteLength,'The Blob must preserve the PDF byte count.');
+assert.deepEqual(new Uint8Array(await exportedBlob.arrayBuffer()),bytes,'The exported Blob must preserve every PDF byte.');
 console.log('Document integrity regression tests passed.');

@@ -119,6 +119,8 @@
     .text-layer { position: absolute; top: 0; left: 0; z-index: 3; pointer-events: none; opacity: 1; line-height: 1.0; transform-origin: 0 0; }
     .text-layer.active-select { pointer-events: auto !important; user-select: text; }
     .text-layer span { color: transparent; position: absolute; white-space: pre; cursor: text; transform-origin: 0% 0%; }
+    .text-layer.active-select span[data-pc-pdf-ocr="true"] { cursor: text; outline: 1px dashed rgba(225,29,72,.42); outline-offset: 1px; touch-action: manipulation; }
+    .text-layer.active-select span[data-pc-pdf-ocr="true"].pc-pdf-text-editing { outline: 2px solid rgba(225,29,72,.78); }
     .text-layer.active-select ::selection { background: rgba(225, 29, 72, 0.45); color: transparent; }
 
     .accurate-write-mode .pdf-page-container::after {
@@ -2167,9 +2169,11 @@
         if (permission!=='granted' && handle.requestPermission) permission=await handle.requestPermission({mode:'readwrite'});
         if (permission!=='granted') throw new Error('Write permission was not granted. Use Export to download a separate copy.');
         const expectedSize=blob.size;
+        const outputBytes=new Uint8Array(await blob.arrayBuffer());
+        if(outputBytes.byteLength!==expectedSize)throw new Error('The export bytes changed before the save operation.');
         const writable=await handle.createWritable({keepExistingData:false});
         try {
-          await writable.write({type:'write',position:0,data:blob});
+          await writable.write(outputBytes);
           await writable.close();
         } catch(error) {
           try { await writable.abort(); } catch(_) {}
@@ -4680,13 +4684,15 @@
           if(!record?.ocr)continue;
           let span=layer.querySelector('span[data-pc-pdf-text-id="'+id.replace(/"/g,'')+'"]');
           if(!span){span=document.createElement('span');span.dataset.pcPdfTextId=id;span.dataset.pcPdfPage=String(pageNum);span.style.position='absolute';span.style.left=(record.left||0)+'px';span.style.top=(record.top||0)+'px';span.style.transform='none';layer.appendChild(span);}
+          span.dataset.pcPdfOcr='true';
+          span.tabIndex=0;
           this.applySavedSpan(span,record);
         }
         if(layer.dataset.pcEditBound==='1')return;
         layer.dataset.pcEditBound='1';
         layer.addEventListener('click',event=>{
           const tool=AppState.activeTool;
-          if(tool!=='view')return;
+          if(tool!=='view'&&tool!=='text-select')return;
           const span=event.target?.closest?.('span[data-pc-pdf-text-id]');
           if(!span||!layer.contains(span))return;
           if(this.active?.span===span)return;
@@ -5029,7 +5035,9 @@
           
           // Save to the selected local file when supported; otherwise retain download export.
           const outputName=(AppState.currentFileName||'PageCraft_Document.pdf').replace(/\.[^.]+$/,'')+'_Edited.pdf';
-          const outputBlob=new Blob([generatedBytes],{type:'application/pdf'});
+          const outputBytes=generatedBytes instanceof Uint8Array?generatedBytes:new Uint8Array(generatedBytes||[]);
+          const outputBlob=new Blob([outputBytes],{type:'application/pdf'});
+          if(!outputBytes.byteLength||!outputBlob.size||outputBlob.size!==outputBytes.byteLength)throw new Error('The PDF bytes were lost while preparing the download. No empty file was saved.');
           if(window.PageCraftExportReliabilityEngine)await window.PageCraftExportReliabilityEngine.validateArtifact(outputBlob,'pdf');
           const delivery=await deliverExport(outputBlob,outputName,targetHandle);
           if(delivery.method==='file'){AppState.sourceFileHandle=targetHandle;const state=document.getElementById('pc-desktop-file-state');if(state)state.textContent='Saved: '+targetHandle.name;}
@@ -7642,7 +7650,7 @@
         }
         panel.replaceChildren();
         const message=document.createElement('span');
-        message.textContent='Export ready ('+blob.size.toLocaleString()+' bytes). If the download did not start, use the link:';
+        message.textContent='Export ready ('+blob.size.toLocaleString()+' bytes). If the download did not start, tap this link to save the complete file:';
         const link=document.createElement('a');
         link.href=url;link.download=safeName;link.rel='noopener';link.textContent='Download '+safeName;
         link.style.cssText='display:inline-flex;align-items:center;min-height:36px;padding:7px 12px;border-radius:8px;background:#9f1239;color:#fff;font-weight:700;text-decoration:none';
@@ -7654,12 +7662,12 @@
           if(pageCraftActiveDownloadUrl===url){if(pageCraftDownloadCleanupTimer)clearTimeout(pageCraftDownloadCleanupTimer);URL.revokeObjectURL(url);pageCraftActiveDownloadUrl=null;}
         });
         panel.append(message,link,close);
-        // Keep the fallback link visible and the object URL alive if a mobile
-        // browser blocks this programmatic click after an asynchronous export.
-        link.click();
+        // Do not synthesize a click after an asynchronous export. Some mobile
+        // download managers mishandle this as an empty file. Keep the visible
+        // link available so the user can start the download with a real tap.
         pageCraftDownloadCleanupTimer=setTimeout(()=>{
           if(pageCraftActiveDownloadUrl===url){URL.revokeObjectURL(url);pageCraftActiveDownloadUrl=null;panel.remove();}
-        },10*60*1000);
+        },30*60*1000);
         return blob.size;
       }
       async function deliverExport(blob,name,targetHandle=null){
@@ -8798,6 +8806,98 @@
         let worker=null,workerLanguage='',recognitionQueue=Promise.resolve();
         let paddleEngine=null,paddleEngineLanguage='',paddleEnginePromise=null,paddleModulePromise=null;
         const PADDLE_MODULE_URL='https://cdn.jsdelivr.net/npm/@paddleocr/paddleocr-js@0.4.2/+esm';
+        const PADDLE_MODEL_CACHE='pagecraft-paddleocr-models-v1';
+        const PADDLE_MODEL_BASE='https://paddle-model-ecology.bj.bcebos.com/paddlex/official_inference_model/paddle3.0.0/';
+        const paddleAssetUrls=new Set();
+        async function fetchPaddleModelBytes(url){
+          const response=await fetch(url,{mode:'cors',credentials:'omit',cache:'no-store'});
+          if(!response.ok)throw new Error('OCR model server returned HTTP '+response.status+'.');
+          const bytes=new Uint8Array(await response.arrayBuffer());
+          if(bytes.byteLength<1024)throw new Error('The downloaded OCR model is empty or incomplete.');
+          if(bytes[0]===60&&/^\s*</.test(new TextDecoder().decode(bytes.subarray(0,32))))throw new Error('The OCR model server returned a web page instead of model data.');
+          if(bytes.byteLength>45*1024*1024)throw new Error('An OCR model exceeded the 45 MB safety limit.');
+          return bytes;
+        }
+        function buildPaddleModelTar(entries){
+          const encoder=new TextEncoder(),chunks=[];
+          const field=(header,offset,length,value)=>{
+            const bytes=encoder.encode(String(value));
+            header.set(bytes.subarray(0,length),offset);
+          };
+          const octal=(value,width)=>Number(value).toString(8).padStart(width-1,'0')+'\0';
+          for(const entry of entries){
+            const bytes=entry.bytes instanceof Uint8Array?entry.bytes:new Uint8Array(entry.bytes);
+            const header=new Uint8Array(512);
+            field(header,0,100,entry.name);
+            field(header,100,8,octal(0o644,8));
+            field(header,108,8,octal(0,8));
+            field(header,116,8,octal(0,8));
+            field(header,124,12,octal(bytes.byteLength,12));
+            field(header,136,12,octal(0,12));
+            header.fill(32,148,156);
+            field(header,156,1,'0');
+            field(header,257,6,'ustar\0');
+            field(header,263,2,'00');
+            const checksum=header.reduce((sum,value)=>sum+value,0);
+            field(header,148,8,checksum.toString(8).padStart(6,'0')+'\0 ');
+            chunks.push(header,bytes);
+            const padding=(512-(bytes.byteLength%512))%512;
+            if(padding)chunks.push(new Uint8Array(padding));
+          }
+          chunks.push(new Uint8Array(1024));
+          return new Blob(chunks,{type:'application/x-tar'});
+        }
+        async function getPaddleModelBlob(modelName){
+          const cacheKey=new URL('/__pagecraft_ocr_models_v1/'+encodeURIComponent(modelName)+'.tar',location.origin).href;
+          if(typeof caches!=='undefined'){
+            try{
+              const cache=await caches.open(PADDLE_MODEL_CACHE),cached=await cache.match(cacheKey);
+              if(cached){
+                const blob=await cached.blob();
+                if(blob.size>1024)return blob;
+                await cache.delete(cacheKey);
+              }
+            }catch(error){console.info('PageCraft OCR model cache unavailable; downloading a fresh model.',error);}
+          }
+          let blob=null,failures=[];
+          for(const query of ['?source=pagecraft','?retry='+Date.now()]){
+            try{
+              const bytes=await fetchPaddleModelBytes(PADDLE_MODEL_BASE+modelName+'_onnx_infer.tar'+query);
+              blob=new Blob([bytes],{type:'application/x-tar'});
+              break;
+            }catch(error){failures.push(error?.message||String(error));}
+          }
+          if(!blob){
+            try{
+              const base='https://huggingface.co/PaddlePaddle/'+modelName+'_onnx/resolve/main/';
+              const [onnx,yml]=await Promise.all([
+                fetchPaddleModelBytes(base+'inference.onnx'),
+                fetchPaddleModelBytes(base+'inference.yml')
+              ]);
+              blob=buildPaddleModelTar([{name:'inference.onnx',bytes:onnx},{name:'inference.yml',bytes:yml}]);
+            }catch(error){
+              failures.push(error?.message||String(error));
+              throw new Error('The OCR model could not be downloaded from the official Paddle CDN or its Hugging Face mirror. '+failures.join(' | '));
+            }
+          }
+          if(!blob||blob.size<1024)throw new Error('The OCR model archive is empty.');
+          if(typeof caches!=='undefined'){
+            try{
+              const cache=await caches.open(PADDLE_MODEL_CACHE);
+              await cache.put(cacheKey,new Response(blob,{headers:{'Content-Type':'application/x-tar'}}));
+            }catch(error){console.info('PageCraft OCR model could not be cached; it will be downloaded again next time.',error);}
+          }
+          return blob;
+        }
+        async function createPaddleModelUrl(modelName){
+          const blob=await getPaddleModelBlob(modelName),url=URL.createObjectURL(blob);
+          paddleAssetUrls.add(url);
+          return url;
+        }
+        function revokePaddleModelUrls(){
+          for(const url of paddleAssetUrls){try{URL.revokeObjectURL(url);}catch(_){}}
+          paddleAssetUrls.clear();
+        }
         const language=()=>document.getElementById('pc-ocr-language')?.value||'eng';
         function preprocess(source,mode='balanced'){
           const memory=Number(navigator.deviceMemory)||4,pixelBudget=memory<=3?4200000:8500000;
@@ -8857,8 +8957,9 @@
           if(engine&&typeof engine.dispose==='function'){
             try{await engine.dispose();}catch(error){console.warn('PaddleOCR cleanup:',error);}
           }
+          revokePaddleModelUrls();
         }
-        async function getPaddleEngine(lang){
+        async function getPaddleEngine(lang,logger){
           if(paddleEngine&&paddleEngineLanguage===lang)return paddleEngine;
           if(paddleEnginePromise)await paddleEnginePromise;
           if(paddleEngine&&paddleEngineLanguage!==lang)await disposePaddleEngine();
@@ -8867,25 +8968,32 @@
           const PaddleOCR=module?.PaddleOCR||module?.default?.PaddleOCR;
           if(!PaddleOCR||typeof PaddleOCR.create!=='function')throw new Error('The browser OCR module did not expose PaddleOCR.create().');
           const lowMemory=(Number(navigator.deviceMemory)||4)<=4;
-          const model=lowMemory
-            ?{textDetectionModelName:'PP-OCRv6_tiny_det',textRecognitionModelName:'PP-OCRv6_tiny_rec'}
-            :{lang,ocrVersion:'PP-OCRv6'};
-          const creation=PaddleOCR.create({
-            ...model,
-            textDetectionBatchSize:1,
-            textRecognitionBatchSize:1,
-            ortOptions:{
-              backend:'wasm',
-              wasmPaths:'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.24.3/dist/',
-              numThreads:1,
-              simd:true
-            }
-          });
-          paddleEnginePromise=creation;
+          const prefix=lowMemory?'PP-OCRv6_tiny':'PP-OCRv6_small';
+          const detName=prefix+'_det',recName=prefix+'_rec';
+          let detUrl='',recUrl='';
           try{
+            logger?.({status:'downloading OCR models',progress:0});
+            const assets=await Promise.allSettled([createPaddleModelUrl(detName),createPaddleModelUrl(recName)]);
+            detUrl=assets[0].status==='fulfilled'?assets[0].value:'';
+            recUrl=assets[1].status==='fulfilled'?assets[1].value:'';
+            const rejected=assets.find(asset=>asset.status==='rejected');
+            if(rejected)throw rejected.reason;
+            logger?.({status:'initializing OCR engine',progress:0});
+            const creation=PaddleOCR.create({
+              textDetectionModelName:detName,textDetectionModelAsset:{url:detUrl},
+              textRecognitionModelName:recName,textRecognitionModelAsset:{url:recUrl},
+              textDetectionBatchSize:1,textRecognitionBatchSize:1,
+              ortOptions:{backend:'wasm',wasmPaths:'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.24.3/dist/',numThreads:1,simd:true}
+            });
+            paddleEnginePromise=creation;
             paddleEngine=await creation;
             paddleEngineLanguage=lang;
             return paddleEngine;
+          }catch(error){
+            paddleEngine=null;paddleEngineLanguage='';
+            if(detUrl){paddleAssetUrls.delete(detUrl);try{URL.revokeObjectURL(detUrl);}catch(_){}}
+            if(recUrl){paddleAssetUrls.delete(recUrl);try{URL.revokeObjectURL(recUrl);}catch(_){}}
+            throw error;
           }finally{paddleEnginePromise=null;}
         }
         function extractPaddleLines(result){
@@ -8965,9 +9073,9 @@
             if(paddleLang){
               try{
                 options.logger?.({status:'loading on-device PaddleOCR',progress:0});
-                const engine=await getPaddleEngine(paddleLang);
+                const engine=await getPaddleEngine(paddleLang,options.logger);
                 options.logger?.({status:'recognizing text',progress:0});
-                const prediction=(await engine.predict(source,{textDetBoxThresh:.45,textRecScoreThresh:0}))?.[0];
+                const prediction=(await engine.predict(source,{textDetBoxThresh:.4,textRecScoreThresh:0}))?.[0];
                 const lines=extractPaddleLines(prediction);
                 if(lines.length){
                   const confidence=lines.reduce((sum,line)=>sum+line.confidence,0)/lines.length;
@@ -9033,7 +9141,7 @@
           const container=document.getElementById('page-'+pageNum);if(!container)throw new Error('Page '+pageNum+' is not available.');
           const rendered=await pdfPageCanvas(pageNum);
           try{
-            const result=await recognize(rendered.canvas,{logger:m=>{if(m.status==='recognizing text'&&Number.isFinite(m.progress))reportProgress?.(m.progress);}});
+            const result=await recognize(rendered.canvas,{logger:m=>reportProgress?.(m.status,Number.isFinite(m.progress)?m.progress:null)});
             const map=PDFTextEditing.getEditMap(pageNum),Integrity=window.PageCraftDocumentIntegrity;
             const existing=Object.entries(map).filter(([,record])=>record?.ocr).map(([id,record])=>({id,record}));
             let added=0,low=0,matched=0;
@@ -9111,28 +9219,31 @@
         const pageNum=Math.max(1,Math.min(AppState.numPages,AppState.currentPage||1));
         showLoading('Preparing high-resolution page '+pageNum+' for OCR…');
         try{
-          const result=await PageCraftOCR.recognizePdfPage(pageNum,p=>setStatus('OCR '+Math.round(p*100)+'%'));
-          if(!result.added){setStatus('OCR complete · '+result.matched+' existing regions retained');PDFTextEditing.showTip('No additional text regions were needed. Existing OCR regions and your corrections were preserved.');return;}
+          const result=await PageCraftOCR.recognizePdfPage(pageNum,(status,p)=>setStatus((status||'OCR')+(Number.isFinite(p)?' '+Math.round(p*100)+'%':'')));
+          if(!result.total){setStatus('OCR found no readable text on page '+pageNum);PDFTextEditing.showTip('No text lines were detected. Check the selected OCR language, scan contrast, page orientation and image clarity, then try OCR again.');return;}
+          ToolController.setActiveTool('text-select');
+          if(!result.added){setStatus('OCR complete · '+result.matched+' existing regions retained');PDFTextEditing.showTip('Recognised text is already present. Select PDF Text mode is active; tap a highlighted OCR line to correct it.');return;}
           setStatus('OCR page '+pageNum+': '+result.added+' new lines, '+result.low+' need review');
-          PDFTextEditing.showTip('OCR added '+result.added+' new editable text lines using '+(result.engine||'the browser OCR engine')+'. '+result.low+' low-confidence lines are marked for review. Existing OCR corrections were preserved.');
+          PDFTextEditing.showTip('OCR added '+result.added+' editable lines using '+(result.engine||'the browser OCR engine')+'. Select PDF Text mode is active: tap any highlighted line to correct it. '+result.low+' lines have lower confidence and should be reviewed.');
         }catch(error){console.error('PageCraft OCR:',error);alert('OCR could not complete: '+(error.message||error));}
         finally{hideLoading();}
       }
       async function runPdfOCRAll(){
         if(!AppState.pdfDoc){alert('Open a PDF first.');return;}
         if(AppState.numPages>35&&!confirm('This PDF has '+AppState.numPages+' pages. Full-document OCR can use significant memory and time. Continue?'))return;
-        let total=0,low=0,failed=[];
+        let total=0,detected=0,low=0,failed=[];
         showLoading('Starting OCR for '+AppState.numPages+' pages…');
         try{
           for(let page=1;page<=AppState.numPages;page++){
             $('loading-text').textContent='Recognising page '+page+' of '+AppState.numPages+'…';
-            try{const result=await PageCraftOCR.recognizePdfPage(page,p=>setStatus('Page '+page+'/'+AppState.numPages+' · OCR '+Math.round(p*100)+'%'));total+=result.added;low+=result.low;}
+            try{const result=await PageCraftOCR.recognizePdfPage(page,(status,p)=>setStatus('Page '+page+'/'+AppState.numPages+' · '+(status||'OCR')+(Number.isFinite(p)?' '+Math.round(p*100)+'%':'')));total+=result.added;detected+=result.total;low+=result.low;}
             catch(err){failed.push('Page '+page+': '+err.message);}
             await new Promise(resolve=>setTimeout(resolve,0));
           }
           await DBManager.set('pdfTextEdits',AppState.pdfTextEdits);
-          setStatus('Document OCR complete: '+total+' lines');
-          PDFTextEditing.showTip('OCR finished. '+total+' text lines were added; '+low+' have lower confidence'+(failed.length?'; '+failed.length+' pages could not be processed':'')+'. Click recognised lines to edit.');
+          if(detected)ToolController.setActiveTool('text-select');
+          setStatus(detected?'Document OCR complete: '+total+' new lines':'OCR found no readable text');
+          PDFTextEditing.showTip(detected?'OCR finished. '+total+' new text lines were added ('+detected+' detected); '+low+' need review'+(failed.length?'; '+failed.length+' pages could not be processed':'')+'. Select PDF Text mode is active: tap a highlighted line to edit it.':'No readable lines were detected. Try the correct language, a clearer scan or higher contrast.'+(failed.length?' '+failed.length+' pages could not be processed.':''));
           if(failed.length)alert('OCR completed with some page errors:\n'+failed.slice(0,10).join('\n'));
         }catch(error){alert('Full document OCR failed: '+error.message);}finally{hideLoading();}
       }

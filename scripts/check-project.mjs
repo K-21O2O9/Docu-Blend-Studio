@@ -48,6 +48,13 @@ if (html.includes('id="pc-engine-report"')) {
 if (!html.includes("pc-download-fallback") || !html.includes("If the download did not start")) {
   throw new Error("The verified, user-clickable download fallback is missing.");
 }
+if (html.includes("link.click();")) throw new Error("Mobile exports must not depend on a delayed synthetic download click.");
+for (const token of ["await writable.write(outputBytes)","outputBytes.byteLength!==expectedSize","outputBlob.size!==outputBytes.byteLength"]) {
+  if (!html.includes(token)) throw new Error("Export byte-integrity protection is missing " + token);
+}
+for (const token of ["tool!=='view'&&tool!=='text-select'","span.dataset.pcPdfOcr='true'","ToolController.setActiveTool('text-select')","buildPaddleModelTar","PADDLE_MODEL_CACHE","textDetectionModelAsset:{url:detUrl}","PaddlePaddle/"]) {
+  if (!html.includes(token)) throw new Error("Selectable PDF OCR or resilient OCR model loading is missing " + token);
+}
 if (!html.includes("savedFile.size!==expectedSize")) {
   throw new Error("File System Access exports must verify the committed byte count.");
 }
@@ -86,6 +93,7 @@ const reliabilityChecks = [
   "PADDLE_MODULE_URL",
   "paddleModulePromise=null;throw error",
   "PP-OCRv6_tiny_det",
+  "PP-OCRv6_small_det",
   "ocrVersion:'PP-OCRv6'",
   "cross-checking with Tesseract.js",
   "paddleBest.score>=best.score",
