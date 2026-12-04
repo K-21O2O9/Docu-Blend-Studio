@@ -7932,8 +7932,13 @@
         if(targetHandle){
           try{
             const bytes=await PageCraftFileIO.write(targetHandle,verifiedBlob,(stage,p)=>onProgress?.(stage,.82+Math.max(0,Math.min(1,Number(p)||0))*.16));
-            onProgress?.('Saved file read back and verified · '+bytes.toLocaleString()+' bytes',1);
-            return {method:'file-system',bytes};
+            onProgress?.('Saved file read back and verified · '+bytes.toLocaleString()+' bytes. Preparing the persistent download action…',.98);
+            // Keep the same explicit, user-tapped download action available even
+            // when the native Save As picker succeeds. The second copy is NOT
+            // downloaded automatically; it remains an optional visible action.
+            const downloadBytes=await downloadBlob(verifiedBlob,name);
+            onProgress?.('Saved and verified · '+bytes.toLocaleString()+' bytes. An optional download copy is ready.',1);
+            return {method:'download',bytes:downloadBytes,savedBytes:bytes,savedAlso:true};
           }catch(error){
             console.warn('PageCraft could not verify the Save As file write; offering the verified download payload instead.',error);
             const bytes=await downloadBlob(verifiedBlob,name);
