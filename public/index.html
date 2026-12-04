@@ -6960,11 +6960,30 @@
             else if(obj.type==='shape'&&obj.shapeType==='line')parts.push('<line x1="'+x+'" y1="'+y+'" x2="'+(x+w)+'" y2="'+(y+h)+'" stroke="'+esc(stroke||fill)+'" stroke-width="'+Math.max(1,sw)+'"/>');
             else parts.push('<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+esc(fill)+'" stroke="'+esc(stroke)+'" stroke-width="'+sw+'"/>');
             if(obj.type==='text'){
-              const font=(num(obj.fontSize,18)*width/1280*96/72);
+              // Native SVG text avoids foreignObject, which can trigger browser
+              // origin-clean restrictions when an SVG image is drawn to canvas.
+              const font=Math.max(6,num(obj.fontSize,18)*width/1280*96/72);
               const pad=obj.inset||{l:8,r:8,t:6,b:6};
-              const align=obj.align||'left';
-              const html=slideHtmlForSvg(obj.textHtml||esc(obj.text||''));
-              parts.push('<foreignObject x="'+(x+num(pad.l)*width/1280)+'" y="'+(y+num(pad.t)*width/1280)+'" width="'+Math.max(1,w-(num(pad.l)+num(pad.r))*width/1280)+'" height="'+Math.max(1,h-(num(pad.t)+num(pad.b))*width/1280)+'"><div xmlns="http://www.w3.org/1999/xhtml" style="width:100%;height:100%;overflow:hidden;white-space:normal;font-family:'+esc(canvasSafeFontFamily(obj.fontFace||'Arial'))+';font-size:'+font+'px;color:'+esc(obj.fontColor||'#202020')+';text-align:'+esc(align)+';line-height:1.15">'+html+'</div></foreignObject>');
+              const tx=x+num(pad.l)*width/1280,ty=y+num(pad.t)*width/1280;
+              const tw=Math.max(1,w-(num(pad.l)+num(pad.r))*width/1280);
+              const th=Math.max(1,h-(num(pad.t)+num(pad.b))*width/1280);
+              const align=String(obj.align||'left').toLowerCase();
+              const anchor=align==='center'?'middle':(align==='right'?'end':'start');
+              const textTemplate=document.createElement('template');
+              textTemplate.innerHTML=resolvePptxTextHtml(obj.textHtml||esc(obj.text||''));
+              const rawText=(textTemplate.content.textContent||'').replace(/\\r/g,'').replace(/[\\t ]+/g,' ').trim();
+              const maxChars=Math.max(1,Math.floor(tw/(font*0.54))),lines=[];
+              for(const paragraph of rawText.split(/\\n+/)){
+                const words=paragraph.split(/\\s+/).filter(Boolean);let line='';
+                for(const word of words){const next=line?line+' '+word:word;if(line&&next.length>maxChars){lines.push(line);line=word;}else line=next;}
+                if(line)lines.push(line);
+              }
+              const lineHeight=font*1.15,maxLines=Math.max(1,Math.floor(th/lineHeight));
+              const visible=lines.slice(0,maxLines),startY=ty+font;
+              const spans=visible.map((line,index)=>'<tspan x="'+(anchor==='middle'?tx+tw/2:anchor==='end'?tx+tw:tx)+'" y="'+(startY+index*lineHeight)+'">'+esc(line)+'</tspan>').join('');
+              const weight=/<(b|strong)\\b/i.test(String(obj.textHtml||''))?'bold':'normal';
+              const italic=/<(i|em)\\b/i.test(String(obj.textHtml||''))?'italic':'normal';
+              parts.push('<text font-family="'+esc(canvasSafeFontFamily(obj.fontFace||'Arial'))+'" font-size="'+font+'" font-weight="'+weight+'" font-style="'+italic+'" fill="'+esc(obj.fontColor||'#202020')+'" text-anchor="'+anchor+'" xml:space="preserve">'+spans+'</text>');
             }
           }
           parts.push('</g>');
