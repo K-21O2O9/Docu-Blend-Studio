@@ -45,8 +45,14 @@ for (const [index, [, , source]] of inlineScripts.entries()) {
 if (html.includes('id="pc-engine-report"')) {
   throw new Error("The internal format-engine diagnostic panel must not appear in the user interface.");
 }
-if (!html.includes("pc-download-fallback") || !html.includes("Downloading '+safeName") || !html.includes("link.click();")) {
-  throw new Error("The verified browser download notification and native download trigger are missing.");
+if (!html.includes("pc-download-fallback") || !html.includes("Your file is ready") || !html.includes("panel.append(message,link)") || !html.includes("link.download=safeName")) {
+  throw new Error("The verified, persistent, directly tappable download link is missing.");
+}
+if (html.includes("link.click();") || html.includes("link.remove();")) {
+  throw new Error("Downloads must be initiated from the visible link by an actual user gesture.");
+}
+if (!html.includes("Share / Save to Files") || !html.includes("navigator.canShare({files:[shareFile]})")) {
+  throw new Error("The supported mobile share/save fallback is missing.");
 }
 if (!html.includes("verifyDownloadPayload") || !html.includes("PDFDocument.load(returnedBytes)") || !html.includes("byte-for-byte verification")) {
   throw new Error("Export payload verification and PDF reparsing are missing.");
