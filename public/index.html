@@ -7955,7 +7955,7 @@
         }
         const bytes=await downloadBlob(verifiedBlob,name);
         onProgress?.('Verified download is ready · '+bytes.toLocaleString()+' bytes',1);
-        return {method:'download',bytes,requiresUserTap:true};
+        return {method:'download',bytes,automatic:true};
       }
       async function zipBlob(files){const JSZip=await needZip();const zip=new JSZip();for(const [name,data] of Object.entries(files))zip.file(name,data);return await zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:6}});}
       function htmlToPlain(html){const d=document.createElement('div');d.innerHTML=safeHtml(html);return d.innerText||d.textContent||'';}
