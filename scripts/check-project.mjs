@@ -11,6 +11,9 @@ const checks = [
   "functions/api/tessdata/[lang].js",
   "src/utils/assetProxy.js",
   "public/src/utils/assetProxy.js",
+  "src/utils/documentIntegrity.js",
+  "public/src/utils/documentIntegrity.js",
+  "scripts/test-document-integrity.mjs",
   "scripts/test-pptx-native-text.mjs",
   "scripts/test-pptx-assets.mjs",
   "scripts/test-pptx-resource-guard.mjs",
@@ -54,7 +57,7 @@ if (!html.includes("generatePptxBlobFromZip") || !html.includes("outputType:'uin
 if (!html.includes("ZIP end-of-central-directory record is missing") || !html.includes("PowerPoint export byte mismatch")) {
   throw new Error("PowerPoint ZIP byte-integrity verification is missing.");
 }
-for (const required of ["/api/proxy?url=", "/vendor/pdfjs/pdf.worker.min.js", "/api/tessdata/", "PageCraftAssetProxy"]) {
+for (const required of ["/api/proxy?url=", "/vendor/pdfjs/pdf.worker.min.js", "/api/tessdata/", "PageCraftAssetProxy", "/src/utils/documentIntegrity.js", "renderMissingPdfTextEdits", "modifiedPageNumbers", "recognitionQueue", "saveTargetHandle"]) {
   if (!html.includes(required)) throw new Error(`The HTML integration is missing ${required}`);
 }
 
