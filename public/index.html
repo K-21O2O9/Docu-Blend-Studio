@@ -7678,7 +7678,7 @@
         if(ext==='pdf'){
           const signature=new TextDecoder().decode(returnedBytes.subarray(0,8));
           if(!signature.startsWith('%PDF-'))throw new Error('The prepared PDF is missing its PDF signature.');
-          if(!/%%EOF\\s*$/.test(new TextDecoder().decode(returnedBytes.subarray(Math.max(0,returnedBytes.length-2048)))))throw new Error('The prepared PDF is missing its final end-of-file marker.');
+          if(!/%%EOF\s*$/.test(new TextDecoder().decode(returnedBytes.subarray(Math.max(0,returnedBytes.length-2048)))))throw new Error('The prepared PDF is missing its final end-of-file marker.');
           if(!window.PDFLib)throw new Error('The PDF parser is unavailable for final download verification.');
           const parsedPdf=await window.PDFLib.PDFDocument.load(returnedBytes);
           if(!parsedPdf.getPageCount())throw new Error('The prepared PDF contains no pages.');
