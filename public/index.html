@@ -9327,9 +9327,11 @@
         }
         async function recognizePdfPage(pageNum,reportProgress){
           const container=document.getElementById('page-'+pageNum);if(!container)throw new Error('Page '+pageNum+' is not available.');
+          reportProgress?.('Rendering PDF page for OCR…',0);
           const rendered=await pdfPageCanvas(pageNum);
           try{
-            const result=await recognize(rendered.canvas,{logger:m=>reportProgress?.(m.status,Number.isFinite(m.progress)?m.progress:null)});
+            reportProgress?.('Page rendered · loading OCR recognition…',.06);
+            const result=await recognize(rendered.canvas,{logger:m=>reportProgress?.(m.status,Number.isFinite(m.progress)?(.06+Math.max(0,Math.min(1,m.progress))*.9):null)});
             const map=PDFTextEditing.getEditMap(pageNum),Integrity=window.PageCraftDocumentIntegrity;
             const existing=Object.entries(map).filter(([,record])=>record?.ocr).map(([id,record])=>({id,record}));
             let added=0,low=0,matched=0;
@@ -9357,7 +9359,9 @@
               existing.push({id,record:map[id]});added++;
             }
             PDFTextEditing.bindPage(pageNum,container);
+            reportProgress?.('Saving recognised text regions…',.97);
             await DBManager.set('pdfTextEdits',AppState.pdfTextEdits);
+            reportProgress?.('OCR page complete · '+result.lines.length+' lines detected',1);
             return {added,matched,low,total:result.lines.length,confidence:result.confidence,engine:result.engine};
           }finally{rendered.canvas.width=0;rendered.canvas.height=0;}
         }
