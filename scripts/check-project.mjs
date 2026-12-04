@@ -63,6 +63,27 @@ if (!html.includes("Share / Save to Files") || !html.includes("navigator.canShar
 if (!html.includes("verifyDownloadPayload") || !html.includes("PDFDocument.load(await verifiedBlob.arrayBuffer())") || !html.includes("byte for byte") || !html.includes("Integrity.blobsEqual(blob,verifiedBlob)")) {
   throw new Error("Export payload verification and PDF reparsing are missing.");
 }
+const nonEmptyExportChecks = [
+  "const generatedBytes=await blob.arrayBuffer();",
+  "generatedBytes.byteLength!==blob.size",
+  "The export Blob could not be read back completely",
+  "new Blob([generatedBytes],{type:blob.type||MIME[c.ext]||'application/octet-stream'})",
+  "const downloadPayload=blob.slice(0,blob.size,blob.type||'application/octet-stream')",
+  "URL.createObjectURL(downloadPayload)",
+  "The PDF generator returned no document bytes",
+  "const pdfReadback=await outputBlob.arrayBuffer()"
+];
+for (const token of nonEmptyExportChecks) {
+  if (!html.includes(token)) throw new Error("Non-empty export byte-attachment guard is missing " + token);
+}
+if (!html.includes("Download Manager") || !html.includes("Download '+safeName")) {
+  throw new Error("The visible download manager and user-tapped download action are missing.");
+}
+if (!html.includes("const local=typeof rawProgress==='number'&&Number.isFinite(rawProgress)?rawProgress:null") ||
+    !html.includes("PageCraftTaskProgress.update(status,typeof p==='number'&&Number.isFinite(p)?p:null)")) {
+  throw new Error("OCR progress must only show percentages reported by the OCR engine.");
+}
+
 
 const saveAsDeliveryChecks = [
   "await PageCraftFileIO.chooseSave(outputName,'pdf')",
