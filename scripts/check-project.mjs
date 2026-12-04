@@ -45,7 +45,7 @@ for (const [index, [, , source]] of inlineScripts.entries()) {
 if (html.includes('id="pc-engine-report"')) {
   throw new Error("The internal format-engine diagnostic panel must not appear in the user interface.");
 }
-if (!html.includes("pc-download-fallback") || !html.includes("Verified export ready: '+safeName") || !html.includes("panel.append(message,link)") || !html.includes("link.download=safeName") || !html.includes("link.textContent='Download '+safeName")) {
+if (!html.includes("pc-download-fallback") || !html.includes("File prepared and verified · '+blob.size.toLocaleString()") || !html.includes("panel.append(managerHeading,managerTrack,message,link)") || !html.includes("link.download=safeName") || !html.includes("link.textContent='Download '+safeName")) {
   throw new Error("The verified, visible, directly tappable download link is missing.");
 }
 if (!html.includes("z-index:2147483647!important") || !html.includes("visibility:visible!important") || !html.includes("panel.focus({preventScroll:true})")) {
@@ -60,19 +60,19 @@ if (html.includes("link.click();") || html.includes("link.remove();")) {
 if (!html.includes("Share / Save to Files") || !html.includes("navigator.canShare({files:[shareFile]})")) {
   throw new Error("The supported mobile share/save fallback is missing.");
 }
-if (!html.includes("verifyDownloadPayload") || !html.includes("PDFDocument.load(returnedBytes)") || !html.includes("byte-for-byte verification")) {
+if (!html.includes("verifyDownloadPayload") || !html.includes("PDFDocument.load(await verifiedBlob.arrayBuffer())") || !html.includes("byte-for-byte verification") || !html.includes("PageCraftDocumentIntegrity.blobsEqual(blob,verifiedBlob)")) {
   throw new Error("Export payload verification and PDF reparsing are missing.");
 }
 
 const saveAsDeliveryChecks = [
   "await PageCraftFileIO.chooseSave(outputName,'pdf')",
   "await PageCraftFileIO.chooseSave(saveName,actualOutputExt)",
-  "await PageCraftFileIO.write(targetHandle,verifiedBlob)",
+  "await PageCraftFileIO.write(targetHandle,verifiedBlob,(stage,p)=>",
   "await Integrity.blobsEqual(blob,savedFile)",
-  "deliverExport(outputBlob,outputName,targetHandle)",
-  "deliverExport(blob,name,targetHandle)",
+  "deliverExport(outputBlob,outputName,targetHandle,(stage,p)=>",
+  "deliverExport(blob,name,targetHandle,(stage,p)=>",
   "requiresUserTap:true",
-  "Verified export ready:"
+  "File prepared and verified"
 ];
 for (const token of saveAsDeliveryChecks) {
   if (!html.includes(token)) throw new Error("Verified Save As delivery is missing " + token);
@@ -103,7 +103,7 @@ if (!html.includes("const deltaImage=actualImages.find(o=>/^PageCraft Edited Ele
     !html.includes("if(!hasVisualDelta){")) {
   throw new Error("PPTX round-trip validation must support slides containing multiple images in one composed edit layer.");
 }
-for (const token of ["await writable.write(outputBytes)","outputBytes.byteLength!==expectedSize","outputBlob.size!==outputBytes.byteLength"]) {
+for (const token of ["await writable.write({type:'write',position:offset,data:bytes})","const expectedSize=blob.size,chunkSize=1024*1024","outputBlob.size!==outputBytes.byteLength"]) {
   if (!html.includes(token)) throw new Error("Export byte-integrity protection is missing " + token);
 }
 for (const token of ["tool!=='view'&&tool!=='text-select'","span.dataset.pcPdfOcr='true'","ToolController.setActiveTool('text-select')","buildPaddleModelTar","PADDLE_MODEL_CACHE","textDetectionModelAsset:{url:detUrl}","PaddlePaddle/"]) {
