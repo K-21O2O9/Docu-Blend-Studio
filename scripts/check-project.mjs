@@ -54,8 +54,8 @@ if (!html.includes("z-index:2147483647!important") || !html.includes("visibility
 if (!html.includes("original PDF data is missing from this editing session")) {
   throw new Error("PDF export must explain missing source data instead of silently returning.");
 }
-if (!html.includes("link.click();") || !html.includes("Download started · '+safeName") || html.includes("link.remove();")) {
-  throw new Error("A verified Save As export must start the browser download and retain a visible retry button.");
+if (!html.includes("link.addEventListener('click'") || !html.includes("Download requested · '+safeName") || !html.includes("Tap Download to save the edited file.") || html.includes("link.click();") || html.includes("link.remove();")) {
+  throw new Error("A verified Save As export must retain a visible, user-activated Download button without relying on a blocked asynchronous auto-click.");
 }
 if (!html.includes("Share / Save to Files") || !html.includes("navigator.canShare({files:[shareFile]})")) {
   throw new Error("The supported mobile share/save fallback is missing.");
