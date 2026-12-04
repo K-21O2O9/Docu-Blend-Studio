@@ -7812,7 +7812,7 @@
           managerFill.style.cssText='height:100%;width:100%;border-radius:999px;background:linear-gradient(90deg,#be123c,#fb7185);';
           managerTrack.appendChild(managerFill);
           const message=document.createElement('strong');
-          message.textContent='File prepared and verified · '+blob.size.toLocaleString()+' bytes. Tap Download to save the edited file.';
+          message.textContent='File prepared and verified · '+blob.size.toLocaleString()+' bytes. Download is being requested now. If your browser blocks it, tap Download below.';
           message.style.cssText='display:block;flex:1 1 100%;text-align:center;overflow-wrap:anywhere;color:#fff;font-size:12px;font-weight:600;';
           const link=document.createElement('a');
           link.href=url;
@@ -7890,7 +7890,17 @@
           if(!panel.isConnected||!link.isConnected||!openLink.isConnected||link.href!==url||link.download!==safeName){
             throw new Error('The verified file was created, but the Download Manager buttons could not be attached to the page. Retry Save As.');
           }
-          setStatus('Download button ready · '+safeName+' · '+blob.size.toLocaleString()+' bytes');
+          // Request the download automatically once the verified URL and visible
+          // fallback button are both attached. Browsers that block asynchronous
+          // downloads still leave the explicit Download button ready to tap.
+          let automaticDownloadRequested=false;
+          try{
+            link.click();
+            automaticDownloadRequested=true;
+          }catch(downloadStartError){
+            console.warn('Automatic download was blocked; use the visible Download button.',downloadStartError);
+          }
+          setStatus((automaticDownloadRequested?'Download requested · ':'Download button ready · ')+safeName+' · '+blob.size.toLocaleString()+' bytes');
           try{panel.scrollIntoView?.({block:'nearest'});}catch(_){}
           try{panel.focus({preventScroll:true});}catch(_){try{panel.focus();}catch(__){}}
           if(previousUrl&&previousUrl!==url){try{URL.revokeObjectURL(previousUrl);}catch(_){}}
