@@ -147,7 +147,7 @@ if (!html.includes("bind('pc-pptx-add-image','click',()=>$('pc-pptx-image-file')
 const saveAsDeliveryChecks = [
   "Save As always uses the verified Download Manager",
   "Save As always delivers through the verified Download Manager",
-  "deliverExport(outputBlob,outputName,targetHandle,(stage,p)=>",
+  "MultiFormatEngine.deliverExport(outputBlob,outputName,targetHandle,(stage,p)=>",
   "deliverExport(blob,name,targetHandle,(stage,p)=>",
   "userActionRequired:true",
   "Download requested · '+safeName"
@@ -177,7 +177,12 @@ if (multiFormatExportStart < 0 || multiFormatExportEnd < 0 ||
 const pdfExportStart = html.indexOf("async exportPDF(options = {})");
 const pdfExportEnd = html.indexOf("      renderMissingPdfTextEdits(", pdfExportStart);
 const pdfExport = html.slice(pdfExportStart, pdfExportEnd);
-if (pdfExportStart < 0 || pdfExportEnd < 0 || !pdfExport.includes("deliverExport(outputBlob,outputName,targetHandle")) {
+if (pdfExportStart < 0 || pdfExportEnd < 0 || !pdfExport.includes("MultiFormatEngine.deliverExport(outputBlob,outputName,targetHandle") || !pdfExport.includes("MultiFormatEngine.setStatus(")) {
+const multiFormatApiStart = html.indexOf("return {init,importFile,exportCurrent");
+const multiFormatApiEnd = html.indexOf("};", multiFormatApiStart);
+if (multiFormatApiStart < 0 || multiFormatApiEnd < 0 || !html.slice(multiFormatApiStart, multiFormatApiEnd).includes("deliverExport,setStatus")) {
+  throw new Error("The PDF export cannot access the shared multi-format delivery and status helpers.");
+}
   throw new Error("PDF must pass through the same verified Download Manager as every other format.");
 }
 if (html.includes("Download started:")) {
