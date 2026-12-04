@@ -171,9 +171,9 @@ if (!html.includes('id="pc-save-as"') || html.includes("exportCurrent({save:true
 }
 
 if (!html.includes("const deltaImage=actualImages.find(o=>/^PageCraft Edited Elements - Slide /i.test(String(o.name||'')))") ||
-    !html.includes("composed edited-content image layer is missing.") ||
+    !html.includes("PageCraft visual edit layer by name") ||
     !html.includes("if(!hasVisualDelta){")) {
-  throw new Error("PPTX round-trip validation must support slides containing multiple images in one composed edit layer.");
+  throw new Error("PPTX round-trip validation must identify composed visual edit layers while keeping importer-only mismatches non-fatal.");
 }
 for (const token of ["await writable.write({type:'write',position:offset,data:bytes})","const expectedSize=blob.size,chunkSize=1024*1024","outputBlob.size!==outputBytes.byteLength"]) {
   if (!html.includes(token)) throw new Error("Export byte-integrity protection is missing " + token);
