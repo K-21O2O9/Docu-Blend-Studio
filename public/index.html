@@ -6052,7 +6052,7 @@
           if(unsupported) warnings.push(unsupported+' chart, SmartArt or embedded object(s) are shown as labelled fallbacks and are not directly editable.');
           if(slides.some(x=>x.transition)) warnings.push('Slide transitions were detected. They are not reproduced in the editing canvas or reconstructed export.');
           if(images) warnings.push('Embedded images are loaded on demand to reduce memory use.');
-          warnings.push('PowerPoint save uses the original package as its foundation. Untouched slide elements, masters, layouts, themes, fonts, media and other package parts stay in the source file. Text-only edits whose original run structure and formatting remain intact are written directly into the original PowerPoint text runs, so the text remains natively editable. Geometry, formatting-structure, image, shape and newly inserted-object edits may still be reconstructed as high-resolution transparent slide overlays; those reconstructed objects are not individually editable as native PowerPoint shapes. Unsupported chart/embedded-object edits and shared master/layout edits stop the save rather than silently damaging the presentation.');
+          warnings.push('PowerPoint save uses the original package as its foundation. Untouched slide elements, masters, layouts, themes, fonts, media and other package parts stay in the source file. Text-only edits are written into the original PowerPoint text runs, preserving existing run formatting and native editability; unsupported paragraph structures are rejected rather than duplicated as overlays. Geometry, formatting-structure, image, shape and newly inserted-object edits may still be reconstructed as high-resolution transparent slide overlays; those reconstructed objects are not individually editable as native PowerPoint shapes. Unsupported chart/embedded-object edits and shared master/layout edits stop the save rather than silently damaging the presentation.');
           return {zip,slides,settings:{widthEmu:slideW,heightEmu:slideH,ratio:ratio,themeFonts:{major:theme.__majorFont||'Arial',minor:theme.__minorFont||'Arial'},sourceLayout:'custom'},warnings,stats:{slides:slides.length,texts,shapes,images,unsupported}};
         }
         function ensureModel(c) {
@@ -7900,83 +7900,66 @@
         const trailingExt=[...tree.children].find(n=>n.localName==='extLst');if(trailingExt)tree.insertBefore(pic,trailingExt);else tree.appendChild(pic);
         return path;
       }
-      function pptxTextMarkupStyleFingerprint(markup){
-        const template=document.createElement('template');
-        template.innerHTML=String(markup||'');
-        const describe=node=>{
-          if(node.nodeType===Node.TEXT_NODE)return '';
-          if(node.nodeType!==Node.ELEMENT_NODE)return [...(node.childNodes||[])].map(describe).join('');
-          const attrs=[...node.attributes].map(a=>[a.name,a.value]).sort((a,b)=>a[0].localeCompare(b[0])).map(([name,value])=>name+'='+value).join(';');
-          return '<'+node.localName+' '+attrs+'>'+[...node.childNodes].map(describe).join('')+'</'+node.localName+'>';
-        };
-        return [...template.content.childNodes].map(describe).join('');
+      function pptxDistributeTextAcrossRuns(originalRunTexts,nextText){
+        const runs=(Array.isArray(originalRunTexts)?originalRunTexts:[]).map(value=>String(value??''));
+        const oldText=runs.join(''),newText=String(nextText??'');
+        if(!runs.length)return [];
+        let prefix=0;
+        while(prefix<oldText.length&&prefix<newText.length&&oldText[prefix]===newText[prefix])prefix++;
+        let suffix=0;
+        while(suffix<oldText.length-prefix&&suffix<newText.length-prefix&&oldText[oldText.length-1-suffix]===newText[newText.length-1-suffix])suffix++;
+        const replacement=newText.slice(prefix,newText.length-suffix),suffixStart=oldText.length-suffix;
+        let targetRun=runs.length-1,offset=0;
+        for(let i=0;i<runs.length;i++){const finish=offset+runs[i].length;if(prefix<finish||(prefix===oldText.length&&i===runs.length-1)){targetRun=i;break;}offset=finish;}
+        const result=[];let cursor=0;
+        for(let i=0;i<runs.length;i++){
+          const a=cursor,b=a+runs[i].length;let value='';
+          const prefixEnd=Math.min(b,prefix);if(prefixEnd>a)value+=oldText.slice(a,prefixEnd);
+          if(i===targetRun)value+=replacement;
+          const overlap=Math.max(a,suffixStart);
+          if(b>overlap){const mapped=newText.length-suffix+(overlap-suffixStart);value+=newText.slice(mapped,mapped+(b-overlap));}
+          result.push(value);cursor=b;
+        }
+        return result;
       }
       function pptxCanApplyNativeTextEdit(originalObjects,currentObjects){
         if(!Array.isArray(originalObjects)||!Array.isArray(currentObjects)||originalObjects.length!==1||currentObjects.length!==1)return false;
         const before=originalObjects[0],after=currentObjects[0];
         if(before?.type!=='text'||after?.type!=='text')return false;
         if(!before.sourceShapeId||before.sourceShapeId!==after.sourceShapeId||before.sourcePart!==after.sourcePart)return false;
-        // Compare every non-text visual property. Contenteditable is allowed to
-        // normalize/rebuild inline HTML wrappers while the user edits plain text.
+        if(String(before.text??'')===String(after.text??''))return false;
         const comparable=obj=>{const copy={...obj};delete copy.text;delete copy.textHtml;return pptxVisualObjectFingerprint(copy);};
         return comparable(before)===comparable(after);
-      }
-      function pptxSplitTextPreservingRunBoundaries(value,weights){
-        const text=String(value??''),total=weights.reduce((sum,n)=>sum+n,0);
-        if(weights.length<=1)return [text];
-        if(!total)return [text,...weights.slice(1).map(()=> '')];
-        const result=[];let previous=0,cumulative=0;
-        for(let i=0;i<weights.length-1;i++){
-          cumulative+=weights[i];
-          let target=Math.round(text.length*cumulative/total);
-          if(target>previous&&target<text.length){
-            const left=text.lastIndexOf(' ',target),right=text.indexOf(' ',target);
-            const candidates=[left>=previous?left+1:-1,right>previous?right:-1].filter(n=>n>=previous&&n<=text.length);
-            if(candidates.length)target=candidates.sort((a,b)=>Math.abs(a-target)-Math.abs(b-target))[0];
-          }
-          target=Math.max(previous,Math.min(text.length,target));
-          result.push(text.slice(previous,target));previous=target;
-        }
-        result.push(text.slice(previous));
-        return result;
       }
       function pptxPatchNativeTextShape(slideDoc,shapeId,originalObject,currentObject,slideNumber){
         const matches=[...slideDoc.getElementsByTagName('*')].filter(node=>node.localName==='cNvPr'&&String(node.getAttribute('id')||'')===String(shapeId));
         if(matches.length!==1)return false;
-        let shape=matches[0].parentElement;
-        while(shape&&shape.localName!=='sp')shape=shape.parentElement;
+        let shape=matches[0].parentElement;while(shape&&shape.localName!=='sp')shape=shape.parentElement;
         if(!shape)return false;
-        const txBody=[...shape.children].find(node=>node.localName==='txBody');
-        if(!txBody)return false;
+        const txBody=[...shape.children].find(node=>node.localName==='txBody');if(!txBody)return false;
         const paragraphs=[...txBody.children].filter(node=>node.localName==='p');
-        if(!paragraphs.length)return false;
-        const editedText=String(currentObject?.text??'').replace(/\r\n?/g,'\n');
-        const editedParagraphs=editedText.split('\n');
-        if(editedParagraphs.length!==paragraphs.length)return false;
-        const plan=[];
+        const nextParagraphs=String(currentObject?.text??'').replace(/\r\n?/g,'\n').split('\n');
+        if(!paragraphs.length||paragraphs.length!==nextParagraphs.length)return false;
+        const updates=[];
         for(let i=0;i<paragraphs.length;i++){
           const paragraph=paragraphs[i];
-          if([...paragraph.children].some(node=>node.localName==='fld'||node.localName==='br'||node.localName==='tab'))return false;
-          const runs=[...paragraph.children].filter(node=>node.localName==='r');
-          if(!runs.length)return false;
-          const entries=[];
-          for(const run of runs){
-            const textNode=[...run.children].find(node=>node.localName==='t')||[...run.getElementsByTagName('*')].find(node=>node.localName==='t');
-            if(!textNode)return false;
-            entries.push({textNode,weight:String(textNode.textContent||'').length});
-          }
-          const values=pptxSplitTextPreservingRunBoundaries(editedParagraphs[i],entries.map(entry=>entry.weight));
-          plan.push(entries.map((entry,j)=>({textNode:entry.textNode,value:values[j]??''})));
+          if([...paragraph.children].some(node=>['fld','br','tab'].includes(node.localName)))return false;
+          const runs=[...paragraph.children].filter(node=>node.localName==='r');if(!runs.length)return false;
+          const textNodes=runs.map(run=>[...run.children].find(node=>node.localName==='t')||[...run.getElementsByTagName('*')].find(node=>node.localName==='t'));
+          if(textNodes.some(node=>!node))return false;
+          const originalRunTexts=textNodes.map(node=>node.textContent||''),pPr=[...paragraph.children].find(node=>node.localName==='pPr');
+          const bullet=pPr&&[...pPr.children].find(node=>node.localName==='buChar'),autoBullet=pPr&&[...pPr.children].find(node=>node.localName==='buAutoNum');
+          let value=nextParagraphs[i];
+          if(bullet){const prefix=attr(bullet,'char','•')+' ';if(value.startsWith(prefix))value=value.slice(prefix.length);}
+          else if(autoBullet&&value.startsWith('• '))value=value.slice(2);
+          updates.push({textNodes,values:pptxDistributeTextAcrossRuns(originalRunTexts,value)});
         }
-        // All paragraphs/runs are validated before the first mutation. Existing
-        // a:rPr/a:pPr nodes are retained, so text is replaced in-place rather than
-        // being painted over the original shape with a second slide object.
-        for(const paragraphPlan of plan){
-          for(const entry of paragraphPlan){
-            entry.textNode.textContent=entry.value;
-            if(/^\\s|\\s$/.test(entry.value))entry.textNode.setAttributeNS('http://www.w3.org/XML/1998/namespace','xml:space','preserve');
-            else entry.textNode.removeAttributeNS('http://www.w3.org/XML/1998/namespace','space');
-          }
+        // Validate all paragraphs before mutation. Existing a:r nodes and their
+        // individual formatting properties remain intact; only a:t values change.
+        for(const update of updates)for(let i=0;i<update.textNodes.length;i++){
+          const value=update.values[i]??'';update.textNodes[i].textContent=value;
+          if(/^\s|\s$/.test(value))update.textNodes[i].setAttributeNS('http://www.w3.org/XML/1998/namespace','xml:space','preserve');
+          else update.textNodes[i].removeAttributeNS('http://www.w3.org/XML/1998/namespace','space');
         }
         return true;
       }
@@ -8006,8 +7989,10 @@
             if(!shapeId)throw new Error('Slide '+(i+1)+' contains an edited object without a stable PowerPoint shape ID. The original has not been modified.');
             // Text-only changes are patched into the source OOXML shape. The original
             // shape remains visible and editable; no hide flag or PNG overlay is added.
-            if(pptxCanApplyNativeTextEdit(oldObjects,currentObjects) &&
-              pptxPatchNativeTextShape(slideDoc,shapeId,oldObjects[0],currentObjects[0],i+1)){
+            if(pptxCanApplyNativeTextEdit(oldObjects,currentObjects)){
+              if(!pptxPatchNativeTextShape(slideDoc,shapeId,oldObjects[0],currentObjects[0],i+1)){
+                throw new Error('Slide '+(i+1)+' contains a text-only edit that could not be mapped safely to its original PowerPoint paragraphs. The original text was not hidden and no duplicate overlay was created. Keep the original paragraph count and remove unsupported line breaks, fields or tabs before retrying.');
+              }
               changedCount++;continue;
             }
             pptxHideShapeById(slideDoc,shapeId,i+1);hiddenCount++;changedCount++;
