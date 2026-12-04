@@ -5122,8 +5122,10 @@
           
           // Save to the selected local file when supported; otherwise retain download export.
           const outputBytes=generatedBytes instanceof Uint8Array?generatedBytes:new Uint8Array(generatedBytes||[]);
-          const outputBlob=new Blob([outputBytes],{type:'application/pdf'});
-          if(!outputBytes.byteLength||!outputBlob.size||outputBlob.size!==outputBytes.byteLength)throw new Error('The PDF bytes were lost while preparing the download. No empty file was saved.');
+          if(!(generatedBytes instanceof Uint8Array)||!generatedBytes.byteLength)throw new Error('The PDF generator returned no document bytes. No empty file was saved.');
+          const outputBlob=new Blob([generatedBytes.buffer.slice(generatedBytes.byteOffset,generatedBytes.byteOffset+generatedBytes.byteLength)],{type:'application/pdf'});
+          const pdfReadback=await outputBlob.arrayBuffer();
+          if(!outputBytes.byteLength||!outputBlob.size||outputBlob.size!==outputBytes.byteLength||pdfReadback.byteLength!==outputBytes.byteLength)throw new Error('The PDF bytes were lost while attaching the generated data to the download. No empty file was saved.');
           PageCraftTaskProgress.update('PDF generated · validating its pages and bytes…',.78);
           if(window.PageCraftExportReliabilityEngine)await window.PageCraftExportReliabilityEngine.validateArtifact(outputBlob,'pdf');
           DrawerController.showLoading('Checking final PDF bytes and edited pages…');
@@ -7744,7 +7746,9 @@
         if(typeof URL==='undefined'||typeof URL.createObjectURL!=='function')throw new Error('This browser cannot create a local download link. The verified file remains in memory; try a current browser with Blob URL support.');
         if(!document.body)throw new Error('The page is not ready to display the download link. Please retry after the editor has loaded.');
         const safeName=String(name||'PageCraft_Export').replace(/[\\/:*?"<>|]+/g,'_');
-        const url=URL.createObjectURL(blob);
+        const downloadPayload=blob.slice(0,blob.size,blob.type||'application/octet-stream');
+        if(!(downloadPayload instanceof Blob)||downloadPayload.size!==blob.size||downloadPayload.size<=0)throw new Error('The browser could not attach the complete export data to the download file.');
+        const url=URL.createObjectURL(downloadPayload);
         if(!url||url==='null')throw new Error('The browser refused to create the download URL.');
         const previousUrl=pageCraftActiveDownloadUrl;
         pageCraftActiveDownloadUrl=url;
@@ -7779,7 +7783,11 @@
         link.textContent='Download '+safeName;
         link.setAttribute('aria-label','Download '+safeName);
         link.style.cssText='display:inline-flex!important;visibility:visible!important;opacity:1!important;align-items:center;justify-content:center;min-height:52px;min-width:180px;max-width:100%;padding:12px 20px;border-radius:10px;background:#be123c;color:#fff;font-size:15px;font-weight:800;text-align:center;text-decoration:none;overflow-wrap:anywhere;touch-action:manipulation;cursor:pointer;position:relative;z-index:1';
-        link.addEventListener('click',()=>{message.textContent='Download requested: '+safeName+'. Your browser controls the final save location.';setStatus('Download requested · '+safeName);});
+        link.addEventListener('click',()=>{
+          if(!downloadPayload.size){message.textContent='Download cancelled: the prepared file contains no data.';return;}
+          message.textContent='Download requested · '+safeName+' · '+downloadPayload.size.toLocaleString()+' bytes. Your browser controls the final save location.';
+          setStatus('Download requested · '+safeName+' · '+downloadPayload.size.toLocaleString()+' bytes');
+        });
         const shareButton=document.createElement('button');
         shareButton.type='button';shareButton.textContent='Share / Save to Files';
         shareButton.style.cssText='display:none;align-items:center;justify-content:center;min-height:48px;padding:10px 14px;border:1px solid rgba(255,255,255,.28);border-radius:9px;background:#30262d;color:#fff;font-size:13px;font-weight:700;touch-action:manipulation;cursor:pointer';
@@ -8651,7 +8659,12 @@
             }else blob=await makeImageBlob(c);
             if(['bmp','tif','tiff'].includes(c.ext))name=name.replace(/\.(bmp|tif|tiff)$/i,'.png');
           }
-          if(!blob||!(blob instanceof Blob)||!Number.isFinite(blob.size)||blob.size<=0)throw new Error('The export engine did not produce a non-empty Blob. The file was not downloaded or saved.');
+          if(!(blob instanceof Blob))throw new Error('The '+c.ext.toUpperCase()+' export engine did not return a Blob. The file was not downloaded or saved.');
+          if(!Number.isFinite(blob.size)||blob.size<=0)throw new Error('The '+c.ext.toUpperCase()+' export engine returned an empty file (0 bytes). The export was cancelled before any download link was created.');
+          const generatedBytes=await blob.arrayBuffer();
+          if(!(generatedBytes instanceof ArrayBuffer)||generatedBytes.byteLength!==blob.size||generatedBytes.byteLength<=0)throw new Error('The '+c.ext.toUpperCase()+' export Blob could not be read back completely. The download was cancelled.');
+          blob=new Blob([generatedBytes],{type:blob.type||MIME[c.ext]||'application/octet-stream'});
+          if(blob.size!==generatedBytes.byteLength||blob.size<=0)throw new Error('The '+c.ext.toUpperCase()+' export lost bytes while attaching the generated data to its file.');
           PageCraftTaskProgress.update('Export engine produced '+blob.size.toLocaleString()+' bytes · checking '+c.ext.toUpperCase()+' structure…',.58);
           const outputExtension=(name.match(/\.([a-z0-9]+)$/i)||[])[1]?.toLowerCase()||c.ext;
           await ExportReliabilityEngine.validateArtifact(blob,outputExtension);
@@ -9292,6 +9305,7 @@
                   options.logger({status:'OCR pass '+(attempt+1)+' of 3 · '+(message?.status||'recognising text'),progress:overall});
                 };
                 options.logger?.({status:'Starting OCR recognition pass '+(attempt+1)+' of 3',progress:.08+attempt*.29});
+                options.logger?.({status:'Preprocessing image for OCR pass '+(attempt+1)+' of 3',progress:.08+attempt*.29});
                 const engine=await getWorker(lang,attemptLogger);
                 if(typeof engine.setParameters==='function')try{await engine.setParameters({tessedit_pageseg_mode:strategy.psm,preserve_interword_spaces:'1'});}catch(_){}
                 const result=await engine.recognize(prepared.canvas),data=result?.data||{},parsed=extractOcrLines(data);
@@ -9412,7 +9426,7 @@
         showLoading('Preparing high-resolution page '+pageNum+' for OCR…');
         PageCraftTaskProgress.start('OCR Progress','Preparing PDF page '+pageNum+'…');
         try{
-          const result=await PageCraftOCR.recognizePdfPage(pageNum,(status,p)=>PageCraftTaskProgress.update(status,Number.isFinite(p)?p:null));
+          const result=await PageCraftOCR.recognizePdfPage(pageNum,(status,p)=>PageCraftTaskProgress.update(status,typeof p==='number'&&Number.isFinite(p)?p:null));
           PageCraftTaskProgress.finish('OCR page '+pageNum+' processed · '+result.total+' text lines detected');
           if(!result.total){setStatus('OCR found no readable text on page '+pageNum);PDFTextEditing.showTip('No text lines were detected. Check the selected OCR language, scan contrast, page orientation and image clarity, then try OCR again.');return;}
           ToolController.setActiveTool('text-select');
