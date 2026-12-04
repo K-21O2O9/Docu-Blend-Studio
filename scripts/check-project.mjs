@@ -45,10 +45,18 @@ for (const [index, [, , source]] of inlineScripts.entries()) {
 if (html.includes('id="pc-engine-report"')) {
   throw new Error("The internal format-engine diagnostic panel must not appear in the user interface.");
 }
-if (!html.includes("pc-download-fallback") || !html.includes("If the download did not start")) {
-  throw new Error("The verified, user-clickable download fallback is missing.");
+if (!html.includes("pc-download-fallback") || !html.includes("Downloading '+safeName") || !html.includes("link.click();")) {
+  throw new Error("The verified browser download notification and native download trigger are missing.");
 }
-if (html.includes("link.click();")) throw new Error("Mobile exports must not depend on a delayed synthetic download click.");
+if (!html.includes("verifyDownloadPayload") || !html.includes("PDFDocument.load(returnedBytes)") || !html.includes("byte-for-byte verification")) {
+  throw new Error("Export payload verification and PDF reparsing are missing.");
+}
+for (const removedSaveControl of ['id="pc-save-file"','id="uf-save"','id="btn-drawer-export"']) {
+  if (html.includes(removedSaveControl)) throw new Error("A duplicate Save/Export control remains: " + removedSaveControl);
+}
+if (!html.includes('id="pc-save-as"') || html.includes("exportCurrent({save:true}")) {
+  throw new Error("All formats must use the single Save As flow.");
+}
 for (const token of ["await writable.write(outputBytes)","outputBytes.byteLength!==expectedSize","outputBlob.size!==outputBytes.byteLength"]) {
   if (!html.includes(token)) throw new Error("Export byte-integrity protection is missing " + token);
 }
