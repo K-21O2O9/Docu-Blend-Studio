@@ -48,6 +48,9 @@ if (!html.includes("pc-download-fallback") || !html.includes("If the download di
 if (!html.includes("savedFile.size!==expectedSize")) {
   throw new Error("File System Access exports must verify the committed byte count.");
 }
+if (!html.includes("stableWorkbookEditSignature") || !html.includes("originalEditorContent===c.content") || !html.includes("originalWorkbookSignature===stableWorkbookEditSignature(c.workbook)")) {
+  throw new Error("Unchanged DOCX/ODT/RTF and workbook exports must preserve the exact original source bytes.");
+}
 if (!html.includes("generatePptxBlobFromZip") || !html.includes("outputType:'uint8array'") || !html.includes("mimeType:MIME.pptx")) {
   throw new Error("PowerPoint exports must generate awaited, MIME-typed byte arrays before creating a Blob.");
 }
