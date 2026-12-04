@@ -116,6 +116,17 @@ if (!html.includes("const local=typeof rawProgress==='number'&&Number.isFinite(r
 }
 
 
+if (!html.includes("const targetHandle=null;") || !html.includes("const deliveryState=delivery.method==='file-system'?'Saved and verified: ':'Download button ready: ';")) {
+  throw new Error("Every multi-format Save As must use the visible Download Manager button and must not reference an undeclared file handle.");
+}
+if (!html.includes("bind('pc-pptx-add-image','click',()=>$('pc-pptx-image-file').click())") ||
+    !html.includes("bind('pc-pptx-image-file','change',e=>{if(e.target.files?.[0])insertPptxImage(e.target.files[0]);e.target.value='';}") ||
+    !html.includes("function insertPptxImage(file)") ||
+    !html.includes("reader.readAsDataURL(file)") ||
+    !html.includes("pptxMarkChanged();renderSlides();renderSlideProperties();scheduleSave();")) {
+  throw new Error("PowerPoint image insertion must open the picker, embed selected image bytes, update the slide model and persist the edit.");
+}
+
 const saveAsDeliveryChecks = [
   "Save As always uses the verified Download Manager",
   "Save As always delivers through the verified Download Manager",
