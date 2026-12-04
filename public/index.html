@@ -5197,7 +5197,7 @@
           const delivery=await deliverExport(outputBlob,outputName,targetHandle,(stage,p)=>PageCraftTaskProgress.update(stage,Number.isFinite(p)?.78+p*.2:null));
           PageCraftTaskProgress.finish('PDF payload verified · '+delivery.bytes.toLocaleString()+' bytes · '+(delivery.method==='file-system'?'saved':'ready to download'));
           const state=document.getElementById('pc-desktop-file-state');
-          const deliveryState=delivery.method==='file-system'?'Saved and verified: ':'Download ready — tap Download: ';
+          const deliveryState=delivery.method==='file-system'?'Saved and verified: ':'Download button ready: ';
           if(state)state.textContent=deliveryState+outputName;
           setStatus((delivery.method==='file-system'?'PDF saved and verified · ':'PDF verified · download ready · ')+outputName+' · '+delivery.bytes.toLocaleString()+' bytes'+(delivery.fallbackError?' · file-picker write could not be confirmed; use the download link':''));
           if(this.lastValidationWarning){
@@ -8679,6 +8679,9 @@
         const isPptxDocument=c.kind==='slides'&&c.ext==='pptx';
         const actualOutputExt=!isPptxDocument&&c.kind==='image'&&['bmp','tif','tiff'].includes(c.ext)?'png':c.ext;
         const saveName=c.name.replace(/\.[^.]+$/,'_Edited.'+actualOutputExt);
+        // This Save As action must always end in the visible Download Manager.
+        // Do not reference an undeclared targetHandle or silently write elsewhere.
+        const targetHandle=null;
         // Save As always delivers through the verified Download Manager so every
         // format exposes the same visible Download button on every browser.
         showLoading('Preparing '+c.ext.toUpperCase()+' export…');
@@ -8844,7 +8847,7 @@
           const state=$('pc-desktop-file-state');
           const deliveryState=delivery.method==='file-system'?'Saved and verified: ':'Download ready — tap Download: ';
           if(state)state.textContent=deliveryState+name;
-          setStatus((delivery.method==='file-system'?'Saved and verified · ':'Export verified · download ready · ')+name+' · '+delivery.bytes.toLocaleString()+' bytes'+(delivery.fallbackError?' · file-picker write could not be confirmed; use the download link':'')+(compatibilityUsed?' · '+(compatibilityDetails||'PowerPoint compatibility export used'):''));
+          setStatus((delivery.method==='file-system'?'Saved and verified · ':'Export verified · Download button ready · ')+name+' · '+delivery.bytes.toLocaleString()+' bytes'+(delivery.fallbackError?' · file-picker write could not be confirmed; use the download link':'')+(compatibilityUsed?' · '+(compatibilityDetails||'PowerPoint compatibility export used'):''));
           if(compatibilityUsed)warn((compatibilityDetails||'A PowerPoint compatibility export was used.')+' Review the exported copy in PowerPoint; the original presentation was not overwritten.');
           try{await saveSession();}catch(saveError){console.warn('Export completed, but the local session could not be refreshed:',saveError);setStatus('Export completed and validated; local autosave could not be refreshed.');}
         }catch(error){
