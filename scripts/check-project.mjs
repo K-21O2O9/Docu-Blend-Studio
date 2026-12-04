@@ -54,8 +54,8 @@ if (!html.includes("z-index:2147483647!important") || !html.includes("visibility
 if (!html.includes("original PDF data is missing from this editing session")) {
   throw new Error("PDF export must explain missing source data instead of silently returning.");
 }
-if (html.includes("link.click();") || html.includes("link.remove();")) {
-  throw new Error("Downloads must be initiated from the visible link by an actual user gesture.");
+if (!html.includes("link.click();") || !html.includes("Download started · '+safeName") || html.includes("link.remove();")) {
+  throw new Error("A verified Save As export must automatically start its download and retain a visible retry link.");
 }
 if (!html.includes("Share / Save to Files") || !html.includes("navigator.canShare({files:[shareFile]})")) {
   throw new Error("The supported mobile share/save fallback is missing.");
@@ -120,8 +120,6 @@ const saveAsDeliveryChecks = [
   "await PageCraftFileIO.chooseSave(outputName,'pdf')",
   "await PageCraftFileIO.chooseSave(saveName,actualOutputExt)",
   "await PageCraftFileIO.write(targetHandle,verifiedBlob,(stage,p)=>",
-  "const downloadBytes=await downloadBlob(verifiedBlob,name)",
-  "return {method:'download',bytes:downloadBytes,savedBytes:bytes,savedAlso:true}",
   "await Integrity.blobsEqual(blob,savedFile)",
   "deliverExport(outputBlob,outputName,targetHandle,(stage,p)=>",
   "deliverExport(blob,name,targetHandle,(stage,p)=>",
