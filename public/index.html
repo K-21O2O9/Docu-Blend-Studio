@@ -7882,6 +7882,18 @@
         if(shareButton.style.display!=='none')panel.append(shareButton);
         panel.append(close);
         PageCraftTaskProgress.offerDownload(url,safeName,blob.size,dismissDownload);
+        // Save As is a single action: once the export is fully generated and
+        // byte-verified, start the browser download immediately. Keep the visible
+        // link as a retry action, but do not make users tap it a second time.
+        message.textContent='Verified file · '+blob.size.toLocaleString()+' bytes. Starting download…';
+        try{
+          link.click();
+          message.textContent='Download started · '+safeName+' · '+blob.size.toLocaleString()+' bytes. If your browser blocked it, tap Download below.';
+          setStatus('Download started · '+safeName+' · '+blob.size.toLocaleString()+' bytes');
+        }catch(downloadError){
+          message.textContent='File is ready · '+safeName+'. Tap Download below to save it.';
+          console.warn('Automatic browser download was blocked; manual download remains available.',downloadError);
+        }
         panel.scrollIntoView?.({block:'nearest'});
         panel.focus({preventScroll:true});
         if(previousUrl&&previousUrl!==url){try{URL.revokeObjectURL(previousUrl);}catch(_){}}
@@ -7932,13 +7944,8 @@
         if(targetHandle){
           try{
             const bytes=await PageCraftFileIO.write(targetHandle,verifiedBlob,(stage,p)=>onProgress?.(stage,.82+Math.max(0,Math.min(1,Number(p)||0))*.16));
-            onProgress?.('Saved file read back and verified · '+bytes.toLocaleString()+' bytes. Preparing the persistent download action…',.98);
-            // Keep the same explicit, user-tapped download action available even
-            // when the native Save As picker succeeds. The second copy is NOT
-            // downloaded automatically; it remains an optional visible action.
-            const downloadBytes=await downloadBlob(verifiedBlob,name);
-            onProgress?.('Saved and verified · '+bytes.toLocaleString()+' bytes. An optional download copy is ready.',1);
-            return {method:'download',bytes:downloadBytes,savedBytes:bytes,savedAlso:true};
+            onProgress?.('Saved file read back and verified · '+bytes.toLocaleString()+' bytes',1);
+            return {method:'file-system',bytes};
           }catch(error){
             console.warn('PageCraft could not verify the Save As file write; offering the verified download payload instead.',error);
             const bytes=await downloadBlob(verifiedBlob,name);
