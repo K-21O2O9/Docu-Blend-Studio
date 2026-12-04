@@ -2300,7 +2300,7 @@
 
     /** History & Autosave */
     const HistoryManager = {
-      _saveTimeout: null, _dbSaveTimeout: null,
+      _saveTimeout: null, _dbSaveTimeout: null, _flushPromise: null,
       saveState() {
         if (AppState.isApplyingHistory) return;
         if (this._saveTimeout) cancelAnimationFrame(this._saveTimeout);
@@ -2324,12 +2324,40 @@
         });
       },
       triggerAutosave() {
-        const ind = document.getElementById('save-status'); ind.textContent = 'Saving...'; ind.classList.remove('opacity-0');
-        if (this._dbSaveTimeout) clearTimeout(this._dbSaveTimeout);
-        this._dbSaveTimeout = setTimeout(async () => {
-           try { await DBManager.set('pageData', JSON.parse(JSON.stringify(AppState.pageData))); ind.textContent = 'Saved'; setTimeout(() => ind.classList.add('opacity-0'), 2000); }
-           catch(e) { ind.textContent = 'Save Failed'; }
-        }, 8000);
+        const ind=document.getElementById('save-status');
+        if(ind){ind.textContent='Saving...';ind.classList.remove('opacity-0');}
+        if(this._dbSaveTimeout)clearTimeout(this._dbSaveTimeout);
+        // A short debounce helps mobile browsers persist before background tab suspension.
+        this._dbSaveTimeout=setTimeout(()=>this.flushAutosave().catch(error=>{
+          console.error('PDF autosave failed:',error);if(ind)ind.textContent='Save Failed';
+        }),350);
+      },
+      async flushAutosave() {
+        if(this._dbSaveTimeout){clearTimeout(this._dbSaveTimeout);this._dbSaveTimeout=null;}
+        if(this._flushPromise)return this._flushPromise;
+        const run=async()=>{
+          const status=document.getElementById('save-status');
+          try{
+            AppState.activePages.forEach(pageNum=>{
+              const canvas=AppState.fabricInstances[pageNum];
+              if(canvas&&!canvas.isRendering)AppState.pageData[pageNum]=canvas.toJSON(FABRIC_CUSTOM_PROPS);
+            });
+            const pageSnapshot=JSON.parse(JSON.stringify(AppState.pageData||{}));
+            const textSnapshot=JSON.parse(JSON.stringify(AppState.pdfTextEdits||{}));
+            await DBManager.set('pageData',pageSnapshot);
+            await DBManager.set('pdfTextEdits',textSnapshot);
+            if(status){
+              status.textContent=DBManager.memoryOnly?'Saved in this tab only':'Saved on this device';
+              if(!DBManager.memoryOnly)setTimeout(()=>status.classList.add('opacity-0'),1800);
+            }
+            return true;
+          }catch(error){
+            if(status)status.textContent='Save Failed';
+            throw error;
+          }
+        };
+        this._flushPromise=run();
+        try{return await this._flushPromise;}finally{this._flushPromise=null;}
       },
       async applyState(snapshotStr) {
         AppState.isApplyingHistory = true;
@@ -8854,11 +8882,41 @@
         }
         async function ocrImage(){
           const c=S.current,canvas=$('uf-image-canvas');if(!c||c.kind!=='image'||!canvas)throw new Error('Open an image first.');
+          const oldRegions=Array.isArray(c.imageOcrRegions)?c.imageOcrRegions:[];
+          const oldTransformIsCurrent=c.imageOcrTransformSignature===imageTransformSignature(c);
+          const Integrity=window.PageCraftDocumentIntegrity;
           const result=await recognize(canvas,{logger:m=>{if(m.status==='recognizing text'&&Number.isFinite(m.progress))setStatus('Image OCR '+Math.round(m.progress*100)+'%');}});
-          c.imageOcrRegions=result.lines.map((line,index)=>{const b=line.bbox,confidence=Math.max(0,Math.min(100,Number(line.confidence)||0));return {id:'img-ocr-'+Date.now()+'-'+index,text:line.text,originalText:line.text,left:b.x0,top:b.y0,width:Math.max(4,b.x1-b.x0),height:Math.max(6,b.y1-b.y0),fontSize:Math.max(7,(b.y1-b.y0)*.8),fontFamily:'Arial',color:'#202020',background:sampleBackground(canvas,b),confidence,needsReview:confidence<65,edited:false};});
-          c.imageOcrTransformSignature=imageTransformSignature(c);renderImageOcrOverlays();scheduleSave();return {total:c.imageOcrRegions.length,low:c.imageOcrRegions.filter(x=>x.needsReview).length};
+          const entries=oldRegions.map((record,index)=>({id:record.id||String(index),record}));
+          const nextRegions=[],used=new Set();let matched=0;
+          for(const line of result.lines){
+            const b=line.bbox,candidate={text:line.text,bbox:b};
+            const prior=Integrity.findMatchingOcrRecord(entries,candidate);
+            if(prior&&!used.has(prior.id)){
+              used.add(prior.id);matched++;
+              if(!prior.record.edited&&Number(line.confidence)>Number(prior.record.confidence||0)){
+                prior.record.confidence=Math.max(0,Math.min(100,Number(line.confidence)||0));
+                prior.record.needsReview=prior.record.confidence<65;
+              }
+              nextRegions.push(prior.record);
+              continue;
+            }
+            const confidence=Math.max(0,Math.min(100,Number(line.confidence)||0));
+            nextRegions.push({
+              id:'img-'+Integrity.stableOcrId('image',candidate),ocr:true,text:line.text,originalText:line.text,
+              left:b.x0,top:b.y0,width:Math.max(4,b.x1-b.x0),height:Math.max(6,b.y1-b.y0),
+              fontSize:Math.max(7,(b.y1-b.y0)*.8),fontFamily:'Arial',color:'#202020',
+              background:sampleBackground(canvas,b),confidence,needsReview:confidence<65,edited:false
+            });
+          }
+          if(oldTransformIsCurrent){
+            for(const record of oldRegions)if(record.edited&&!used.has(record.id))nextRegions.push(record);
+          }
+          c.imageOcrRegions=nextRegions;c.imageOcrTransformSignature=imageTransformSignature(c);
+          renderImageOcrOverlays();scheduleSave();
+          return {total:c.imageOcrRegions.length,matched,newCount:Math.max(0,c.imageOcrRegions.length-oldRegions.length+matched),
+            low:c.imageOcrRegions.filter(region=>region.needsReview).length};
         }
-        async function shutdown(){if(worker){try{await worker.terminate();}catch(_){}worker=null;workerLanguage='';}}
+        async function shutdown(){await recognitionQueue.catch(()=>{});if(worker){try{await worker.terminate();}catch(_){}worker=null;workerLanguage='';}}
         return {recognize,recognizePdfPage,ocrImage,shutdown,language,preprocess};
       })();
       function imageTransformSignature(c){const t=c?.imageTransform||{};return [t.rotation||0,!!t.flipX,!!t.flipY,Math.round(t.width||0),Math.round(t.height||0)].join('|');}
@@ -9005,8 +9063,23 @@
       const handleNav = (d) => { if(PDFTextEditing.active)PDFTextEditing.finishEdit(PDFTextEditing.active.span,false); const c = parseInt(document.getElementById('bottom-page-num').textContent) || 1; const t = c + d; if (t >= 1 && t <= AppState.numPages) ViewportEngine.scrollToPage(t); };
       document.getElementById('btn-bottom-prev').addEventListener('click', () => handleNav(-1)); document.getElementById('btn-bottom-next').addEventListener('click', () => handleNav(1));
 
-      window.addEventListener('beforeunload', (e) => { if(PDFTextEditing.active)PDFTextEditing.finishEdit(PDFTextEditing.active.span,false); if (AppState.pdfDoc || MultiFormatEngine.current) { if(MultiFormatEngine.current) MultiFormatEngine.saveSession().catch(()=>{}); e.preventDefault(); e.returnValue = ''; } });
-      window.addEventListener('visibilitychange', () => { if(document.visibilityState === 'hidden'){ if(PDFTextEditing.active)PDFTextEditing.finishEdit(PDFTextEditing.active.span,false); if(AppState.pdfDoc) HistoryManager.triggerAutosave(); if(MultiFormatEngine.current) MultiFormatEngine.saveSession().catch(()=>{}); } });
+      window.addEventListener('beforeunload', (e) => {
+        if(PDFTextEditing.active)PDFTextEditing.finishEdit(PDFTextEditing.active.span,false);
+        if(AppState.pdfDoc)HistoryManager.flushAutosave().catch(error=>console.warn('PDF exit flush failed:',error));
+        if(MultiFormatEngine.current)MultiFormatEngine.saveSession().catch(error=>console.warn('Document exit flush failed:',error));
+        if(AppState.pdfDoc||MultiFormatEngine.current){e.preventDefault();e.returnValue='';}
+      });
+      window.addEventListener('visibilitychange', () => {
+        if(document.visibilityState==='hidden'){
+          if(PDFTextEditing.active)PDFTextEditing.finishEdit(PDFTextEditing.active.span,false);
+          if(AppState.pdfDoc)HistoryManager.flushAutosave().catch(error=>console.warn('PDF background flush failed:',error));
+          if(MultiFormatEngine.current)MultiFormatEngine.saveSession().catch(error=>console.warn('Document background flush failed:',error));
+        }
+      });
+      window.addEventListener('pagehide', () => {
+        if(AppState.pdfDoc)HistoryManager.flushAutosave().catch(error=>console.warn('PDF pagehide flush failed:',error));
+        if(MultiFormatEngine.current)MultiFormatEngine.saveSession().catch(error=>console.warn('Document pagehide flush failed:',error));
+      });
 
       const dz = document.getElementById('drop-zone');
       ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); e.stopPropagation(); }));
