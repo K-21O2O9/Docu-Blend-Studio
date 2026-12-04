@@ -156,9 +156,10 @@ const supportedSaveAsFormats = [
   "pdf","docx","odt","rtf","txt","md","xlsx","xls","xlsm","csv","tsv","ods",
   "pptx","odp","html","htm","css","xml","json","png","jpg","jpeg","webp","bmp","svg","tif","tiff"
 ];
-const extensionDeclaration = html.match(/const EXTENSIONS = \\[([^\\]]+)\\]/);
-if (!extensionDeclaration) throw new Error("The supported format registry is missing.");
-const registeredFormats = new Set([...extensionDeclaration[1].matchAll(/'([a-z0-9]+)'/g)].map(match => match[1]));
+const extensionStart = html.indexOf("const EXTENSIONS = [");
+const extensionEnd = html.indexOf("];", extensionStart);
+if (extensionStart < 0 || extensionEnd < 0) throw new Error("The supported format registry is missing.");
+const registeredFormats = new Set([...html.slice(extensionStart, extensionEnd + 2).matchAll(/'([a-z0-9]+)'/g)].map(match => match[1]));
 for (const extension of supportedSaveAsFormats) {
   if (!registeredFormats.has(extension)) throw new Error("Save As does not register the " + extension.toUpperCase() + " format.");
 }
