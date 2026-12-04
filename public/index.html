@@ -9,6 +9,7 @@
 
   <!-- Same-origin asset routing for safe cross-origin image/font reads and exports. -->
   <script src="/src/utils/assetProxy.js"></script>
+  <script src="/src/utils/documentIntegrity.js"></script>
 
   <!-- Tailwind utilities are compiled locally during npm run build. -->
   <link rel="stylesheet" href="/vendor/tailwind.css">
@@ -2174,10 +2175,11 @@
           try { await writable.abort(); } catch(_) {}
           throw error;
         }
-        if (typeof handle.getFile==='function') {
-          const savedFile=await handle.getFile();
-          if (savedFile.size!==expectedSize) throw new Error('The browser saved '+savedFile.size+' bytes, but the export contains '+expectedSize+' bytes. A separate download copy will be offered.');
-        }
+        if (typeof handle.getFile!=='function') throw new Error('The browser cannot read back the saved file to verify it. A separate download copy will be offered.');
+        const savedFile=await handle.getFile();
+        if(savedFile.size!==expectedSize)throw new Error('The browser saved '+savedFile.size+' bytes, but the export contains '+expectedSize+' bytes. A separate download copy will be offered.');
+        const Integrity=window.PageCraftDocumentIntegrity;
+        if(!Integrity||!(await Integrity.blobsEqual(blob,savedFile)))throw new Error('The saved file did not match the exported bytes. A separate download copy will be offered.');
         return expectedSize;
       }
     };
@@ -4859,73 +4861,114 @@
         const originalPageCount = AppState.numPages;
         
         try {
-          // Commit an inline text field before collecting the overlay canvas states.
+          // Commit any active PDF text editor before creating an immutable export snapshot.
           if(PDFTextEditing.active) PDFTextEditing.finishEdit(PDFTextEditing.active.span,false);
-          // 1. Capture current Fabric states
-          AppState.activePages.forEach(p => { 
-            if (AppState.fabricInstances[p] && !AppState.fabricInstances[p].isRendering) {
-              AppState.pageData[p] = AppState.fabricInstances[p].toJSON(FABRIC_CUSTOM_PROPS); 
-            }
+          await new Promise(resolve => requestAnimationFrame(() => resolve()));
+          const activePageStates = {};
+          AppState.activePages.forEach(pageNum => {
+            const canvas = AppState.fabricInstances[pageNum];
+            if (canvas && !canvas.isRendering) activePageStates[pageNum] = canvas.toJSON(FABRIC_CUSTOM_PROPS);
           });
+          const Integrity = window.PageCraftDocumentIntegrity;
+          if (!Integrity) throw new Error('Document integrity helpers could not be loaded.');
+          const pageDataSnapshot = Integrity.snapshotPageData(AppState.pageData, activePageStates);
+          const pdfTextEditsSnapshot = JSON.parse(JSON.stringify(AppState.pdfTextEdits || {}));
+          const modifiedPageNumbers = [];
+          for (let pageNum = 1; pageNum <= AppState.numPages; pageNum++) {
+            const state = pageDataSnapshot[pageNum];
+            const visibleObjects = (state?.objects || []).filter(object => !object.excludeFromExport && object.visible !== false && Number(object.opacity ?? 1) > 0);
+            const hasEditedText = Object.values(pdfTextEditsSnapshot[pageNum] || {}).some(edit => edit && edit.edited);
+            if (visibleObjects.length || hasEditedText) modifiedPageNumbers.push(pageNum);
+          }
+          // The snapshot is complete before canvases are unloaded for memory recovery.
           MemoryManager.emergencyCleanup();
           
           // 3. Load original PDF base
           const pdfDoc = await PDFLib.PDFDocument.load(await AppState.pdfBlob.arrayBuffer());
           const pages = pdfDoc.getPages();
           
-          // 4. Apply annotations page by page to protect memory limits
+          // 4. Apply all committed annotations and text edits page by page.
           for (let i = 0; i < pages.length; i++) {
-            const pageNum = i + 1; 
-            const stateObj = AppState.pageData[pageNum];
-            
-            if (stateObj && stateObj.objects && stateObj.objects.length > 0) {
-                const dim = AppState.pageDimensions[pageNum];
-                let eS = 2; 
-                if (dim.width * dim.height * eS * eS > 8000000) eS = Math.sqrt(8000000 / (dim.width * dim.height));
-                const eW = Math.round(dim.width * eS), eH = Math.round(dim.height * eS);
-                
-                // Resolve external resources before allocating the temporary canvas.
-                let safeStateObj=stateObj;
-                if(window.PageCraftExportReliabilityEngine){
-                  try{safeStateObj=await window.PageCraftExportReliabilityEngine.normalizeFabricState(stateObj,pageNum);}
-                  catch(resourceError){throw new Error('PDF page '+pageNum+' could not prepare its embedded resources: '+(resourceError.message||resourceError));}
+            const pageNum = i + 1;
+            const stateObj = pageDataSnapshot[pageNum] || { objects: [] };
+            const editRecords = pdfTextEditsSnapshot[pageNum] || {};
+            const hasVisibleObjects = (stateObj.objects || []).some(object => !object.excludeFromExport && object.visible !== false && Number(object.opacity ?? 1) > 0);
+            const hasEditedText = Object.values(editRecords).some(edit => edit && edit.edited);
+            if (!hasVisibleObjects && !hasEditedText) continue;
+
+            const dim = AppState.pageDimensions[pageNum];
+            if (!dim?.width || !dim?.height) throw new Error('PDF page ' + pageNum + ' has no valid export dimensions.');
+            const cropBox = typeof pages[i].getCropBox === 'function'
+              ? pages[i].getCropBox()
+              : (typeof pages[i].getMediaBox === 'function' ? pages[i].getMediaBox() : pages[i].getSize());
+            const rotation = typeof pages[i].getRotation === 'function' ? Number(pages[i].getRotation()?.angle) || 0 : 0;
+            const memoryLimit = (navigator.deviceMemory || 4) <= 3 ? 4500000 : 8000000;
+            const eS = Math.min(2, Math.sqrt(memoryLimit / Math.max(1, dim.width * dim.height)));
+            if (!Number.isFinite(eS) || eS <= 0) throw new Error('PDF page ' + pageNum + ' cannot be rasterised safely.');
+            const eW = Math.max(1, Math.round(dim.width * eS));
+            const eH = Math.max(1, Math.round(dim.height * eS));
+            const tEl = document.createElement('canvas');
+            tEl.width = eW;
+            tEl.height = eH;
+            if (!tEl.width || !tEl.height) throw new Error('PDF annotation canvas allocation failed on page ' + pageNum + '.');
+            const eC = new fabric.StaticCanvas(tEl, { width: eW, height: eH, enableRetinaScaling: false });
+            let orientedCanvas = null, blob = null, arrayBuffer = null, pngImage = null;
+            try {
+              if ((stateObj.objects || []).length) {
+                const safeStateObj = window.PageCraftExportReliabilityEngine
+                  ? await window.PageCraftExportReliabilityEngine.normalizeFabricState(stateObj, pageNum)
+                  : stateObj;
+                await new Promise((resolve, reject) => {
+                  try { eC.loadFromJSON(safeStateObj, () => resolve()); }
+                  catch (error) { reject(error); }
+                });
+              }
+              eC.setZoom(eS);
+              eC.renderAll();
+              this.renderMissingPdfTextEdits(tEl, editRecords, eC.getObjects(), eS);
+
+              const geometry = Integrity.pdfOverlayGeometry(dim.width, dim.height, cropBox, rotation, eS);
+              let exportCanvas = tEl;
+              if (geometry.angle !== 0 || geometry.targetWidth !== tEl.width || geometry.targetHeight !== tEl.height) {
+                orientedCanvas = document.createElement('canvas');
+                orientedCanvas.width = geometry.targetWidth;
+                orientedCanvas.height = geometry.targetHeight;
+                const orientationContext = orientedCanvas.getContext('2d');
+                if (!orientationContext) throw new Error('PDF page orientation canvas could not be allocated.');
+                orientationContext.setTransform(...geometry.transform);
+                orientationContext.drawImage(tEl, 0, 0);
+                exportCanvas = orientedCanvas;
+              }
+              blob = await new Promise((resolve, reject) => {
+                try {
+                  exportCanvas.toBlob(value => {
+                    if (!value || !value.size) reject(new Error('Canvas image encoding returned an empty file on page ' + pageNum + '.'));
+                    else resolve(value);
+                  }, 'image/png');
+                } catch (error) {
+                  if (error?.name === 'SecurityError' || /tainted canvas|origin-clean/i.test(String(error?.message || ''))) {
+                    reject(new Error('PDF export was blocked because an annotation contains an external image that is not readable under browser CORS rules. Reinsert the image from a local file and export again.'));
+                  } else reject(error);
                 }
-                // Construct strictly ONE temporary canvas context.
-                const tEl=document.createElement('canvas');
-                tEl.width=eW;tEl.height=eH;
-                if(!tEl||tEl.width===0)throw new Error('Canvas allocation failed');
-                const eC=new fabric.StaticCanvas(tEl,{width:eW,height:eH});
-                let blob=null,arrayBuffer=null,pngImage=null;
-                try{
-                  await new Promise((resolve,reject)=>{
-                    try{eC.loadFromJSON(safeStateObj,()=>resolve());}
-                    catch(err){reject(err);}
-                  });
-                  eC.setZoom(eS);eC.renderAll();
-                  blob=await new Promise((resolve,reject)=>{
-                    try{
-                      eC.getElement().toBlob(value=>{
-                        if(!value||!value.size)reject(new Error('Canvas image encoding returned an empty file.'));
-                        else resolve(value);
-                      },'image/png');
-                    }catch(err){
-                      if(err?.name==='SecurityError'||/tainted canvas|origin-clean/i.test(String(err?.message||'')))reject(new Error('PDF export was blocked because an annotation contains an external image that is not readable under browser CORS rules. PageCraft cannot bypass that restriction. Reinsert the image from a local file and export again.'));
-                      else reject(err);
-                    }
-                  });
-                  arrayBuffer=await blob.arrayBuffer();
-                  pngImage=await pdfDoc.embedPng(arrayBuffer);
-                  const pageSize=pages[i].getSize();
-                  pages[i].drawImage(pngImage,{x:0,y:0,width:pageSize.width,height:pageSize.height});
-                }finally{
-                  try{eC.dispose();}catch(_){}
-                  tEl.width=0;tEl.height=0;
-                  blob=null;arrayBuffer=null;pngImage=null;
-                }
-                await new Promise(resolve=>setTimeout(resolve,50)); // Permit quick garbage collection breath.
+              });
+              arrayBuffer = await blob.arrayBuffer();
+              pngImage = await pdfDoc.embedPng(arrayBuffer);
+              pages[i].drawImage(pngImage, {
+                x: Number(cropBox.x) || 0,
+                y: Number(cropBox.y) || 0,
+                width: Number(cropBox.width),
+                height: Number(cropBox.height)
+              });
+            } finally {
+              try { eC.dispose(); } catch (_) {}
+              tEl.width = 0;
+              tEl.height = 0;
+              if (orientedCanvas) { orientedCanvas.width = 0; orientedCanvas.height = 0; }
+              blob = null; arrayBuffer = null; pngImage = null;
             }
+            await new Promise(resolve => setTimeout(resolve, 35));
           }
-          
+
           // 5. Serialize PDF with strict compatibility checks
           let generatedBytes;
           let isValid = false;
@@ -4933,7 +4976,7 @@
           // Attempt 1: Safe fallback path (Resolves catalog/xref corruption in strict readers like ReadEra)
           try {
             generatedBytes = await pdfDoc.save({ useObjectStreams: false });
-            isValid = await this.validatePDF(generatedBytes, originalPageCount);
+            isValid = await this.validatePDF(generatedBytes, originalPageCount, modifiedPageNumbers);
           } catch(e) { 
             console.error("Export Attempt 1 Failed", e); 
           }
@@ -4942,7 +4985,7 @@
           if (!isValid) {
             try {
               generatedBytes = await pdfDoc.save();
-              isValid = await this.validatePDF(generatedBytes, originalPageCount);
+              isValid = await this.validatePDF(generatedBytes, originalPageCount, modifiedPageNumbers);
             } catch(e) { 
               console.error("Export Fallback Failed", e); 
             }
@@ -4967,29 +5010,99 @@
         }
       },
 
+      renderMissingPdfTextEdits(canvas, records, fabricObjects, scale) {
+        const context = canvas.getContext('2d');
+        if (!context) throw new Error('PDF text-edit fallback context is unavailable.');
+        const represented = new Set((fabricObjects || []).map(object => object.pdfTextEditId).filter(Boolean).map(String));
+        for (const [id, edit] of Object.entries(records || {})) {
+          if (!edit || !edit.edited || represented.has(String(id))) continue;
+          const left = Number(edit.left) || 0, top = Number(edit.top) || 0;
+          const width = Math.max(2, Number(edit.width) || 2);
+          const height = Math.max(4, Number(edit.height) || Number(edit.fontSize) * 1.4 || 12);
+          const fontSize = Math.max(4, Number(edit.fontSize) || height * 0.78);
+          const maxWidth = Math.max(width, Number(edit.maxWidth) || width);
+          context.save();
+          context.translate(left * scale, top * scale);
+          context.rotate((Number(edit.angle) || 0) * Math.PI / 180);
+          context.scale(Number(edit.scaleX) || 1, Number(edit.scaleY) || 1);
+          context.beginPath();context.rect(0, 0, maxWidth * scale, height * scale);context.clip();
+          if (edit.background && edit.background !== 'transparent') {
+            context.fillStyle = edit.background;context.fillRect(0, 0, maxWidth * scale, height * scale);
+          }
+          context.font = (edit.fontStyle === 'italic' ? 'italic ' : '') + String(edit.fontWeight || '400') + ' ' + Math.max(4, fontSize * scale) + 'px ' + (edit.fontFamily || 'Arial');
+          context.fillStyle = edit.color || '#202020';context.textBaseline = 'top';
+          context.textAlign = edit.textAlign || 'left';context.direction = edit.direction || 'ltr';
+          const lineHeight = Math.max(4, (Number.parseFloat(edit.lineHeight) || fontSize * 1.2) * scale);
+          let y = 0;
+          for (const paragraph of String(edit.text ?? '').split(/\r?\n/)) {
+            let line = '';
+            for (const word of paragraph.split(/\s+/)) {
+              const next = line ? line + ' ' + word : word;
+              if (line && context.measureText(next).width > Math.max(2, maxWidth * scale - 4)) {
+                context.fillText(line, 2, y, Math.max(2, maxWidth * scale - 4));y += lineHeight;line = word;
+              } else line = next;
+            }
+            if (line) { context.fillText(line, 2, y, Math.max(2, maxWidth * scale - 4));y += lineHeight; }
+          }
+          context.restore();
+        }
+      },
+
       // 3. Post-Export PDF Validation
-      async validatePDF(bytes, expectedPageCount) {
-        if (!bytes || bytes.length === 0) return false;
-        
+      async validatePDF(bytes, expectedPageCount, modifiedPages = []) {
+        if (!bytes || !bytes.length) return false;
+        let verificationDoc = null, outputCanvas = null, originalCanvas = null;
         try {
-          // 19. Basic byte signature validation protecting against completely malformed streams
           const header = new TextDecoder('ascii').decode(bytes.subarray(0, 5));
           if (header !== '%PDF-') return false;
-          
-          const tailLen = Math.min(1024, bytes.length);
-          const tail = new TextDecoder('ascii').decode(bytes.subarray(bytes.length - tailLen));
+          const tail = new TextDecoder('ascii').decode(bytes.subarray(Math.max(0, bytes.length - 1024)));
           if (!tail.includes('%%EOF')) return false;
-          
-          // Deep validation: Ensure PDF-Lib can fully parse the output back into an active document structure
           const testDoc = await PDFLib.PDFDocument.load(bytes, { ignoreEncryption: true });
-          
-          // 5. Verify uncompromised page count structural integrity
           if (testDoc.getPageCount() !== expectedPageCount) return false;
-          
+          if (!window.pdfjsLib || typeof pdfjsLib.getDocument !== 'function') return false;
+          verificationDoc = await pdfjsLib.getDocument({ data: new Uint8Array(bytes) }).promise;
+          if (verificationDoc.numPages !== expectedPageCount) return false;
+          outputCanvas = document.createElement('canvas');originalCanvas = document.createElement('canvas');
+          const modifiedSet = new Set((modifiedPages || []).map(Number));
+          const pixelBudget = (navigator.deviceMemory || 4) <= 3 ? 450000 : 900000;
+          for (let pageNumber = 1; pageNumber <= verificationDoc.numPages; pageNumber++) {
+            const outputPage = await verificationDoc.getPage(pageNumber);
+            const baseViewport = outputPage.getViewport({ scale: 1 });
+            const scale = Math.max(.08, Math.min(.45, Math.sqrt(pixelBudget / Math.max(1, baseViewport.width * baseViewport.height))));
+            const viewport = outputPage.getViewport({ scale });
+            outputCanvas.width = Math.max(1, Math.ceil(viewport.width));outputCanvas.height = Math.max(1, Math.ceil(viewport.height));
+            const outputContext = outputCanvas.getContext('2d', { alpha: false, willReadFrequently: modifiedSet.has(pageNumber) });
+            if (!outputContext) return false;
+            await outputPage.render({ canvasContext: outputContext, viewport }).promise;
+            if (modifiedSet.has(pageNumber) && AppState.pdfDoc) {
+              const originalPage = await AppState.pdfDoc.getPage(pageNumber);
+              const originalViewport = originalPage.getViewport({ scale });
+              if (Math.abs(originalViewport.width - viewport.width) > 1 || Math.abs(originalViewport.height - viewport.height) > 1) return false;
+              originalCanvas.width = outputCanvas.width;originalCanvas.height = outputCanvas.height;
+              const originalContext = originalCanvas.getContext('2d', { alpha: false, willReadFrequently: true });
+              if (!originalContext) return false;
+              await originalPage.render({ canvasContext: originalContext, viewport: originalViewport }).promise;
+              const actual = outputContext.getImageData(0, 0, outputCanvas.width, outputCanvas.height).data;
+              const baseline = originalContext.getImageData(0, 0, originalCanvas.width, originalCanvas.height).data;
+              let differingPixels = 0;
+              const pixelCount = outputCanvas.width * outputCanvas.height;
+              for (let offset = 0; offset < actual.length; offset += 4) {
+                if (Math.abs(actual[offset] - baseline[offset]) > 12 ||
+                    Math.abs(actual[offset + 1] - baseline[offset + 1]) > 12 ||
+                    Math.abs(actual[offset + 2] - baseline[offset + 2]) > 12) differingPixels++;
+              }
+              if (differingPixels < Math.max(2, Math.floor(pixelCount * 0.00002))) {
+                throw new Error('PDF page ' + pageNumber + ' contains saved edits but its exported rendering does not differ from the original.');
+              }
+            }
+          }
           return true;
-        } catch (err) {
-          console.error("Validation reload error", err);
-          return false;
+        } catch (error) {
+          console.error('PDF export validation failed:', error);return false;
+        } finally {
+          if (outputCanvas) { outputCanvas.width = 0; outputCanvas.height = 0; }
+          if (originalCanvas) { originalCanvas.width = 0; originalCanvas.height = 0; }
+          try { await verificationDoc?.destroy(); } catch (_) {}
         }
       }
     };
