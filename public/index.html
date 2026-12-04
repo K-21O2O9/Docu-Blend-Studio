@@ -7734,7 +7734,7 @@
       function drawImageCanvas(){const c=S.current,canvas=$('uf-image-canvas');if(!c||!canvas||!S.imageSource)return;const naturalW=S.imageSource.naturalWidth,naturalH=S.imageSource.naturalHeight,targetW=Math.max(1,Math.min(8192,Math.round(c.imageTransform.width||naturalW))),targetH=Math.max(1,Math.min(8192,Math.round(c.imageTransform.height||naturalH))),previewScale=Math.min(1,4096/Math.max(targetW,targetH)),baseW=Math.max(1,Math.round(targetW*previewScale)),baseH=Math.max(1,Math.round(targetH*previewScale)),rot=((c.imageTransform.rotation||0)%360+360)%360,swapped=rot===90||rot===270;canvas.width=swapped?baseH:baseW;canvas.height=swapped?baseW:baseH;const ctx=canvas.getContext('2d');ctx.clearRect(0,0,canvas.width,canvas.height);ctx.save();ctx.translate(canvas.width/2,canvas.height/2);ctx.rotate(rot*Math.PI/180);ctx.scale(c.imageTransform.flipX?-1:1,c.imageTransform.flipY?-1:1);ctx.filter='brightness('+(c.imageTransform.brightness??100)+'%) contrast('+(c.imageTransform.contrast??100)+'%) saturate('+(c.imageTransform.saturation??100)+'%)';ctx.drawImage(S.imageSource,-baseW/2,-baseH/2,baseW,baseH);ctx.restore();const dim=$('uf-image-dimensions');if(dim)dim.textContent=targetW+' × '+targetH+' px output • Preview: '+canvas.width+' × '+canvas.height+' px • Original: '+naturalW+' × '+naturalH+' px';if(c.imageOcrRegions?.length)requestAnimationFrame(()=>renderImageOcrOverlays());}
       function bindImageButtons(){const c=S.current;$('uf-rotate')?.addEventListener('click',()=>{c.imageTransform.rotation=(c.imageTransform.rotation+90)%360;drawImageCanvas();scheduleSave();});$('uf-flip')?.addEventListener('click',()=>{c.imageTransform.flipX=!c.imageTransform.flipX;drawImageCanvas();scheduleSave();});$('uf-image-reset')?.addEventListener('click',()=>{c.imageTransform={rotation:0,flipX:false,flipY:false,width:c.previewBaseWidth||$('uf-image-canvas').width,height:c.previewBaseHeight||$('uf-image-canvas').height};drawImageCanvas();scheduleSave();});}
       let pageCraftActiveDownloadUrl=null;
-      function downloadBlob(blob,name){
+      async function downloadBlob(blob,name){
         if(!(blob instanceof Blob)||!Number.isFinite(blob.size)||blob.size<=0)throw new Error('The export did not produce a non-empty file, so no download was prepared.');
         // Re-read the exact payload immediately before creating its download URL.
         // Never offer a download if the generated Blob cannot return real bytes.
@@ -7842,7 +7842,7 @@
             return {method:'file-system',bytes};
           }catch(error){
             console.warn('PageCraft could not verify the Save As file write; offering the verified download payload instead.',error);
-            const bytes=downloadBlob(verifiedBlob,name);
+            const bytes=await downloadBlob(verifiedBlob,name);
             onProgress?.('Verified download is ready · '+bytes.toLocaleString()+' bytes',1);
             return {method:'download',bytes,fallbackError:error?.message||String(error)};
           }
