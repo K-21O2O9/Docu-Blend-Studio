@@ -2179,12 +2179,8 @@
         if (typeof handle.getFile!=='function') throw new Error('The browser cannot read back the saved file to verify it. A separate download copy will be offered.');
         const savedFile=await handle.getFile();
         if(savedFile.size!==expectedSize)throw new Error('The browser saved '+savedFile.size+' bytes, but the export contains '+expectedSize+' bytes. A separate download copy will be offered.');
-        // Keep the established PPTX write-verification behaviour unchanged.
-        const isPptxBlob=blob.type==='application/vnd.openxmlformats-officedocument.presentationml.presentation';
-        if(!isPptxBlob){
-          const Integrity=window.PageCraftDocumentIntegrity;
-          if(!Integrity||!(await Integrity.blobsEqual(blob,savedFile)))throw new Error('The saved file did not match the exported bytes. A separate download copy will be offered.');
-        }
+        const Integrity=window.PageCraftDocumentIntegrity;
+        if(!Integrity||!(await Integrity.blobsEqual(blob,savedFile)))throw new Error('The saved file did not match the exported bytes. A separate download copy will be offered.');
         return expectedSize;
       }
     };
@@ -4884,12 +4880,25 @@
       async exportPDF(options = {}) {
         if (this.isExporting) return;
         if (!AppState.pdfBlob) { alert('PDF export could not start because the original PDF data is missing from this editing session. Reopen the PDF, then choose Save As again.'); return; }
+        this.isExporting = true;
+        const outputName=(AppState.currentFileName||'PageCraft_Document.pdf').replace(/\.[^.]+$/,'')+'_Edited.pdf';
+        let targetHandle=null;
+        if(options.saveAs && typeof window.showSaveFilePicker==='function'){
+          try{
+            targetHandle=await PageCraftFileIO.chooseSave(outputName,'pdf');
+            if(!targetHandle){this.isExporting=false;return;}
+          }catch(error){
+            this.isExporting=false;
+            if(error?.name==='AbortError')return;
+            alert('Save As could not be opened: '+(error?.message||String(error)));
+            return;
+          }
+        }
         try {
-          // Save As creates a separate verified download; the imported source is untouched.
+          // Load required engines only after the Save As picker has received the user's gesture.
           if (!window.PDFLib) await window.PageCraftLoadGlobal('PDFLib', ['/vendor/pdf-lib/pdf-lib.min.js','https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js','https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js']);
           if (!window.fabric) await window.PageCraftLoadGlobal('fabric', ['/vendor/fabric/fabric.min.js','https://cdn.jsdelivr.net/npm/fabric@5.3.1/dist/fabric.min.js','https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js']);
-        } catch (dependencyError) { alert('PDF export dependencies are unavailable: '+dependencyError.message); return; }
-        this.isExporting = true;
+        } catch (dependencyError) { this.isExporting=false; alert('PDF export dependencies are unavailable: '+dependencyError.message); return; }
         DrawerController.showLoading("Generating High-Quality PDF...");
         const originalPageCount = AppState.numPages;
         
@@ -5027,14 +5036,16 @@
           if (!isValid) throw new Error(this.lastValidationError || "Generated PDF failed final validation checks.");
           
           // Save to the selected local file when supported; otherwise retain download export.
-          const outputName=(AppState.currentFileName||'PageCraft_Document.pdf').replace(/\.[^.]+$/,'')+'_Edited.pdf';
           const outputBytes=generatedBytes instanceof Uint8Array?generatedBytes:new Uint8Array(generatedBytes||[]);
           const outputBlob=new Blob([outputBytes],{type:'application/pdf'});
           if(!outputBytes.byteLength||!outputBlob.size||outputBlob.size!==outputBytes.byteLength)throw new Error('The PDF bytes were lost while preparing the download. No empty file was saved.');
           if(window.PageCraftExportReliabilityEngine)await window.PageCraftExportReliabilityEngine.validateArtifact(outputBlob,'pdf');
-          DrawerController.showLoading('Verifying final PDF data…');
-          const delivery=await deliverExport(outputBlob,outputName);
-          const state=document.getElementById('pc-desktop-file-state');if(state)state.textContent='Download started: '+outputName;
+          DrawerController.showLoading('Checking final PDF bytes and edited pages…');
+          const delivery=await deliverExport(outputBlob,outputName,targetHandle);
+          const state=document.getElementById('pc-desktop-file-state');
+          const deliveryState=delivery.method==='file-system'?'Saved and verified: ':'Download ready — tap Download: ';
+          if(state)state.textContent=deliveryState+outputName;
+          setStatus((delivery.method==='file-system'?'PDF saved and verified · ':'PDF verified · download ready · ')+outputName+' · '+delivery.bytes.toLocaleString()+' bytes'+(delivery.fallbackError?' · file-picker write could not be confirmed; use the download link':''));
           if(this.lastValidationWarning){console.warn('PageCraft PDF export validation note:',this.lastValidationWarning);setStatus('PDF exported · visual check skipped');}
           
         } catch (e) {
@@ -7644,7 +7655,7 @@
         if(!panel.isConnected)document.body.appendChild(panel);
         panel.replaceChildren();
         const message=document.createElement('strong');
-        message.textContent='Download ready: '+safeName+' · '+blob.size.toLocaleString()+' verified bytes';
+        message.textContent='Verified export ready: '+safeName+' · '+blob.size.toLocaleString()+' bytes. Tap Download to save the edited file.';
         message.style.cssText='display:block;flex:1 1 100%;text-align:center;overflow-wrap:anywhere;color:#fff';
         const link=document.createElement('a');
         link.href=url;
@@ -7655,7 +7666,7 @@
         link.textContent='Download '+safeName;
         link.setAttribute('aria-label','Download '+safeName);
         link.style.cssText='display:inline-flex!important;visibility:visible!important;opacity:1!important;align-items:center;justify-content:center;min-height:52px;min-width:180px;max-width:100%;padding:12px 20px;border-radius:10px;background:#be123c;color:#fff;font-size:15px;font-weight:800;text-align:center;text-decoration:none;overflow-wrap:anywhere;touch-action:manipulation;cursor:pointer;position:relative;z-index:1';
-        link.addEventListener('click',()=>{message.textContent='Your browser is opening the verified file '+safeName+'…';});
+        link.addEventListener('click',()=>{message.textContent='Download requested: '+safeName+'. Your browser controls the final save location.';setStatus('Download requested · '+safeName);});
         const shareButton=document.createElement('button');
         shareButton.type='button';shareButton.textContent='Share / Save to Files';
         shareButton.style.cssText='display:none;align-items:center;justify-content:center;min-height:48px;padding:10px 14px;border:1px solid rgba(255,255,255,.28);border-radius:9px;background:#30262d;color:#fff;font-size:13px;font-weight:700;touch-action:manipulation;cursor:pointer';
@@ -7698,10 +7709,22 @@
         }
         return verifiedBlob;
       }
-      async function deliverExport(blob,name){
+      async function deliverExport(blob,name,targetHandle=null){
+        // Do not announce a download or write a file until the exact output Blob
+        // has been read back and parsed/validated for its selected file format.
         const verifiedBlob=await verifyDownloadPayload(blob,name);
-        downloadBlob(verifiedBlob,name);
-        return {method:'download',bytes:verifiedBlob.size};
+        if(targetHandle){
+          try{
+            const bytes=await PageCraftFileIO.write(targetHandle,verifiedBlob);
+            return {method:'file-system',bytes};
+          }catch(error){
+            console.warn('PageCraft could not verify the Save As file write; offering the verified download payload instead.',error);
+            const bytes=downloadBlob(verifiedBlob,name);
+            return {method:'download',bytes,fallbackError:error?.message||String(error)};
+          }
+        }
+        const bytes=downloadBlob(verifiedBlob,name);
+        return {method:'download',bytes,requiresUserTap:true};
       }
       async function zipBlob(files){const JSZip=await needZip();const zip=new JSZip();for(const [name,data] of Object.entries(files))zip.file(name,data);return await zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:6}});}
       function htmlToPlain(html){const d=document.createElement('div');d.innerHTML=safeHtml(html);return d.innerText||d.textContent||'';}
@@ -8409,16 +8432,22 @@
         const c=S.current;
         if(!c){if(AppState.pdfDoc)return ExportEngine.exportPDF(options);alert('Open or create a document first.');return;}
         if(S.isExporting)return;
-        let targetHandle=null;
-        try{
-          const isPptxDocument=c.kind==='slides'&&c.ext==='pptx';
-          const actualOutputExt=!isPptxDocument&&c.kind==='image'&&['bmp','tif','tiff'].includes(c.ext)?'png':c.ext;
-          const saveName=c.name.replace(/\.[^.]+$/,'_Edited.'+actualOutputExt);
-          // Every format uses the same verified Save As download pipeline.
-          // The imported source is never overwritten.
-          targetHandle=null;
-        }catch(error){if(error?.name==='AbortError')return;alert('Save was not completed: '+error.message);return;}
         S.isExporting=true;
+        const isPptxDocument=c.kind==='slides'&&c.ext==='pptx';
+        const actualOutputExt=!isPptxDocument&&c.kind==='image'&&['bmp','tif','tiff'].includes(c.ext)?'png':c.ext;
+        const saveName=c.name.replace(/\.[^.]+$/,'_Edited.'+actualOutputExt);
+        let targetHandle=null;
+        if(options.saveAs && typeof window.showSaveFilePicker==='function'){
+          try{
+            targetHandle=await PageCraftFileIO.chooseSave(saveName,actualOutputExt);
+            if(!targetHandle){S.isExporting=false;return;}
+          }catch(error){
+            S.isExporting=false;
+            if(error?.name==='AbortError')return;
+            alert('Save As could not be opened: '+(error?.message||String(error)));
+            return;
+          }
+        }
         showLoading('Preparing '+c.ext.toUpperCase()+' export…');
         try{
           // Commit active editor surfaces before reading the document model.
@@ -8445,7 +8474,7 @@
               if(!confirm('This format uses a conversion/reconstruction adapter. Some advanced content may not be preserved. Export a separate copy and keep the original?'))return;
             }
           }
-          let blob,name=c.name.replace(/\.[^.]+$/,'')+'.'+c.ext;
+          let blob,name=saveName;
           if(c.kind==='word'){
             if(c.ext==='docx'){
               if(/data-uf-shape/.test(c.content||''))warn('DOCX export note: custom HTML drawing objects are not native Word DrawingML in this build and may require review. Images are embedded as Office picture objects.');
@@ -8538,10 +8567,12 @@
             if(c.ext==='xlsm'&&c.workbook.vbaraw&&!test.vbaraw)throw new Error('The VBA project could not be verified in the exported XLSM. The original has not been overwritten.');
           }
           if(['png','jpg','jpeg','webp'].includes(c.ext))await validateImageBlob(blob);
-          showLoading('Verifying final '+c.ext.toUpperCase()+' data…');
-          const delivery=await deliverExport(blob,name);
-          const state=$('pc-desktop-file-state');if(state)state.textContent='Download started: '+name;
-          setStatus('Export verified · downloading '+name+' · '+delivery.bytes.toLocaleString()+' bytes');
+          showLoading('Checking final '+c.ext.toUpperCase()+' bytes and document structure…');
+          const delivery=await deliverExport(blob,name,targetHandle);
+          const state=$('pc-desktop-file-state');
+          const deliveryState=delivery.method==='file-system'?'Saved and verified: ':'Download ready — tap Download: ';
+          if(state)state.textContent=deliveryState+name;
+          setStatus((delivery.method==='file-system'?'Saved and verified · ':'Export verified · download ready · ')+name+' · '+delivery.bytes.toLocaleString()+' bytes'+(delivery.fallbackError?' · file-picker write could not be confirmed; use the download link':''));
           try{await saveSession();}catch(saveError){console.warn('Export completed, but the local session could not be refreshed:',saveError);setStatus('Export completed and validated; local autosave could not be refreshed.');}
         }catch(error){
           console.error('Export error',error);setStatus('Export failed — changes retained');
@@ -9074,12 +9105,13 @@
                 if(lines.length){
                   const confidence=lines.reduce((sum,line)=>sum+line.confidence,0)/lines.length;
                   paddleBest={lines,score:scoreOcrResult(lines),confidence,language:lang,raw:prediction||{},engine:'PaddleOCR PP-OCRv6'};
-                  if(confidence>=72){
+                  if(confidence>=86){
                     options.logger?.({status:'recognizing text',progress:1});
                     return paddleBest;
                   }
                   console.info('PaddleOCR confidence was '+Math.round(confidence)+'%; cross-checking with Tesseract.js.');
-                  options.logger?.({status:'cross-checking low-confidence OCR',progress:0});
+                  options.logger?.({status:'cross-checking OCR with a second model',progress:0});
+                  await disposePaddleEngine();
                 }else{
                   console.warn('PaddleOCR returned no text regions; trying Tesseract.js.');
                 }
