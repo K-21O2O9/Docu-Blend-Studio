@@ -5143,22 +5143,22 @@
           PageCraftTaskProgress.update('PDF generated · validating its pages and bytes…',.78);
           if(window.PageCraftExportReliabilityEngine)await window.PageCraftExportReliabilityEngine.validateArtifact(outputBlob,'pdf');
           DrawerController.showLoading('Checking final PDF bytes and edited pages…');
-          const delivery=await deliverExport(outputBlob,outputName,targetHandle,(stage,p)=>PageCraftTaskProgress.update(stage,Number.isFinite(p)?.78+p*.2:null));
+          const delivery=await MultiFormatEngine.deliverExport(outputBlob,outputName,targetHandle,(stage,p)=>PageCraftTaskProgress.update(stage,Number.isFinite(p)?.78+p*.2:null));
           PageCraftTaskProgress.finish('PDF payload verified · '+delivery.bytes.toLocaleString()+' bytes · '+(delivery.method==='file-system'?'saved':'ready to download'));
           const state=document.getElementById('pc-desktop-file-state');
           const deliveryState=delivery.method==='file-system'?'Saved and verified: ':'Download button ready: ';
           if(state)state.textContent=deliveryState+outputName;
-          setStatus((delivery.method==='file-system'?'PDF saved and verified · ':'PDF verified · download ready · ')+outputName+' · '+delivery.bytes.toLocaleString()+' bytes'+(delivery.fallbackError?' · file-picker write could not be confirmed; use the download link':''));
+          MultiFormatEngine.setStatus((delivery.method==='file-system'?'PDF saved and verified · ':'PDF verified · download ready · ')+outputName+' · '+delivery.bytes.toLocaleString()+' bytes'+(delivery.fallbackError?' · file-picker write could not be confirmed; use the download link':''));
           if(this.lastValidationWarning){
             console.warn('PageCraft PDF export validation note:',this.lastValidationWarning);
-            setStatus((delivery.method==='file-system'?'PDF saved and verified':'PDF verified · download ready')+' · '+outputName+' · '+delivery.bytes.toLocaleString()+' bytes · '+this.lastValidationWarning);
+            MultiFormatEngine.setStatus((delivery.method==='file-system'?'PDF saved and verified':'PDF verified · download ready')+' · '+outputName+' · '+delivery.bytes.toLocaleString()+' bytes · '+this.lastValidationWarning);
           }
           
         } catch (e) {
           const detail = e?.message || String(e || 'Unknown PDF export error');
           PageCraftTaskProgress.fail(detail);
           console.error("PDF Export Error:", e);
-          setStatus('PDF export failed · edits retained');
+          MultiFormatEngine.setStatus('PDF export failed · edits retained');
           alert("PDF export failed: " + detail + "\n\nYour document and current edits remain open. Correct the reported issue and export again.");
         } finally {
           this.isExporting = false;
@@ -9646,7 +9646,7 @@ $('uf-undo').addEventListener('click',undoMultiFormat);$('uf-redo').addEventList
         if('ResizeObserver'in window){const observer=new ResizeObserver(()=>{if(S.current?.kind==='image')drawImageCanvas();if(S.current?.kind==='slides')applySlideFit();if(AppState.pdfDoc&&AppState.autoFitWidth){clearTimeout(ViewportEngine.fitResizeTimer);ViewportEngine.fitResizeTimer=setTimeout(()=>ViewportEngine.fitToAvailableWidth(),120);}});observer.observe($('uf-content'));const vp=document.getElementById('viewport-container');if(vp)observer.observe(vp);}
       }
       function bindImageEvents(){bindImageButtons();}
-      return {init,importFile,exportCurrent,createBlank,openNewDialog,restoreSession,saveSession,releasePDFWorkspace,EXTENSIONS,formatList,bindImageEvents,runImageOCR,runPdfOCR,runPdfOCRAll,PageCraftOCR,get current(){return S.current;}};
+      return {init,importFile,exportCurrent,createBlank,openNewDialog,restoreSession,saveSession,releasePDFWorkspace,EXTENSIONS,formatList,bindImageEvents,runImageOCR,runPdfOCR,runPdfOCRAll,PageCraftOCR,deliverExport,setStatus,get current(){return S.current;}};
     })();
 
     /** INITIALIZATION */
