@@ -123,7 +123,7 @@ const saveAsDeliveryChecks = [
   "await Integrity.blobsEqual(blob,savedFile)",
   "deliverExport(outputBlob,outputName,targetHandle,(stage,p)=>",
   "deliverExport(blob,name,targetHandle,(stage,p)=>",
-  "requiresUserTap:true",
+  "automatic:true",
   "File prepared and verified"
 ];
 for (const token of saveAsDeliveryChecks) {
