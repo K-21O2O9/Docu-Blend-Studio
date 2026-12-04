@@ -22,6 +22,26 @@ for (const file of checks) {
 }
 
 const html = await readFile(path.join(root, "public/index.html"), "utf8");
+
+const inlineScripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
+  .filter(([, attrs, body]) => !/\bsrc\s*=/.test(attrs) && body.trim());
+for (const [index, [, , source]] of inlineScripts.entries()) {
+  const result = spawnSync(process.execPath, ["--check"], { input: source, encoding: "utf8" });
+  if (result.status !== 0) {
+    process.stderr.write(result.stderr || result.stdout || "Inline application script " + (index + 1) + " failed syntax validation.\n");
+    process.exit(result.status || 1);
+  }
+}
+
+if (html.includes('id="pc-engine-report"')) {
+  throw new Error("The internal format-engine diagnostic panel must not appear in the user interface.");
+}
+if (!html.includes("pc-download-fallback") || !html.includes("If the download did not start")) {
+  throw new Error("The verified, user-clickable download fallback is missing.");
+}
+if (!html.includes("savedFile.size!==expectedSize")) {
+  throw new Error("File System Access exports must verify the committed byte count.");
+}
 for (const required of ["/api/proxy?url=", "/vendor/pdfjs/pdf.worker.min.js", "/api/tessdata/", "PageCraftAssetProxy"]) {
   if (!html.includes(required)) throw new Error(`The HTML integration is missing ${required}`);
 }
