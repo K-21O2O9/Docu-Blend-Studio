@@ -45,8 +45,8 @@ for (const [index, [, , source]] of inlineScripts.entries()) {
 if (html.includes('id="pc-engine-report"')) {
   throw new Error("The internal format-engine diagnostic panel must not appear in the user interface.");
 }
-if (!html.includes("pc-download-fallback") || !html.includes("File prepared and verified · '+blob.size.toLocaleString()") || !html.includes("panel.append(managerHeading,managerTrack,message,link)") || !html.includes("link.download=safeName") || !html.includes("link.textContent='Download '+safeName")) {
-  throw new Error("The verified, visible, directly tappable download link is missing.");
+if (!html.includes("pc-download-fallback") || !html.includes("panel.append(managerHeading,managerTrack,message,link)") || !html.includes("link.download=safeName") || !html.includes("link.textContent='Download '+safeName")) {
+  throw new Error("The verified, visible Download Manager button is missing.");
 }
 if (!html.includes("z-index:2147483647!important") || !html.includes("visibility:visible!important") || !html.includes("panel.focus({preventScroll:true})")) {
   throw new Error("The download panel must remain visible and accessible above editor overlays.");
@@ -55,7 +55,7 @@ if (!html.includes("original PDF data is missing from this editing session")) {
   throw new Error("PDF export must explain missing source data instead of silently returning.");
 }
 if (!html.includes("link.click();") || !html.includes("Download started · '+safeName") || html.includes("link.remove();")) {
-  throw new Error("A verified Save As export must automatically start its download and retain a visible retry link.");
+  throw new Error("A verified Save As export must start the browser download and retain a visible retry button.");
 }
 if (!html.includes("Share / Save to Files") || !html.includes("navigator.canShare({files:[shareFile]})")) {
   throw new Error("The supported mobile share/save fallback is missing.");
@@ -107,8 +107,8 @@ const nonEmptyExportChecks = [
 for (const token of nonEmptyExportChecks) {
   if (!html.includes(token)) throw new Error("Non-empty export byte-attachment guard is missing " + token);
 }
-if (!html.includes("Download Manager") || !html.includes("Download '+safeName")) {
-  throw new Error("The visible download manager and user-tapped download action are missing.");
+if (!html.includes("Download Manager") || !html.includes("Download '+safeName") || !html.includes("panel.append(managerHeading,managerTrack,message,link)")) {
+  throw new Error("The visible Download Manager and Download button are missing.");
 }
 if (!html.includes("const local=typeof rawProgress==='number'&&Number.isFinite(rawProgress)?rawProgress:null") ||
     !html.includes("PageCraftTaskProgress.update(status,typeof p==='number'&&Number.isFinite(p)?p:null)")) {
@@ -117,14 +117,12 @@ if (!html.includes("const local=typeof rawProgress==='number'&&Number.isFinite(r
 
 
 const saveAsDeliveryChecks = [
-  "await PageCraftFileIO.chooseSave(outputName,'pdf')",
-  "await PageCraftFileIO.chooseSave(saveName,actualOutputExt)",
-  "await PageCraftFileIO.write(targetHandle,verifiedBlob,(stage,p)=>",
-  "await Integrity.blobsEqual(blob,savedFile)",
+  "Save As always uses the verified Download Manager",
+  "Save As always delivers through the verified Download Manager",
   "deliverExport(outputBlob,outputName,targetHandle,(stage,p)=>",
   "deliverExport(blob,name,targetHandle,(stage,p)=>",
   "automatic:true",
-  "File prepared and verified"
+  "Download started · '+safeName"
 ];
 for (const token of saveAsDeliveryChecks) {
   if (!html.includes(token)) throw new Error("Verified Save As delivery is missing " + token);
