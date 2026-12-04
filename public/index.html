@@ -5034,18 +5034,9 @@
         if (!AppState.pdfBlob) { alert('PDF export could not start because the original PDF data is missing from this editing session. Reopen the PDF, then choose Save As again.'); return; }
         this.isExporting = true;
         const outputName=(AppState.currentFileName||'PageCraft_Document.pdf').replace(/\.[^.]+$/,'')+'_Edited.pdf';
-        let targetHandle=null;
-        if(options.saveAs && PageCraftFileIO.supportsSavePicker()){
-          try{
-            targetHandle=await PageCraftFileIO.chooseSave(outputName,'pdf');
-            if(!targetHandle){this.isExporting=false;return;}
-          }catch(error){
-            this.isExporting=false;
-            if(error?.name==='AbortError')return;
-            alert('Save As could not be opened: '+(error?.message||String(error)));
-            return;
-          }
-        }
+        // Save As always uses the verified Download Manager. This keeps the
+        // same visible Download button on desktop and mobile instead of silently
+        // writing directly through a browser-specific file picker.
         try {
           // Load required engines only after the Save As picker has received the user's gesture.
           if (!window.PDFLib) await window.PageCraftLoadGlobal('PDFLib', ['/vendor/pdf-lib/pdf-lib.min.js','https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js','https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js']);
@@ -7121,25 +7112,46 @@
         slide.objects.push(obj);S.selectedSlideObjectId=id;pptxMarkChanged();renderSlides();scheduleSave();
       }
       function insertPptxImage(file) {
-        const c=S.current,slide=c?.slides?.[S.activeSlide];if(!file||!slide)return;
-        if(!/^image\/(png|jpe?g|gif|svg\+xml|webp)$/.test(file.type)){alert('Choose a PNG, JPG, GIF, SVG or WebP image.');return;}
-        const imageLimit=(navigator.deviceMemory||4)<=3?8*1024*1024:25*1024*1024;if(file.size>imageLimit){alert('This image exceeds the '+Math.round(imageLimit/1048576)+' MB safety limit for this device. Resize a copy and try again.');return;}
-        const reader=new FileReader();reader.onload=()=>{
-          const dataUrl=String(reader.result||''),image=new Image();
+        const c=S.current,slide=c?.slides?.[S.activeSlide];
+        if(!file||!slide){alert('Open a PowerPoint slide before adding an image.');return;}
+        const extension=String(file.name||'').split('.').pop().toLowerCase();
+        const mimeByExtension={png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',svg:'image/svg+xml',webp:'image/webp'};
+        const mime=String(file.type||mimeByExtension[extension]||'').toLowerCase();
+        if(!/^image\/(png|jpeg|gif|svg\+xml|webp)$/.test(mime)){alert('Choose a PNG, JPG, GIF, SVG or WebP image.');return;}
+        const imageLimit=(navigator.deviceMemory||4)<=3?8*1024*1024:25*1024*1024;
+        if(!Number.isFinite(file.size)||file.size<=0){alert('The selected image file is empty. Choose another image.');return;}
+        if(file.size>imageLimit){alert('This image exceeds the '+Math.round(imageLimit/1048576)+' MB safety limit for this device. Resize a copy and try again.');return;}
+        const reader=new FileReader();
+        reader.onload=()=>{
+          const dataUrl=String(reader.result||'');
+          if(!dataUrl.startsWith('data:image/')){alert('The selected image could not be converted into embedded image data.');return;}
+          const image=new Image();
           image.onload=()=>{
+            if(!image.naturalWidth||!image.naturalHeight){alert('The selected image contains no readable pixels.');return;}
             recordCurrentUndo();
             const selected=slide.objects.find(o=>o.id===S.selectedSlideObjectId&&o.type==='image');
-            if(selected){selected.dataUrl=dataUrl;selected.mediaPath=null;selected.mediaExternal=false;selected.name=file.name;selected.mime=file.type;selected.crop=null;selected.aspectRatio=image.naturalWidth/Math.max(1,image.naturalHeight);}
-            else{
-              const ratio=Math.max(.1,Math.min(10,image.naturalWidth/Math.max(1,image.naturalHeight)));
+            if(selected){
+              selected.dataUrl=dataUrl;selected.mediaPath=null;selected.src=null;selected.url=null;
+              selected.mediaExternal=false;selected.name=file.name||'Inserted image';selected.mime=mime;
+              selected.crop=null;selected.aspectRatio=image.naturalWidth/image.naturalHeight;
+              const width=Math.max(4,Math.min(92,num(selected.w,42)));
+              selected.w=width;selected.h=width/selected.aspectRatio;
+              if(selected.h>82){selected.h=82;selected.w=selected.h*selected.aspectRatio;}
+            }else{
+              const ratio=Math.max(.1,Math.min(10,image.naturalWidth/image.naturalHeight));
               let w=42,h=w/ratio;if(h>46){h=46;w=h*ratio;}
-              const id='image-'+Date.now();slide.objects.push({id,type:'image',name:file.name,x:30,y:25,w,h,rotation:0,dataUrl,mime:file.type,fill:'transparent',aspectRatio:ratio});S.selectedSlideObjectId=id;
+              const id='image-'+Date.now()+'-'+Math.random().toString(36).slice(2,7);
+              slide.objects.push({id,type:'image',name:file.name||'Inserted image',x:30,y:25,w,h,rotation:0,dataUrl,mime,fill:'transparent',aspectRatio:ratio});
+              S.selectedSlideObjectId=id;
             }
-            pptxMarkChanged();renderSlides();scheduleSave();
+            pptxMarkChanged();renderSlides();renderSlideProperties();scheduleSave();
+            setStatus('Image added to slide '+(S.activeSlide+1)+' · '+image.naturalWidth+' × '+image.naturalHeight);
           };
-          image.onerror=()=>alert('The selected image could not be decoded by this browser.');image.src=dataUrl;
+          image.onerror=()=>alert('The selected image could not be decoded. Try a PNG or JPG copy.');
+          image.src=dataUrl;
         };
-        reader.onerror=()=>alert('The selected image could not be read.');reader.readAsDataURL(file);
+        reader.onerror=()=>alert('The selected image could not be read. Check file permissions and try again.');
+        reader.readAsDataURL(file);
       }
       /*
        * Export-only resource isolation. The editor may preview linked web assets, but
@@ -8667,18 +8679,8 @@
         const isPptxDocument=c.kind==='slides'&&c.ext==='pptx';
         const actualOutputExt=!isPptxDocument&&c.kind==='image'&&['bmp','tif','tiff'].includes(c.ext)?'png':c.ext;
         const saveName=c.name.replace(/\.[^.]+$/,'_Edited.'+actualOutputExt);
-        let targetHandle=null;
-        if(options.saveAs && PageCraftFileIO.supportsSavePicker()){
-          try{
-            targetHandle=await PageCraftFileIO.chooseSave(saveName,actualOutputExt);
-            if(!targetHandle){S.isExporting=false;return;}
-          }catch(error){
-            S.isExporting=false;
-            if(error?.name==='AbortError')return;
-            alert('Save As could not be opened: '+(error?.message||String(error)));
-            return;
-          }
-        }
+        // Save As always delivers through the verified Download Manager so every
+        // format exposes the same visible Download button on every browser.
         showLoading('Preparing '+c.ext.toUpperCase()+' export…');
         PageCraftTaskProgress.start('Download Manager','Preparing '+c.ext.toUpperCase()+' export…');
         try{
