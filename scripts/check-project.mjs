@@ -42,6 +42,12 @@ if (!html.includes("pc-download-fallback") || !html.includes("If the download di
 if (!html.includes("savedFile.size!==expectedSize")) {
   throw new Error("File System Access exports must verify the committed byte count.");
 }
+if (!html.includes("generatePptxBlobFromZip") || !html.includes("outputType:'uint8array'") || !html.includes("mimeType:MIME.pptx")) {
+  throw new Error("PowerPoint exports must generate awaited, MIME-typed byte arrays before creating a Blob.");
+}
+if (!html.includes("ZIP end-of-central-directory record is missing") || !html.includes("PowerPoint byte mismatch")) {
+  throw new Error("PowerPoint ZIP byte-integrity verification is missing.");
+}
 for (const required of ["/api/proxy?url=", "/vendor/pdfjs/pdf.worker.min.js", "/api/tessdata/", "PageCraftAssetProxy"]) {
   if (!html.includes(required)) throw new Error(`The HTML integration is missing ${required}`);
 }

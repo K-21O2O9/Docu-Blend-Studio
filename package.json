@@ -8,7 +8,8 @@
     "build": "node ./scripts/prepare-public.mjs && tailwindcss -c tailwind.config.cjs -i ./src/tailwind.css -o ./public/vendor/tailwind.css --minify && node ./scripts/copy-vendor-dependencies.mjs",
     "dev": "npm run build && node server.mjs",
     "start": "node server.mjs",
-    "check": "node ./scripts/check-project.mjs"
+    "check": "node ./scripts/check-project.mjs && node ./scripts/test-pptx-export.mjs",
+    "test:pptx": "node ./scripts/test-pptx-export.mjs"
   },
   "dependencies": {
     "@fortawesome/fontawesome-free": "6.4.0",
