@@ -7623,45 +7623,71 @@
       async function setupImageEditor(c){if(!c.originalBuffer)return;const canvas=$('uf-image-canvas');if(!canvas)return;const blob=new Blob([c.originalBuffer],{type:c.mime||MIME[c.ext]});if(S.imageUrl)URL.revokeObjectURL(S.imageUrl);S.imageUrl=URL.createObjectURL(blob);const img=new Image();img.onload=()=>{S.imageSource=img;const maxDim=4096,ratio=Math.min(1,maxDim/Math.max(img.naturalWidth,img.naturalHeight));c.previewBaseWidth=Math.max(1,Math.round(img.naturalWidth*ratio));c.previewBaseHeight=Math.max(1,Math.round(img.naturalHeight*ratio));if(!$('uf-image-width')?.value||+$('uf-image-width').value===1200)$('uf-image-width').value=img.naturalWidth;if(!$('uf-image-height')?.value||+$('uf-image-height').value===800)$('uf-image-height').value=img.naturalHeight;drawImageCanvas();};img.onerror=()=>warn('Image decoding failed. This browser may not support this image encoding.');img.src=S.imageUrl;}
       function drawImageCanvas(){const c=S.current,canvas=$('uf-image-canvas');if(!c||!canvas||!S.imageSource)return;const naturalW=S.imageSource.naturalWidth,naturalH=S.imageSource.naturalHeight,targetW=Math.max(1,Math.min(8192,Math.round(c.imageTransform.width||naturalW))),targetH=Math.max(1,Math.min(8192,Math.round(c.imageTransform.height||naturalH))),previewScale=Math.min(1,4096/Math.max(targetW,targetH)),baseW=Math.max(1,Math.round(targetW*previewScale)),baseH=Math.max(1,Math.round(targetH*previewScale)),rot=((c.imageTransform.rotation||0)%360+360)%360,swapped=rot===90||rot===270;canvas.width=swapped?baseH:baseW;canvas.height=swapped?baseW:baseH;const ctx=canvas.getContext('2d');ctx.clearRect(0,0,canvas.width,canvas.height);ctx.save();ctx.translate(canvas.width/2,canvas.height/2);ctx.rotate(rot*Math.PI/180);ctx.scale(c.imageTransform.flipX?-1:1,c.imageTransform.flipY?-1:1);ctx.filter='brightness('+(c.imageTransform.brightness??100)+'%) contrast('+(c.imageTransform.contrast??100)+'%) saturate('+(c.imageTransform.saturation??100)+'%)';ctx.drawImage(S.imageSource,-baseW/2,-baseH/2,baseW,baseH);ctx.restore();const dim=$('uf-image-dimensions');if(dim)dim.textContent=targetW+' × '+targetH+' px output • Preview: '+canvas.width+' × '+canvas.height+' px • Original: '+naturalW+' × '+naturalH+' px';if(c.imageOcrRegions?.length)requestAnimationFrame(()=>renderImageOcrOverlays());}
       function bindImageButtons(){const c=S.current;$('uf-rotate')?.addEventListener('click',()=>{c.imageTransform.rotation=(c.imageTransform.rotation+90)%360;drawImageCanvas();scheduleSave();});$('uf-flip')?.addEventListener('click',()=>{c.imageTransform.flipX=!c.imageTransform.flipX;drawImageCanvas();scheduleSave();});$('uf-image-reset')?.addEventListener('click',()=>{c.imageTransform={rotation:0,flipX:false,flipY:false,width:c.previewBaseWidth||$('uf-image-canvas').width,height:c.previewBaseHeight||$('uf-image-canvas').height};drawImageCanvas();scheduleSave();});}
-      let pageCraftActiveDownloadUrl=null,pageCraftDownloadCleanupTimer=null;
+      let pageCraftActiveDownloadUrl=null;
       function downloadBlob(blob,name){
-        if(!(blob instanceof Blob)||!Number.isFinite(blob.size)||blob.size<=0)throw new Error('The export did not produce a non-empty file, so no download was started.');
-        const safeName=String(name||'PageCraft_Export').replace(/[\\/:*?"<>|]+/g,'_');
-        if(pageCraftDownloadCleanupTimer)clearTimeout(pageCraftDownloadCleanupTimer);
+        if(!(blob instanceof Blob)||!Number.isFinite(blob.size)||blob.size<=0)throw new Error('The export did not produce a non-empty file, so no download was prepared.');
+        if(typeof URL==='undefined'||typeof URL.createObjectURL!=='function')throw new Error('This browser cannot create a local download link. Try a browser with Blob download support.');
+        const safeName=String(name||'PageCraft_Export').replace(/[\\\\/:*?"<>|]+/g,'_');
         if(pageCraftActiveDownloadUrl)URL.revokeObjectURL(pageCraftActiveDownloadUrl);
         const url=URL.createObjectURL(blob);
         pageCraftActiveDownloadUrl=url;
         let panel=document.getElementById('pc-download-fallback');
         if(!panel){
-          panel=document.createElement('div');
+          panel=document.createElement('section');
           panel.id='pc-download-fallback';
           panel.setAttribute('role','status');
           panel.setAttribute('aria-live','polite');
-          panel.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:100000;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:12px 14px;border:1px solid rgba(225,29,72,.5);border-radius:12px;background:#171217;color:#f5e9ee;box-shadow:0 12px 40px rgba(0,0,0,.45);font:500 13px/1.4 Inter,system-ui,sans-serif';
+          panel.style.cssText='position:fixed;left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:2147483646;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;max-height:45dvh;overflow:auto;padding:14px;border:1px solid rgba(251,113,133,.75);border-radius:14px;background:#171217;color:#fff;box-shadow:0 12px 40px rgba(0,0,0,.55);font:600 14px/1.45 Inter,system-ui,sans-serif;pointer-events:auto;isolation:isolate';
           document.body.appendChild(panel);
         }
         panel.replaceChildren();
         const message=document.createElement('span');
-        message.textContent='Downloading '+safeName+' · '+blob.size.toLocaleString()+' verified bytes. If your browser does not show a download, tap the link:';
+        message.textContent='Your file is ready · '+blob.size.toLocaleString()+' bytes verified. Tap Download to save it on this device.';
+        message.style.cssText='flex:1 1 100%;text-align:center;overflow-wrap:anywhere';
         const link=document.createElement('a');
-        link.href=url;link.download=safeName;link.rel='noopener';link.textContent='Download '+safeName;
-        link.style.cssText='display:inline-flex;align-items:center;min-height:36px;padding:7px 12px;border-radius:8px;background:#9f1239;color:#fff;font-weight:700;text-decoration:none';
+        link.href=url;
+        link.rel='noopener noreferrer';
+        if('download' in link)link.download=safeName;
+        else{link.target='_blank';link.textContent='Open / Save '+safeName;}
+        if(!link.textContent)link.textContent='Download '+safeName;
+        link.setAttribute('aria-label','Download or open '+safeName);
+        link.style.cssText='display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:150px;max-width:100%;padding:10px 18px;border-radius:9px;background:#be123c;color:#fff;font-size:14px;font-weight:800;text-align:center;text-decoration:none;overflow-wrap:anywhere;touch-action:manipulation;cursor:pointer';
+        link.addEventListener('click',()=>{message.textContent='Opening '+safeName+' in your browser download handler…';});
+        const shareButton=document.createElement('button');
+        shareButton.type='button';
+        shareButton.textContent='Share / Save to Files';
+        shareButton.style.cssText='display:none;align-items:center;justify-content:center;min-height:48px;padding:10px 14px;border:1px solid rgba(255,255,255,.28);border-radius:9px;background:#30262d;color:#fff;font-size:13px;font-weight:700;touch-action:manipulation;cursor:pointer';
+        let shareFile=null;
+        try{
+          if(typeof File==='function'&&typeof navigator.share==='function'&&typeof navigator.canShare==='function'){
+            shareFile=new File([blob],safeName,{type:blob.type||'application/octet-stream',lastModified:Date.now()});
+            if(navigator.canShare({files:[shareFile]})){
+              shareButton.style.display='inline-flex';
+              shareButton.addEventListener('click',async()=>{
+                try{
+                  await navigator.share({files:[shareFile],title:safeName});
+                  message.textContent='Shared '+safeName+'. Choose Save to Files or another destination from your device share sheet.';
+                }catch(error){
+                  if(error?.name!=='AbortError')message.textContent='Sharing was unavailable. Use the Download button to save the verified file.';
+                }
+              });
+            }
+          }
+        }catch(_){shareFile=null;shareButton.style.display='none';}
         const close=document.createElement('button');
-        close.type='button';close.textContent='×';close.setAttribute('aria-label','Dismiss download notice');
-        close.style.cssText='min-width:32px;min-height:32px;border:0;border-radius:7px;background:#30262d;color:#fff;font-size:20px';
+        close.type='button';
+        close.textContent='×';
+        close.setAttribute('aria-label','Dismiss download panel');
+        close.style.cssText='min-width:42px;min-height:42px;border:0;border-radius:8px;background:#30262d;color:#fff;font-size:22px;touch-action:manipulation;cursor:pointer';
         close.addEventListener('click',()=>{
           panel.remove();
-          if(pageCraftActiveDownloadUrl===url){if(pageCraftDownloadCleanupTimer)clearTimeout(pageCraftDownloadCleanupTimer);URL.revokeObjectURL(url);pageCraftActiveDownloadUrl=null;}
+          if(pageCraftActiveDownloadUrl===url){URL.revokeObjectURL(url);pageCraftActiveDownloadUrl=null;}
         });
-        panel.append(message,link,close);
-        // Export bytes have been generated and verified before this point.
-        // Trigger the browser download manager to show native progress.
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-        pageCraftDownloadCleanupTimer=setTimeout(()=>{
-          if(pageCraftActiveDownloadUrl===url){URL.revokeObjectURL(url);pageCraftActiveDownloadUrl=null;panel.remove();}
-        },30*60*1000);
+        // Keep the real anchor inside the visible panel. Do not remove it or
+        // auto-click it: browsers require a user gesture after async export.
+        panel.append(message,link);
+        if(shareButton.style.display!=='none')panel.append(shareButton);
+        panel.append(close);
         return blob.size;
       }
       async function verifyDownloadPayload(blob,name){
