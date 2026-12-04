@@ -10,5 +10,3 @@ services:
     envVars:
       - key: NODE_VERSION
         value: 22.23.5
-      - key: NODE_ENV
-        value: production
