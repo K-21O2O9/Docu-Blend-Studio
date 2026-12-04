@@ -45,7 +45,7 @@ for (const [index, [, , source]] of inlineScripts.entries()) {
 if (html.includes('id="pc-engine-report"')) {
   throw new Error("The internal format-engine diagnostic panel must not appear in the user interface.");
 }
-if (!html.includes("pc-download-fallback") || !html.includes("Download ready: '+safeName") || !html.includes("panel.append(message,link)") || !html.includes("link.download=safeName") || !html.includes("link.textContent='Download '+safeName")) {
+if (!html.includes("pc-download-fallback") || !html.includes("Verified export ready: '+safeName") || !html.includes("panel.append(message,link)") || !html.includes("link.download=safeName") || !html.includes("link.textContent='Download '+safeName")) {
   throw new Error("The verified, visible, directly tappable download link is missing.");
 }
 if (!html.includes("z-index:2147483647!important") || !html.includes("visibility:visible!important") || !html.includes("panel.focus({preventScroll:true})")) {
