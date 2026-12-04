@@ -8619,52 +8619,147 @@
         alert(count+' replacement(s) made.');
       }
       const PageCraftOCR = (() => {
-        let worker=null,workerLanguage='';
+        let worker=null,workerLanguage='',recognitionQueue=Promise.resolve();
         const language=()=>document.getElementById('pc-ocr-language')?.value||'eng';
-        function preprocess(source){
-          const out=document.createElement('canvas');out.width=source.width;out.height=source.height;
+        function preprocess(source,mode='balanced'){
+          const memory=Number(navigator.deviceMemory)||4,pixelBudget=memory<=3?4200000:8500000;
+          const sourcePixels=Math.max(1,source.width*source.height),desiredUpscale=sourcePixels<550000?1.5:1;
+          const scale=Math.max(.1,Math.min(desiredUpscale,Math.sqrt(pixelBudget/sourcePixels)));
+          const out=document.createElement('canvas');out.width=Math.max(1,Math.round(source.width*scale));out.height=Math.max(1,Math.round(source.height*scale));
           const ctx=out.getContext('2d',{willReadFrequently:true});if(!ctx)throw new Error('OCR preprocessing canvas is unavailable.');
-          ctx.drawImage(source,0,0);const image=ctx.getImageData(0,0,out.width,out.height),data=image.data;
-          let min=255,max=0;
-          for(let i=0;i<data.length;i+=4){const y=.2126*data[i]+.7152*data[i+1]+.0722*data[i+2];if(y<min)min=y;if(y>max)max=y;}
-          const span=Math.max(32,max-min),gain=255/span;
-          for(let i=0;i<data.length;i+=4){const y=.2126*data[i]+.7152*data[i+1]+.0722*data[i+2];const v=Math.max(0,Math.min(255,(y-min)*gain));data[i]=data[i+1]=data[i+2]=v;data[i+3]=255;}
-          ctx.putImageData(image,0,0);return out;
+          ctx.fillStyle='#fff';ctx.fillRect(0,0,out.width,out.height);ctx.drawImage(source,0,0,out.width,out.height);
+          const image=ctx.getImageData(0,0,out.width,out.height),data=image.data,pixels=out.width*out.height;
+          const luminance=new Uint8Array(pixels),histogram=new Uint32Array(256);let min=255,max=0,sum=0;
+          for(let p=0,i=0;p<pixels;p++,i+=4){
+            const y=Math.max(0,Math.min(255,Math.round(.2126*data[i]+.7152*data[i+1]+.0722*data[i+2])));
+            luminance[p]=y;histogram[y]++;sum+=y;if(y<min)min=y;if(y>max)max=y;
+          }
+          let threshold=127,weightedTotal=0;for(let i=0;i<256;i++)weightedTotal+=i*histogram[i];
+          let backgroundWeight=0,backgroundSum=0,bestVariance=-1;
+          for(let i=0;i<256;i++){
+            backgroundWeight+=histogram[i];if(!backgroundWeight)continue;
+            const foregroundWeight=pixels-backgroundWeight;if(!foregroundWeight)break;
+            backgroundSum+=i*histogram[i];
+            const meanBackground=backgroundSum/backgroundWeight,meanForeground=(weightedTotal-backgroundSum)/foregroundWeight;
+            const variance=backgroundWeight*foregroundWeight*Math.pow(meanBackground-meanForeground,2);
+            if(variance>bestVariance){bestVariance=variance;threshold=i;}
+          }
+          const mean=sum/Math.max(1,pixels),span=Math.max(24,max-min),blockSize=48,columns=Math.ceil(out.width/blockSize),rows=Math.ceil(out.height/blockSize);
+          let localMeans=null;
+          if(mode==='adaptive'){
+            localMeans=new Float32Array(columns*rows);
+            for(let by=0;by<rows;by++)for(let bx=0;bx<columns;bx++){
+              let total=0,count=0;const x0=bx*blockSize,y0=by*blockSize,x1=Math.min(out.width,x0+blockSize),y1=Math.min(out.height,y0+blockSize);
+              for(let y=y0;y<y1;y+=2)for(let x=x0;x<x1;x+=2){total+=luminance[y*out.width+x];count++;}
+              localMeans[by*columns+bx]=count?total/count:mean;
+            }
+          }
+          for(let p=0,i=0;p<pixels;p++,i+=4){
+            const y=luminance[p];let value;
+            if(mode==='otsu')value=y>threshold?255:0;
+            else if(mode==='adaptive'){
+              const x=p%out.width,yp=Math.floor(p/out.width),bx=Math.min(columns-1,Math.floor(x/blockSize)),by=Math.min(rows-1,Math.floor(yp/blockSize));
+              value=y>Math.max(35,localMeans[by*columns+bx]-13)?255:0;
+            }else{
+              const low=Math.max(0,mean-span*.48),high=Math.min(255,mean+span*.48);
+              value=Math.max(0,Math.min(255,Math.round((y-low)*255/Math.max(1,high-low))));
+            }
+            data[i]=data[i+1]=data[i+2]=value;data[i+3]=255;
+          }
+          ctx.putImageData(image,0,0);
+          return {canvas:out,scaleX:out.width/source.width,scaleY:out.height/source.height};
         }
         async function getWorker(lang,logger){
           const Tesseract=await loadScript(['/vendor/tesseract/tesseract.min.js','https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js','https://unpkg.com/tesseract.js@5/dist/tesseract.min.js'],'Tesseract');
-          if(typeof Tesseract.createWorker!=='function')return {recognize:(canvas)=>Tesseract.recognize(canvas,lang,{logger}),terminate:async()=>{}};
-          if(worker&&workerLanguage!==lang){try{await worker.terminate();}catch(_){}worker=null;}
-          if(!worker){worker=await Tesseract.createWorker(lang,1,{workerPath:'/vendor/tesseract/worker.min.js',corePath:'/vendor/tesseract-core/',langPath:'/api/tessdata/',gzip:true,logger});workerLanguage=lang;}
+          if(worker&&workerLanguage!==lang){try{await worker.terminate();}catch(_){}worker=null;workerLanguage='';}
+          if(!worker){
+            if(typeof Tesseract.createWorker!=='function')return {recognize:canvas=>Tesseract.recognize(canvas,lang,{logger}),terminate:async()=>{},setParameters:async()=>{}};
+            worker=await Tesseract.createWorker(lang,1,{workerPath:'/vendor/tesseract/worker.min.js',corePath:'/vendor/tesseract-core/',langPath:'/api/tessdata/',gzip:true,logger});
+            workerLanguage=lang;
+          }
           return worker;
+        }
+        function extractOcrLines(data){
+          let lines=Array.isArray(data.lines)?data.lines.filter(item=>String(item.text||'').trim()&&item.bbox):[];
+          if(!lines.length){
+            const words=(data.words||[]).filter(word=>String(word.text||'').trim()&&word.bbox)
+              .sort((a,b)=>((a.bbox.y0+a.bbox.y1)/2)-((b.bbox.y0+b.bbox.y1)/2)||a.bbox.x0-b.bbox.x0);
+            const groups=[];
+            for(const word of words){
+              const box=word.bbox,center=(box.y0+box.y1)/2,height=Math.max(1,box.y1-box.y0);
+              let selected=null,bestDistance=Infinity;
+              for(const group of groups){
+                const overlap=Math.max(0,Math.min(group.y1,box.y1)-Math.max(group.y0,box.y0))/Math.max(1,Math.min(group.y1-group.y0,height));
+                const distance=Math.abs(group.center-center);
+                if((overlap>.25||distance<Math.max(group.height,height)*.48)&&distance<bestDistance){selected=group;bestDistance=distance;}
+              }
+              if(!selected){selected={words:[],x0:box.x0,y0:box.y0,x1:box.x1,y1:box.y1,center,height};groups.push(selected);}
+              selected.words.push(word);selected.x0=Math.min(selected.x0,box.x0);selected.y0=Math.min(selected.y0,box.y0);
+              selected.x1=Math.max(selected.x1,box.x1);selected.y1=Math.max(selected.y1,box.y1);
+              selected.center=(selected.y0+selected.y1)/2;selected.height=selected.y1-selected.y0;
+            }
+            lines=groups.map(group=>{
+              group.words.sort((a,b)=>a.bbox.x0-b.bbox.x0);
+              return {text:group.words.map(word=>word.text).join(' '),words:group.words,
+                bbox:{x0:group.x0,y0:group.y0,x1:group.x1,y1:group.y1},
+                confidence:group.words.reduce((total,word)=>total+(Number(word.confidence)||0),0)/Math.max(1,group.words.length)};
+            });
+          }
+          return lines.map((line,index)=>{
+            const words=line.words||[];
+            const confidence=Number.isFinite(line.confidence)?line.confidence:
+              (words.length?words.reduce((total,word)=>total+(Number(word.confidence)||0),0)/words.length:Number(data.confidence)||0);
+            return {index,text:String(line.text||'').trim(),bbox:line.bbox,confidence,
+              words:words.map(word=>({text:word.text,confidence:word.confidence,bbox:word.bbox})),
+              block:line.block_num??line.block??0,paragraph:line.par_num??line.paragraph??0,line:line.line_num??index};
+          }).filter(line=>line.text&&line.bbox&&[line.bbox.x0,line.bbox.y0,line.bbox.x1,line.bbox.y1].every(Number.isFinite));
+        }
+        function scoreOcrResult(lines){
+          if(!lines.length)return 0;
+          const average=lines.reduce((total,line)=>total+(Number(line.confidence)||0),0)/lines.length;
+          return average*.72+Math.log2(lines.length+1)*9;
         }
         async function recognize(source,options={}){
           if(!source||!source.width||!source.height)throw new Error('The OCR source image is empty.');
-          const lang=options.language||language();
-          const processed=preprocess(source);
-          try{
-            const engine=await getWorker(lang,options.logger);
-            const result=await engine.recognize(processed);
-            const data=result?.data||{};
-            let lines=Array.isArray(data.lines)?data.lines.filter(x=>String(x.text||'').trim()&&x.bbox):[];
-            if(!lines.length){
-              const groups=new Map();
-              for(const w of (data.words||[])){if(!String(w.text||'').trim()||!w.bbox)continue;const key=[w.block_num||0,w.par_num||0,w.line_num||0].join(':');const g=groups.get(key)||{text:'',words:[],bbox:{x0:Infinity,y0:Infinity,x1:0,y1:0}};g.text+=(g.text?' ':'')+w.text;g.words.push(w);g.bbox.x0=Math.min(g.bbox.x0,w.bbox.x0);g.bbox.y0=Math.min(g.bbox.y0,w.bbox.y0);g.bbox.x1=Math.max(g.bbox.x1,w.bbox.x1);g.bbox.y1=Math.max(g.bbox.y1,w.bbox.y1);groups.set(key,g);}
-              lines=[...groups.values()].map(g=>({...g,confidence:g.words.reduce((a,w)=>a+(Number(w.confidence)||0),0)/Math.max(1,g.words.length)}));
+          const run=async()=>{
+            const lang=options.language||language();let best=null;
+            for(let attempt=0;attempt<3;attempt++){
+              if(attempt>0&&best&&best.lines.length){
+                const average=best.lines.reduce((sum,line)=>sum+(Number(line.confidence)||0),0)/best.lines.length;
+                if(average>=70)break;
+              }
+              const strategy=attempt===0?{mode:'balanced',psm:'6'}:attempt===1?{mode:'adaptive',psm:'6'}:{mode:'otsu',psm:'11'};
+              let prepared=null;
+              try{
+                prepared=preprocess(source,strategy.mode);
+                const engine=await getWorker(lang,options.logger);
+                if(typeof engine.setParameters==='function')try{await engine.setParameters({tessedit_pageseg_mode:strategy.psm,preserve_interword_spaces:'1'});}catch(_){}
+                const result=await engine.recognize(prepared.canvas),data=result?.data||{},parsed=extractOcrLines(data);
+                const lines=parsed.map(line=>{
+                  const sx=prepared.scaleX||1,sy=prepared.scaleY||1;
+                  const bbox={x0:line.bbox.x0/sx,y0:line.bbox.y0/sy,x1:line.bbox.x1/sx,y1:line.bbox.y1/sy};
+                  const words=(line.words||[]).map(word=>({...word,bbox:word.bbox?{x0:word.bbox.x0/sx,y0:word.bbox.y0/sy,x1:word.bbox.x1/sx,y1:word.bbox.y1/sy}:null}));
+                  return {...line,bbox,words};
+                });
+                const score=scoreOcrResult(lines);
+                if(!best||score>best.score)best={lines,score,confidence:Number(data.confidence)||0,language:lang,raw:data};
+                if(lines.length&&score>=65&&attempt===0)break;
+              }finally{if(prepared?.canvas){prepared.canvas.width=0;prepared.canvas.height=0;}}
             }
-            lines=lines.map((line,index)=>{const words=line.words||[];const confidence=Number.isFinite(line.confidence)?line.confidence:(words.length?words.reduce((a,w)=>a+(Number(w.confidence)||0),0)/words.length:Number(data.confidence)||0);return {index,text:String(line.text||'').trim(),bbox:line.bbox,confidence,words:words.map(w=>({text:w.text,confidence:w.confidence,bbox:w.bbox})),block:line.block_num??line.block??0,paragraph:line.par_num??line.paragraph??0,line:line.line_num??index};}).filter(x=>x.text&&x.bbox&&Number.isFinite(x.bbox.x0));
-            return {lines,confidence:Number(data.confidence)||0,language:lang,raw:data};
-          }finally{processed.width=0;processed.height=0;}
+            return best||{lines:[],score:0,confidence:0,language:lang,raw:{}};
+          };
+          const pending=recognitionQueue.catch(()=>{}).then(run);recognitionQueue=pending.catch(()=>{});return pending;
         }
         function sampleBackground(canvas,bbox){
           try{const ctx=canvas.getContext('2d',{willReadFrequently:true}),pts=[[bbox.x0-3,bbox.y0+(bbox.y1-bbox.y0)/2],[bbox.x1+3,bbox.y0+(bbox.y1-bbox.y0)/2],[bbox.x0+(bbox.x1-bbox.x0)/2,bbox.y0-3],[bbox.x0+(bbox.x1-bbox.x0)/2,bbox.y1+3]],values=[];for(const [x,y] of pts){const px=Math.max(0,Math.min(canvas.width-1,Math.round(x))),py=Math.max(0,Math.min(canvas.height-1,Math.round(y))),d=ctx.getImageData(px,py,1,1).data;values.push([d[0],d[1],d[2]]);}const avg=[0,1,2].map(i=>Math.round(values.reduce((a,v)=>a+v[i],0)/values.length));return '#'+avg.map(v=>v.toString(16).padStart(2,'0')).join('');}catch(_){return '#ffffff';}
         }
         async function pdfPageCanvas(pageNum){
           const page=await AppState.pdfDoc.getPage(pageNum),base=page.getViewport({scale:1});
-          const targetScale=Math.min(2.6,Math.sqrt(9000000/Math.max(1,base.width*base.height)));
-          const viewport=page.getViewport({scale:Math.max(.6,targetScale)}),canvas=document.createElement('canvas');
-          canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);
-          const ctx=canvas.getContext('2d',{alpha:false});if(!ctx)throw new Error('Could not allocate a page render for OCR.');
+          const budget=(Number(navigator.deviceMemory)||4)<=3?4200000:8500000;
+          const scale=Math.max(.1,Math.min(2.8,Math.sqrt(budget/Math.max(1,base.width*base.height))));
+          const viewport=page.getViewport({scale}),canvas=document.createElement('canvas');
+          canvas.width=Math.max(1,Math.ceil(viewport.width));canvas.height=Math.max(1,Math.ceil(viewport.height));
+          const ctx=canvas.getContext('2d',{alpha:false,willReadFrequently:true});if(!ctx)throw new Error('Could not allocate a page render for OCR.');
           await page.render({canvasContext:ctx,viewport}).promise;
           return {canvas,scale:viewport.width/base.width,pageWidth:base.width,pageHeight:base.height};
         }
@@ -8673,17 +8768,35 @@
           const rendered=await pdfPageCanvas(pageNum);
           try{
             const result=await recognize(rendered.canvas,{logger:m=>{if(m.status==='recognizing text'&&Number.isFinite(m.progress))reportProgress?.(m.progress);}});
-            const map=PDFTextEditing.getEditMap(pageNum);let added=0,low=0;
-            result.lines.forEach((line,index)=>{
-              const id='ocr-line-'+index;if(map[id])return;
-              const b=line.bbox,left=b.x0/rendered.scale,top=b.y0/rendered.scale,width=Math.max(5,(b.x1-b.x0)/rendered.scale),height=Math.max(6,(b.y1-b.y0)/rendered.scale),confidence=Math.max(0,Math.min(100,Number(line.confidence)||0)),needsReview=confidence<65;
+            const map=PDFTextEditing.getEditMap(pageNum),Integrity=window.PageCraftDocumentIntegrity;
+            const existing=Object.entries(map).filter(([,record])=>record?.ocr).map(([id,record])=>({id,record}));
+            let added=0,low=0,matched=0;
+            for(const line of result.lines){
+              const b=line.bbox,left=b.x0/rendered.scale,top=b.y0/rendered.scale;
+              const width=Math.max(4,(b.x1-b.x0)/rendered.scale),height=Math.max(5,(b.y1-b.y0)/rendered.scale);
+              const candidate={text:line.text,bbox:{x0:left,y0:top,x1:left+width,y1:top+height}};
+              const prior=Integrity.findMatchingOcrRecord(existing,candidate);
+              if(prior){
+                matched++;
+                if(!prior.record.edited&&Number(line.confidence)>Number(prior.record.confidence||0)){
+                  prior.record.confidence=Math.max(0,Math.min(100,Number(line.confidence)||0));
+                  prior.record.needsReview=prior.record.confidence<65;
+                }
+                continue;
+              }
+              const id=Integrity.stableOcrId(pageNum,candidate);
+              if(map[id]){matched++;continue;}
+              const confidence=Math.max(0,Math.min(100,Number(line.confidence)||0)),needsReview=confidence<65;
               if(needsReview)low++;
-              map[id]={ocr:true,edited:false,text:line.text,originalText:line.text,left,top,width,height,fontSize:Math.max(6,height*.78),fontFamily:'Arial',fontWeight:'400',fontStyle:'normal',color:'#202020',background:sampleBackground(rendered.canvas,b),confidence,needsReview,layout:{block:line.block,paragraph:line.paragraph,line:line.line,wordCount:line.words.length}};
-              added++;
-            });
+              map[id]={ocr:true,edited:false,text:line.text,originalText:line.text,left,top,width,height,
+                fontSize:Math.max(6,height*.78),fontFamily:'Arial',fontWeight:'400',fontStyle:'normal',
+                color:'#202020',background:sampleBackground(rendered.canvas,b),confidence,needsReview,
+                layout:{block:line.block,paragraph:line.paragraph,line:line.line,wordCount:(line.words||[]).length}};
+              existing.push({id,record:map[id]});added++;
+            }
             PDFTextEditing.bindPage(pageNum,container);
             await DBManager.set('pdfTextEdits',AppState.pdfTextEdits);
-            return {added,low,total:result.lines.length,confidence:result.confidence};
+            return {added,matched,low,total:result.lines.length,confidence:result.confidence};
           }finally{rendered.canvas.width=0;rendered.canvas.height=0;}
         }
         async function ocrImage(){
@@ -8702,9 +8815,9 @@
         showLoading('Preparing high-resolution page '+pageNum+' for OCR…');
         try{
           const result=await PageCraftOCR.recognizePdfPage(pageNum,p=>setStatus('OCR '+Math.round(p*100)+'%'));
-          if(!result.added)throw new Error('No new OCR text regions were detected. Existing OCR regions may already be present on this page.');
-          setStatus('OCR page '+pageNum+': '+result.added+' lines, '+result.low+' need review');
-          PDFTextEditing.showTip('OCR added '+result.added+' editable text lines. '+result.low+' low-confidence lines are marked for review. Click a line to correct it.');
+          if(!result.added){setStatus('OCR complete · '+result.matched+' existing regions retained');PDFTextEditing.showTip('No additional text regions were needed. Existing OCR regions and your corrections were preserved.');return;}
+          setStatus('OCR page '+pageNum+': '+result.added+' new lines, '+result.low+' need review');
+          PDFTextEditing.showTip('OCR added '+result.added+' new editable text lines. '+result.low+' low-confidence lines are marked for review. Existing OCR corrections were preserved.');
         }catch(error){console.error('PageCraft OCR:',error);alert('OCR could not complete: '+(error.message||error));}
         finally{hideLoading();}
       }
