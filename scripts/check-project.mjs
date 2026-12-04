@@ -148,7 +148,7 @@ const reliabilityChecks = [
   "paddleModulePromise=null;throw error",
   "const prefix=lowMemory?'PP-OCRv6_tiny':'PP-OCRv6_small'",
   "textDetectionModelAsset:{url:detUrl}",
-  "cross-checking with Tesseract.js",
+  "cross-checking OCR with a second model",
   "paddleBest.score>=best.score",
   "Tesseract.js fallback",
   "function insertPptxImage(file)",
