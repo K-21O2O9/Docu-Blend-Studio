@@ -8723,32 +8723,40 @@
             }
           }else if(c.kind==='slides'){
             if(c.ext==='pptx'){
-              if(c.pptxBuffer&&!c.pptxChanged)blob=new Blob([c.pptxBuffer],{type:MIME.pptx});
-              else if(c.pptxBuffer){
+              if(c.pptxBuffer&&!c.pptxChanged){
+                // This is the exact source package that PageCraft already opened.
+                // Keep its original XML, relationships, themes, masters and media.
+                blob=new Blob([c.pptxBuffer],{type:MIME.pptx});
+              }else if(c.pptxBuffer){
                 try{
                   blob=await applyPptxEditsToOriginal(c.pptxBuffer,c.slides||[],c.slideSettings||{});
+                  await validatePptxExport(blob,c.slides||[]);
                 }catch(nativeError){
                   const reason=String(nativeError?.message||nativeError||'Unknown native PowerPoint save error');
-                  console.error('Native PowerPoint package update failed; offering a compatibility copy.',nativeError);
-                  const approved=confirm('PageCraft could not apply the native PowerPoint update: '+reason.slice(0,650)+'\n\nTry a compatibility export from the current editable slides instead? This creates a separate .pptx and keeps the original unchanged. Supported text, shapes and images are reconstructed; advanced charts, SmartArt, animations, embedded objects and some original formatting may be simplified.');
+                  console.error('Native PowerPoint package update or validation failed; offering a compatibility copy.',nativeError);
+                  const approved=confirm('PageCraft could not complete the source-preserving PowerPoint export: '+reason.slice(0,650)+'\n\nTry a compatibility export from the current editable slides instead? This creates a separate .pptx and keeps the original unchanged. Supported text, shapes and images are reconstructed; advanced charts, SmartArt, animations, embedded objects and some original formatting may be simplified.');
                   if(!approved)throw nativeError;
                   PageCraftTaskProgress.update('Building a compatibility PowerPoint copy…',.34);
                   const rebuilt=await makePPTX(c.slides||[],c.slideSettings||{});
                   try{
                     if(!Array.isArray(c.slides)||!c.slides.length)throw new Error('The editable PowerPoint model contains no slides.');
                     blob=await mergePptxSlidesPreservingSource(c.pptxBuffer,rebuilt);
+                    await validatePptxExport(blob,c.slides||[]);
                     compatibilityDetails='Compatibility reconstruction was used to apply your edits.';
                   }catch(mergeError){
-                    console.warn('PowerPoint package-preserving merge was unavailable; using the standalone compatibility deck.',mergeError);
+                    console.warn('PowerPoint package-preserving merge or validation was unavailable; using the standalone compatibility deck.',mergeError);
                     blob=rebuilt;
                     name=name.replace(/\.pptx$/i,'_Compatibility.pptx');
+                    await validatePptxExport(blob,c.slides||[]);
                     compatibilityDetails='A standalone compatibility deck was generated. Advanced original package features may be simplified; your source file was left unchanged.';
                   }
                   compatibilityUsed=true;
                 }
               }else if(c.pptxBaselineSignature)throw new Error('The original PowerPoint package is missing from this editing session. Reopen the source PPTX and retry Save As. PageCraft will not silently replace missing original presentation data.');
-              else blob=await makePPTX(c.slides,c.slideSettings||{});
-              await validatePptxExport(blob,c.slides||[]);
+              else{
+                blob=await makePPTX(c.slides,c.slideSettings||{});
+                await validatePptxExport(blob,c.slides||[]);
+              }
             }else blob=await makeODP(c.slides,c.slideSettings||{});
           }else if(c.kind==='image'){
             if(c.ext==='svg'){
