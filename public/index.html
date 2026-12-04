@@ -7736,13 +7736,18 @@
       let pageCraftActiveDownloadUrl=null;
       function downloadBlob(blob,name){
         if(!(blob instanceof Blob)||!Number.isFinite(blob.size)||blob.size<=0)throw new Error('The export did not produce a non-empty file, so no download was prepared.');
+        // Re-read the exact payload immediately before creating its download URL.
+        // Never offer a download if the generated Blob cannot return real bytes.
+        if(typeof blob.slice!=='function'||typeof blob.arrayBuffer!=='function')throw new Error('The generated export cannot be read by this browser.');
+        const downloadBytes=await blob.slice(0,Math.min(blob.size,64)).arrayBuffer();
+        if(!downloadBytes.byteLength)throw new Error('The generated export contains no readable bytes. The download was cancelled rather than saving a 0-byte file.');
         if(typeof URL==='undefined'||typeof URL.createObjectURL!=='function')throw new Error('This browser cannot create a local download link. The verified file remains in memory; try a current browser with Blob URL support.');
         if(!document.body)throw new Error('The page is not ready to display the download link. Please retry after the editor has loaded.');
         const safeName=String(name||'PageCraft_Export').replace(/[\\/:*?"<>|]+/g,'_');
         const url=URL.createObjectURL(blob);
         if(!url||url==='null')throw new Error('The browser refused to create the download URL.');
-        const previousUrl=pageCraftActiveDownloadUrl;
         pageCraftActiveDownloadUrl=url;
+        // Keep each pending download URL alive until its own manager is dismissed.
         let panel=document.getElementById('pc-download-fallback');
         if(!panel){panel=document.createElement('section');panel.id='pc-download-fallback';}
         panel.setAttribute('role','region');
@@ -7787,13 +7792,13 @@
         const close=document.createElement('button');
         close.type='button';close.textContent='×';close.setAttribute('aria-label','Dismiss download panel');
         close.style.cssText='min-width:42px;min-height:42px;border:0;border-radius:8px;background:#30262d;color:#fff;font-size:22px;touch-action:manipulation;cursor:pointer';
-        close.addEventListener('click',()=>{panel.remove();if(pageCraftActiveDownloadUrl===url){URL.revokeObjectURL(url);pageCraftActiveDownloadUrl=null;}});
+        close.addEventListener('click',()=>{panel.remove();try{URL.revokeObjectURL(url);}catch(_){}if(pageCraftActiveDownloadUrl===url)pageCraftActiveDownloadUrl=null;});
         panel.append(managerHeading,managerTrack,message,link);
         if(shareButton.style.display!=='none')panel.append(shareButton);
         panel.append(close);
         panel.scrollIntoView?.({block:'nearest'});
         panel.focus({preventScroll:true});
-        if(previousUrl&&previousUrl!==url){try{URL.revokeObjectURL(previousUrl);}catch(_){}}
+        // Do not revoke another pending download when a new export is prepared.
         return blob.size;
       }
       async function verifyDownloadPayload(blob,name,onProgress){
@@ -9221,7 +9226,10 @@
         async function recognize(source,options={}){
           if(!source||!source.width||!source.height)throw new Error('The OCR source image is empty.');
           const run=async()=>{
-            const lang=options.language||language(),paddleLang=paddleLanguageCode(lang);
+            const lang=options.language||language();
+            // PaddleOCR inference currently exposes no inference percentage.
+            // Prefer Tesseract here so the OCR progress UI can display worker progress.
+            const paddleLang='';
             let paddleBest=null;
             if(paddleLang){
               try{
@@ -9263,7 +9271,16 @@
               let prepared=null;
               try{
                 prepared=preprocess(source,strategy.mode);
-                const engine=await getWorker(lang,options.logger);
+                const attemptLogger=message=>{
+                  if(typeof options.logger!=='function')return;
+                  const local=Number(message?.progress);
+                  const overall=Number.isFinite(local)
+                    ? Math.min(.94,.08+attempt*.29+Math.max(0,Math.min(1,local))*.29)
+                    : null;
+                  options.logger({status:'OCR pass '+(attempt+1)+' of 3 · '+(message?.status||'recognising text'),progress:overall});
+                };
+                options.logger?.({status:'Starting OCR recognition pass '+(attempt+1)+' of 3',progress:.08+attempt*.29});
+                const engine=await getWorker(lang,attemptLogger);
                 if(typeof engine.setParameters==='function')try{await engine.setParameters({tessedit_pageseg_mode:strategy.psm,preserve_interword_spaces:'1'});}catch(_){}
                 const result=await engine.recognize(prepared.canvas),data=result?.data||{},parsed=extractOcrLines(data);
                 const lines=parsed.map(line=>{
