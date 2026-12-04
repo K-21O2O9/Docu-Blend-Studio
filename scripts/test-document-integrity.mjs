@@ -1,0 +1,33 @@
+import assert from 'node:assert/strict';
+import { PDFDocument, StandardFonts } from 'pdf-lib';
+import '../src/utils/documentIntegrity.js';
+const I=globalThis.PageCraftDocumentIntegrity;
+assert.ok(I,'integrity helper initialises');
+const original={1:{objects:[{id:'old'}]},2:{objects:[{id:'keep'}]}};
+const snapshot=I.snapshotPageData(original,{1:{objects:[{id:'latest'}]},3:{objects:[]}});
+assert.equal(snapshot[1].objects[0].id,'latest');
+assert.equal(snapshot[2].objects[0].id,'keep');
+assert.deepEqual(snapshot[3].objects,[]);
+snapshot[2].objects[0].id='changed';assert.equal(original[2].objects[0].id,'keep');
+const candidate={text:'PageCraft OCR sample',bbox:{x0:10,y0:20,x1:210,y1:48}};
+const prior={ocr:true,text:'PageCraft OCR sample',left:11,top:20,width:198,height:28};
+assert.equal(I.findMatchingOcrRecord({old:prior},candidate).id,'old');
+assert.equal(I.findMatchingOcrRecord({},candidate),null);
+assert.equal(I.stableOcrId(4,candidate),I.stableOcrId(4,candidate));
+assert.notEqual(I.stableOcrId(4,candidate),I.stableOcrId(5,candidate));
+const source={name:'source.docx'},edited={name:'source_Edited.docx'};
+assert.equal(I.resolveSaveTarget({lossyExport:true,sourceFileHandle:source}),null);
+assert.equal(I.resolveSaveTarget({lossyExport:true,sourceFileHandle:source,saveTargetHandle:edited}),edited);
+assert.equal(I.resolveSaveTarget({lossyExport:false,sourceFileHandle:source}),source);
+assert.equal(await I.sameFileHandle(source,source),true);
+for(const angle of [0,90,180,270]){
+ const g=I.pdfOverlayGeometry(angle===90||angle===270?600:800,angle===90||angle===270?800:600,{x:0,y:0,width:800,height:600},angle,2);
+ assert.equal(g.targetWidth,1600);assert.equal(g.targetHeight,1200);assert.equal(g.transform.length,6);
+}
+const a=new Blob([new Uint8Array([0,1,2,255,7])]),b=new Blob([new Uint8Array([0,1,2,255,7])]),c=new Blob([new Uint8Array([0,1,2,255,8])]);
+assert.equal(await I.blobsEqual(a,b),true);assert.equal(await I.blobsEqual(a,c),false);
+const pdf=await PDFDocument.create(),page=pdf.addPage([400,600]),font=await pdf.embedFont(StandardFonts.Helvetica);
+page.drawText('PageCraft export verification',{x:32,y:560,size:14,font});
+const bytes=await pdf.save({useObjectStreams:false}),reopened=await PDFDocument.load(bytes);
+assert.equal(reopened.getPageCount(),1);assert.deepEqual(reopened.getPage(0).getSize(),{width:400,height:600});
+console.log('Document integrity regression tests passed.');
