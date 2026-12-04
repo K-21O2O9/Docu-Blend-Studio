@@ -79,7 +79,7 @@ if (html.includes("function hide(){if(panel)panel.hidden=true;fill?.classList.re
 const pptxRecoveryChecks = [
   "const isPptxBlob=String(blob.type||'').split(';')[0].toLowerCase()",
   "if(!isPptxBlob)",
-  "const approved=confirm('PageCraft could not apply the native PowerPoint update:",
+  "const approved=confirm('PageCraft could not complete the source-preserving PowerPoint export:",
   "const rebuilt=await makePPTX(c.slides||[],c.slideSettings||{})",
   "mergePptxSlidesPreservingSource(c.pptxBuffer,rebuilt)",
   "A standalone compatibility deck was generated.",
