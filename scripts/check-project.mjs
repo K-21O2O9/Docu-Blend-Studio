@@ -96,7 +96,7 @@ const progressUiChecks = [
   "PageCraftTaskProgress.start('OCR Progress','Preparing PDF page '",
   "const combined=Number.isFinite(p)?((page-1+Math.max(0,Math.min(1,p)))/pageCount):null;",
   "PageCraftTaskProgress.start('OCR Progress','Preparing image for text recognition…')",
-  "PageCraftTaskProgress.update('Image OCR complete · '+result.total+' text lines detected')"
+  "PageCraftTaskProgress.finish('Image OCR complete · '+result.total+' text lines detected')"
 ];
 for (const token of progressUiChecks) {
   if (!html.includes(token)) throw new Error("Download/OCR progress regression guard is missing " + token);
