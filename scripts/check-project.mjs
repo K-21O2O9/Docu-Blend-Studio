@@ -88,8 +88,10 @@ const pptxRecoveryChecks = [
 for (const token of pptxRecoveryChecks) {
   if (!html.includes(token)) throw new Error("PowerPoint export recovery guard is missing " + token);
 }
-if (!html.includes("PowerPoint validation failed: ") || !html.includes("PowerPoint ZIP end-of-central-directory record is missing")) {
-  throw new Error("PPTX package and internal relationship validation must remain mandatory.");
+if (!html.includes("inspectPptxZipBytes(new Uint8Array(buffer),'PowerPoint export')") ||
+    !html.includes("PowerPoint package is missing presentation relationships.") ||
+    !html.includes("PowerPoint validation failed: '+sourcePart+' references missing part ")) {
+  throw new Error("PPTX ZIP integrity, required package parts and internal relationship validation must remain mandatory.");
 }
 
 const nonEmptyExportChecks = [
