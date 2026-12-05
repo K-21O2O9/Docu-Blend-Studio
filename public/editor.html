@@ -74,6 +74,23 @@
     .brand-title { font-size: 14px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; }
     .brand-subtitle { color: #9899a4; font-size: 10px; margin-top: 2px; letter-spacing: .12em; text-transform: uppercase; }
     .topbar-actions { display: flex; align-items: center; gap: 10px; }
+    .home-btn {
+      min-height: 36px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 0 12px; border: 1px solid #454650; border-radius: 10px; background: #1b1c23;
+      color: #f1f1f4; font-size: 12px; font-weight: 750; white-space: nowrap;
+      transition: background .15s var(--ease), border-color .15s var(--ease);
+    }
+    .home-btn:hover { background: #292a33; border-color: var(--accent); }
+    .home-btn svg { width: 15px; height: 15px; flex: 0 0 auto; }
+    .home-btn:focus-visible { outline: 3px solid var(--accent-glow); outline-offset: 2px; }
+    @media (max-width: 520px) {
+      .topbar { padding-top: max(10px, env(safe-area-inset-top)); padding-bottom: 10px; }
+      .topbar-inner { gap: 8px; }
+      .topbar-actions { gap: 6px; }
+      .privacy-chip { display: none; }
+      .home-btn { min-height: 36px; padding: 0 9px; font-size: 11px; gap: 6px; }
+      .theme-btn { width: 36px; height: 36px; flex: 0 0 36px; }
+    }
     .privacy-chip {
       display: inline-flex; align-items: center; gap: 7px; border: 1px solid #2e2f38; border-radius: 999px;
       padding: 6px 11px; color: #c8c9d2; white-space: nowrap; font-size: 11px; font-weight: 600;
@@ -485,6 +502,10 @@
         </div>
       </div>
       <div class="topbar-actions">
+        <button class="home-btn" id="returnToPageCraftBtn" type="button" aria-label="Return to PageCraft main menu" title="Return to PageCraft main menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/><path d="M9 12h12"/><path d="M4 5v14"/></svg>
+          <span>Back to PageCraft</span>
+        </button>
         <div class="privacy-chip"><span class="privacy-dot" aria-hidden="true"></span> Runs on your device</div>
         <button class="theme-btn" id="themeBtn" type="button" title="Toggle theme" aria-label="Toggle light/dark theme">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
@@ -801,6 +822,20 @@
     </section>
   </div>
 
+  <script>
+    /* Return to the PageCraft workspace when embedded; otherwise open its main page. */
+    (function () {
+      const button = document.getElementById('returnToPageCraftBtn');
+      if (!button) return;
+      button.addEventListener('click', function () {
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({ type: 'PAGECRAFT_CLOSE_DOCUMENT_SCANNER' }, window.location.origin);
+        } else {
+          window.location.href = new URL('index.html', window.location.href).href;
+        }
+      });
+    })();
+  </script>
   <script>
   (function () {
     'use strict';
