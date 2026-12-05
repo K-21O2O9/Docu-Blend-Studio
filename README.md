@@ -24,6 +24,7 @@ Set a different port with the PORT environment variable if needed.
 ## Build and checks
 
     npm run build
+    npm run licenses
     npm run check
 
 Use a committed package-lock.json and npm ci for reproducible release builds. A lockfile was not present in the repository when these legal documents were prepared; generate and commit it before treating the dependency inventory as complete.
