@@ -785,6 +785,79 @@
     .pc-pptx-toolbar select{min-height:32px;max-width:125px;border:1px solid #49323d;border-radius:7px;padding:5px 7px;background:#171218;color:#f3e9ef;font-size:10px}
     .pc-pptx-image{object-fit:fill;user-select:none;-webkit-user-drag:none}
     .pc-pptx-object.is-image .pc-pptx-image{pointer-events:none}
+
+    /* Phone and tablet toolbar reflow: keep all file and view controls inside the viewport. */
+    @media (max-width: 900px) {
+      #pc-desktop-bar {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        column-gap: 8px;
+        row-gap: 6px;
+      }
+      #pc-desktop-bar > .pc-desktop-group:first-child {
+        flex: 0 1 auto;
+        width: auto;
+        min-width: 0;
+        max-width: 100%;
+        justify-content: flex-start;
+      }
+      #pc-desktop-bar > .pc-desktop-group:nth-child(2) {
+        flex: 1 1 120px;
+        min-width: 0;
+        justify-content: flex-end;
+      }
+      #pc-desktop-file-state {
+        display: block;
+        min-width: 0;
+        max-width: min(28vw, 260px);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        text-align: right;
+      }
+      #pc-desktop-bar > .pc-view-controls {
+        flex: 1 0 100%;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        justify-content: space-between;
+      }
+    }
+
+    @media (max-width: 520px) {
+      #pc-desktop-bar {
+        padding-left: 8px;
+        padding-right: 8px;
+      }
+      #pc-desktop-bar > .pc-desktop-group:nth-child(2) {
+        flex: 1 1 0;
+      }
+      #pc-desktop-file-state {
+        max-width: 100%;
+      }
+      #pc-desktop-bar > .pc-view-controls {
+        padding-left: 1px;
+        padding-right: 1px;
+      }
+      #pc-desktop-bar .pc-view-btn {
+        flex: 0 0 30px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      #pc-desktop-bar > .pc-desktop-group:nth-child(2) {
+        display: none;
+      }
+      #pc-desktop-bar > .pc-desktop-group:first-child {
+        flex: 1 1 100%;
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+
 </style>
 </head>
 
