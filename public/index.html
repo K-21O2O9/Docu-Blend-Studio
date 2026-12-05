@@ -890,6 +890,36 @@
       #pc-desktop-bar>.pc-desktop-group:first-child .pc-desktop-btn,#pc-desktop-bar .pc-view-btn{flex-basis:36px;width:36px;min-width:36px;min-height:38px}
     }
 
+/* Mobile presentation editor: predictable grid, no overflowing toolbar rows. */
+@media(max-width:720px){
+.pc-pptx-toolbar{display:grid!important;grid-template-columns:minmax(0,1fr);align-items:stretch;gap:8px;padding:8px}
+.pc-pptx-toolbar-group{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:100%;min-width:0}
+.pc-pptx-toolbar-group button,.pc-pptx-toolbar-group select{width:100%;min-width:0;max-width:100%;min-height:44px;padding:6px 3px;font-size:10px;line-height:1.15;white-space:normal;overflow-wrap:anywhere;justify-content:center}
+.pc-pptx-toolbar-group button span{display:inline!important;white-space:normal;overflow-wrap:anywhere;text-align:center}
+.pc-pptx-toolbar-group button i{font-size:12px;flex:0 0 auto}
+.pc-pptx-toolbar-group .pc-pptx-divider{display:none!important}
+.pc-pptx-toolbar-group.pc-pptx-navigation{grid-template-columns:40px 40px minmax(65px,1fr) auto 40px 40px}
+.pc-pptx-toolbar-group.pc-pptx-navigation select{grid-column:3}
+.pc-pptx-toolbar-group.pc-pptx-navigation #pc-pptx-slide-count{font-size:10px;align-self:center;white-space:nowrap}
+.pc-pptx-toolbar-group.pc-pptx-view-tools{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pc-pptx-toolbar-group.pc-pptx-view-tools select{grid-column:span 2}
+.pc-pptx-toolbar-group.pc-pptx-view-tools #pc-pptx-zoom-value{align-self:center;text-align:center;font-size:11px}
+.pc-pptx-bottom-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:6px}
+.pc-pptx-bottom-nav button{min-width:40px;min-height:40px;padding:6px}
+.pc-pptx-properties-panel{max-width:100%;overflow:auto}
+.pc-pptx-prop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pc-pptx-field{min-width:0}.pc-pptx-field input,.pc-pptx-field select{width:100%;min-width:0}
+.pc-pptx-object.is-image.selected{overflow:visible!important}
+.pc-pptx-rotate-handle{position:absolute;left:50%;top:-44px;transform:translateX(-50%);width:36px;height:36px;border:2px solid white;border-radius:50%;background:#be123c;color:white;display:flex;align-items:center;justify-content:center;z-index:1005;touch-action:none;box-shadow:0 2px 8px #0008}
+.pc-pptx-rotate-handle:after{content:"";position:absolute;top:32px;left:50%;height:12px;width:2px;background:#fb7185;transform:translateX(-50%);pointer-events:none}
+.pc-pptx-resize-handle{width:30px!important;height:30px!important;border-radius:8px!important;touch-action:none}
+.pc-pptx-resize-handle.pc-pptx-resize-nw{left:-14px;top:-14px;right:auto;bottom:auto}
+.pc-pptx-resize-handle.pc-pptx-resize-ne{right:-14px;top:-14px;left:auto;bottom:auto}
+.pc-pptx-resize-handle.pc-pptx-resize-se{right:-14px;bottom:-14px;left:auto;top:auto}
+.pc-pptx-resize-handle.pc-pptx-resize-sw{left:-14px;bottom:-14px;right:auto;top:auto}
+.pc-pptx-object.is-image.selected .pc-pptx-move-handle{width:34px;height:34px;left:-19px;top:50%;transform:translateY(-50%);touch-action:none}
+}
+@media(max-width:380px){.pc-pptx-toolbar-group.pc-pptx-navigation{grid-template-columns:34px 34px minmax(52px,1fr) auto 34px 34px}.pc-pptx-toolbar-group button,.pc-pptx-toolbar-group select{font-size:9px}}
 </style>
 </head>
 
@@ -6782,6 +6812,15 @@
         const legendY=H-14,legend=series.slice(0,6).map((ser,i)=>{const x=left+i*Math.min(120,plotW/Math.max(1,series.length));return '<rect x="'+x+'" y="'+(legendY-9)+'" width="9" height="9" rx="2" fill="'+ser.color+'"/><text x="'+(x+14)+'" y="'+legendY+'" fill="#475569" font-size="10">'+esc(String(ser.name||'Series '+(i+1)).slice(0,16))+'</text>';}).join('');
         return '<div class="pc-pptx-chart"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(model.title||model.kind+' chart')+'" preserveAspectRatio="xMidYMid meet"><rect width="100%" height="100%" fill="#FFFFFF"/>'+(model.title?'<text x="'+(W/2)+'" y="30" text-anchor="middle" fill="#1F2937" font-size="19" font-weight="700">'+esc(model.title)+'</text>':'')+body+legend+'</svg></div>';
       }
+      function slideObjectHandlesMarkup(obj) {
+        const move='<button type="button" class="pc-pptx-move-handle" aria-label="Move selected object" title="Drag to move"><i class="fa-solid fa-arrows-up-down-left-right"></i></button>';
+        if(obj?.type!=='image')return move+'<button type="button" class="pc-pptx-resize-handle" data-resize-direction="se" aria-label="Resize selected object" title="Drag to resize"></button>';
+        return move+'<button type="button" class="pc-pptx-rotate-handle" aria-label="Rotate image by dragging" title="Drag to rotate"><i class="fa-solid fa-rotate"></i></button>'+
+          '<button type="button" class="pc-pptx-resize-handle pc-pptx-resize-nw" data-resize-direction="nw" aria-label="Resize image from top left"></button>'+
+          '<button type="button" class="pc-pptx-resize-handle pc-pptx-resize-ne" data-resize-direction="ne" aria-label="Resize image from top right"></button>'+
+          '<button type="button" class="pc-pptx-resize-handle pc-pptx-resize-se" data-resize-direction="se" aria-label="Resize image from bottom right"></button>'+
+          '<button type="button" class="pc-pptx-resize-handle pc-pptx-resize-sw" data-resize-direction="sw" aria-label="Resize image from bottom left"></button>';
+      }
       function slideObjectMarkup(obj, selected=false, thumb=false) {
         const id=escapeHTML(obj.id||'');
         const style=slideObjectCss(obj);
@@ -6817,7 +6856,7 @@
         const visibleText=String(obj.text||'').replace(/\u00a0/g,' ').trim() || String(obj.textHtml||'').replace(/<[^>]*>/g,'').replace(/&nbsp;/g,' ').replace(/\u00a0/g,' ').trim();
         const hasTextContent=obj.type==='text' || (obj.type==='shape' && !!visibleText);
         const cls='pc-pptx-object '+(obj.type==='image'?'is-image':hasTextContent?'is-text':obj.type==='unsupported'?'is-unsupported':'is-shape')+(selected&&!thumb?' selected':'');
-        return '<div class="'+cls+'" data-object-id="'+id+'" data-object-type="'+escapeHTML(obj.type||'shape')+'" style="'+style+'">'+inner+(!thumb&&selected?'<button type="button" class="pc-pptx-move-handle" aria-label="Drag to move selected object" title="Drag to move"><i class="fa-solid fa-arrows-up-down-left-right"></i></button><button type="button" class="pc-pptx-resize-handle" aria-label="Resize selected object" title="Drag to resize"></button>':'')+'</div>';
+        return '<div class="'+cls+'" data-object-id="'+id+'" data-object-type="'+escapeHTML(obj.type||'shape')+'" style="'+style+'">'+inner+(!thumb&&selected?slideObjectHandlesMarkup(obj):'')+'</div>';
       }
       function slideSceneMarkup(slide, thumb=false) {
         const c=S.current, selected=S.presentationMode?null:S.selectedSlideObjectId;
@@ -6919,10 +6958,10 @@
         document.querySelectorAll('#pc-pptx-canvas .pc-pptx-object').forEach(el=>{
           const selected=!!id && el.dataset.objectId===id;
           el.classList.toggle('selected',selected);
-          el.querySelector('.pc-pptx-move-handle')?.remove();
-          el.querySelector('.pc-pptx-resize-handle')?.remove();
+          el.querySelectorAll('.pc-pptx-move-handle,.pc-pptx-resize-handle,.pc-pptx-rotate-handle').forEach(handle=>handle.remove());
           if(selected && !S.presentationMode){
-            el.insertAdjacentHTML('beforeend','<button type="button" class="pc-pptx-move-handle" aria-label="Drag to move selected object" title="Drag to move"><i class="fa-solid fa-arrows-up-down-left-right"></i></button><button type="button" class="pc-pptx-resize-handle" aria-label="Resize selected object" title="Drag to resize"></button>');
+            const selectedObject=S.current?.slides?.[S.activeSlide]?.objects?.find(item=>item.id===id);
+            if(selectedObject)el.insertAdjacentHTML('beforeend',slideObjectHandlesMarkup(selectedObject));
           }
         });
         document.querySelectorAll('#pc-pptx-canvas .pc-pptx-text').forEach(el=>{el.removeAttribute('id');});
@@ -7753,10 +7792,25 @@
         canvas.addEventListener('focusout',e=>{const el=e.target.closest('.pc-pptx-text');if(el){delete el.dataset.pcUndoCaptured;const obj=slide.objects.find(o=>o.id===el.closest('[data-object-id]')?.dataset.objectId);if(obj){obj.textHtml=TextFormattingEngine.cleanMarkup(el);obj.text=el.innerText||el.textContent||'';slide.text=(slide.objects||[]).filter(o=>o.type==='text').map(o=>o.text||'').join('\n');}pptxMarkChanged();scheduleSave();}});
         canvas.addEventListener('input',e=>{const el=e.target.closest('.pc-pptx-text');if(!el)return;const obj=slide.objects.find(o=>o.id===el.closest('[data-object-id]')?.dataset.objectId);if(obj){obj.textHtml=TextFormattingEngine.cleanMarkup(el);obj.text=el.innerText||el.textContent||'';slide.text=(slide.objects||[]).filter(o=>o.type==='text').map(o=>o.text||'').join('\n');pptxMarkChanged();scheduleSave();}});
         canvas.addEventListener('pointerdown',e=>{
-          const handle=e.target.closest('.pc-pptx-move-handle,.pc-pptx-resize-handle');if(!handle)return;
+          const handle=e.target.closest('.pc-pptx-move-handle,.pc-pptx-resize-handle,.pc-pptx-rotate-handle');if(!handle)return;
           const wrap=handle.closest('[data-object-id]'),obj=slide.objects.find(o=>o.id===wrap?.dataset.objectId);if(!obj)return;
-          e.preventDefault();recordCurrentUndo();const rect=canvas.getBoundingClientRect(),start={x:e.clientX,y:e.clientY,ox:obj.x,oy:obj.y,ow:obj.w,oh:obj.h,rectW:rect.width,rectH:rect.height,resize:handle.classList.contains('pc-pptx-resize-handle')};
-          const move=ev=>{const dx=(ev.clientX-start.x)/Math.max(1,start.rectW)*100,dy=(ev.clientY-start.y)/Math.max(1,start.rectH)*100;if(start.resize){if(obj.type==='image'){const ratio=Math.max(.05,start.ow/Math.max(.05,start.oh));if(Math.abs(dx)>=Math.abs(dy)){obj.w=clamp(start.ow+dx,1,200);obj.h=clamp(obj.w/ratio,1,200);if(obj.h>=200)obj.w=obj.h*ratio;}else{obj.h=clamp(start.oh+dy,1,200);obj.w=clamp(obj.h*ratio,1,200);if(obj.w>=200)obj.h=obj.w/ratio;}}else{obj.w=clamp(start.ow+dx,1,200);obj.h=clamp(start.oh+dy,1,200);}}else{obj.x=clamp(start.ox+dx,-30,140);obj.y=clamp(start.oy+dy,-30,140);}updateSlideObjectElement(obj);};
+          e.preventDefault();e.stopPropagation();recordCurrentUndo();
+          const rect=canvas.getBoundingClientRect(),box=wrap.getBoundingClientRect();
+          const rotate=handle.classList.contains('pc-pptx-rotate-handle'),resize=handle.classList.contains('pc-pptx-resize-handle'),direction=handle.dataset.resizeDirection||'se';
+          const cx=box.left+box.width/2,cy=box.top+box.height/2;
+          const start={x:e.clientX,y:e.clientY,ox:obj.x,oy:obj.y,ow:obj.w,oh:obj.h,rotation:num(obj.rotation),rw:rect.width,rh:rect.height,rotate,resize,direction,cx,cy,angle:Math.atan2(e.clientY-cy,e.clientX-cx)*180/Math.PI};
+          try{handle.setPointerCapture?.(e.pointerId);}catch(_){}
+          const move=ev=>{
+            const dx=(ev.clientX-start.x)/Math.max(1,start.rw)*100,dy=(ev.clientY-start.y)/Math.max(1,start.rh)*100;
+            if(start.rotate){let delta=Math.atan2(ev.clientY-start.cy,ev.clientX-start.cx)*180/Math.PI-start.angle;delta=((delta+540)%360)-180;let angle=start.rotation+delta;if(ev.shiftKey)angle=Math.round(angle/15)*15;obj.rotation=clamp(angle,-360,360);}
+            else if(start.resize){
+              const hx=direction.includes('e')?1:-1,hy=direction.includes('s')?1:-1;
+              let w=clamp(start.ow+dx*hx,1,200),h=clamp(start.oh+dy*hy,1,200);
+              if(obj.type==='image'){const ratio=Math.max(.02,start.ow/Math.max(.02,start.oh));if(Math.abs(dx)>=Math.abs(dy*ratio))h=w/ratio;else w=h*ratio;const scale=Math.min(1,200/Math.max(1,w),200/Math.max(1,h));w=Math.max(1,w*scale);h=Math.max(1,h*scale);}
+              obj.w=w;obj.h=h;if(direction.includes('w'))obj.x=clamp(start.ox+start.ow-w,-30,140);if(direction.includes('n'))obj.y=clamp(start.oy+start.oh-h,-30,140);
+            }else{obj.x=clamp(start.ox+dx,-30,140);obj.y=clamp(start.oy+dy,-30,140);}
+            updateSlideObjectElement(obj);
+          };
           const end=()=>{window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',end);window.removeEventListener('pointercancel',end);pptxMarkChanged();renderSlideProperties();scheduleSave();};
           window.addEventListener('pointermove',move);window.addEventListener('pointerup',end,{once:true});window.addEventListener('pointercancel',end,{once:true});
         });
