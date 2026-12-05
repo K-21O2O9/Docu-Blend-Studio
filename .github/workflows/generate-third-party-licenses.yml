@@ -2,6 +2,11 @@ name: Generate and verify third-party licences
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'package.json'
+      - 'scripts/collect-third-party-licenses.mjs'
+      - '.github/workflows/generate-third-party-licenses.yml'
 
 permissions:
   contents: write
