@@ -98,8 +98,8 @@ We will update this Policy when data practices or applicable law change. The lat
 ## 13. Contact
 
 Controller: **K210209 (individual creator using a public project handle; not a registered company)**  
-Address: **[INSERT VALID CONTACT ADDRESS]**  
-Privacy email: **[INSERT MONITORED EMAIL]**  
-Website: **[INSERT PRODUCTION WEBSITE URL]**
+Address: **Not supplied in this public draft; disclose an address if required by applicable law.**  
+Privacy email: **k210209.studios@gmail.com**  
+Website: **Not yet supplied; insert the actual production URL before launch.**
 
 Before publication, confirm controller/processor registration obligations with the Mauritius Data Protection Office and obtain legal review.
