@@ -920,6 +920,44 @@
 .pc-pptx-object.is-image.selected .pc-pptx-move-handle{width:34px;height:34px;left:-19px;top:50%;transform:translateY(-50%);touch-action:none}
 }
 @media(max-width:380px){.pc-pptx-toolbar-group.pc-pptx-navigation{grid-template-columns:34px 34px minmax(52px,1fr) auto 34px 34px}.pc-pptx-toolbar-group button,.pc-pptx-toolbar-group select{font-size:9px}}
+
+@media(max-width:900px){
+#universal-editor{width:100%!important;max-width:100%!important;min-width:0!important;padding:0 8px 10px!important}
+#universal-editor .uf-document-bar{min-width:0;flex-wrap:wrap;gap:8px;padding:10px!important}
+#universal-editor .uf-document-bar>div{min-width:0}
+#universal-editor .uf-document-bar h2{max-width:56vw}
+#uf-toolbar{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(42px,1fr));align-items:stretch;gap:6px!important;max-width:100%;min-width:0}
+#uf-toolbar .uf-tool-btn,#uf-toolbar button,#uf-toolbar select,#uf-toolbar input{min-width:0;max-width:100%;min-height:40px;padding:6px!important;justify-content:center;overflow-wrap:anywhere}
+#uf-toolbar .uf-tool-btn{white-space:normal}
+#uf-toolbar input[type=color]{width:100%;height:40px}
+#universal-editor .uf-document-bar button{min-width:38px;min-height:38px}
+#universal-editor .uf-document-bar .shrink-0{flex-wrap:wrap}
+#universal-editor .uf-rich-editor{max-width:none}
+#viewport-container,#document-wrapper{min-width:0;max-width:100%}
+}
+@media(max-width:600px){
+#universal-editor{gap:8px!important;padding-bottom:env(safe-area-inset-bottom)!important}
+#universal-editor .uf-document-bar{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+#universal-editor .uf-document-bar>div:first-child{grid-column:1;min-width:0}
+#universal-editor .uf-document-bar>div:last-child{grid-column:2;grid-row:1;gap:4px;justify-content:flex-end}
+#universal-editor .uf-document-bar h2{max-width:45vw;font-size:12px}
+#uf-toolbar.pc-toolbar-expanded:not(.hidden){max-height:min(42dvh,360px)!important;overflow-y:auto!important;overflow-x:hidden!important;grid-template-columns:repeat(4,minmax(0,1fr));padding:8px!important}
+#uf-toolbar .uf-tool-btn{min-height:42px;font-size:11px;gap:3px}
+#uf-toolbar .uf-tool-btn span{max-width:100%;overflow-wrap:anywhere}
+#uf-toolbar .uf-tool-btn i{font-size:12px}
+#uf-toolbar .uf-tool-btn:has(span){flex-direction:column}
+#uf-toolbar-toggle{width:42px;height:42px;min-width:42px}
+#universal-editor .uf-rich-editor{margin:0 auto}
+#universal-editor .uf-word-stage{padding:8px;min-width:100%;box-sizing:border-box}
+#universal-editor input,#universal-editor select,#universal-editor textarea{max-width:100%;min-width:0}
+}
+@media(max-width:380px){#uf-toolbar.pc-toolbar-expanded:not(.hidden){grid-template-columns:repeat(3,minmax(0,1fr))}#universal-editor .uf-document-bar h2{max-width:39vw}}
+.pc-pptx-workspace.pc-pptx-tools-collapsed .pc-pptx-toolbar{display:none!important}
+.pc-pptx-tools-show{display:none;align-self:flex-end;margin:6px 8px 0 auto;min-height:38px;padding:7px 12px;border:1px solid #9f1239;border-radius:9px;background:#25121b;color:#fda4af;font-size:11px;font-weight:700}
+.pc-pptx-workspace.pc-pptx-tools-collapsed .pc-pptx-tools-show{display:inline-flex;align-items:center;gap:7px}
+#universal-editor .uf-tools-show{display:none;position:sticky;top:6px;z-index:30;align-self:flex-end;min-height:40px;padding:8px 12px;border:1px solid #9f1239;border-radius:10px;background:#25121b;color:#fda4af;font-size:11px;font-weight:700}
+#universal-editor:has(#pc-toggle-toolbar[aria-expanded="false"]) .uf-tools-show{display:inline-flex;align-items:center;gap:7px}
+
 </style>
 </head>
 
@@ -1403,6 +1441,7 @@
 
     <!-- Adaptive editor surface for non-PDF formats -->
     <section id="universal-editor" class="hidden w-full max-w-7xl mx-auto min-h-full flex-col gap-3 pb-10">
+      <button type="button" class="uf-tools-show" id="uf-tools-show" aria-label="Show editing tools"><i class="fa-solid fa-chevron-down"></i><span>Show editing tools</span></button>
       <div class="uf-document-bar rounded-2xl border border-rose-950/70 bg-neutral-950/95 px-3 sm:px-5 py-3 flex items-center justify-between gap-3">
         <div class="min-w-0">
           <div class="flex items-center gap-2 min-w-0"><span id="uf-format-badge" class="text-[10px] font-bold uppercase tracking-wider rounded-md bg-rose-950/70 text-rose-300 px-2 py-1">DOC</span><h2 id="uf-file-name" class="text-sm sm:text-base font-bold text-white truncate">Untitled document</h2></div>
@@ -1550,6 +1589,7 @@
       };
       const listeners = new Set();
 
+        document.getElementById('uf-tools-show')?.addEventListener('click',()=>{const toggle=document.getElementById('pc-toggle-toolbar');if(toggle?.getAttribute('aria-expanded')==='false')toggle.click();});
       function detectCategory(w) {
         if (w < 600) return 'mobile';
         if (w < 1024) return 'tablet';
@@ -7747,7 +7787,7 @@
         $('uf-content').innerHTML='<section class="pc-pptx-workspace thumbs-collapsed" aria-label="PowerPoint slide editor">'+
           '<div class="pc-pptx-toolbar"><div class="pc-pptx-toolbar-group"><button type="button" id="pc-pptx-toggle-thumbnails" aria-expanded="false" title="Show slide thumbnails"><i class="fa-regular fa-images"></i><span>Slides</span></button><button type="button" id="pc-pptx-add-slide"><i class="fa-solid fa-plus"></i><span>New slide</span></button><button type="button" id="pc-pptx-duplicate-slide"><i class="fa-regular fa-copy"></i><span>Duplicate</span></button><button type="button" id="pc-pptx-copy-slide" title="Copy slide"><i class="fa-regular fa-clipboard"></i><span>Copy</span></button><button type="button" id="pc-pptx-paste-slide" title="Paste slide"><i class="fa-regular fa-paste"></i><span>Paste</span></button><button type="button" id="pc-pptx-delete-slide" class="danger"><i class="fa-regular fa-trash-can"></i><span>Delete</span></button><span class="pc-pptx-divider"></span><button type="button" id="pc-pptx-add-text"><i class="fa-solid fa-font"></i><span>Text</span></button><select id="pc-pptx-shape-kind" aria-label="Shape type" title="Shape type"><option value="rect">Rectangle</option><option value="roundRect">Rounded</option><option value="ellipse">Ellipse</option><option value="triangle">Triangle</option><option value="diamond">Diamond</option><option value="hexagon">Hexagon</option><option value="pentagon">Pentagon</option><option value="chevron">Chevron</option><option value="parallelogram">Parallelogram</option><option value="line">Line</option></select><button type="button" id="pc-pptx-add-shape"><i class="fa-regular fa-square"></i><span>Add shape</span></button><button type="button" id="pc-pptx-add-image"><i class="fa-regular fa-image"></i><span>Image</span></button><input id="pc-pptx-image-file" type="file" accept="image/png,image/jpeg,image/gif,image/svg+xml,image/webp" hidden></div>'+
           '<div class="pc-pptx-toolbar-group pc-pptx-navigation"><button type="button" id="pc-pptx-first" title="First slide"><i class="fa-solid fa-backward-step"></i></button><button type="button" id="pc-pptx-prev" title="Previous slide"><i class="fa-solid fa-chevron-left"></i></button><select id="pc-pptx-slide-select" aria-label="Choose slide">'+selectOptions+'</select><span id="pc-pptx-slide-count">of '+c.slides.length+'</span><button type="button" id="pc-pptx-next" title="Next slide"><i class="fa-solid fa-chevron-right"></i></button><button type="button" id="pc-pptx-last" title="Last slide"><i class="fa-solid fa-forward-step"></i></button></div>'+
-          '<div class="pc-pptx-toolbar-group pc-pptx-view-tools"><button type="button" id="pc-pptx-zoom-out" title="Zoom out"><i class="fa-solid fa-minus"></i></button><span id="pc-pptx-zoom-value">Fit</span><button type="button" id="pc-pptx-zoom-in" title="Zoom in"><i class="fa-solid fa-plus"></i></button><select id="pc-pptx-zoom-mode" aria-label="Slide fit"><option value="fit" selected>Fit screen</option><option value="width">Fit width</option><option value="height">Fit height</option><option value="actual">Actual size</option></select><button type="button" id="pc-pptx-present" title="Presentation mode"><i class="fa-solid fa-display"></i><span>Present</span></button><button type="button" id="pc-pptx-export-pdf" title="Export all slides as PDF"><i class="fa-solid fa-file-pdf"></i><span>PDF</span></button><button type="button" id="pc-pptx-export-png" title="Export current slide as PNG"><i class="fa-regular fa-image"></i></button><button type="button" id="pc-pptx-export-images" title="Export every slide as PNG images in a ZIP"><i class="fa-solid fa-file-zipper"></i><span>Images</span></button><button type="button" id="pc-pptx-properties-toggle" aria-expanded="false" title="Object properties"><i class="fa-solid fa-sliders"></i><span>Properties</span></button></div></div>'+
+          '<div class="pc-pptx-toolbar-group pc-pptx-view-tools"><button type="button" id="pc-pptx-zoom-out" title="Zoom out"><i class="fa-solid fa-minus"></i></button><span id="pc-pptx-zoom-value">Fit</span><button type="button" id="pc-pptx-zoom-in" title="Zoom in"><i class="fa-solid fa-plus"></i></button><select id="pc-pptx-zoom-mode" aria-label="Slide fit"><option value="fit" selected>Fit screen</option><option value="width">Fit width</option><option value="height">Fit height</option><option value="actual">Actual size</option></select><button type="button" id="pc-pptx-present" title="Presentation mode"><i class="fa-solid fa-display"></i><span>Present</span></button><button type="button" id="pc-pptx-export-pdf" title="Export all slides as PDF"><i class="fa-solid fa-file-pdf"></i><span>PDF</span></button><button type="button" id="pc-pptx-export-png" title="Export current slide as PNG"><i class="fa-regular fa-image"></i></button><button type="button" id="pc-pptx-export-images" title="Export every slide as PNG images in a ZIP"><i class="fa-solid fa-file-zipper"></i><span>Images</span></button><button type="button" id="pc-pptx-properties-toggle" aria-expanded="false" title="Object properties"><i class="fa-solid fa-sliders"></i><span>Properties</span></button><button type="button" id="pc-pptx-tools-hide" title="Minimise all presentation tools"><i class="fa-solid fa-chevron-up"></i><span>Hide tools</span></button></div></div><button type="button" id="pc-pptx-tools-show" class="pc-pptx-tools-show"><i class="fa-solid fa-chevron-down"></i><span>Show presentation tools</span></button>'+
           '<div class="pc-pptx-main"><aside class="pc-pptx-slide-panel"><div class="pc-pptx-panel-title"><strong>Slides</strong><span>'+c.slides.length+'</span></div><div id="pc-pptx-thumbnails" class="pc-pptx-thumbnails">'+thumbHtml+'</div></aside>'+
           '<main class="pc-pptx-stage"><div class="pc-pptx-stage-label"><span>Slide '+(S.activeSlide+1)+' of '+c.slides.length+'</span><span>'+Math.round(num(c.slideSettings.widthEmu)/914400*100)/100+' × '+Math.round(num(c.slideSettings.heightEmu)/914400*100)/100+' in</span></div><div id="pc-pptx-stage-view" class="pc-pptx-stage-view"><div id="pc-pptx-slide-shell" class="pc-pptx-slide-shell"><div id="pc-pptx-canvas" class="pc-pptx-canvas">'+slideSceneMarkup(slide,false)+'</div></div></div><div id="pc-pptx-render-audit" class="pc-pptx-render-audit" role="status" aria-live="polite"></div>'+ 
           '<div class="pc-pptx-bottom-nav"><button type="button" id="pc-pptx-prev-bottom"><i class="fa-solid fa-chevron-left"></i> Previous</button><span>Slide '+(S.activeSlide+1)+' / '+c.slides.length+'</span><button type="button" id="pc-pptx-next-bottom">Next <i class="fa-solid fa-chevron-right"></i></button></div>'+
@@ -7756,6 +7796,9 @@
         renderSlideProperties();applySlideFit();applyPptxThumbnailFit($('pc-pptx-thumbnails'));observePptxThumbnails();observePptxImages($('pc-pptx-canvas'),true);renderPptxRenderAudit();
         if(document.fonts?.ready)document.fonts.ready.then(()=>{if(S.current===c&&document.getElementById('pc-pptx-canvas')){applySlideFit();renderPptxRenderAudit();}}).catch(()=>{});
         const bind=(id,event,fn)=>document.getElementById(id)?.addEventListener(event,fn);
+        const pptxWorkspace=document.querySelector('.pc-pptx-workspace');
+        bind('pc-pptx-tools-hide','click',()=>pptxWorkspace?.classList.add('pc-pptx-tools-collapsed'));
+        bind('pc-pptx-tools-show','click',()=>pptxWorkspace?.classList.remove('pc-pptx-tools-collapsed'));
         bind('pc-pptx-add-slide','click',addPptxSlide);bind('pc-pptx-duplicate-slide','click',duplicatePptxSlide);bind('pc-pptx-delete-slide','click',deletePptxSlide);
         bind('pc-pptx-add-text','click',()=>addPptxObject('text'));bind('pc-pptx-add-shape','click',()=>addPptxObject($('pc-pptx-shape-kind')?.value||'rect'));bind('pc-pptx-add-image','click',()=>$('pc-pptx-image-file').click());
         bind('pc-pptx-copy-slide','click',copyPptxSlide);bind('pc-pptx-paste-slide','click',pastePptxSlide);
