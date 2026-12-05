@@ -1,15 +1,18 @@
 # PageCraft — Generated Third-Party JavaScript and Asset Licences
 
-> Generated from the exact installed node_modules tree during the build. This records installed packages, declared licence metadata and copies package-provided licence/notice files. Review missing notices and separately licensed assets before release.
+> Generated from the exact installed node_modules tree during the build. Records installed packages, declared licence metadata and copies of the package-provided licence/notice text. Where a publisher shipped no licence file, the text recovered from the publisher repository by `scripts/verify-licenses.mjs` is used and labelled as an upstream copy.
 
-Generated: 2026-12-05T13:11:55.349Z
+Generated: 2026-12-05T19:25:43.393Z
 Installed package instances scanned: 219
 
 ## @alloc/quick-lru@5.3.0
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: license
+- Notice source: package
 
 ### license
 
@@ -29,7 +32,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 - Declared licence: (CC-BY-4.0 AND OFL-1.1 AND MIT)
 - Package homepage: https://fontawesome.com
+- Shipped to users: yes (vendored into public/vendor)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE.txt
+- Notice source: package
 
 ### LICENSE.txt
 
@@ -205,7 +211,10 @@ to represent the company, product, or service to which they refer.**
 
 - Declared licence: MIT
 - Package homepage: https://github.com/jridgewell/sourcemaps/tree/main/packages/gen-mapping
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -235,7 +244,10 @@ SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -265,7 +277,10 @@ SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/jridgewell/sourcemaps/tree/main/packages/sourcemap-codec
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -295,7 +310,10 @@ SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/jridgewell/sourcemaps/tree/main/packages/trace-mapping
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -325,7 +343,10 @@ SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -357,7 +378,10 @@ SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -389,7 +413,10 @@ SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -421,7 +448,10 @@ SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/Hopding/standard-fonts
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE.md
+- Notice source: package
 
 ### LICENSE.md
 
@@ -453,7 +483,10 @@ SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -485,7 +518,10 @@ SOFTWARE.
 
 - Declared licence: BSD-3-Clause
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -522,7 +558,10 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 - Declared licence: BSD-3-Clause
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -559,7 +598,10 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 - Declared licence: BSD-3-Clause
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -596,7 +638,10 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 - Declared licence: BSD-3-Clause
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -633,7 +678,10 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 - Declared licence: BSD-3-Clause
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -670,7 +718,10 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 - Declared licence: BSD-3-Clause
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -707,7 +758,10 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 - Declared licence: BSD-3-Clause
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -744,7 +798,10 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 - Declared licence: BSD-3-Clause
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -781,7 +838,10 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 - Declared licence: BSD-3-Clause
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -818,7 +878,10 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -850,7 +913,10 @@ SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/node
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -882,7 +948,10 @@ SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/xmldom/xmldom
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -901,7 +970,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 - Declared licence: BSD-3-Clause
 - Package homepage: https://github.com/jsdom/abab#readme
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE.md
+- Notice source: package
 
 ### LICENSE.md
 
@@ -925,7 +997,10 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
 
 - Declared licence: MIT
 - Package homepage: https://github.com/acornjs/acorn
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -957,7 +1032,10 @@ THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/acornjs/acorn
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -989,7 +1067,10 @@ THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -1019,7 +1100,10 @@ THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/acornjs/acorn
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -1049,7 +1133,10 @@ THE SOFTWARE.
 
 - Declared licence: Apache-2.0
 - Package homepage: http://sheetjs.com/opensource
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -1261,13 +1348,59 @@ THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: Not declared
-- Licence/notice files copied: NONE FOUND — manual review required
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
+- Licence/notice files copied: LICENSE
+- Notice source: SPDX TEXT SUPPLIED (publisher shipped no licence file)
+
+- Upstream licence source: https://raw.githubusercontent.com/spdx/license-list-data/main/text/MIT.txt
+
+### LICENSE
+
+~~~text
+THIRD-PARTY LICENCE NOTICE — agent-base@6.0.2
+
+The publisher did not include a licence file in the published npm tarball and no
+licence file was found in the publisher repository.
+
+Declared licence: MIT
+Copyright holder as declared in package metadata: Nathan Rajlich <nathan@tootallnate.net> (http://n8.io/)
+
+
+The full MIT licence text published by the SPDX licence list follows.
+SPDX text source: https://raw.githubusercontent.com/spdx/license-list-data/main/text/MIT.txt
+SPDX text SHA-256: b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5
+
+--------------------------------------------------------------------------------
+
+MIT License
+
+Copyright (c) <year> <copyright holders>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+associated documentation files (the "Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the
+following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial
+portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
+LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO
+EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
+USE OR OTHER DEALINGS IN THE SOFTWARE.
+~~~
 
 ## any-promise@1.3.0
 
 - Declared licence: MIT
 - Package homepage: http://github.com/kevinbeaty/any-promise
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -1297,7 +1430,10 @@ THE SOFTWARE.
 
 - Declared licence: ISC
 - Package homepage: https://github.com/micromatch/anymatch
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -1323,7 +1459,10 @@ IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE.md
+- Notice source: package
 
 ### LICENSE.md
 
@@ -1355,7 +1494,10 @@ SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -1387,7 +1529,10 @@ THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/alexindigo/asynckit#readme
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -1419,7 +1564,10 @@ SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/beatgammit/base64-js
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -1451,7 +1599,10 @@ THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: license
+- Notice source: package
 
 ### license
 
@@ -1472,7 +1623,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 - Declared licence: MIT
 - Package homepage: https://github.com/petkaantonov/bluebird
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -1504,7 +1658,10 @@ THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -1536,7 +1693,10 @@ SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/micromatch/braces
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -1568,7 +1728,10 @@ THE SOFTWARE.
 
 - Declared licence: BSD-2-Clause
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -1588,7 +1751,10 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
 
 - Declared licence: MIT
 - Package homepage: https://github.com/ljharb/call-bind-apply-helpers#readme
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -1620,7 +1786,10 @@ SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: license
+- Notice source: package
 
 ### license
 
@@ -1652,7 +1821,10 @@ THE SOFTWARE.
 
 - Declared licence: Apache-2.0
 - Package homepage: http://sheetjs.com/
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -1864,7 +2036,10 @@ THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/paulmillr/chokidar
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -1896,7 +2071,10 @@ THE SOFTWARE.
 
 - Declared licence: Apache-2.0
 - Package homepage: https://sheetjs.com/
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -2108,7 +2286,10 @@ THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/felixge/node-combined-stream
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: License
+- Notice source: package
 
 ### License
 
@@ -2138,7 +2319,10 @@ THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -2171,7 +2355,10 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -2201,7 +2388,10 @@ IN THE SOFTWARE.
 
 - Declared licence: Apache-2.0
 - Package homepage: https://sheetjs.com/
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -2413,7 +2603,10 @@ IN THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE.txt
+- Notice source: package
 
 ### LICENSE.txt
 
@@ -2444,7 +2637,10 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE.txt
+- Notice source: package
 
 ### LICENSE.txt
 
@@ -2475,7 +2671,10 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/jsdom/cssstyle
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -2506,7 +2705,10 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE.txt
+- Notice source: package
 
 ### LICENSE.txt
 
@@ -2524,7 +2726,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -2554,7 +2759,10 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENCE.md
+- Notice source: package
 
 ### LICENCE.md
 
@@ -2587,7 +2795,10 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/felixge/node-delayed-stream
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: License
+- Notice source: package
 
 ### License
 
@@ -2617,7 +2828,10 @@ THE SOFTWARE.
 
 - Declared licence: Apache-2.0
 - Package homepage: https://github.com/dcporter/didyoumean.js
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -2642,7 +2856,10 @@ limitations under the License.
 
 - Declared licence: BSD-2-Clause
 - Package homepage: https://github.com/mwilliamson/dingbat-to-unicode#readme
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -2675,13 +2892,61 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 - Declared licence: MIT
 - Package homepage: Not declared
-- Licence/notice files copied: NONE FOUND — manual review required
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
+- Licence/notice files copied: LICENSE
+- Notice source: SPDX TEXT SUPPLIED (publisher shipped no licence file)
+
+- Upstream licence source: https://raw.githubusercontent.com/spdx/license-list-data/main/text/MIT.txt
+
+### LICENSE
+
+~~~text
+THIRD-PARTY LICENCE NOTICE — dlv@1.1.3
+
+The publisher did not include a licence file in the published npm tarball and no
+licence file was found in the publisher repository.
+
+Declared licence: MIT
+Copyright holder as declared in package metadata: Jason Miller <jason@developit.ca> (http://jasonformat.com)
+
+Publisher statement:
+The publisher README states: "### License — [MIT](https://oss.ninja/mit/developit/)" (https://github.com/developit/dlv).
+
+The full MIT licence text published by the SPDX licence list follows.
+SPDX text source: https://raw.githubusercontent.com/spdx/license-list-data/main/text/MIT.txt
+SPDX text SHA-256: b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5
+
+--------------------------------------------------------------------------------
+
+MIT License
+
+Copyright (c) <year> <copyright holders>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+associated documentation files (the "Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the
+following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial
+portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
+LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO
+EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
+USE OR OTHER DEALINGS IN THE SOFTWARE.
+~~~
 
 ## domexception@4.0.0
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE.txt
+- Notice source: package
 
 ### LICENSE.txt
 
@@ -2713,7 +2978,10 @@ SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: http://danml.com/download.html
+- Shipped to users: yes (vendored into public/vendor)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE.md
+- Notice source: package
 
 ### LICENSE.md
 
@@ -2745,7 +3013,10 @@ SOFTWARE.
 
 - Declared licence: BSD
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -2778,7 +3049,10 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/es-shims/dunder-proto#readme
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -2810,7 +3084,10 @@ SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/ljharb/es-define-property#readme
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -2842,7 +3119,10 @@ SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/ljharb/es-errors#readme
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -2874,7 +3154,10 @@ SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/ljharb/es-object-atoms#readme
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -2906,7 +3189,10 @@ SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/es-shims/es-set-tostringtag#readme
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -2938,7 +3224,10 @@ SOFTWARE.
 
 - Declared licence: BSD-2-Clause
 - Package homepage: http://github.com/estools/escodegen
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE.BSD
+- Notice source: package
 
 ### LICENSE.BSD
 
@@ -2970,7 +3259,10 @@ THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 - Declared licence: BSD-2-Clause
 - Package homepage: http://esprima.org
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE.BSD
+- Notice source: package
 
 ### LICENSE.BSD
 
@@ -3002,7 +3294,10 @@ THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 - Declared licence: BSD-2-Clause
 - Package homepage: https://github.com/estools/estraverse
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE.BSD
+- Notice source: package
 
 ### LICENSE.BSD
 
@@ -3032,7 +3327,10 @@ THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 - Declared licence: BSD-2-Clause
 - Package homepage: https://github.com/estools/esutils
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE.BSD
+- Notice source: package
 
 ### LICENSE.BSD
 
@@ -3062,7 +3360,10 @@ THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 - Declared licence: MIT
 - Package homepage: http://fabricjs.com/
+- Shipped to users: yes (vendored into public/vendor)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -3089,7 +3390,10 @@ SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -3121,7 +3425,10 @@ SOFTWARE.
 
 - Declared licence: ISC
 - Package homepage: https://github.com/mcollina/fastq#readme
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -3145,7 +3452,10 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/thecodrr/fdir#readme
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -3163,7 +3473,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 - Declared licence: MIT
 - Package homepage: https://github.com/jonschlinkert/fill-range
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -3195,7 +3508,10 @@ THE SOFTWARE.
 
 - Declared licence: Apache-2.0
 - Package homepage: https://google.github.io/flatbuffers/
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -3408,7 +3724,10 @@ THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: License
+- Notice source: package
 
 ### License
 
@@ -3438,7 +3757,10 @@ Copyright (c) 2012 Felix Geisendörfer (felix@debuggable.com) and contributors
 
 - Declared licence: Apache-2.0
 - Package homepage: http://sheetjs.com/opensource
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -3462,7 +3784,10 @@ Copyright (C) 2012-present   SheetJS
 
 - Declared licence: MIT
 - Package homepage: https://github.com/Raynos/function-bind
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -3492,7 +3817,10 @@ THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/ljharb/get-intrinsic#readme
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -3524,7 +3852,10 @@ SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/ljharb/get-proto#readme
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -3556,7 +3887,10 @@ SOFTWARE.
 
 - Declared licence: ISC
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -3582,7 +3916,10 @@ IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 - Declared licence: ISC
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -3608,7 +3945,10 @@ IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 - Declared licence: ISC
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -3634,7 +3974,10 @@ IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/ljharb/gopd#readme
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -3666,13 +4009,48 @@ SOFTWARE.
 
 - Declared licence: ISC
 - Package homepage: Not declared
-- Licence/notice files copied: NONE FOUND — manual review required
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
+- Licence/notice files copied: LICENSE
+- Notice source: SPDX TEXT SUPPLIED (publisher shipped no licence file)
+
+- Upstream licence source: https://raw.githubusercontent.com/spdx/license-list-data/main/text/ISC.txt
+
+### LICENSE
+
+~~~text
+THIRD-PARTY LICENCE NOTICE — guid-typescript@1.0.9
+
+The publisher did not include a licence file in the published npm tarball and no
+licence file was found in the publisher repository.
+
+Declared licence: ISC
+Copyright holder as declared in package metadata: nicolas
+
+
+The full ISC licence text published by the SPDX licence list follows.
+SPDX text source: https://raw.githubusercontent.com/spdx/license-list-data/main/text/ISC.txt
+SPDX text SHA-256: 521c6f0ed8e64736684f89843d16a4df6b4b7449acbcfc6ca6630a3037ca8c53
+
+--------------------------------------------------------------------------------
+
+ISC License
+
+Copyright <year> <owner> 
+
+Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+~~~
 
 ## has-symbols@1.1.0
 
 - Declared licence: MIT
 - Package homepage: https://github.com/ljharb/has-symbols#readme
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -3704,7 +4082,10 @@ SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/inspect-js/has-tostringtag#readme
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -3736,7 +4117,10 @@ SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/inspect-js/hasOwn#readme
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -3768,7 +4152,10 @@ SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE.txt
+- Notice source: package
 
 ### LICENSE.txt
 
@@ -3786,25 +4173,148 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 - Declared licence: MIT
 - Package homepage: Not declared
-- Licence/notice files copied: NONE FOUND — manual review required
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
+- Licence/notice files copied: LICENSE
+- Notice source: SPDX TEXT SUPPLIED (publisher shipped no licence file)
+
+- Upstream licence source: https://raw.githubusercontent.com/spdx/license-list-data/main/text/MIT.txt
+
+### LICENSE
+
+~~~text
+THIRD-PARTY LICENCE NOTICE — http-proxy-agent@5.0.0
+
+The publisher did not include a licence file in the published npm tarball and no
+licence file was found in the publisher repository.
+
+Declared licence: MIT
+Copyright holder as declared in package metadata: Nathan Rajlich <nathan@tootallnate.net> (http://n8.io/)
+
+
+The full MIT licence text published by the SPDX licence list follows.
+SPDX text source: https://raw.githubusercontent.com/spdx/license-list-data/main/text/MIT.txt
+SPDX text SHA-256: b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5
+
+--------------------------------------------------------------------------------
+
+MIT License
+
+Copyright (c) <year> <copyright holders>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+associated documentation files (the "Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the
+following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial
+portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
+LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO
+EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
+USE OR OTHER DEALINGS IN THE SOFTWARE.
+~~~
 
 ## https@1.0.0
 
 - Declared licence: ISC
 - Package homepage: Not declared
-- Licence/notice files copied: NONE FOUND — manual review required
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
+- Licence/notice files copied: LICENSE
+- Notice source: SPDX TEXT SUPPLIED (publisher shipped no licence file)
+
+- Upstream licence source: https://raw.githubusercontent.com/spdx/license-list-data/main/text/ISC.txt
+
+### LICENSE
+
+~~~text
+THIRD-PARTY LICENCE NOTICE — https@1.0.0
+
+The publisher did not include a licence file in the published npm tarball and no
+licence file was found in the publisher repository.
+
+Declared licence: ISC
+Copyright holder as declared in package metadata: hardus van der berg <hardus@sunfork.com> (http://www.sunfork.com)
+
+Publisher statement:
+The published package contains only package.json and no JavaScript source, so no copyrightable code from it is redistributed by PageCraft. The publisher declared ISC.
+
+The full ISC licence text published by the SPDX licence list follows.
+SPDX text source: https://raw.githubusercontent.com/spdx/license-list-data/main/text/ISC.txt
+SPDX text SHA-256: 521c6f0ed8e64736684f89843d16a4df6b4b7449acbcfc6ca6630a3037ca8c53
+
+--------------------------------------------------------------------------------
+
+ISC License
+
+Copyright <year> <owner> 
+
+Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+~~~
 
 ## https-proxy-agent@5.0.1
 
 - Declared licence: MIT
 - Package homepage: Not declared
-- Licence/notice files copied: NONE FOUND — manual review required
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
+- Licence/notice files copied: LICENSE
+- Notice source: SPDX TEXT SUPPLIED (publisher shipped no licence file)
+
+- Upstream licence source: https://raw.githubusercontent.com/spdx/license-list-data/main/text/MIT.txt
+
+### LICENSE
+
+~~~text
+THIRD-PARTY LICENCE NOTICE — https-proxy-agent@5.0.1
+
+The publisher did not include a licence file in the published npm tarball and no
+licence file was found in the publisher repository.
+
+Declared licence: MIT
+Copyright holder as declared in package metadata: Nathan Rajlich <nathan@tootallnate.net> (http://n8.io/)
+
+
+The full MIT licence text published by the SPDX licence list follows.
+SPDX text source: https://raw.githubusercontent.com/spdx/license-list-data/main/text/MIT.txt
+SPDX text SHA-256: b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5
+
+--------------------------------------------------------------------------------
+
+MIT License
+
+Copyright (c) <year> <copyright holders>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+associated documentation files (the "Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the
+following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial
+portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
+LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO
+EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
+USE OR OTHER DEALINGS IN THE SOFTWARE.
+~~~
 
 ## iconv-lite@0.6.3
 
 - Declared licence: MIT
 - Package homepage: https://github.com/ashtuchkin/iconv-lite
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -3835,7 +4345,10 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 - Declared licence: Apache-2.0
 - Package homepage: https://github.com/jakearchibald/idb-keyval#readme
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENCE
+- Notice source: package
 
 ### LICENCE
 
@@ -3859,7 +4372,10 @@ limitations under the License.
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -3879,7 +4395,10 @@ THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR I
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE.txt
+- Notice source: package
 
 ### LICENSE.txt
 
@@ -3910,7 +4429,10 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 - Declared licence: ISC
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -3936,7 +4458,10 @@ PERFORMANCE OF THIS SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: license
+- Notice source: package
 
 ### license
 
@@ -3956,7 +4481,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 - Declared licence: MIT
 - Package homepage: https://github.com/inspect-js/is-core-module
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -3987,7 +4515,10 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/cheton/is-electron
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -4019,7 +4550,10 @@ SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/jonschlinkert/is-extglob
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -4051,7 +4585,10 @@ THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/micromatch/is-glob
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -4083,7 +4620,10 @@ THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/jonschlinkert/is-number
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -4115,7 +4655,10 @@ THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/mathiasbynens/is-potential-custom-element-name
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE-MIT.txt
+- Notice source: package
 
 ### LICENSE-MIT.txt
 
@@ -4146,7 +4689,10 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE-MIT
+- Notice source: package
 
 ### LICENSE-MIT
 
@@ -4176,13 +4722,47 @@ THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/juliangruber/isarray
-- Licence/notice files copied: NONE FOUND — manual review required
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
+- Licence/notice files copied: LICENSE
+- Notice source: UPSTREAM COPY (publisher shipped no licence file)
+
+- Upstream licence source: https://github.com/juliangruber/isarray/raw/HEAD/LICENSE
+
+### LICENSE
+
+~~~text
+MIT License
+
+Copyright (c) 2013 Julian Gruber <julian@juliangruber.com>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+~~~
 
 ## jiti@1.21.7
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -4214,7 +4794,10 @@ SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE.txt
+- Notice source: package
 
 ### LICENSE.txt
 
@@ -4247,7 +4830,10 @@ OTHER DEALINGS IN THE SOFTWARE.
 
 - Declared licence: (MIT OR GPL-3.0-or-later)
 - Package homepage: Not declared
+- Shipped to users: yes (vendored into public/vendor)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE.markdown
+- Notice source: package
 
 ### LICENSE.markdown
 
@@ -4909,7 +5495,10 @@ copy of the Program in return for a fee.
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: license.md
+- Notice source: package
 
 ### license.md
 
@@ -4927,7 +5516,10 @@ The above copyright notice and this permission notice shall be included in all c
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -4959,7 +5551,10 @@ SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/eventualbuddha/lines-and-columns#readme
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -4991,7 +5586,10 @@ THE SOFTWARE.
 
 - Declared licence: Apache-2.0
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -5204,7 +5802,10 @@ THE SOFTWARE.
 
 - Declared licence: BSD-2-Clause
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -5237,7 +5838,10 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 - Declared licence: BSD-2-Clause
 - Package homepage: Not declared
+- Shipped to users: yes (vendored into public/vendor)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -5270,7 +5874,10 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/es-shims/math-intrinsics#readme
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -5302,7 +5909,10 @@ SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/teambition/merge2
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -5334,7 +5944,10 @@ SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/micromatch/micromatch
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -5366,7 +5979,10 @@ THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -5400,7 +6016,10 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -5434,7 +6053,10 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: license.md
+- Notice source: package
 
 ### license.md
 
@@ -5466,7 +6088,10 @@ SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -5499,7 +6124,10 @@ THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -5530,7 +6158,10 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/bitinn/node-fetch
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE.md
+- Notice source: package
 
 ### LICENSE.md
 
@@ -5562,7 +6193,10 @@ SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/jonschlinkert/normalize-path
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -5594,7 +6228,10 @@ THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://javascript.nwbox.com/nwsapi/
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -5627,7 +6264,10 @@ OTHER DEALINGS IN THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: license
+- Notice source: package
 
 ### license
 
@@ -5659,7 +6299,10 @@ THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/puleos/object-hash
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -5691,19 +6334,119 @@ SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: Not declared
-- Licence/notice files copied: NONE FOUND — manual review required
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
+- Licence/notice files copied: LICENSE
+- Notice source: SPDX TEXT SUPPLIED (publisher shipped no licence file)
+
+- Upstream licence source: https://raw.githubusercontent.com/spdx/license-list-data/main/text/MIT.txt
+
+### LICENSE
+
+~~~text
+THIRD-PARTY LICENCE NOTICE — onnxruntime-common@1.31.1
+
+The publisher did not include a licence file in the published npm tarball and no
+licence file was found in the publisher repository.
+
+Declared licence: MIT
+Copyright holder as declared in package metadata: fs-eire
+
+Publisher statement:
+Copyright (c) Microsoft Corporation. All rights reserved. Licensed under the MIT License (declared in the package README as part of the ONNX Runtime JavaScript API).
+
+The full MIT licence text published by the SPDX licence list follows.
+SPDX text source: https://raw.githubusercontent.com/spdx/license-list-data/main/text/MIT.txt
+SPDX text SHA-256: b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5
+
+--------------------------------------------------------------------------------
+
+MIT License
+
+Copyright (c) <year> <copyright holders>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+associated documentation files (the "Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the
+following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial
+portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
+LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO
+EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
+USE OR OTHER DEALINGS IN THE SOFTWARE.
+~~~
 
 ## onnxruntime-web@1.31.1
 
 - Declared licence: MIT
 - Package homepage: Not declared
-- Licence/notice files copied: NONE FOUND — manual review required
+- Shipped to users: yes (vendored into public/vendor)
+- Registry integrity match: yes
+- Licence/notice files copied: LICENSE
+- Notice source: SPDX TEXT SUPPLIED (publisher shipped no licence file)
+
+- Upstream licence source: https://raw.githubusercontent.com/spdx/license-list-data/main/text/MIT.txt
+
+### LICENSE
+
+~~~text
+THIRD-PARTY LICENCE NOTICE — onnxruntime-web@1.31.1
+
+The publisher did not include a licence file in the published npm tarball and no
+licence file was found in the publisher repository.
+
+Declared licence: MIT
+Copyright holder as declared in package metadata: fs-eire
+
+Publisher statement:
+/*!
+ * ONNX Runtime Web v1.31.1
+ * Copyright (c) Microsoft Corporation. All rights reserved.
+ * Licensed under the MIT License.
+ */
+(banner embedded by the publisher at the top of dist/ort.min.js, the file redistributed in public/vendor/onnxruntime/)
+
+The bundle also contains code distributed under the Apache License, Version 2.0.
+
+The full MIT licence text published by the SPDX licence list follows.
+SPDX text source: https://raw.githubusercontent.com/spdx/license-list-data/main/text/MIT.txt
+SPDX text SHA-256: b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5
+
+--------------------------------------------------------------------------------
+
+MIT License
+
+Copyright (c) <year> <copyright holders>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+associated documentation files (the "Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the
+following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial
+portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
+LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO
+EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
+USE OR OTHER DEALINGS IN THE SOFTWARE.
+~~~
 
 ## opencollective-postinstall@2.0.3
 
 - Declared licence: MIT
 - Package homepage: https://github.com/opencollective/opencollective-postinstall#readme
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -5735,7 +6478,10 @@ SOFTWARE.
 
 - Declared licence: BSD-2-Clause
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -5768,7 +6514,10 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 - Declared licence: (MIT AND Zlib)
 - Package homepage: https://github.com/nodeca/pako
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -5800,7 +6549,10 @@ THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/inikulin/parse5
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -5830,7 +6582,10 @@ THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: license
+- Notice source: package
 
 ### license
 
@@ -5862,7 +6617,10 @@ THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/jbgutierrez/path-parse#readme
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -5894,7 +6652,10 @@ SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/nilzona/path2d-polyfill#readme
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -5926,7 +6687,10 @@ SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://pdf-lib.js.org
+- Shipped to users: yes (vendored into public/vendor)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE.md
+- Notice source: package
 
 ### LICENSE.md
 
@@ -5958,7 +6722,10 @@ SOFTWARE.
 
 - Declared licence: Apache-2.0
 - Package homepage: http://mozilla.github.io/pdf.js/
+- Shipped to users: yes (vendored into public/vendor)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -6146,7 +6913,10 @@ SOFTWARE.
 
 - Declared licence: ISC
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -6172,7 +6942,10 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/micromatch/picomatch
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -6204,7 +6977,10 @@ THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/micromatch/picomatch
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -6236,7 +7012,10 @@ THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/danez/pirates#readme
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -6268,7 +7047,10 @@ SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -6300,7 +7082,10 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://postcss.org/
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -6331,7 +7116,10 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -6362,7 +7150,10 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -6393,7 +7184,10 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -6424,7 +7218,10 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -6455,7 +7252,10 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/postcss/postcss-selector-parser
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE-MIT
+- Notice source: package
 
 ### LICENSE-MIT
 
@@ -6488,7 +7288,10 @@ OTHER DEALINGS IN THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/TrySound/postcss-value-parser
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -6521,7 +7324,10 @@ OTHER DEALINGS IN THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://gitbrent.github.io/PptxGenJS/
+- Shipped to users: yes (vendored into public/vendor)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -6553,7 +7359,10 @@ SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/calvinmetcalf/process-nextick-args
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: license.md
+- Notice source: package
 
 ### license.md
 
@@ -6583,7 +7392,10 @@ SOFTWARE.**
 
 - Declared licence: BSD-3-Clause
 - Package homepage: https://protobufjs.github.io/protobuf.js/
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -6633,7 +7445,10 @@ support library is itself covered by the above license.
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -6653,7 +7468,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 - Declared licence: MIT
 - Package homepage: https://mths.be/punycode
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE-MIT.txt
+- Notice source: package
 
 ### LICENSE-MIT.txt
 
@@ -6684,7 +7502,10 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/unshiftio/querystringify
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -6716,7 +7537,10 @@ SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -6735,7 +7559,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 - Declared licence: MIT
 - Package homepage: https://github.com/feross/queue-microtask
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -6766,7 +7593,10 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/TrySound/read-cache#readme
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -6797,7 +7627,10 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -6855,7 +7688,10 @@ IN THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/paulmillr/readdirp
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -6887,7 +7723,10 @@ SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -6919,7 +7758,10 @@ SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/unshiftio/requires-port
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -6951,7 +7793,10 @@ SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -6983,7 +7828,10 @@ SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/mcollina/reusify#readme
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -7015,7 +7863,10 @@ SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/feross/run-parallel
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -7046,7 +7897,10 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/feross/safe-buffer
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -7078,7 +7932,10 @@ THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -7110,13 +7967,90 @@ SOFTWARE.
 
 - Declared licence: ISC
 - Package homepage: Not declared
-- Licence/notice files copied: NONE FOUND — manual review required
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
+- Licence/notice files copied: LICENSE
+- Notice source: UPSTREAM COPY (publisher shipped no licence file)
+
+- Upstream licence source: https://github.com/lddubeau/saxes/raw/HEAD/LICENSE
+
+### LICENSE
+
+~~~text
+The ISC License
+
+Copyright (c) Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR
+IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+====
+
+The following license is the one that governed sax, from which saxes
+was forked. Isaac Schlueter is not *directly* involved with saxes so
+don't go bugging him for saxes issues.
+
+The ISC License
+
+Copyright (c) Isaac Z. Schlueter and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR
+IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+====
+
+`String.fromCodePoint` by Mathias Bynens is no longer used, but it can
+still be found in old commits. It was once used according to terms of
+MIT License, as follows:
+
+    Copyright Mathias Bynens <https://mathiasbynens.be/>
+
+    Permission is hereby granted, free of charge, to any person obtaining
+    a copy of this software and associated documentation files (the
+    "Software"), to deal in the Software without restriction, including
+    without limitation the rights to use, copy, modify, merge, publish,
+    distribute, sublicense, and/or sell copies of the Software, and to
+    permit persons to whom the Software is furnished to do so, subject to
+    the following conditions:
+
+    The above copyright notice and this permission notice shall be
+    included in all copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+    EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+    MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+    NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+    LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+    OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+    WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+~~~
 
 ## setimmediate@1.0.5
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE.txt
+- Notice source: package
 
 ### LICENSE.txt
 
@@ -7147,7 +8081,10 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 - Declared licence: BSD-3-Clause
 - Package homepage: https://github.com/mozilla/source-map
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -7186,7 +8123,10 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 - Declared licence: BSD-3-Clause
 - Package homepage: https://github.com/7rulnik/source-map-js
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -7225,7 +8165,10 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 - Declared licence: BSD-3-Clause
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -7260,7 +8203,10 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 - Declared licence: Apache-2.0
 - Package homepage: http://sheetjs.com/
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -7472,7 +8418,10 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/nodejs/string_decoder
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -7530,7 +8479,10 @@ IN THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -7562,7 +8514,10 @@ SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/inspect-js/node-supports-preserve-symlinks-flag#readme
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -7594,7 +8549,10 @@ SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/jsdom/js-symbol-tree#symbol-tree
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -7626,7 +8584,10 @@ THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://tailwindcss.com
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -7658,7 +8619,10 @@ SOFTWARE.
 
 - Declared licence: Apache-2.0
 - Package homepage: https://github.com/naptha/tesseract.js
+- Shipped to users: yes (vendored into public/vendor)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE.md
+- Notice source: package
 
 ### LICENSE.md
 
@@ -7870,7 +8834,10 @@ SOFTWARE.
 
 - Declared licence: Apache-2.0
 - Package homepage: https://github.com/naptha/tesseract.js-core
+- Shipped to users: yes (vendored into public/vendor)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -8082,7 +9049,10 @@ SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -8115,7 +9085,10 @@ THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -8148,7 +9121,10 @@ THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://superchupu.dev/tinyglobby
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -8180,7 +9156,10 @@ SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/micromatch/to-regex-range
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -8212,7 +9191,10 @@ THE SOFTWARE.
 
 - Declared licence: BSD-3-Clause
 - Package homepage: https://github.com/salesforce/tough-cookie
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -8235,13 +9217,47 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
 
 - Declared licence: MIT
 - Package homepage: https://github.com/Sebmaster/tr46.js#readme
-- Licence/notice files copied: NONE FOUND — manual review required
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
+- Licence/notice files copied: LICENSE
+- Notice source: UPSTREAM COPY (publisher shipped no licence file)
+
+- Upstream licence source: https://github.com/Sebmaster/tr46.js/raw/HEAD/LICENSE.md
+
+### LICENSE
+
+~~~text
+The MIT License (MIT)
+
+Copyright (c) Sebastian Mayr
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+~~~
 
 ## tr46@3.0.0
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE.md
+- Notice source: package
 
 ### LICENSE.md
 
@@ -8273,7 +9289,10 @@ SOFTWARE.
 
 - Declared licence: Apache-2.0
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -8485,7 +9504,10 @@ SOFTWARE.
 
 - Declared licence: 0BSD
 - Package homepage: https://www.typescriptlang.org/
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE.txt
+- Notice source: package
 
 ### LICENSE.txt
 
@@ -8508,7 +9530,10 @@ PERFORMANCE OF THIS SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://underscorejs.org
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -8541,7 +9566,10 @@ OTHER DEALINGS IN THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://undici.nodejs.org
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -8573,7 +9601,10 @@ SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/RyanZim/universalify#readme
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -8604,7 +9635,10 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -8636,7 +9670,10 @@ SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/photopea/UTIF.js
+- Shipped to users: yes (vendored into public/vendor)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -8668,7 +9705,10 @@ SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/TooTallNate/util-deprecate
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -8703,7 +9743,10 @@ OTHER DEALINGS IN THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE.md
+- Notice source: package
 
 ### LICENSE.md
 
@@ -8735,7 +9778,10 @@ SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE.md
+- Notice source: package
 
 ### LICENSE.md
 
@@ -8771,7 +9817,10 @@ OTHER DEALINGS IN THE SOFTWARE.
 
 - Declared licence: Apache-2.0
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -8984,7 +10033,10 @@ OTHER DEALINGS IN THE SOFTWARE.
 
 - Declared licence: BSD-2-Clause
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE.md
+- Notice source: package
 
 ### LICENSE.md
 
@@ -9007,7 +10059,10 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
 
 - Declared licence: BSD-2-Clause
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE.md
+- Notice source: package
 
 ### LICENSE.md
 
@@ -9030,7 +10085,10 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE.txt
+- Notice source: package
 
 ### LICENSE.txt
 
@@ -9048,7 +10106,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE.txt
+- Notice source: package
 
 ### LICENSE.txt
 
@@ -9066,7 +10127,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE.txt
+- Notice source: package
 
 ### LICENSE.txt
 
@@ -9098,7 +10162,10 @@ THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE.txt
+- Notice source: package
 
 ### LICENSE.txt
 
@@ -9130,7 +10197,10 @@ THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE.txt
+- Notice source: package
 
 ### LICENSE.txt
 
@@ -9162,7 +10232,10 @@ THE SOFTWARE.
 
 - Declared licence: Apache-2.0
 - Package homepage: https://sheetjs.com/
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -9374,7 +10447,10 @@ THE SOFTWARE.
 
 - Declared licence: Apache-2.0
 - Package homepage: https://wordjs.com/
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -9586,7 +10662,10 @@ THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/websockets/ws
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -9617,7 +10696,10 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 - Declared licence: Apache-2.0
 - Package homepage: https://sheetjs.com/
+- Shipped to users: yes (vendored into public/vendor)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -9829,7 +10911,10 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 - Declared licence: Apache-2.0
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE.txt
+- Notice source: package
 
 ### LICENSE.txt
 
@@ -10016,7 +11101,10 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: http://github.com/oozcitak/xmlbuilder-js
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -10048,7 +11136,10 @@ THE SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: Not declared
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -10077,7 +11168,10 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 - Declared licence: ISC
 - Package homepage: https://eemeli.org/yaml/
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -10101,7 +11195,10 @@ THIS SOFTWARE.
 
 - Declared licence: MIT
 - Package homepage: https://github.com/imaya/zlib.js
+- Shipped to users: no (build-time only)
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
+- Notice source: package
 
 ### LICENSE
 
@@ -10138,6 +11235,10 @@ THIS SOFTWARE.
 
 ## Packages requiring manual licence-file review
 
+- None: every installed package instance has a licence text.
+
+## Licence texts recovered from the publisher
+
 - agent-base@6.0.2
 - dlv@1.1.3
 - guid-typescript@1.0.9
@@ -10153,6 +11254,6 @@ THIS SOFTWARE.
 ## Scope and limitations
 
 - This inventory covers installed npm packages found under node_modules, including nested/transitive dependencies.
-- It does not automatically identify separately licensed fonts, icons, sample files, models, OCR language packs, WASM assets, CDN-delivered code, or assets bundled inside a package that have their own notices.
-- Package metadata is not a substitute for reviewing the exact copied licence text and applicable obligations.
+- Non-npm assets (fonts, icons, OCR language data, ONNX models, CDN-delivered code) are recorded in `licenses/non-npm-assets.json` and in `LICENSES_VERIFIED.md`.
+- Package metadata is not a substitute for reviewing the exact licence text and applicable obligations.
 - Repeat after every dependency change and retain the generated output with the release artefacts.

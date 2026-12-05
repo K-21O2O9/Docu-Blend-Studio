@@ -1,0 +1,22 @@
+THIRD-PARTY LICENCE NOTICE — guid-typescript@1.0.9
+
+The publisher did not include a licence file in the published npm tarball and no
+licence file was found in the publisher repository.
+
+Declared licence: ISC
+Copyright holder as declared in package metadata: nicolas
+
+
+The full ISC licence text published by the SPDX licence list follows.
+SPDX text source: https://raw.githubusercontent.com/spdx/license-list-data/main/text/ISC.txt
+SPDX text SHA-256: 521c6f0ed8e64736684f89843d16a4df6b4b7449acbcfc6ca6630a3037ca8c53
+
+--------------------------------------------------------------------------------
+
+ISC License
+
+Copyright <year> <owner> 
+
+Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.

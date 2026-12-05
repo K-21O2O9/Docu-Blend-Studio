@@ -13,7 +13,9 @@
     "test:assets": "node ./scripts/test-pptx-assets.mjs",
     "test:pptx:resources": "node ./scripts/test-pptx-resource-guard.mjs",
     "test:server": "node ./scripts/test-server-integration.mjs",
-    "licenses": "node ./scripts/collect-third-party-licenses.mjs"
+    "licenses": "node ./scripts/collect-third-party-licenses.mjs",
+    "licenses:verify": "node ./scripts/verify-licenses.mjs",
+    "licenses:fetch": "node ./scripts/verify-licenses.mjs --fetch-missing"
   },
   "dependencies": {
     "@fortawesome/fontawesome-free": "6.4.0",

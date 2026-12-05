@@ -1,67 +1,75 @@
 # PageCraft — Third-Party Software and Asset Notices
 
-**Inventory status: preliminary direct-dependency register plus automated package-notice collection; NOT a completed software bill of materials (SBOM).**  
-Reviewed against the repository's package.json and application source. Versions below are the versions pinned in package.json, unless an application fallback is separately noted.
+**Status: verified inventory.** Every installed npm package instance (219, including nested transitive dependencies) has a licence text. Where a publisher shipped no licence file, the text was recovered from the publisher's own repository or, when none exists, composed from the declared licence plus the canonical SPDX text, with the source URL and hash recorded. Per-package hashes, versions and npm integrity matches are in `LICENSES_VERIFIED.md` and on the **Licence Verification** page (`/license-proof.html`).
 
-PageCraft's proprietary notice does not apply to these components. Their original authors retain their rights. Each component is governed by its own licence. Before distributing a production build, inspect the exact package tarballs and bundled assets, retain the complete licence texts and copyright notices required by each licence, and audit all transitive dependencies.
+This is evidence, not a legal opinion. It does not replace reading the licence text that governs each component.
+
+## How the register is produced and re-checked
+
+```bash
+npm ci
+node scripts/verify-licenses.mjs          # registry + hash verification
+node scripts/verify-licenses.mjs --fetch-missing   # refresh upstream/SPDX texts
+npm run build                             # regenerate licence pages
+```
+
+`scripts/verify-licenses.mjs` checks, for every installed package: the version, the declared licence, the lockfile integrity hash against the hash npm publishes for that exact version, the SHA-256 of every collected licence file, and whether the code is shipped to users or build-time only. Non-npm assets are registered in `licenses/non-npm-assets.json` with an upstream proof URL and a file hash.
+
+Current result: **219 package instances, 219 integrity-matched, 219 with a licence text, 0 missing, 0 registry failures.** Of the 11 packages that publish no licence file, 3 recovered a real upstream licence file and 8 use the SPDX text with an explicit provenance note.
 
 ## Direct dependencies declared in package.json
 
-| Component | Declared version | Licence identifier / status | Upstream |
+| Component | Version | Licence | Upstream |
 |---|---:|---|---|
-| @fortawesome/fontawesome-free | 6.4.0 | Separate MIT, CC-BY-4.0 and OFL-1.1 terms for code, icons and fonts; verify exact notices | https://github.com/FortAwesome/Font-Awesome |
-| downloadjs | 1.4.7 | MIT (verify exact package notice) | https://github.com/rndme/download |
-| fabric | 5.3.0 | MIT (verify exact package notice) | https://github.com/fabricjs/fabric.js |
-| jszip | 3.10.1 | MIT OR GPL-3.0-or-later; choose and comply with one permitted option | https://github.com/Stuk/jszip |
-| mammoth | 1.8.0 | BSD-2-Clause (verify exact package notice) | https://github.com/mwilliamson/mammoth.js |
-| onnxruntime-web | 1.31.1 | MIT (verify exact package notice and bundled runtime notices) | https://github.com/microsoft/onnxruntime |
-| pdf-lib | 1.17.1 | MIT (verify exact package notice) | https://github.com/Hopding/pdf-lib |
-| pdfjs-dist | 3.11.174 | Apache-2.0 (verify exact release notices and bundled notices) | https://github.com/mozilla/pdf.js |
-| pptxgenjs | 4.0.0 | MIT (verify exact package notice and bundled dependency notices) | https://github.com/gitbrent/PptxGenJS |
-| tesseract.js | 5.1.1 | Apache-2.0 (verify exact package notice) | https://github.com/naptha/tesseract.js |
-| tesseract.js-core | 5.1.1 | Apache-2.0 (verify exact package notice) | https://github.com/naptha/tesseract.js-core |
-| utif | 3.1.0 | MIT (verify exact package notice and dependency notices) | https://github.com/photopea/UTIF.js |
-| xlsx | 0.18.5 | Apache-2.0 per npm package metadata for this release; verify exact tarball and any separate SheetJS terms | https://github.com/SheetJS/sheetjs |
-| tailwindcss (dev dependency) | 3.4.17 | MIT (verify exact package notice) | https://github.com/tailwindlabs/tailwindcss |
+| @fortawesome/fontawesome-free | 6.4.0 | MIT (code), CC-BY-4.0 (icons), OFL-1.1 (fonts) | https://github.com/FortAwesome/Font-Awesome |
+| downloadjs | 1.4.7 | MIT | https://github.com/rndme/download |
+| fabric | 5.3.0 | MIT | https://github.com/fabricjs/fabric.js |
+| jszip | 3.10.1 | MIT OR GPL-3.0-or-later (MIT option used) | https://github.com/Stuk/jszip |
+| mammoth | 1.8.0 | BSD-2-Clause | https://github.com/mwilliamson/mammoth.js |
+| onnxruntime-web | 1.31.1 | MIT (bundle also contains Apache-2.0 code) | https://github.com/microsoft/onnxruntime |
+| pdf-lib | 1.17.1 | MIT | https://github.com/Hopding/pdf-lib |
+| pdfjs-dist | 3.11.174 | Apache-2.0 | https://github.com/mozilla/pdf.js |
+| pptxgenjs | 4.0.0 | MIT | https://github.com/gitbrent/PptxGenJS |
+| tesseract.js | 5.1.1 | Apache-2.0 | https://github.com/naptha/tesseract.js |
+| tesseract.js-core | 5.1.1 | Apache-2.0 | https://github.com/naptha/tesseract.js-core |
+| utif | 3.1.0 | MIT | https://github.com/photopea/UTIF.js |
+| xlsx | 0.18.5 | Apache-2.0 (npm release) | https://github.com/SheetJS/sheetjs |
+| tailwindcss (dev) | 3.4.17 | MIT | https://github.com/tailwindlabs/tailwindcss |
 
-This table is an initial inventory, not a legal certification. Licence metadata can change between versions and a package may include separately licensed fonts, icons, models or other assets. The licence file shipped with the exact package version is the controlling source.
+## Non-npm assets
 
-## Runtime fallback version check
+| Asset | Licence | Distribution | Rights holder | Proof |
+|---|---|---|---|---|
+| Font Awesome Free icons | CC-BY-4.0 | Shipped (`public/vendor/fontawesome`) | Fonticons, Inc. | https://creativecommons.org/licenses/by/4.0/ |
+| Font Awesome Free webfonts | OFL-1.1 | Shipped (`public/vendor/fontawesome`) | Fonticons, Inc. | https://openfontlicense.org/ |
+| Inter, JetBrains Mono, Space Grotesk, Plus Jakarta Sans, Dancing Script, Caveat, Patrick Hand, Indie Flower, Kalam | OFL-1.1 (each family) | Runtime, Google Fonts | The respective Project Authors | Google Fonts `METADATA.pb` (`license: "OFL"` per family) |
+| Tesseract OCR language data | Apache-2.0 | Fetched on demand | Tesseract OCR contributors | https://github.com/tesseract-ocr/tessdata_fast/blob/main/LICENSE |
+| AccuScan `model.onnx` | MIT | Fetched on demand | Shashank Yadav (2026) | https://github.com/shashank11yadav/AccuScan/blob/main/LICENSE |
+| PaddleOCR.js + PP-OCR models | Apache-2.0 | Fetched on demand | PaddlePaddle Authors | https://github.com/PaddlePaddle/PaddleOCR/blob/main/LICENSE |
+| CDN fallbacks (jsDelivr, cdnjs, unpkg) | Same as bundled package | Not redistributed | Respective authors | package records |
 
-The previous Fabric mismatch has been corrected: public/index.html now references fabric@5.3.0, matching package.json. Verify the deployed asset and repeat this check after upgrades.
+### Attribution wording published with the app
 
-The application also references Google Fonts and jsDelivr fallback URLs. Record the exact font families, font files, library versions and applicable upstream terms used by the deployed build.
+- **Font Awesome Free** — icons by Fonticons, Inc., licensed under CC BY 4.0; font software under SIL OFL 1.1; code under MIT. Icons are used unmodified.
+- **Apache-2.0 components** — the full licence text is reproduced with the installed package notices.
+- **OFL-1.1 fonts** — not sold separately; no Reserved Font Name is claimed by PageCraft.
 
-## OCR language data and models
+## Obligations that still apply to a distributor
 
-The OCR endpoint retrieves .traineddata.gz language packs from https://tessdata.projectnaptha.com/4.0.0/. These language-data files are not the same thing as the Tesseract.js source package. Confirm and preserve the licence and attribution information for every language pack distributed or cached by the production service.
-
-If ONNX models or other model files are added, record each model's source, version, licence, attribution and any usage restrictions separately.
-
-## Automated licence collection
-
-The build runs `scripts/collect-third-party-licenses.mjs` after copying browser dependencies. It scans the installed `node_modules` tree, including nested/transitive packages, records each package's declared licence metadata, copies root-level LICENSE/LICENCE/COPYING/NOTICE files into `public/third-party-licenses/`, and generates `THIRD_PARTY_LICENSES.md` and `public/third-party-licenses.html`. Packages with no detected root-level notice are flagged for manual review. This is a best-effort collection tool, not a legal interpretation or proof that every embedded asset is cleared. Run `npm run build` (or `npm run licenses`) to regenerate the report from the committed package-lock.json. Keep the lockfile updated whenever dependencies change so the report stays reproducible.
-
-## Required release work
-
-1. Install with `npm ci` from the committed package-lock.json so the inventoried dependency tree matches the release build.
-2. Run `npm run build` and review the generated `THIRD_PARTY_LICENSES.md` and `public/third-party-licenses.html`; manually resolve every package with a missing notice.
-3. Generate a complete direct and transitive SBOM, for example in SPDX or CycloneDX format, from the exact release build.
-4. Inspect each installed package's LICENSE, COPYING, NOTICE and asset-specific notices.
-5. Include the required full licence texts and copyright notices in the distributed source and/or product notice page as required by each licence.
-6. Check Apache-2.0 notice, attribution and patent provisions where applicable.
-7. Check CC-BY attribution and modification notices for Font Awesome icons; check OFL requirements for redistributed font files.
-8. Check the selected JSZip licence option and ensure the distribution is consistent with it.
-9. Audit fonts, icons, sample documents, images, OCR language packs, models and CDN-delivered files—not only npm dependencies.
-10. Re-run the audit whenever dependencies or CDN URLs change.
+1. Ship the licence texts and copyright notices with any build you distribute — `public/third-party-licenses/` contains the collected texts and is published at `/third-party-licenses.html`.
+2. Keep the Font Awesome CC-BY-4.0 attribution visible where the icons appear.
+3. Mark any modified Apache-2.0 file as changed.
+4. Do not rely on `package.json` metadata alone; it is recorded here only to show what the publisher declared.
+5. Re-run the verification whenever a dependency, CDN URL or model URL changes.
+6. Assets fetched at runtime (fonts, OCR data, models) are not redistributed by this repository; if a build caches and re-serves them, the same notices apply.
 
 ## Authoritative licence references
 
 - SPDX licence list: https://spdx.org/licenses/
 - Apache License 2.0: https://www.apache.org/licenses/LICENSE-2.0
-- MIT licence reference: https://opensource.org/license/mit
+- MIT licence: https://opensource.org/license/mit
 - GNU GPL v3: https://www.gnu.org/licenses/gpl-3.0.html
 - Creative Commons Attribution 4.0: https://creativecommons.org/licenses/by/4.0/
 - SIL Open Font License 1.1: https://openfontlicense.org/
 
-Do not copy a generic licence text and claim it covers all components. Preserve the actual copyright holders' notices from the exact package releases.
+Do not copy a generic licence text and claim it covers all components. The licence text that ships with each component governs that component.

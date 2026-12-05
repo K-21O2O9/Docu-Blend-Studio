@@ -1,0 +1,79 @@
+{
+  "agent-base@6.0.2": {
+    "url": "https://raw.githubusercontent.com/spdx/license-list-data/main/text/MIT.txt",
+    "kind": "composed-spdx",
+    "file": "licenses/fallback/agent-base-6.0.2/LICENSE",
+    "sha256": "9f19e349603e45c2ad22e692176073f08472b8af14f76215529b6d7adc813127",
+    "fetchedAt": "2026-12-05"
+  },
+  "dlv@1.1.3": {
+    "url": "https://raw.githubusercontent.com/spdx/license-list-data/main/text/MIT.txt",
+    "kind": "composed-spdx",
+    "file": "licenses/fallback/dlv-1.1.3/LICENSE",
+    "sha256": "0032aa04aaabb15edbd3bd2c878ea38b1780fbf5368b0eb4d4b1668e11523d79",
+    "fetchedAt": "2026-12-05"
+  },
+  "guid-typescript@1.0.9": {
+    "url": "https://raw.githubusercontent.com/spdx/license-list-data/main/text/ISC.txt",
+    "kind": "composed-spdx",
+    "file": "licenses/fallback/guid-typescript-1.0.9/LICENSE",
+    "sha256": "e7f8698e12e1ff1ddf60a3009662ac6d2fb31d6ed3d7d06a2ae7d069c7a0289b",
+    "fetchedAt": "2026-12-05"
+  },
+  "http-proxy-agent@5.0.0": {
+    "url": "https://raw.githubusercontent.com/spdx/license-list-data/main/text/MIT.txt",
+    "kind": "composed-spdx",
+    "file": "licenses/fallback/http-proxy-agent-5.0.0/LICENSE",
+    "sha256": "47f997156fb26dfb6323770e0f87e3ba2334f2d5a4dba6d7b3030d828e9c5ab1",
+    "fetchedAt": "2026-12-05"
+  },
+  "https-proxy-agent@5.0.1": {
+    "url": "https://raw.githubusercontent.com/spdx/license-list-data/main/text/MIT.txt",
+    "kind": "composed-spdx",
+    "file": "licenses/fallback/https-proxy-agent-5.0.1/LICENSE",
+    "sha256": "00dd8b361c14a77c0514bf16fb9744507fb770330b80b3bcc6b5543ab0a004b1",
+    "fetchedAt": "2026-12-05"
+  },
+  "https@1.0.0": {
+    "url": "https://raw.githubusercontent.com/spdx/license-list-data/main/text/ISC.txt",
+    "kind": "composed-spdx",
+    "file": "licenses/fallback/https-1.0.0/LICENSE",
+    "sha256": "78fdf9af3fbf603d922b5dd3254e4defb5bd6065576743f890732c27511d17e6",
+    "fetchedAt": "2026-12-05"
+  },
+  "isarray@1.0.0": {
+    "url": "https://github.com/juliangruber/isarray/raw/HEAD/LICENSE",
+    "kind": "upstream-file",
+    "file": "licenses/fallback/isarray-1.0.0/LICENSE",
+    "sha256": "68f12f6e2c33688699249c01d8f9623c534da20aa71989c57b061b7bc1676d14",
+    "fetchedAt": "2026-12-05"
+  },
+  "onnxruntime-common@1.31.1": {
+    "url": "https://raw.githubusercontent.com/spdx/license-list-data/main/text/MIT.txt",
+    "kind": "composed-spdx",
+    "file": "licenses/fallback/onnxruntime-common-1.31.1/LICENSE",
+    "sha256": "5eb60f63eb5bd81669e3b4bec6e5a6ab603babd4ce43473811786523c77d0a03",
+    "fetchedAt": "2026-12-05"
+  },
+  "onnxruntime-web@1.31.1": {
+    "url": "https://raw.githubusercontent.com/spdx/license-list-data/main/text/MIT.txt",
+    "kind": "composed-spdx",
+    "file": "licenses/fallback/onnxruntime-web-1.31.1/LICENSE",
+    "sha256": "80b3b5172d910eb183a003f79da3b731737d1590b404b9d3063025329acc9925",
+    "fetchedAt": "2026-12-05"
+  },
+  "saxes@5.0.1": {
+    "url": "https://github.com/lddubeau/saxes/raw/HEAD/LICENSE",
+    "kind": "upstream-file",
+    "file": "licenses/fallback/saxes-5.0.1/LICENSE",
+    "sha256": "0fac2374380621b22e6b50451057721a9c52935b02d16d106a9f04897f061d0e",
+    "fetchedAt": "2026-12-05"
+  },
+  "tr46@0.0.3": {
+    "url": "https://github.com/Sebmaster/tr46.js/raw/HEAD/LICENSE.md",
+    "kind": "upstream-file",
+    "file": "licenses/fallback/tr46-0.0.3/LICENSE",
+    "sha256": "499d6d466d064e0460427967a344e2a32fcb86ea8c6cd1a285ec4f1fa03fba67",
+    "fetchedAt": "2026-12-05"
+  }
+}

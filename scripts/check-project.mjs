@@ -19,7 +19,9 @@ const checks = [
   "scripts/test-pptx-resource-guard.mjs",
   "scripts/test-server-integration.mjs",
   "scripts/copy-vendor-dependencies.mjs",
-  "scripts/prepare-public.mjs"
+  "scripts/prepare-public.mjs",
+  "scripts/collect-third-party-licenses.mjs",
+  "scripts/verify-licenses.mjs"
 ];
 
 for (const file of checks) {
@@ -354,6 +356,57 @@ if (!html.includes("ppr=heading+jc") || !html.includes("'<w:pStyle w:val=\"Headi
 // JSZip defaults blob output to application/zip; writers must declare their real MIME type.
 for (const token of ["mimeType:MIME.docx", "mimeType:MIME.odt", "mimeType:MIME.odp"]) {
   if (!html.includes(token)) throw new Error("Office/OpenDocument export is missing its declared MIME type: " + token);
+}
+
+// Legal pages must stay responsive: one shared stylesheet, no inline <style>,
+// a device-width viewport, and the legal document link boxes on every page.
+const legalPages = ["terms.html", "privacy.html", "third-party-notices.html", "third-party-licenses.html", "license-proof.html"];
+for (const page of legalPages) {
+  const source = await readFile(path.join(root, "public", page), "utf8");
+  if (!source.includes('<link rel="stylesheet" href="/legal.css">')) {
+    throw new Error(`Legal page ${page} must load the shared stylesheet /legal.css.`);
+  }
+  if (!source.includes("width=device-width")) {
+    throw new Error(`Legal page ${page} must declare a device-width viewport.`);
+  }
+  if (/<style[\s>]/i.test(source)) {
+    throw new Error(`Legal page ${page} must not carry inline styles that bypass the responsive sheet.`);
+  }
+  if (!source.includes('class="legal-cards"') && page !== "third-party-licenses.html" && page !== "license-proof.html") {
+    throw new Error(`Legal page ${page} must keep the legal document link boxes.`);
+  }
+  if (!source.includes('class="legal-bar"')) {
+    throw new Error(`Legal page ${page} must keep the legal navigation bar.`);
+  }
+}
+const legalStylesheet = await readFile(path.join(root, "public", "legal.css"), "utf8");
+for (const token of ["minmax(min(100%,", "@media (max-width: 40rem)", "overflow-wrap: anywhere", "@media print"]) {
+  if (!legalStylesheet.includes(token)) {
+    throw new Error("public/legal.css lost a responsive rule: " + token);
+  }
+}
+if (/min-width:\s*(\d{3,})px/.test(legalStylesheet)) {
+  throw new Error("public/legal.css must not use fixed pixel min-widths that break narrow screens.");
+}
+
+// The licence registers must stay machine-checkable and point at https sources.
+const assetRegister = JSON.parse(await readFile(path.join(root, "licenses", "non-npm-assets.json"), "utf8"));
+if (!Array.isArray(assetRegister) || assetRegister.length < 10) {
+  throw new Error("licenses/non-npm-assets.json must register the fonts, OCR data and models.");
+}
+for (const asset of assetRegister) {
+  if (!asset.id || !asset.licence || !asset.name) throw new Error("Asset register entry is missing id/name/licence: " + JSON.stringify(asset));
+  if (asset.proofUrl && !String(asset.proofUrl).startsWith("https://")) {
+    throw new Error("Asset proof URL must be https: " + asset.id);
+  }
+}
+const provenance = JSON.parse(await readFile(path.join(root, "licenses", "fallback", "provenance.json"), "utf8"));
+for (const [key, entry] of Object.entries(provenance)) {
+  if (!entry || !entry.kind || !entry.file) throw new Error("Licence provenance record is incomplete: " + key);
+}
+const pkg = JSON.parse(await readFile(path.join(root, "package.json"), "utf8"));
+if (!pkg.scripts || !pkg.scripts["licenses:verify"]) {
+  throw new Error("package.json must keep the licenses:verify script.");
 }
 
 console.log("PageCraft source checks passed.");
