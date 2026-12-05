@@ -333,4 +333,23 @@ if (!proxySource.includes("ASSET_PROXY_IMAGE_ONLY") || !serverSource.includes("/
   throw new Error("The same-origin image-only proxy is not fully wired.");
 }
 
+// Export regression guards.
+// A document with two adjacent blocks is the normal case; the DOCX/ODT round-trip
+// validators must compare recovered words, not line-break representation.
+if (!html.includes("function comparableDocumentText") ||
+    !html.includes("expected=comparableDocumentText(plainTextFromMarkup(c.content||''))") ||
+    !html.includes("actual=comparableDocumentText(recovered)")) {
+  throw new Error("DOCX/ODT export round-trip validation must compare recovered words without line-break artefacts.");
+}
+// An untouched BMP/TIFF import is stored as decoded bytes; it must be re-encoded
+// before being delivered with a PNG name and MIME type.
+if (!html.includes("originalMatchesOutput") ||
+    !html.includes("!changed&&Math.abs(q-.92)<.001&&originalMatchesOutput")) {
+  throw new Error("Image export must not relabel non-PNG source bytes as PNG.");
+}
+// JSZip defaults blob output to application/zip; writers must declare their real MIME type.
+for (const token of ["mimeType:MIME.docx", "mimeType:MIME.odt", "mimeType:MIME.odp"]) {
+  if (!html.includes(token)) throw new Error("Office/OpenDocument export is missing its declared MIME type: " + token);
+}
+
 console.log("PageCraft source checks passed.");

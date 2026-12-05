@@ -6512,6 +6512,13 @@
         return (box.innerText||box.textContent||'').replace(/\u00a0/g,' ');
       }
       function normalizePptxComparableText(value){return String(value??'').replace(/\u00a0/g,' ').replace(/[\u200b\ufeff]/g,'').replace(/\s+/g,' ').trim().toLocaleLowerCase();}
+      // Source markup and a generated package word-wrap and separate blocks differently:
+      // plainTextFromMarkup() reads a detached node, where innerText cannot emit the
+      // block break between two adjacent blocks, while DOCX joins runs with spaces and
+      // OpenDocument joins paragraphs with nothing. Compare the recovered words with all
+      // whitespace removed so a real dropped-text failure is still caught but the line
+      // break representation is not mistaken for lost content.
+      function comparableDocumentText(value){return normalizePptxComparableText(value).replace(/\s+/g,'');}
       function resolvePptxRelationshipTarget(sourcePart,target){
         if(!target)return '';
         if(/^\//.test(target))return decodeURIComponent(target.slice(1));
@@ -8118,7 +8125,9 @@
         zip.file('[Content_Types].xml',contentTypes);zip.file('_rels/.rels','<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
         zip.file('word/_rels/document.xml.rels',relationships);zip.file('word/document.xml',documentXml);zip.file('word/styles.xml',stylesXml);
         for(const image of prepared.images)zip.file(image.path,image.blob);
-        return zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:6}});
+        // JSZip defaults blob output to application/zip; declare the real document MIME
+        // so the download link, file type and receiving application are correct.
+        return zip.generateAsync({type:'blob',mimeType:MIME.docx,compression:'DEFLATE',compressionOptions:{level:6}});
       }
       async function makeODT(html,officeImages=[]){
         const imageMap=new Map(officeImages.map(image=>[image.id,image]));
@@ -8138,7 +8147,7 @@
         const textStyleXml=[...textStyles.entries()].map(([key,name])=>{const st=JSON.parse(key),attrs=[];if(st.fontFamily)attrs.push('fo:font-family="'+xmlEscape(st.fontFamily)+'"');if(st.fontSize)attrs.push('fo:font-size="'+xmlEscape(st.fontSize)+'"');if(st.bold===true)attrs.push('fo:font-weight="bold"');else if(st.bold===false)attrs.push('fo:font-weight="normal"');if(st.italic===true)attrs.push('fo:font-style="italic"');else if(st.italic===false)attrs.push('fo:font-style="normal"');if(st.underline===true)attrs.push('style:text-underline-style="solid"');else if(st.underline===false)attrs.push('style:text-underline-style="none"');if(st.strike===true)attrs.push('style:text-line-through-style="solid"');else if(st.strike===false)attrs.push('style:text-line-through-style="none"');if(st.color){const color=colorToHex(st.color,'')||st.color;attrs.push('fo:color="'+xmlEscape(color)+'"');}if(st.background){const background=colorToHex(st.background,'')||st.background;attrs.push('fo:background-color="'+xmlEscape(background)+'"');}if(st.letterSpacing)attrs.push('fo:letter-spacing="'+xmlEscape(st.letterSpacing)+'"');if(st.position)attrs.push('style:text-position="'+xmlEscape(st.position)+'"');return '<style:style style:name="'+name+'" style:family="text"><style:text-properties '+attrs.join(' ')+'/></style:style>';}).join('');
         const paraStyleXml=[...paragraphStyles.entries()].map(([key,name])=>{const st=JSON.parse(key),attrs=[];if(st.align)attrs.push('fo:text-align="'+({left:'start',right:'end',center:'center',justify:'justify'}[st.align]||'start')+'"');if(st.marginTop)attrs.push('fo:margin-top="'+xmlEscape(st.marginTop)+'"');if(st.marginBottom)attrs.push('fo:margin-bottom="'+xmlEscape(st.marginBottom)+'"');if(st.marginLeft)attrs.push('fo:margin-left="'+xmlEscape(st.marginLeft)+'"');if(st.marginRight)attrs.push('fo:margin-right="'+xmlEscape(st.marginRight)+'"');if(st.textIndent)attrs.push('fo:text-indent="'+xmlEscape(st.textIndent)+'"');if(st.lineHeight)attrs.push('fo:line-height="'+xmlEscape(st.lineHeight)+'"');if(st.background)attrs.push('fo:background-color="'+xmlEscape(st.background)+'"');return '<style:style style:name="'+name+'" style:family="paragraph"><style:paragraph-properties '+attrs.join(' ')+'/></style:style>';}).join('');
         const content='<?xml version="1.0" encoding="UTF-8"?><office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0" xmlns:svg="urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0" xmlns:xlink="http://www.w3.org/1999/xlink" office:version="1.3"><office:automatic-styles>'+textStyleXml+paraStyleXml+'</office:automatic-styles><office:body><office:text>'+body+'</office:text></office:body></office:document-content>';
-        const JSZip=await needZip(),zip=new JSZip();zip.file('mimetype','application/vnd.oasis.opendocument.text',{compression:'STORE'});zip.file('content.xml',content);zip.file('styles.xml','<?xml version="1.0"?><office:document-styles xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" office:version="1.3"><office:styles/></office:document-styles>');const manifestEntries=officeImages.map(image=>'<manifest:file-entry manifest:full-path="'+xmlEscape(image.path)+'" manifest:media-type="'+image.mime+'"/>').join('');zip.file('META-INF/manifest.xml','<?xml version="1.0"?><manifest:manifest xmlns:manifest="urn:oasis:names:tc:opendocument:xmlns:manifest:1.0" manifest:version="1.3"><manifest:file-entry manifest:full-path="/" manifest:media-type="application/vnd.oasis.opendocument.text"/><manifest:file-entry manifest:full-path="content.xml" manifest:media-type="text/xml"/><manifest:file-entry manifest:full-path="styles.xml" manifest:media-type="text/xml"/>'+manifestEntries+'</manifest:manifest>');for(const image of officeImages)zip.file(image.path,image.blob);return zip.generateAsync({type:'blob',compression:'DEFLATE'});
+        const JSZip=await needZip(),zip=new JSZip();zip.file('mimetype','application/vnd.oasis.opendocument.text',{compression:'STORE'});zip.file('content.xml',content);zip.file('styles.xml','<?xml version="1.0"?><office:document-styles xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" office:version="1.3"><office:styles/></office:document-styles>');const manifestEntries=officeImages.map(image=>'<manifest:file-entry manifest:full-path="'+xmlEscape(image.path)+'" manifest:media-type="'+image.mime+'"/>').join('');zip.file('META-INF/manifest.xml','<?xml version="1.0"?><manifest:manifest xmlns:manifest="urn:oasis:names:tc:opendocument:xmlns:manifest:1.0" manifest:version="1.3"><manifest:file-entry manifest:full-path="/" manifest:media-type="application/vnd.oasis.opendocument.text"/><manifest:file-entry manifest:full-path="content.xml" manifest:media-type="text/xml"/><manifest:file-entry manifest:full-path="styles.xml" manifest:media-type="text/xml"/>'+manifestEntries+'</manifest:manifest>');for(const image of officeImages)zip.file(image.path,image.blob);return zip.generateAsync({type:'blob',mimeType:MIME.odt,compression:'DEFLATE'});
       }
 
       async function cropImageDataUrl(dataUrl,crop){
@@ -8674,7 +8683,7 @@
         zip.file('meta.xml','<?xml version="1.0"?><office:document-meta xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:dc="http://purl.org/dc/elements/1.1/" office:version="1.3"><office:meta><dc:title>PageCraft Presentation</dc:title><dc:creator>PageCraft</dc:creator></office:meta></office:document-meta>');
         zip.file('META-INF/manifest.xml',manifest);
         for(const item of items)zip.file(item.path,item.blob,{compression:'STORE'});
-        return zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:5}});
+        return zip.generateAsync({type:'blob',mimeType:MIME.odp,compression:'DEFLATE',compressionOptions:{level:5}});
       }
       async function makeImageBlob(c){
         if(!S.imageSource)throw new Error('The original image is not ready for export.');
@@ -8683,7 +8692,12 @@
         const targetW=Math.max(1,Math.min(8192,Math.round(c.imageTransform.width||naturalW))),targetH=Math.max(1,Math.min(8192,Math.round(c.imageTransform.height||naturalH)));
         const rot=((c.imageTransform.rotation||0)%360+360)%360,ocrEdited=(c.imageOcrRegions||[]).some(r=>r.edited),changed=c.ext==='bmp'||ocrEdited||rot!==0||c.imageTransform.flipX||c.imageTransform.flipY||targetW!==naturalW||targetH!==naturalH||(c.imageTransform.brightness??100)!==100||(c.imageTransform.contrast??100)!==100||(c.imageTransform.saturation??100)!==100;
         const q=parseFloat(c.imageQuality??.92),mime=['bmp','tif','tiff'].includes(c.ext)?'image/png':(c.ext==='jpg'||c.ext==='jpeg'?'image/jpeg':MIME[c.ext]);
-        if(!changed&&Math.abs(q-.92)<.001)return new Blob([c.originalBuffer],{type:mime});
+        // The untouched-source shortcut is only valid when the stored bytes really are
+        // the requested output format. BMP/TIFF imports are decoded for editing and
+        // exported as PNG, so their original buffer must be re-encoded instead of being
+        // relabelled: a BMP payload delivered as image/png is not a valid PNG file.
+        const originalMatchesOutput=String(c.mime||'').toLowerCase()===mime;
+        if(!changed&&Math.abs(q-.92)<.001&&originalMatchesOutput)return new Blob([c.originalBuffer],{type:mime});
         const maxPixels=36000000,scale=Math.min(1,Math.sqrt(maxPixels/(targetW*targetH))),w=Math.max(1,Math.round(targetW*scale)),h=Math.max(1,Math.round(targetH*scale)),swapped=rot===90||rot===270;
         const out=document.createElement('canvas');out.width=swapped?h:w;out.height=swapped?w:h;const ctx=out.getContext('2d');
         if(mime==='image/jpeg'){ctx.fillStyle='#ffffff';ctx.fillRect(0,0,out.width,out.height);}
@@ -8836,7 +8850,7 @@
             if(c.ext==='docx'){
               const entry=zip.file('word/document.xml');if(!zip.file('[Content_Types].xml')||!entry)throw new Error('DOCX validation failed: required document parts are missing.');
               const xml=new DOMParser().parseFromString(await entry.async('string'),'application/xml');if(xml.querySelector('parsererror'))throw new Error('DOCX document XML is malformed.');
-              const recovered=[...xml.getElementsByTagName('*')].filter(node=>node.localName==='t').map(node=>node.textContent||'').join(' '),expected=normalizePptxComparableText(plainTextFromMarkup(c.content||'')),actual=normalizePptxComparableText(recovered);
+              const recovered=[...xml.getElementsByTagName('*')].filter(node=>node.localName==='t').map(node=>node.textContent||'').join(' '),expected=comparableDocumentText(plainTextFromMarkup(c.content||'')),actual=comparableDocumentText(recovered);
               if(expected&&!actual.includes(expected))throw new Error('DOCX round-trip validation failed: some document text was not recovered.');
               const imageCount=(String(c.content||'').match(/<img\b/gi)||[]).length,blips=[...xml.getElementsByTagName('*')].filter(node=>node.localName==='blip'&&node.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','embed'));
               if(blips.length!==imageCount)throw new Error('DOCX round-trip validation failed: expected '+imageCount+' embedded images but found '+blips.length+'.');
@@ -8847,7 +8861,7 @@
             }else if(c.ext==='odt'){
               const entry=zip.file('content.xml');if(!entry||!zip.file('mimetype'))throw new Error('ODT validation failed: content.xml or mimetype is missing.');
               const xml=new DOMParser().parseFromString(await entry.async('string'),'application/xml');if(xml.querySelector('parsererror'))throw new Error('ODT content XML is malformed.');
-              const expected=normalizePptxComparableText(plainTextFromMarkup(c.content||'')),actual=normalizePptxComparableText(xml.documentElement.textContent||'');
+              const expected=comparableDocumentText(plainTextFromMarkup(c.content||'')),actual=comparableDocumentText(xml.documentElement.textContent||'');
               if(expected&&!actual.includes(expected))throw new Error('ODT round-trip validation failed: some document text was not recovered.');
               const imageCount=(String(c.content||'').match(/<img\b/gi)||[]).length,drawImages=[...xml.getElementsByTagName('*')].filter(node=>node.localName==='image'&&node.getAttributeNS('http://www.w3.org/1999/xlink','href'));
               if(drawImages.length!==imageCount)throw new Error('ODT round-trip validation failed: expected '+imageCount+' embedded images but found '+drawImages.length+'.');

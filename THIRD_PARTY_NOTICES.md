@@ -40,20 +40,20 @@ If ONNX models or other model files are added, record each model's source, versi
 
 ## Automated licence collection
 
-The build runs `scripts/collect-third-party-licenses.mjs` after copying browser dependencies. It scans the installed `node_modules` tree, including nested/transitive packages, records each package's declared licence metadata, copies root-level LICENSE/LICENCE/COPYING/NOTICE files into `public/third-party-licenses/`, and generates `THIRD_PARTY_LICENSES.md` and `public/third-party-licenses.html`. Packages with no detected root-level notice are flagged for manual review. This is a best-effort collection tool, not a legal interpretation or proof that every embedded asset is cleared. Run `npm install` and `npm run build` to generate the current report. The report can only be reproducible once package-lock.json is committed.
+The build runs `scripts/collect-third-party-licenses.mjs` after copying browser dependencies. It scans the installed `node_modules` tree, including nested/transitive packages, records each package's declared licence metadata, copies root-level LICENSE/LICENCE/COPYING/NOTICE files into `public/third-party-licenses/`, and generates `THIRD_PARTY_LICENSES.md` and `public/third-party-licenses.html`. Packages with no detected root-level notice are flagged for manual review. This is a best-effort collection tool, not a legal interpretation or proof that every embedded asset is cleared. Run `npm run build` (or `npm run licenses`) to regenerate the report from the committed package-lock.json. Keep the lockfile updated whenever dependencies change so the report stays reproducible.
 
 ## Required release work
 
-1. Generate and commit package-lock.json; the repository reviewed did not contain one. Use npm ci for reproducible builds.
+1. Install with `npm ci` from the committed package-lock.json so the inventoried dependency tree matches the release build.
 2. Run `npm run build` and review the generated `THIRD_PARTY_LICENSES.md` and `public/third-party-licenses.html`; manually resolve every package with a missing notice.
-2. Generate a complete direct and transitive SBOM, for example in SPDX or CycloneDX format, from the exact release build.
-3. Inspect each installed package's LICENSE, COPYING, NOTICE and asset-specific notices.
-4. Include the required full licence texts and copyright notices in the distributed source and/or product notice page as required by each licence.
-5. Check Apache-2.0 notice, attribution and patent provisions where applicable.
-6. Check CC-BY attribution and modification notices for Font Awesome icons; check OFL requirements for redistributed font files.
-7. Check the selected JSZip licence option and ensure the distribution is consistent with it.
-8. Audit fonts, icons, sample documents, images, OCR language packs, models and CDN-delivered files—not only npm dependencies.
-9. Re-run the audit whenever dependencies or CDN URLs change.
+3. Generate a complete direct and transitive SBOM, for example in SPDX or CycloneDX format, from the exact release build.
+4. Inspect each installed package's LICENSE, COPYING, NOTICE and asset-specific notices.
+5. Include the required full licence texts and copyright notices in the distributed source and/or product notice page as required by each licence.
+6. Check Apache-2.0 notice, attribution and patent provisions where applicable.
+7. Check CC-BY attribution and modification notices for Font Awesome icons; check OFL requirements for redistributed font files.
+8. Check the selected JSZip licence option and ensure the distribution is consistent with it.
+9. Audit fonts, icons, sample documents, images, OCR language packs, models and CDN-delivered files—not only npm dependencies.
+10. Re-run the audit whenever dependencies or CDN URLs change.
 
 ## Authoritative licence references
 

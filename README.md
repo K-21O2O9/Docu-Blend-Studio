@@ -27,7 +27,7 @@ Set a different port with the PORT environment variable if needed.
     npm run licenses
     npm run check
 
-Use a committed package-lock.json and npm ci for reproducible release builds. A lockfile was not present in the repository when these legal documents were prepared; generate and commit it before treating the dependency inventory as complete.
+Use the committed package-lock.json and npm ci for reproducible release builds. Keep the lockfile in sync with package.json and regenerate the third-party licence report whenever dependencies change.
 
 ## Project layout
 - public/index.html — main PageCraft application.
