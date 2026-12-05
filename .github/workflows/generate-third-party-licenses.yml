@@ -22,7 +22,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
 
       - name: Install exact project dependencies and create lockfile
         run: npm install --no-audit --no-fund
