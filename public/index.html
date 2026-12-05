@@ -938,13 +938,13 @@
             </div>
             <i class="fa-solid fa-external-link-alt text-[10px] text-rose-400"></i>
           </button>
-          <a href="editor.html" class="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-neutral-900/90 hover:bg-rose-950/40 border border-neutral-800 hover:border-rose-600/50 text-neutral-200 hover:text-white transition text-xs font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500" aria-label="Open Document Scanner">
+          <button type="button" id="btn-open-document-scanner" class="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-neutral-900/90 hover:bg-rose-950/40 border border-neutral-800 hover:border-rose-600/50 text-neutral-200 hover:text-white transition text-xs font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500" aria-label="Open Document Scanner">
             <span class="flex min-w-0 items-center gap-3">
               <i class="fa-solid fa-camera text-rose-400 text-sm shrink-0"></i>
               <span class="min-w-0 text-left"><span class="block text-xs font-semibold text-white">Document Scanner</span><span class="block text-[10px] text-neutral-400">Scan and edit documents</span></span>
             </span>
             <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-rose-400 shrink-0" aria-hidden="true"></i>
-          </a>
+          </button>
         </div>
 
         <!-- View & Scaling -->
@@ -7762,7 +7762,50 @@
         else if(c.kind==='slides'){renderSlides();}
         else if(c.kind==='image'){host.innerHTML='<div class="uf-image-stage"><div class="uf-image-canvas-wrap"><canvas id="uf-image-canvas"></canvas><div id="uf-image-ocr-overlay" aria-label="OCR text regions"></div></div></div><div class="p-3 text-xs text-neutral-500" id="uf-image-dimensions"></div><div class="px-3 pb-2 text-[10px] text-amber-300" id="uf-image-ocr-status" role="status" aria-live="polite"></div><div class="px-3 pb-3 text-[10px] text-neutral-500">OCR text regions are editable overlays. The underlying image remains unchanged until export; textured backgrounds may need manual cleanup.</div>';}
       }
-      function renderPreviewIfNeeded(){const c=S.current;if(!c)return;const frame=$('uf-preview-frame');if(frame){const source=$('uf-code').value;let clean=safeHtml(source);const doc='<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data: blob:; style-src \'unsafe-inline\'; font-src data:;">'+(c.ext==='svg'?'':'<style>body{font:16px system-ui;padding:16px;color:#222}img{max-width:100%}</style>')+'</head><body>'+clean+'</body></html>';frame.srcdoc=doc;}const preview=$('uf-preview');if(preview&&!frame){preview.innerHTML=simpleMarkdown($('uf-markdown').value);preview.querySelectorAll('a').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer';});}}
+      function renderPreviewIfNeeded(){const c=S.current;if(!c)return;const frame=$('uf-preview-frame');if(frame){const source=$('uf-code').value;let clean=safeHtml(source);const doc='<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data: blob:; style-src \'unsafe-inline\'; font-src data:;">'+(c.ext==='svg'?'':'<style>body{font:16px system-ui;padding:16px;color:#222}img{max-width:100%}</style>')+'</head><body>'+clean+'
+  <!-- ================= DOCUMENT SCANNER INTERNAL VIEW ================= -->
+  <section id="document-scanner-overlay" class="fixed inset-0 z-[100] hidden bg-neutral-950 flex flex-col" role="dialog" aria-modal="true" aria-label="Document Scanner">
+    <header class="h-14 shrink-0 flex items-center justify-between gap-3 px-3 sm:px-5 bg-neutral-950 border-b border-rose-950/60">
+      <div class="flex min-w-0 items-center gap-2">
+        <i class="fa-solid fa-camera text-rose-400"></i>
+        <h2 class="text-sm font-bold text-white truncate">Document Scanner</h2>
+      </div>
+      <button type="button" id="btn-close-document-scanner" class="shrink-0 px-3 py-2 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-200 text-xs font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500" aria-label="Close Document Scanner">
+        <i class="fa-solid fa-xmark mr-1" aria-hidden="true"></i>Close
+      </button>
+    </header>
+    <iframe id="document-scanner-frame" src="about:blank" title="PageCraft Document Scanner" class="block w-full flex-1 min-h-0 border-0 bg-white" allow="camera; clipboard-read; clipboard-write" loading="lazy"></iframe>
+  </section>
+  <script>
+    /* Open the scanner inside PageCraft without navigating away from the workspace. */
+    (function () {
+      const openButton = document.getElementById('btn-open-document-scanner');
+      const overlay = document.getElementById('document-scanner-overlay');
+      const frame = document.getElementById('document-scanner-frame');
+      const closeButton = document.getElementById('btn-close-document-scanner');
+      if (!openButton || !overlay || !frame || !closeButton) return;
+      function closeScanner() {
+        overlay.classList.add('hidden');
+        frame.src = 'about:blank';
+        document.body.style.overflow = '';
+        openButton.focus({ preventScroll: true });
+      }
+      openButton.addEventListener('click', function () {
+        if (window.DrawerController && typeof window.DrawerController.closeLeft === 'function') {
+          window.DrawerController.closeLeft();
+        }
+        frame.src = 'editor.html';
+        overlay.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        closeButton.focus({ preventScroll: true });
+      });
+      closeButton.addEventListener('click', closeScanner);
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && !overlay.classList.contains('hidden')) closeScanner();
+      });
+    })();
+  </script>
+</body></html>';frame.srcdoc=doc;}const preview=$('uf-preview');if(preview&&!frame){preview.innerHTML=simpleMarkdown($('uf-markdown').value);preview.querySelectorAll('a').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer';});}}
       function spreadsheetCellCss(cell){const st=cell?.s||{},rgb=v=>{if(!v)return '';const str=String(v.rgb||v);return '#'+str.slice(-6);};const bits=[];if(st.fill?.fgColor?.rgb)bits.push('background:'+rgb(st.fill.fgColor.rgb));if(st.font?.color?.rgb)bits.push('color:'+rgb(st.font.color.rgb));if(st.font?.sz)bits.push('font-size:'+st.font.sz+'px');if(st.font?.bold)bits.push('font-weight:700');if(st.font?.italic)bits.push('font-style:italic');if(st.alignment?.horizontal)bits.push('text-align:'+st.alignment.horizontal);if(st.alignment?.wrapText)bits.push('white-space:normal');return bits.length?' style="'+bits.join(';')+'"':'';}
       function renderSheet(){
         const c=S.current,XLSX=window.XLSX;if(!XLSX)return;
