@@ -1,17 +1,17 @@
 # PageCraft — Privacy Policy
 
 **Draft for legal review. Proposed publication date: 5 December 2026.**  
-**Data controller / operator:** [INSERT FULL LEGAL NAME]  
-**Privacy contact:** [INSERT MONITORED EMAIL]  
+**Data controller / operator:** K210209 (individual creator operating under a public project handle; not a registered business)  
+**Privacy contact:** k210209.studios@gmail.com  
 **Service:** PageCraft web application and related tools.
 
 > This draft is based on the repository files reviewed, not on a live production traffic audit. Do not publish until the legal operator, hosting/CDN providers, retention periods, cookies, logs, deployment configuration and all external services have been verified. This is not legal advice.
 
 ## 1. Who is responsible
 
-The controller responsible for personal data processed through the Service is [INSERT FULL LEGAL NAME AND LEGAL FORM], of [INSERT CONTACT ADDRESS], email [INSERT PRIVACY EMAIL] ("we", "us" or "our").
+The controller responsible for personal data processed through the Service is K210209 (individual creator using a public project handle; not a registered company), of Not supplied for this public draft; disclose an address if required by applicable law., email k210209.studios@gmail.com ("we", "us" or "our").
 
-A GitHub username or product name is not necessarily the legal identity of the data controller. Confirm whether the operator must register as a controller or processor with the Mauritius Data Protection Office and meet any applicable officer, representative or other statutory requirements.
+K210209 is the public project handle, not a registered legal entity or necessarily the creator's full legal name. Where the law requires the controller's legal identity, this public alias alone may not be sufficient. The creator is an individual and has stated that no business is registered. Before collecting personal data from the public, obtain adult/guardian support and confirm registration and officer requirements directly with the Mauritius Data Protection Office.
 
 ## 2. What PageCraft does
 
@@ -85,7 +85,7 @@ No internet service can be guaranteed completely secure. If a personal-data brea
 
 Depending on applicable law, individuals may have rights to be informed, access personal data, correct inaccurate data, request erasure, object to or restrict processing, withdraw consent where consent is the legal basis, and complain to the relevant supervisory authority.
 
-To exercise a right, contact [INSERT PRIVACY EMAIL]. We may need to verify your identity and may be legally permitted or required to retain certain information. The Mauritius Data Protection Office is the relevant local authority for Mauritius data-protection matters.
+To exercise a right, contact k210209.studios@gmail.com. We may need to verify your identity and may be legally permitted or required to retain certain information. The Mauritius Data Protection Office is the relevant local authority for Mauritius data-protection matters.
 
 ## 11. Children
 
@@ -97,7 +97,7 @@ We will update this Policy when data practices or applicable law change. The lat
 
 ## 13. Contact
 
-Controller: **[INSERT FULL LEGAL NAME AND LEGAL FORM]**  
+Controller: **K210209 (individual creator using a public project handle; not a registered company)**  
 Address: **[INSERT VALID CONTACT ADDRESS]**  
 Privacy email: **[INSERT MONITORED EMAIL]**  
 Website: **[INSERT PRODUCTION WEBSITE URL]**
