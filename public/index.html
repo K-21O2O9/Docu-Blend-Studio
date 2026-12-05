@@ -23,7 +23,7 @@
   
   <!-- Core Engines -->
   <script src="/vendor/pdfjs/pdf.min.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js'"></script>
-  <script src="/vendor/fabric/fabric.min.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/fabric@5.3.1/dist/fabric.min.js'"></script>
+  <script src="/vendor/fabric/fabric.min.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/fabric@5.3.0/dist/fabric.min.js'"></script>
   <script src="/vendor/pdf-lib/pdf-lib.min.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js'"></script>
   <script src="/vendor/downloadjs/download.min.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/downloadjs@1.4.7/download.min.js'"></script>
   
@@ -4633,7 +4633,7 @@
     const RenderEngine = {
       async loadDocument(fileOrArrayBuffer, isRestore = false, fileHandle = null) {
         if (!window.pdfjsLib || typeof window.pdfjsLib.getDocument !== 'function') await window.PageCraftLoadGlobal('pdfjsLib', ['/vendor/pdfjs/pdf.min.js','https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js','https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.min.js']);
-        if (!window.fabric) await window.PageCraftLoadGlobal('fabric', ['/vendor/fabric/fabric.min.js','https://cdn.jsdelivr.net/npm/fabric@5.3.1/dist/fabric.min.js','https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js']);
+        if (!window.fabric) await window.PageCraftLoadGlobal('fabric', ['/vendor/fabric/fabric.min.js','https://cdn.jsdelivr.net/npm/fabric@5.3.0/dist/fabric.min.js','https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js']);
         if (!window.pdfjsLib || typeof window.pdfjsLib.getDocument !== 'function') throw new Error('PDF.js could not be loaded. Check the internet connection or browser content-blocking settings, then reload PageCraft.');
         window.pdfjsLib.GlobalWorkerOptions.workerSrc = '/vendor/pdfjs/pdf.worker.min.js';
         if(typeof PDFTextEditing!=='undefined'&&PDFTextEditing.active)PDFTextEditing.finishEdit(PDFTextEditing.active.span,false);
@@ -5005,7 +5005,7 @@
         try {
           // Load required engines only after the Save As picker has received the user's gesture.
           if (!window.PDFLib) await window.PageCraftLoadGlobal('PDFLib', ['/vendor/pdf-lib/pdf-lib.min.js','https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js','https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js']);
-          if (!window.fabric) await window.PageCraftLoadGlobal('fabric', ['/vendor/fabric/fabric.min.js','https://cdn.jsdelivr.net/npm/fabric@5.3.1/dist/fabric.min.js','https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js']);
+          if (!window.fabric) await window.PageCraftLoadGlobal('fabric', ['/vendor/fabric/fabric.min.js','https://cdn.jsdelivr.net/npm/fabric@5.3.0/dist/fabric.min.js','https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js']);
         } catch (dependencyError) { this.isExporting=false; alert('PDF export dependencies are unavailable: '+dependencyError.message); return; }
         DrawerController.showLoading("Generating High-Quality PDF...");
         PageCraftTaskProgress.start('Download Manager','Building the edited PDF…');
