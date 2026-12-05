@@ -858,7 +858,144 @@
       }
     }
 
-</style>
+
+    /* Final responsive toolbar layout: keep every control inside the phone viewport. */
+    #pc-desktop-bar,
+    #pc-desktop-bar * { box-sizing:border-box; }
+    #pc-desktop-bar { min-width:0; max-width:100%; }
+    #pc-desktop-bar > .pc-desktop-group,
+    #pc-desktop-bar > .pc-view-controls { min-width:0; max-width:100%; }
+    #pc-desktop-file-state {
+      display:block;
+      min-width:0;
+      max-width:100%;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      white-space:nowrap;
+    }
+
+    @media (max-width:900px) {
+      #pc-desktop-bar {
+        display:grid !important;
+        grid-template-columns:minmax(0,1fr) auto;
+        grid-template-rows:auto auto;
+        align-items:center;
+        justify-content:stretch;
+        gap:7px 8px;
+        overflow:visible;
+      }
+      #pc-desktop-bar > .pc-desktop-group:first-child {
+        grid-column:1;
+        grid-row:1;
+        display:flex;
+        flex-wrap:nowrap;
+        width:auto;
+        min-width:0;
+        max-width:100%;
+        justify-self:start;
+        justify-content:flex-start;
+        gap:6px;
+      }
+      #pc-desktop-bar > .pc-desktop-group:nth-child(2) {
+        grid-column:2;
+        grid-row:1;
+        display:flex;
+        justify-self:end;
+        align-items:center;
+        min-width:0;
+        max-width:100%;
+        flex:0 1 auto;
+      }
+      #pc-desktop-file-state { max-width:min(28vw,200px); font-size:clamp(9px,1.2vw,11px); }
+      #pc-desktop-bar > .pc-view-controls {
+        grid-column:1 / -1;
+        grid-row:2;
+        display:flex;
+        flex:initial;
+        width:100%;
+        min-width:0;
+        max-width:100%;
+        flex-wrap:wrap !important;
+        justify-content:flex-start !important;
+        align-content:flex-start;
+        gap:6px !important;
+        overflow:visible;
+      }
+      #pc-desktop-bar .pc-view-btn {
+        flex:0 0 38px;
+        width:38px;
+        min-width:38px;
+        min-height:38px;
+      }
+    }
+
+    @media (max-width:520px) {
+      #pc-desktop-bar {
+        grid-template-columns:minmax(0,1fr) auto;
+        padding:7px 9px;
+        row-gap:7px;
+      }
+      #pc-desktop-bar > .pc-desktop-group:first-child {
+        grid-column:1;
+        grid-row:1;
+        width:auto;
+        justify-content:flex-start;
+        gap:6px;
+      }
+      #pc-desktop-bar > .pc-desktop-group:first-child .pc-desktop-btn {
+        flex:0 0 40px;
+        width:40px;
+        min-width:40px;
+        min-height:40px;
+      }
+      #pc-desktop-bar > .pc-desktop-group:nth-child(2) {
+        grid-column:2;
+        grid-row:1;
+        display:flex !important;
+        justify-self:end;
+        width:auto;
+      }
+      #pc-desktop-file-state {
+        display:block !important;
+        max-width:min(36vw,140px);
+        font-size:clamp(9px,2.7vw,11px);
+        white-space:nowrap;
+        overflow:hidden;
+        text-overflow:ellipsis;
+      }
+      #pc-desktop-bar > .pc-view-controls {
+        grid-column:1 / -1;
+        grid-row:2;
+        width:100%;
+        justify-content:flex-start !important;
+        flex-wrap:wrap !important;
+        gap:6px !important;
+      }
+      #pc-desktop-bar .pc-view-btn {
+        flex:0 0 40px;
+        width:40px;
+        min-width:40px;
+        min-height:40px;
+      }
+      #pc-desktop-bar .pc-desktop-divider,
+      #pc-desktop-bar .pc-desktop-hint { display:none !important; }
+    }
+
+    @media (max-width:380px) {
+      #pc-desktop-bar { padding-left:7px; padding-right:7px; }
+      #pc-desktop-file-state { display:none !important; }
+      #pc-desktop-bar > .pc-desktop-group:first-child,
+      #pc-desktop-bar > .pc-view-controls { gap:5px !important; }
+      #pc-desktop-bar > .pc-desktop-group:first-child .pc-desktop-btn,
+      #pc-desktop-bar .pc-view-btn {
+        flex-basis:36px;
+        width:36px;
+        min-width:36px;
+        min-height:38px;
+      }
+    }
+
+  </style>
 </head>
 
 <body class="h-full flex flex-col font-sans overflow-hidden select-none bg-black text-neutral-100">
