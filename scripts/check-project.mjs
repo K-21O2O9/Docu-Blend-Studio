@@ -409,4 +409,20 @@ if (!pkg.scripts || !pkg.scripts["licenses:verify"]) {
   throw new Error("package.json must keep the licenses:verify script.");
 }
 
+// Opening or creating a document must not be blocked when the previous document's
+// autosave fails (private windows, blocked IndexedDB or a full quota).
+const importStart = html.indexOf("async function importFile(file,fileHandle=null)");
+const createStart = html.indexOf("async function createBlank(ext,options={})");
+for (const [label, start] of [["importFile", importStart], ["createBlank", createStart]]) {
+  if (start < 0) throw new Error(label + " must exist so opening documents stays guarded.");
+  const next = html.indexOf("\n      async function", start + 20);
+  const body = html.slice(start, next > start ? next : start + 4000);
+  if (!body.includes("try{await saveSession();}catch(error){console.warn('Previous session could not be saved")) {
+    throw new Error(label + " must catch a failed autosave instead of aborting the open action.");
+  }
+}
+if (!html.includes("if(failedState)failedState.textContent='Export failed — no file was saved'")) {
+  throw new Error("A failed export must clear the stale Download ready label.");
+}
+
 console.log("PageCraft source checks passed.");
