@@ -1,0 +1,2941 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5">
+  <meta name="theme-color" content="#0f1014">
+  <meta name="description" content="Professional browser-based document scanner. Per-page editing, perspective correction, shadow removal, and high-quality PDF export — everything stays on your device.">
+  <meta name="color-scheme" content="light dark">
+  <title>K210209♤ Scan Studio</title>
+  <style>
+    /* K210209♤ Scan Studio — professional, adaptive, per-page editing */
+    :root {
+      color-scheme: light;
+      --ink: #14151a;
+      --muted: #6a6c76;
+      --paper: #ffffff;
+      --canvas: #f0f1f4;
+      --line: #e2e3e8;
+      --line-strong: #d0d2d9;
+      --accent: #d92749;
+      --accent-dark: #b81d3b;
+      --accent-soft: #fff0f3;
+      --accent-glow: rgba(217,39,73,.18);
+      --night: #0f1014;
+      --night-card: #18191f;
+      --success: #0f7a4d;
+      --warning: #9a5a0c;
+      --radius-xl: 20px;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --shadow: 0 12px 40px rgba(15,16,20,.07);
+      --shadow-lg: 0 24px 60px rgba(15,16,20,.12);
+      --font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --ease: cubic-bezier(.2,.8,.2,1);
+      font-family: var(--font);
+    }
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --ink: #e8e9ed;
+      --muted: #9a9ba5;
+      --paper: #18191f;
+      --canvas: #0f1014;
+      --line: #2a2b33;
+      --line-strong: #3a3b45;
+      --accent-soft: #2a1520;
+      --shadow: 0 12px 40px rgba(0,0,0,.35);
+      --shadow-lg: 0 24px 60px rgba(0,0,0,.5);
+      --night: #0a0b0e;
+      --night-card: #14151a;
+    }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; background: var(--canvas); scroll-behavior: smooth; }
+    body { margin: 0; min-height: 100vh; color: var(--ink); background: var(--canvas); -webkit-font-smoothing: antialiased; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { -webkit-tap-highlight-color: transparent; cursor: pointer; }
+    button:focus-visible, input:focus-visible, select:focus-visible, .drop-zone:focus-visible {
+      outline: 3px solid var(--accent-glow); outline-offset: 2px;
+    }
+    img { max-width: 100%; height: auto; }
+
+    /* Topbar */
+    .topbar {
+      color: #fff; background: var(--night); padding: 14px max(16px, env(safe-area-inset-left));
+      border-bottom: 1px solid rgba(255,255,255,.06); position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(12px);
+    }
+    .topbar-inner { width: min(1480px, 100%); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .brand-mark {
+      width: 38px; height: 38px; flex: 0 0 38px; border-radius: 11px; display: grid; place-items: center;
+      color: white; font-weight: 900; font-size: 15px; background: var(--accent);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.12), 0 4px 12px rgba(217,39,73,.25);
+    }
+    .brand-title { font-size: 14px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; }
+    .brand-subtitle { color: #9899a4; font-size: 10px; margin-top: 2px; letter-spacing: .12em; text-transform: uppercase; }
+    .topbar-actions { display: flex; align-items: center; gap: 10px; }
+    .privacy-chip {
+      display: inline-flex; align-items: center; gap: 7px; border: 1px solid #2e2f38; border-radius: 999px;
+      padding: 6px 11px; color: #c8c9d2; white-space: nowrap; font-size: 11px; font-weight: 600;
+    }
+    .privacy-dot { width: 6px; height: 6px; border-radius: 50%; background: #3dd68c; box-shadow: 0 0 0 3px rgba(61,214,140,.15); }
+    .theme-btn {
+      width: 36px; height: 36px; border-radius: 10px; border: 1px solid #2e2f38; background: transparent;
+      color: #c8c9d2; display: grid; place-items: center; transition: background .15s var(--ease);
+    }
+    .theme-btn:hover { background: #1e1f27; }
+    .theme-btn svg { width: 16px; height: 16px; }
+
+    .shell { width: min(1480px, 100%); margin: 0 auto; padding: 24px 18px 32px; }
+
+    /* Intro */
+    .intro { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin: 0 0 22px; }
+    .eyebrow { color: var(--accent); font-weight: 800; letter-spacing: .14em; text-transform: uppercase; font-size: 10px; margin-bottom: 8px; }
+    h1 { margin: 0; font-size: clamp(24px, 3vw, 38px); line-height: 1.1; letter-spacing: -.04em; max-width: 680px; }
+    .intro-copy { color: var(--muted); max-width: 560px; line-height: 1.55; margin: 10px 0 0; font-size: 13px; }
+    .version-label { font-size: 10px; color: var(--muted); white-space: nowrap; padding-bottom: 3px; font-weight: 700; letter-spacing: .04em; }
+
+    /* Workspace */
+    .workspace { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: 18px; align-items: start; }
+    .column { min-width: 0; display: grid; gap: 16px; }
+    .card {
+      background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-xl);
+      box-shadow: var(--shadow); overflow: hidden; min-width: 0; transition: box-shadow .2s var(--ease);
+    }
+    .card-pad { padding: 18px; }
+    .section-title-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .section-title-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .step-num {
+      width: 28px; height: 28px; flex: 0 0 28px; display: inline-grid; place-items: center;
+      background: var(--canvas); border: 1px solid var(--line); border-radius: 8px;
+      font-size: 11px; font-weight: 800; color: var(--muted);
+    }
+    h2 { font-size: 15px; letter-spacing: -.02em; margin: 0; line-height: 1.2; }
+    .section-sub { color: var(--muted); font-size: 11px; line-height: 1.45; margin: 3px 0 0; }
+
+    /* Drop zone */
+    .drop-zone {
+      display: grid; justify-items: center; text-align: center; padding: 22px 14px 18px; min-height: 160px;
+      border: 1.5px dashed var(--line-strong); border-radius: 14px;
+      background: linear-gradient(160deg, var(--paper), var(--canvas)); cursor: pointer;
+      transition: border-color .15s var(--ease), background .15s var(--ease), transform .15s var(--ease);
+    }
+    .drop-zone:hover, .drop-zone.is-dragover { border-color: var(--accent); background: var(--accent-soft); }
+    .drop-zone.is-dragover { transform: scale(1.01); }
+    .upload-symbol {
+      display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px;
+      color: var(--accent); background: var(--accent-soft); margin-bottom: 10px;
+    }
+    .upload-symbol svg { width: 20px; height: 20px; }
+    .drop-title { font-size: 13px; font-weight: 750; margin: 0 0 4px; }
+    .drop-copy { color: var(--muted); font-size: 11px; margin: 0; line-height: 1.45; }
+
+    .button-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 40px;
+      padding: 8px 13px; border: 1px solid transparent; border-radius: 10px; cursor: pointer;
+      text-decoration: none; font-size: 12px; font-weight: 700; line-height: 1.2;
+      transition: background .15s var(--ease), transform .12s var(--ease), border-color .15s var(--ease), box-shadow .15s var(--ease);
+    }
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+    .btn svg { width: 15px; height: 15px; flex: 0 0 auto; }
+    .btn-primary { color: #fff; background: var(--accent); box-shadow: 0 4px 12px var(--accent-glow); }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-dark); }
+    .btn-secondary { background: var(--paper); color: var(--ink); border-color: var(--line-strong); }
+    .btn-secondary:hover:not(:disabled) { background: var(--canvas); border-color: var(--muted); }
+    .btn-quiet { color: var(--muted); background: transparent; border-color: transparent; }
+    .btn-quiet:hover:not(:disabled) { background: var(--canvas); color: var(--ink); }
+    .btn-small { min-height: 30px; padding: 5px 9px; font-size: 11px; border-radius: 8px; }
+    .btn-danger { color: #c41e3a; }
+    .btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+
+    .helper-note {
+      display: flex; align-items: flex-start; gap: 8px; color: var(--muted); font-size: 10px;
+      line-height: 1.5; margin: 11px 0 0;
+    }
+    .helper-note svg { width: 13px; height: 13px; flex: 0 0 13px; margin-top: 1px; color: var(--success); }
+
+    /* Pages */
+    .pages-heading { padding: 16px 18px 0; }
+    .page-count { color: var(--muted); font-size: 11px; white-space: nowrap; font-weight: 600; }
+    .page-grid {
+      padding: 0 18px 18px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px; min-height: 180px; align-content: start;
+    }
+    .empty-pages {
+      grid-column: 1 / -1; color: var(--muted); text-align: center; border: 1px dashed var(--line-strong);
+      border-radius: 12px; padding: 24px 12px; font-size: 11px; line-height: 1.55;
+    }
+    .page-card {
+      min-width: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+      background: var(--paper); transition: border-color .15s var(--ease), box-shadow .15s var(--ease);
+      cursor: grab; position: relative;
+    }
+    .page-card:active { cursor: grabbing; }
+    .page-card.is-selected { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-glow); }
+    .page-card.is-dragover { border-top: 3px solid var(--accent); opacity: .75; }
+    .page-thumb {
+      display: block; position: relative; width: 100%; height: 140px; padding: 8px;
+      border: 0; border-radius: 0; background: var(--canvas); cursor: pointer; overflow: hidden;
+    }
+    .page-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .page-number {
+      position: absolute; top: 7px; left: 7px; min-width: 22px; height: 22px; display: grid; place-items: center;
+      padding: 0 5px; border-radius: 6px; color: white; font-size: 10px; font-weight: 800;
+      background: rgba(15,16,20,.85);
+    }
+    .page-card-body { padding: 9px 9px 10px; }
+    .page-card-title {
+      display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      font-size: 11px; font-weight: 700;
+    }
+    .page-card-state {
+      margin-top: 3px; display: flex; align-items: center; gap: 5px; min-height: 14px;
+      font-size: 9px; color: var(--muted);
+    }
+    .state-dot { height: 5px; width: 5px; border-radius: 50%; background: #a0a3ad; flex: 0 0 auto; }
+    .state-dot.done { background: #22a86a; }
+    .state-dot.waiting { background: #e09a20; }
+    .page-card-actions { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 7px; }
+    .mini-action {
+      min-height: 26px; border: 1px solid var(--line); color: var(--ink); background: var(--paper);
+      border-radius: 6px; padding: 3px 6px; cursor: pointer; font-size: 9px; font-weight: 700;
+      transition: background .12s var(--ease);
+    }
+    .mini-action:hover:not(:disabled) { background: var(--canvas); }
+    .mini-action:disabled { opacity: .4; cursor: not-allowed; }
+
+    /* Preview */
+    .preview-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 16px 18px 12px; }
+    .preview-heading { min-width: 0; }
+    .preview-file { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 3px; color: var(--muted); font-size: 10px; }
+    .preview-badge {
+      flex: 0 0 auto; color: var(--muted); background: var(--canvas); border-radius: 6px;
+      padding: 5px 8px; font-size: 9px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
+    }
+    .preview-viewport {
+      margin: 0 14px 14px; min-height: 280px; height: clamp(280px, 36vw, 460px);
+      display: grid; place-items: center; position: relative; overflow: hidden;
+      border: 1px solid var(--line); border-radius: 12px; background: var(--canvas);
+    }
+    .preview-viewport img { display: block; width: 100%; height: 100%; padding: 10px; object-fit: contain; transition: opacity .1s ease; }
+    .preview-viewport.is-updating img { opacity: .4; }
+    .preview-loading[hidden] { display: none; }
+    .preview-loading {
+      position: absolute; z-index: 3; inset: 0; display: flex; align-items: center; justify-content: center;
+      gap: 8px; padding: 16px; color: var(--ink); font-size: 11px; font-weight: 700;
+      background: rgba(240,241,244,.7); pointer-events: none;
+    }
+    [data-theme="dark"] .preview-loading { background: rgba(15,16,20,.7); }
+    .preview-spinner {
+      width: 16px; height: 16px; border: 2px solid var(--accent-glow); border-top-color: var(--accent);
+      border-radius: 50%; animation: spin .7s linear infinite; flex: 0 0 auto;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .preview-empty { max-width: 240px; padding: 20px; text-align: center; color: var(--muted); }
+    .preview-empty-mark {
+      margin: 0 auto 10px; width: 40px; height: 48px; display: grid; place-items: center;
+      border: 1px solid var(--line); background: var(--paper); border-radius: 7px; color: #b0b2bc;
+    }
+    .preview-empty-mark svg { width: 20px; height: 20px; }
+    .preview-empty strong { display: block; color: var(--ink); font-size: 12px; margin-bottom: 4px; }
+    .preview-empty span { display: block; font-size: 10px; line-height: 1.5; }
+    .preview-footer {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 0 18px 16px; color: var(--muted); font-size: 10px; line-height: 1.4;
+    }
+    .status-light { display: inline-flex; align-items: center; gap: 6px; }
+
+    /* Settings */
+    .settings-card .card-pad { padding-bottom: 16px; }
+    .page-edit-badge {
+      display: inline-flex; align-items: center; gap: 6px; background: var(--accent-soft); color: var(--accent-dark);
+      font-size: 10px; font-weight: 800; padding: 4px 9px; border-radius: 999px; letter-spacing: .02em;
+    }
+    [data-theme="dark"] .page-edit-badge { color: #ff8a9e; }
+    .mode-select-wrap { display: grid; gap: 6px; margin-bottom: 14px; }
+    .field-label { color: var(--ink); font-size: 11px; font-weight: 700; }
+    .select-control {
+      width: 100%; min-height: 40px; border: 1px solid var(--line-strong); border-radius: 10px;
+      color: var(--ink); padding: 0 11px; background: var(--paper);
+    }
+    .select-control:focus { border-color: var(--accent); outline: none; }
+    .slider-row {
+      display: grid; grid-template-columns: minmax(0,1fr) 40px; gap: 6px 12px; align-items: center; margin-top: 12px;
+    }
+    .slider-label-line { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+    .slider-label-line label { font-size: 11px; font-weight: 700; }
+    .slider-hint { font-size: 9px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+    .slider-value {
+      display: grid; place-items: center; width: 40px; height: 28px; border-radius: 7px;
+      background: var(--canvas); color: var(--ink); font-size: 10px; font-weight: 800; font-variant-numeric: tabular-nums;
+    }
+    input[type="range"] { width: 100%; accent-color: var(--accent); margin: 6px 0 0; cursor: pointer; }
+    .slider-row input { grid-column: 1 / -1; }
+    .settings-separator { height: 1px; background: var(--line); margin: 14px 0 12px; }
+    .clean-hint {
+      padding: 9px 10px; border-radius: 9px; background: var(--canvas); color: var(--muted);
+      font-size: 10px; line-height: 1.5;
+    }
+    .background-color-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; }
+    .background-color-row input[type="color"] {
+      width: 42px; height: 32px; padding: 2px; border: 1px solid var(--line-strong);
+      border-radius: 7px; background: var(--paper); cursor: pointer;
+    }
+    .settings-actions { display: grid; gap: 7px; margin-top: 12px; }
+    .settings-actions .btn { width: 100%; }
+
+    /* Export */
+    .export-card { background: var(--night-card); color: #fff; border-color: #24252c; }
+    .export-card .card-pad { padding: 18px; }
+    .export-top { display: flex; gap: 11px; align-items: center; }
+    .pdf-mark {
+      width: 40px; height: 44px; display: grid; place-items: center; flex: 0 0 40px;
+      border-radius: 9px; background: rgba(217,39,73,.16); color: #ff6a83;
+    }
+    .pdf-mark svg { width: 20px; height: 20px; }
+    .export-title { font-weight: 800; font-size: 14px; }
+    .export-copy { color: #a8a9b4; font-size: 10px; line-height: 1.45; margin-top: 3px; }
+    .export-options { display: grid; gap: 10px; margin-top: 14px; }
+    .export-options .field-label { color: #c8c9d2; }
+    .export-options .select-control {
+      background: #24252d; border-color: #393a44; color: #e8e8ed;
+    }
+    .export-card .btn-primary { width: 100%; margin-top: 14px; min-height: 44px; }
+    .export-card .btn-secondary {
+      width: 100%; margin-top: 7px; background: #24252d; color: #e0e1e8; border-color: #393a44;
+    }
+    .export-card .btn-secondary:hover:not(:disabled) { background: #2c2d36; }
+    .export-footnote { color: #8a8b96; font-size: 9px; line-height: 1.45; margin-top: 10px; text-align: center; }
+
+    .status-message {
+      display: none; margin-top: 12px; border-radius: 8px; padding: 9px 11px;
+      color: #c8f0d9; background: rgba(32,163,107,.14); font-size: 10px; line-height: 1.45; overflow-wrap: anywhere;
+    }
+    .status-message.is-visible { display: block; }
+    .status-message.is-error { color: #ffd4da; background: rgba(217,39,73,.16); }
+    .progress-track {
+      height: 3px; background: #2e2f38; overflow: hidden; border-radius: 999px; margin-top: 11px; display: none;
+    }
+    .progress-track.is-visible { display: block; }
+    .progress-bar { width: 0; height: 100%; background: var(--accent); transition: width .15s var(--ease); }
+
+    .site-footer {
+      display: flex; justify-content: space-between; gap: 10px; padding: 20px 2px 0;
+      color: var(--muted); font-size: 9px; line-height: 1.45;
+    }
+    .site-footer strong { color: var(--ink); }
+    .sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+    /* Modals */
+    .crop-modal[hidden] { display: none; }
+    .crop-modal {
+      position: fixed; inset: 0; z-index: 1000; background: rgba(8,9,12,.8);
+      display: flex; align-items: center; justify-content: center;
+      padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));
+    }
+    .crop-dialog {
+      width: min(940px, 100%); max-height: 100%; display: flex; flex-direction: column;
+      background: var(--paper); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow-lg);
+    }
+    .crop-dialog-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 14px 16px; border-bottom: 1px solid var(--line);
+    }
+    .crop-dialog-head h2 { font-size: 15px; margin: 0; }
+    .crop-dialog-head p { color: var(--muted); font-size: 10px; margin: 3px 0 0; }
+
+    .crop-toolbar {
+      display: flex; gap: 10px; flex-wrap: wrap; padding: 10px 14px; border-bottom: 1px solid var(--line);
+      align-items: center; justify-content: space-between; background: var(--canvas);
+    }
+    .crop-toolbar-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .crop-toolbar-group:not(:last-child) { padding-right: 10px; border-right: 1px solid var(--line-strong); }
+
+    .sliders-group { display: flex; flex-direction: row; gap: 12px; }
+    .slider-item { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+    .slider-item label {
+      font-size: 8px; font-weight: 800; color: var(--muted); text-transform: uppercase;
+      letter-spacing: .04em; display: flex; justify-content: space-between; width: 100%;
+    }
+    .slider-item input { width: 70px; margin: 0; cursor: pointer; accent-color: var(--accent); }
+    .slider-val { font-size: 8px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+    .crop-stage {
+      flex: 1 1 auto; min-height: 180px; max-height: 62vh; overflow: auto; padding: 14px;
+      display: flex; align-items: center; justify-content: center; background: #1a1b21; overscroll-behavior: contain;
+    }
+    .crop-surface { position: relative; flex: 0 0 auto; touch-action: none; user-select: none; -webkit-user-select: none; }
+    .crop-surface canvas { display: block; width: 100%; height: 100%; pointer-events: none; }
+
+    .crop-rect {
+      position: absolute; border: 2px solid #fff; box-shadow: 0 0 0 2000px rgba(4,5,9,.52);
+      cursor: move; touch-action: none;
+    }
+    .crop-rect::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(to right, transparent 33.15%,rgba(255,255,255,.4) 33.33%,transparent 33.5%,transparent 66.5%,rgba(255,255,255,.4) 66.67%,transparent 66.85%),
+                  linear-gradient(to bottom,transparent 33.15%,rgba(255,255,255,.4) 33.33%,transparent 33.5%,transparent 66.5%,rgba(255,255,255,.4) 66.67%,transparent 66.85%);
+    }
+    .crop-handle {
+      position: absolute; width: 18px; height: 18px; border: 2px solid var(--accent); border-radius: 50%;
+      background: #fff; z-index: 2; padding: 0; touch-action: none; box-shadow: 0 2px 5px rgba(0,0,0,.28);
+    }
+    .crop-handle::after { content: ''; position: absolute; top: -11px; left: -11px; right: -11px; bottom: -11px; }
+    .crop-handle.nw { left: -9px; top: -9px; cursor: nwse-resize; }
+    .crop-handle.n { left: calc(50% - 9px); top: -9px; cursor: ns-resize; }
+    .crop-handle.ne { right: -9px; top: -9px; cursor: nesw-resize; }
+    .crop-handle.e { right: -9px; top: calc(50% - 9px); cursor: ew-resize; }
+    .crop-handle.se { right: -9px; bottom: -9px; cursor: nwse-resize; }
+    .crop-handle.s { left: calc(50% - 9px); bottom: -9px; cursor: ns-resize; }
+    .crop-handle.sw { left: -9px; bottom: -9px; cursor: nesw-resize; }
+    .crop-handle.w { left: -9px; top: calc(50% - 9px); cursor: ew-resize; }
+
+    .crop-quad-ui[hidden] { display: none; }
+    .crop-quad-ui { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+    .crop-quad-ui svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+    .crop-quad-shade { fill: rgba(4,5,9,.5); fill-rule: evenodd; pointer-events: none; }
+    .crop-quad-polygon {
+      fill: rgba(255,255,255,.04); stroke: #fff; stroke-width: 2; vector-effect: non-scaling-stroke;
+      pointer-events: all; cursor: move;
+    }
+    .crop-quad-handle {
+      position: absolute; width: 20px; height: 20px; transform: translate(-50%,-50%);
+      border: 2.5px solid var(--accent); border-radius: 50%; background: #fff; z-index: 5;
+      padding: 0; touch-action: none; pointer-events: auto; box-shadow: 0 2px 7px rgba(0,0,0,.35);
+      transition: transform .1s var(--ease);
+    }
+    .crop-quad-handle::after { content: ''; position: absolute; top: -13px; left: -13px; right: -13px; bottom: -13px; }
+    .crop-quad-handle:active { transform: translate(-50%, -50%) scale(1.25); }
+
+    .crop-instructions { padding: 0 16px 10px; color: var(--muted); font-size: 10px; line-height: 1.45; text-align: center; }
+    .crop-dialog-foot {
+      padding: 11px 14px; border-top: 1px solid var(--line); display: flex;
+      align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .crop-dialog-foot .right { display: flex; gap: 7px; }
+    .crop-dialog-foot .btn { min-height: 38px; }
+
+    .shadow-box-overlay {
+      position: absolute; border: 2px dashed #d92749; background: rgba(217,39,73,.14);
+      box-shadow: 0 0 0 1px rgba(255,255,255,.4); pointer-events: none; z-index: 10;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .shell { padding: 18px 12px; }
+      .workspace { grid-template-columns: minmax(0,1fr); }
+      .right-column { order: -1; }
+      .preview-viewport { height: min(54vw, 420px); min-height: 240px; }
+      .intro { align-items: start; }
+      .version-label { display: none; }
+    }
+    @media (max-width: 640px) {
+      .crop-toolbar { justify-content: center; padding: 8px 10px; gap: 8px; }
+      .crop-toolbar-group:not(:last-child) { padding-right: 0; border-right: none; }
+      .sliders-group { gap: 8px; }
+      .slider-item input { width: 58px; }
+    }
+    @media (max-width: 540px) {
+      .topbar { padding: 11px 12px; }
+      .brand-mark { width: 34px; height: 34px; flex-basis: 34px; font-size: 13px; }
+      .brand-title { font-size: 12px; }
+      .brand-subtitle { font-size: 8px; }
+      .privacy-chip { padding: 5px 8px; font-size: 9px; gap: 5px; }
+      .shell { padding: 16px 10px calc(16px + env(safe-area-inset-bottom)); }
+      .intro { margin-bottom: 16px; }
+      .intro-copy { font-size: 12px; }
+      .workspace, .column { gap: 12px; }
+      .card { border-radius: 16px; }
+      .card-pad { padding: 14px; }
+      .pages-heading { padding: 14px 14px 0; }
+      .page-grid { padding: 0 14px 14px; gap: 8px; }
+      .page-thumb { height: 120px; padding: 6px; }
+      .page-card-body { padding: 7px; }
+      .mini-action { font-size: 9px; padding: 3px 5px; }
+      .preview-head { padding: 14px 14px 10px; }
+      .preview-viewport { margin: 0 10px 10px; min-height: 220px; height: 64vw; max-height: 360px; }
+      .preview-footer { padding: 0 14px 14px; }
+      .section-title-row { margin-bottom: 11px; }
+      .drop-zone { min-height: 150px; padding: 18px 10px 15px; }
+      .button-row .btn { flex: 1 1 auto; }
+      .site-footer { padding-top: 14px; flex-direction: column; }
+      .crop-modal { padding: 0; }
+      .crop-dialog { width: 100%; height: 100%; max-height: 100%; border-radius: 0; }
+      .crop-dialog-head { padding: 12px; }
+      .crop-stage { max-height: none; min-height: 0; padding: 8px; }
+      .crop-instructions { padding: 0 12px 8px; }
+      .crop-dialog-foot { padding: 10px 10px calc(10px + env(safe-area-inset-bottom)); }
+      .crop-dialog-foot .btn { padding: 8px 10px; }
+      .slider-item input { width: 52px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" aria-label="K210209 Studios Scan Studio">
+        <div class="brand-mark" aria-hidden="true">K♤</div>
+        <div>
+          <div class="brand-title">K210209♤ Scan Studio</div>
+          <div class="brand-subtitle">Document cleaner · PDF maker</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <div class="privacy-chip"><span class="privacy-dot" aria-hidden="true"></span> Runs on your device</div>
+        <button class="theme-btn" id="themeBtn" type="button" title="Toggle theme" aria-label="Toggle light/dark theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <div class="eyebrow">Your pocket document studio</div>
+        <h1 id="page-title">Turn photos into clean documents.</h1>
+        <p class="intro-copy">Import photos of notes and worksheets. Each page has its own settings — contrast, ink strength, shadow removal and more. Export polished multi-page PDFs. Everything stays private on your device.</p>
+      </div>
+      <div class="version-label">STANDALONE · NO ACCOUNT · NO UPLOADS</div>
+    </section>
+
+    <div class="workspace">
+      <div class="column left-column">
+        <!-- 01: Import -->
+        <section class="card card-pad" aria-labelledby="import-title">
+          <div class="section-title-row">
+            <div class="section-title-left">
+              <span class="step-num">01</span>
+              <div><h2 id="import-title">Add your pages</h2><p class="section-sub">Choose photos or take a new picture.</p></div>
+            </div>
+          </div>
+          <label class="drop-zone" id="dropZone" for="galleryInput" tabindex="0" role="button" aria-label="Choose photos or drop image files here">
+            <span class="upload-symbol" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m-4 4 4-4 4 4"/><path d="M5 14v5a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-5"/></svg>
+            </span>
+            <p class="drop-title">Drop photos here or browse files</p>
+            <p class="drop-copy">JPG, PNG, WebP and other browser-supported images</p>
+          </label>
+          <input class="sr-only" id="galleryInput" type="file" accept="image/*" multiple>
+          <input class="sr-only" id="cameraInput" type="file" accept="image/*" capture="environment">
+          <div class="button-row">
+            <button class="btn btn-primary" id="browseBtn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg>
+              Choose from gallery
+            </button>
+            <button class="btn btn-secondary" id="cameraBtn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></svg>
+              Use camera
+            </button>
+          </div>
+          <p class="helper-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg><span>Photos stay on your device. Page edges are detected automatically. Each page keeps its own cleanup settings.</span></p>
+        </section>
+
+        <!-- 02: Pages -->
+        <section class="card" aria-labelledby="pages-title">
+          <div class="pages-heading">
+            <div class="section-title-row">
+              <div class="section-title-left"><span class="step-num">02</span><div><h2 id="pages-title">Your pages</h2><p class="section-sub">Select to edit. Drag to reorder.</p></div></div>
+              <span class="page-count" id="pageCount">0 pages</span>
+            </div>
+          </div>
+          <div class="page-grid" id="pageGrid">
+            <div class="empty-pages" id="emptyPages">Your imported pages will appear here.<br>Choose more than one photo to make a multi-page PDF.</div>
+          </div>
+        </section>
+      </div>
+
+      <div class="column right-column">
+        <!-- Preview -->
+        <section class="card" aria-labelledby="preview-title">
+          <div class="preview-head">
+            <div class="preview-heading"><h2 id="preview-title">Live document preview</h2><div class="preview-file" id="previewFile">No page selected</div></div>
+            <span class="preview-badge" id="previewBadge">Waiting</span>
+          </div>
+          <div class="preview-viewport" id="previewViewport">
+            <div class="preview-empty" id="previewEmpty">
+              <div class="preview-empty-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h8l4 4V21H6z"/><path d="M14 3.5V8h4M9 12h6M9 15.5h6"/></svg></div>
+              <strong>Your cleaned page will show here</strong><span>Import a photo to begin. Settings are unique to each page.</span>
+            </div>
+            <img id="mainPreview" alt="Selected document page preview" hidden>
+            <div class="preview-loading" id="previewLoading" role="status" aria-live="polite" hidden>
+              <span class="preview-spinner" aria-hidden="true"></span>
+              <span>Updating live preview…</span>
+            </div>
+          </div>
+          <div class="preview-footer"><span class="status-light"><span class="state-dot" id="previewStateDot"></span><span id="previewStatus">Waiting for a photo</span></span><span id="previewDimensions">—</span></div>
+        </section>
+
+        <!-- 03: Per-page cleanup -->
+        <section class="card settings-card" aria-labelledby="cleanup-title">
+          <div class="card-pad">
+            <div class="section-title-row">
+              <div class="section-title-left">
+                <span class="step-num">03</span>
+                <div>
+                  <h2 id="cleanup-title">Clean up this page</h2>
+                  <p class="section-sub">Settings apply only to the selected page.</p>
+                </div>
+              </div>
+              <span class="page-edit-badge" id="editingBadge" hidden>Page —</span>
+            </div>
+
+            <div class="mode-select-wrap">
+              <label class="field-label" for="modeSelect">Enhancement style</label>
+              <select class="select-control" id="modeSelect">
+                <option value="document">Document / handwriting (recommended)</option>
+                <option value="grayscale">Grayscale — keep natural shading</option>
+                <option value="color">Original color</option>
+              </select>
+            </div>
+
+            <div class="slider-row" id="inkControl">
+              <div>
+                <div class="slider-label-line"><label for="inkRange">Ink strength</label></div>
+                <div class="slider-hint">Darkens faint writing and improves contrast.</div>
+              </div>
+              <output class="slider-value" id="inkValue" for="inkRange">96%</output>
+              <input id="inkRange" type="range" min="0" max="100" value="96">
+            </div>
+            <div class="slider-row" id="shadowControl">
+              <div>
+                <div class="slider-label-line"><label for="shadowRange">Shadow removal</label></div>
+                <div class="slider-hint">Reduces uneven lighting and grey paper.</div>
+              </div>
+              <output class="slider-value" id="shadowValue" for="shadowRange">92%</output>
+              <input id="shadowRange" type="range" min="0" max="100" value="92">
+            </div>
+            <div class="slider-row">
+              <div>
+                <div class="slider-label-line"><label for="contrastRange">Extra contrast</label></div>
+                <div class="slider-hint">Fine-tunes overall contrast after cleanup.</div>
+              </div>
+              <output class="slider-value" id="contrastValue" for="contrastRange">120%</output>
+              <input id="contrastRange" type="range" min="80" max="160" value="120">
+            </div>
+            <div class="slider-row" id="sharpenControl">
+              <div>
+                <div class="slider-label-line"><label for="sharpenRange">Sharpen</label></div>
+                <div class="slider-hint">Adds clarity to text edges. Use sparingly.</div>
+              </div>
+              <output class="slider-value" id="sharpenValue" for="sharpenRange">0%</output>
+              <input id="sharpenRange" type="range" min="0" max="100" value="0">
+            </div>
+
+            <div class="mode-select-wrap" style="margin-top:14px">
+              <label class="field-label" for="backgroundMode">Blank-area fill</label>
+              <select class="select-control" id="backgroundMode">
+                <option value="match">Match the page background</option>
+                <option value="white">White paper</option>
+                <option value="custom">Use a custom colour</option>
+              </select>
+              <div class="background-color-row" id="backgroundColorWrap" hidden>
+                <label class="field-label" for="backgroundColor">Custom background colour</label>
+                <input id="backgroundColor" type="color" value="#ffffff" aria-label="Custom background colour">
+              </div>
+              <p class="section-sub">Used for borders so every page fits a consistent page size.</p>
+            </div>
+
+            <div class="settings-separator"></div>
+            <div class="clean-hint"><strong>Tip:</strong> Each page remembers its own settings. Select another page to edit it independently. Very strong cleanup can remove pale pencil — lower ink strength if needed.</div>
+
+            <div class="settings-actions">
+              <button class="btn btn-secondary" id="openShadowFixBtn" type="button" style="border-color: var(--accent); color: var(--accent-dark);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                Spot fix shadows on this page
+              </button>
+              <button class="btn btn-secondary" id="applyToAllBtn" type="button">
+                Apply these settings to all pages
+              </button>
+              <button class="btn btn-secondary" id="resetPageBtn" type="button">
+                Reset this page to defaults
+              </button>
+              <button class="btn btn-secondary" id="enhanceBtn" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="m19 16 .9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9L19 16Z"/></svg>
+                Re-clean all pages
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 04: Export -->
+        <section class="card export-card" aria-labelledby="export-title">
+          <div class="card-pad">
+            <div class="export-top">
+              <div class="pdf-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h8l4 4V21H6z"/><path d="M14 3.5V8h4M8.5 14h7M8.5 17h7"/><path d="M9 11.5h.01"/></svg></div>
+              <div>
+                <div class="export-title" id="export-title">Ready to save?</div>
+                <div class="export-copy">Create one polished PDF with all pages in current order.</div>
+              </div>
+            </div>
+            <div class="export-options">
+              <div>
+                <label class="field-label" for="pageSizeSelect">Page size</label>
+                <select class="select-control" id="pageSizeSelect">
+                  <option value="a4">A4</option>
+                  <option value="letter">US Letter</option>
+                  <option value="auto">Fit content (auto)</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="qualitySelect">Image quality</label>
+                <select class="select-control" id="qualitySelect">
+                  <option value="0.92">High (recommended)</option>
+                  <option value="0.96">Maximum</option>
+                  <option value="0.85">Balanced</option>
+                  <option value="0.75">Smaller file</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn btn-primary" id="pdfBtn" type="button" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-4-4 4 4 4-4"/><path d="M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>
+              Save all pages as PDF
+            </button>
+            <button class="btn btn-secondary" id="clearBtn" type="button" disabled>Clear all pages</button>
+            <div class="progress-track" id="progressTrack" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
+            <div class="status-message" id="statusMessage" role="status" aria-live="polite"></div>
+            <div class="export-footnote">High-quality image-based PDF · Files remain on this device · Per-page settings preserved</div>
+          </div>
+        </section>
+      </div>
+    </div>
+    <footer class="site-footer">
+      <span><strong>Made by K210209♤ Studios</strong> · Local-first document tools</span>
+      <span>Standalone HTML · No sign-in or external service</span>
+    </footer>
+  </main>
+
+  <!-- Crop Modal -->
+  <div class="crop-modal" id="cropModal" hidden>
+    <section class="crop-dialog" role="dialog" aria-modal="true" aria-labelledby="cropTitle">
+      <div class="crop-dialog-head">
+        <div><h2 id="cropTitle">Crop & Perspective</h2><p>Adjust alignment or use 3D tilt sliders to correct the page.</p></div>
+        <button class="btn btn-quiet btn-small" id="cropCloseBtn" type="button" aria-label="Cancel crop and close">✕</button>
+      </div>
+      <div class="crop-toolbar">
+        <div class="crop-toolbar-group">
+          <button class="btn btn-secondary btn-small" id="rotateLeftBtn" type="button" title="Rotate left" aria-label="Rotate left">↶</button>
+          <button class="btn btn-secondary btn-small" id="rotateRightBtn" type="button" title="Rotate right" aria-label="Rotate right">↷</button>
+        </div>
+        <div class="crop-toolbar-group sliders-group" id="cropSlidersGroup">
+          <div class="slider-item">
+            <label>Angle <span class="slider-val" id="angleVal">0°</span></label>
+            <input type="range" id="angleSlider" min="-45" max="45" value="0" aria-label="Fine straighten image angle">
+          </div>
+          <div class="slider-item">
+            <label>Tilt X <span class="slider-val" id="tiltXVal">0°</span></label>
+            <input type="range" id="tiltXSlider" min="-45" max="45" value="0" aria-label="Horizontal tilt">
+          </div>
+          <div class="slider-item">
+            <label>Tilt Y <span class="slider-val" id="tiltYVal">0°</span></label>
+            <input type="range" id="tiltYSlider" min="-45" max="45" value="0" aria-label="Vertical tilt">
+          </div>
+        </div>
+        <div class="crop-toolbar-group">
+          <button class="btn btn-primary btn-small" id="modeAutoBtn" type="button" title="Use auto-detected page corners">Auto</button>
+          <button class="btn btn-secondary btn-small" id="modeSlidersBtn" type="button" title="Correct perspective using 3D tilt sliders">Sliders</button>
+          <button class="btn btn-secondary btn-small" id="modeCornersBtn" type="button" title="Manually place 4 perspective corners">Corners</button>
+          <button class="btn btn-secondary btn-small" id="modeNoneBtn" type="button" title="Select the full, uncorrected image">Full</button>
+        </div>
+      </div>
+      <div class="crop-stage" id="cropStage">
+        <div class="crop-surface" id="cropSurface">
+          <canvas id="cropCanvas" aria-label="Photo being cropped"></canvas>
+          <div class="crop-rect" id="cropRect" role="application" aria-label="Crop selection. Drag to move; drag handles to resize.">
+            <button class="crop-handle nw" data-handle="nw" type="button" aria-label="Resize top left"></button>
+            <button class="crop-handle n" data-handle="n" type="button" aria-label="Resize top edge"></button>
+            <button class="crop-handle ne" data-handle="ne" type="button" aria-label="Resize top right"></button>
+            <button class="crop-handle e" data-handle="e" type="button" aria-label="Resize right edge"></button>
+            <button class="crop-handle se" data-handle="se" type="button" aria-label="Resize bottom right"></button>
+            <button class="crop-handle s" data-handle="s" type="button" aria-label="Resize bottom edge"></button>
+            <button class="crop-handle sw" data-handle="sw" type="button" aria-label="Resize bottom left"></button>
+            <button class="crop-handle w" data-handle="w" type="button" aria-label="Resize left edge"></button>
+          </div>
+          <div class="crop-quad-ui" id="cropQuadUi" hidden>
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <path class="crop-quad-shade" id="cropQuadShade" d="M0 0H100V100H0Z M10 10L90 10L90 90L10 90Z"></path>
+              <polygon class="crop-quad-polygon" id="cropQuadPolygon" points="10,10 90,10 90,90 10,90"></polygon>
+            </svg>
+            <button class="crop-quad-handle" data-quad-corner="0" type="button" aria-label="Move top left crop corner"></button>
+            <button class="crop-quad-handle" data-quad-corner="1" type="button" aria-label="Move top right crop corner"></button>
+            <button class="crop-quad-handle" data-quad-corner="2" type="button" aria-label="Move bottom right crop corner"></button>
+            <button class="crop-quad-handle" data-quad-corner="3" type="button" aria-label="Move bottom left crop corner"></button>
+          </div>
+        </div>
+      </div>
+      <div class="crop-instructions" id="cropInstructions">Select a perspective mode to adjust the image alignment.</div>
+      <div class="crop-dialog-foot">
+        <button class="btn btn-quiet" id="cancelCropBtn" type="button">Cancel</button>
+        <div class="right"><button class="btn btn-primary" id="applyCropBtn" type="button">Apply crop</button></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Shadow Fix Modal -->
+  <div class="crop-modal" id="shadowModal" hidden>
+    <section class="crop-dialog" role="dialog" aria-modal="true" aria-labelledby="shadowTitle">
+      <div class="crop-dialog-head">
+        <div><h2 id="shadowTitle">Spot Fix Shadows</h2><p>Draw boxes over dark areas to aggressively erase shadows while preserving text.</p></div>
+        <button class="btn btn-quiet btn-small" id="shadowCloseBtn" type="button" aria-label="Cancel and close">✕</button>
+      </div>
+      <div class="crop-toolbar">
+        <div class="crop-toolbar-group">
+          <button class="btn btn-secondary btn-small" id="shadowClearBtn" type="button">Clear All Boxes</button>
+        </div>
+      </div>
+      <div class="crop-stage" id="shadowStage">
+        <div class="crop-surface" id="shadowSurface" style="cursor: crosshair;">
+          <canvas id="shadowCanvas" aria-label="Photo being fixed"></canvas>
+          <div id="shadowBoxContainer" style="position: absolute; inset: 0; pointer-events: none;"></div>
+        </div>
+      </div>
+      <div class="crop-instructions">Click and drag to draw boxes over stubborn shadows on this page.</div>
+      <div class="crop-dialog-foot">
+        <button class="btn btn-quiet" id="cancelShadowBtn" type="button">Cancel</button>
+        <div class="right"><button class="btn btn-primary" id="applyShadowBtn" type="button">Apply fixes</button></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    // ==========================================
+    // 1. Core State — Per-page settings
+    // ==========================================
+    const $ = (s) => document.querySelector(s);
+    const DEFAULT_SETTINGS = Object.freeze({
+      mode: 'document',
+      ink: 96,
+      shadow: 92,
+      contrast: 120,
+      sharpen: 0,
+      backgroundMode: 'match',
+      backgroundColor: '#ffffff'
+    });
+
+    const app = {
+      pages: [],
+      selectedId: null,
+      nextId: 1,
+      busy: false,
+      cropSession: null,
+      shadowSession: null,
+      previewTimer: null,
+      previewRequestId: 0,
+      draggedPageId: null,
+      defaults: { ...DEFAULT_SETTINGS },
+      export: { pageSize: 'a4', quality: 0.92 }
+    };
+
+    const MAX_SOURCE_EDGE = 4800;
+    const MAX_SOURCE_PIXELS = 14_000_000;
+    const PREVIEW_MAX_EDGE = 1100;
+    const PREVIEW_MAX_PIXELS = 1_200_000;
+    const PDF_SIZES = {
+      a4: { portrait: [595.28, 841.89], landscape: [841.89, 595.28] },
+      letter: { portrait: [612, 792], landscape: [792, 612] }
+    };
+
+    const ui = {
+      galleryInput: $('#galleryInput'),
+      cameraInput: $('#cameraInput'),
+      dropZone: $('#dropZone'),
+      pageGrid: $('#pageGrid'),
+      mainPreview: $('#mainPreview'),
+      previewEmpty: $('#previewEmpty'),
+      cropModal: $('#cropModal'),
+      cropStage: $('#cropStage'),
+      cropSurface: $('#cropSurface'),
+      cropCanvas: $('#cropCanvas'),
+      cropRect: $('#cropRect'),
+      cropQuadUi: $('#cropQuadUi'),
+      cropQuadPolygon: $('#cropQuadPolygon'),
+      cropQuadShade: $('#cropQuadShade'),
+      shadowModal: $('#shadowModal'),
+      shadowStage: $('#shadowStage'),
+      shadowSurface: $('#shadowSurface'),
+      shadowCanvas: $('#shadowCanvas'),
+      shadowBoxContainer: $('#shadowBoxContainer'),
+      statusMessage: $('#statusMessage')
+    };
+
+    // ==========================================
+    // 2. Utilities
+    // ==========================================
+    const escapeHTML = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const activePage = () => app.pages.find((p) => p.id === app.selectedId) || null;
+    const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+    const nextFrame = () => new Promise((r) => requestAnimationFrame(() => r()));
+
+    function settingsKey(s) {
+      return [s.mode, s.ink, s.shadow, s.contrast, s.sharpen || 0, s.backgroundMode || 'match', (s.backgroundColor || '#ffffff').toLowerCase()].join('|');
+    }
+
+    function isPageDirty(page) {
+      return !page.outputBlob || page.dirty || page.settingsKey !== settingsKey(page.settings);
+    }
+
+    function setStatus(msg, isError = false, visible = true) {
+      ui.statusMessage.textContent = msg;
+      ui.statusMessage.className = `status-message ${visible && msg ? 'is-visible' : ''} ${isError ? 'is-error' : ''}`;
+    }
+
+    function setBusy(busy) {
+      app.busy = busy;
+      if (busy) {
+        clearTimeout(app.previewTimer);
+        app.previewRequestId++;
+        $('#previewViewport').classList.remove('is-updating');
+        $('#previewLoading').hidden = true;
+      }
+      ['browseBtn', 'cameraBtn', 'enhanceBtn', 'openShadowFixBtn', 'pdfBtn', 'clearBtn', 'applyToAllBtn', 'resetPageBtn'].forEach((id) => {
+        const el = $(`#${id}`);
+        if (el) el.disabled = busy || (['enhanceBtn', 'openShadowFixBtn', 'pdfBtn', 'clearBtn', 'applyToAllBtn', 'resetPageBtn'].includes(id) && !app.pages.length);
+      });
+      ['modeSelect', 'inkRange', 'shadowRange', 'contrastRange', 'sharpenRange', 'backgroundMode', 'pageSizeSelect', 'qualitySelect'].forEach((id) => {
+        const el = $(`#${id}`);
+        if (el) el.disabled = busy;
+      });
+      syncBackgroundControls();
+      $('#progressTrack').classList.toggle('is-visible', busy);
+      if (!busy) $('#progressBar').style.width = '0%';
+      renderPages();
+    }
+
+    function revokeOutput(page) {
+      if (page?.outputUrl) { URL.revokeObjectURL(page.outputUrl); page.outputUrl = null; }
+      if (page) { page.outputBlob = null; page.outputWidth = 0; page.outputHeight = 0; }
+    }
+
+    function releasePage(page) {
+      revokeOutput(page);
+      if (page?.previewUrl) URL.revokeObjectURL(page.previewUrl);
+      if (page) { page.previewUrl = null; page.previewKey = ''; }
+      if (page?.sourceUrl) URL.revokeObjectURL(page.sourceUrl);
+    }
+
+    function cleanupCanvas(c) {
+      if (c) { c.width = 1; c.height = 1; }
+    }
+
+    // ==========================================
+    // 3. UI: Load / Save page settings to controls
+    // ==========================================
+    function loadPageSettingsToUI(page) {
+      const s = page ? page.settings : app.defaults;
+      $('#modeSelect').value = s.mode;
+      $('#inkRange').value = s.ink;
+      $('#shadowRange').value = s.shadow;
+      $('#contrastRange').value = s.contrast;
+      $('#sharpenRange').value = s.sharpen || 0;
+      $('#backgroundMode').value = s.backgroundMode || 'match';
+      $('#backgroundColor').value = s.backgroundColor || '#ffffff';
+      $('#inkValue').textContent = `${s.ink}%`;
+      $('#shadowValue').textContent = `${s.shadow}%`;
+      $('#contrastValue').textContent = `${s.contrast}%`;
+      $('#sharpenValue').textContent = `${s.sharpen || 0}%`;
+      const doc = s.mode === 'document';
+      $('#inkControl').style.opacity = doc ? '1' : '.45';
+      $('#shadowControl').style.opacity = doc ? '1' : '.45';
+      syncBackgroundControls();
+      const badge = $('#editingBadge');
+      if (page) {
+        const idx = app.pages.findIndex((p) => p.id === page.id) + 1;
+        badge.textContent = `Editing page ${idx}`;
+        badge.hidden = false;
+      } else {
+        badge.hidden = true;
+      }
+    }
+
+    function readSettingsFromUI() {
+      return {
+        mode: $('#modeSelect').value,
+        ink: Number($('#inkRange').value),
+        shadow: Number($('#shadowRange').value),
+        contrast: Number($('#contrastRange').value),
+        sharpen: Number($('#sharpenRange').value),
+        backgroundMode: $('#backgroundMode').value,
+        backgroundColor: $('#backgroundColor').value || '#ffffff'
+      };
+    }
+
+    function updateSettingFromControls(event) {
+      const page = activePage();
+      if (!page) return;
+      page.settings = readSettingsFromUI();
+      page.dirty = true;
+      const doc = page.settings.mode === 'document';
+      $('#inkControl').style.opacity = doc ? '1' : '.45';
+      $('#shadowControl').style.opacity = doc ? '1' : '.45';
+      $('#inkValue').textContent = `${page.settings.ink}%`;
+      $('#shadowValue').textContent = `${page.settings.shadow}%`;
+      $('#contrastValue').textContent = `${page.settings.contrast}%`;
+      $('#sharpenValue').textContent = `${page.settings.sharpen}%`;
+      syncBackgroundControls();
+      renderPages();
+      scheduleLivePreview(Boolean(event?.type === 'change'));
+    }
+
+    function syncBackgroundControls() {
+      const custom = ($('#backgroundMode').value === 'custom');
+      $('#backgroundColorWrap').hidden = !custom;
+      $('#backgroundColor').disabled = app.busy || !custom;
+    }
+
+    // ==========================================
+    // 4. Render pages
+    // ==========================================
+    function renderPages() {
+      const count = app.pages.length;
+      $('#pageCount').textContent = `${count} ${count === 1 ? 'page' : 'pages'}`;
+      const noPages = count === 0;
+      $('#pdfBtn').disabled = app.busy || noPages;
+      $('#clearBtn').disabled = app.busy || noPages;
+      $('#enhanceBtn').disabled = app.busy || noPages;
+      $('#openShadowFixBtn').disabled = app.busy || noPages || !app.selectedId;
+      $('#applyToAllBtn').disabled = app.busy || noPages || !app.selectedId;
+      $('#resetPageBtn').disabled = app.busy || noPages || !app.selectedId;
+
+      if (!count) {
+        ui.pageGrid.innerHTML = '<div class="empty-pages">Your imported pages will appear here.<br>Choose more than one photo to make a multi-page PDF.</div>';
+        $('#previewFile').textContent = 'No page selected';
+        $('#previewBadge').textContent = 'Waiting';
+        $('#previewStatus').textContent = 'Waiting for a photo';
+        $('#previewDimensions').textContent = '—';
+        $('#previewStateDot').className = 'state-dot';
+        ui.mainPreview.hidden = true;
+        ui.previewEmpty.hidden = false;
+        loadPageSettingsToUI(null);
+        return;
+      }
+
+      ui.pageGrid.innerHTML = app.pages.map((page, index) => {
+        const selected = page.id === app.selectedId;
+        const dirty = isPageDirty(page);
+        const statusText = dirty
+          ? (page.autoCorrect ? 'Page found · preparing' : (page.detectionStatus === 'fallback' ? 'Straightening failed · crop manually' : 'No clear page edge'))
+          : (page.autoCorrect ? 'Cleaned · straightened' : (page.detectionStatus === 'fallback' ? 'Manual alignment suggested' : 'Cleaned · no correction'));
+        const stateClass = dirty ? 'waiting' : 'done';
+        const thumb = page.outputUrl || page.sourceUrl;
+        return `<article class="page-card${selected ? ' is-selected' : ''}" data-id="${page.id}" draggable="${!app.busy}">
+          <button class="page-thumb" data-action="select" type="button" aria-label="Select page ${index + 1}: ${escapeHTML(page.name)}">
+            <img src="${escapeHTML(thumb)}" alt="Page ${index + 1} thumbnail" loading="lazy">
+            <span class="page-number">${index + 1}</span>
+          </button>
+          <div class="page-card-body">
+            <span class="page-card-title" title="${escapeHTML(page.name)}">${escapeHTML(page.name)}</span>
+            <div class="page-card-state"><span class="state-dot ${stateClass}"></span>${statusText}</div>
+            <div class="page-card-actions">
+              <button class="mini-action" data-action="crop" type="button" ${app.busy ? 'disabled' : ''}>Crop</button>
+              <button class="mini-action" data-action="up" type="button" aria-label="Move page ${index + 1} up" ${index === 0 || app.busy ? 'disabled' : ''}>↑</button>
+              <button class="mini-action" data-action="down" type="button" aria-label="Move page ${index + 1} down" ${index === count - 1 || app.busy ? 'disabled' : ''}>↓</button>
+              <button class="mini-action btn-danger" data-action="remove" type="button" ${app.busy ? 'disabled' : ''}>Remove</button>
+            </div>
+          </div>
+        </article>`;
+      }).join('');
+
+      updatePreview();
+    }
+
+    function updatePreview() {
+      const page = activePage();
+      if (!page) return;
+      const dirty = isPageDirty(page);
+      const live = Boolean(dirty && page.previewUrl && page.previewKey === settingsKey(page.settings));
+      const displayedUrl = live ? page.previewUrl : (page.outputUrl || page.sourceUrl);
+
+      $('#previewFile').textContent = page.name;
+      $('#previewBadge').textContent = dirty ? (live ? 'Live preview' : 'Preview') : 'Enhanced';
+      $('#previewStatus').textContent = live
+        ? 'Live preview · PDF uses full resolution'
+        : (dirty ? (page.outputUrl ? 'Previous result · updating' : 'Original · updating') : 'Cleaned document');
+      $('#previewStateDot').className = `state-dot ${dirty ? 'waiting' : 'done'}`;
+
+      if (!dirty && page.outputWidth && page.outputHeight) {
+        $('#previewDimensions').textContent = `${page.outputWidth.toLocaleString()} × ${page.outputHeight.toLocaleString()} px`;
+      } else if (live && page.previewWidth && page.previewHeight) {
+        $('#previewDimensions').textContent = `${page.previewWidth.toLocaleString()} × ${page.previewHeight.toLocaleString()} px preview`;
+      } else {
+        $('#previewDimensions').textContent = `${page.image.naturalWidth.toLocaleString()} × ${page.image.naturalHeight.toLocaleString()} px source`;
+      }
+
+      if (ui.mainPreview.dataset.previewSource !== displayedUrl) {
+        ui.mainPreview.dataset.previewSource = displayedUrl;
+        ui.mainPreview.src = displayedUrl;
+      }
+      ui.mainPreview.alt = `${page.name}${dirty ? ' — enhanced preview' : ' — enhanced document'}`;
+      ui.mainPreview.hidden = false;
+      ui.previewEmpty.hidden = true;
+    }
+
+    // Drag reorder
+    ui.pageGrid.addEventListener('dragstart', (e) => {
+      if (app.busy) { e.preventDefault(); return; }
+      const card = e.target.closest('.page-card');
+      if (!card) return;
+      app.draggedPageId = Number(card.dataset.id);
+      e.dataTransfer.effectAllowed = 'move';
+      e.dataTransfer.setData('text/plain', String(app.draggedPageId));
+      setTimeout(() => { card.style.opacity = '0.5'; }, 0);
+    });
+    ui.pageGrid.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      e.dataTransfer.dropEffect = 'move';
+      const card = e.target.closest('.page-card');
+      if (card && Number(card.dataset.id) !== app.draggedPageId) {
+        ui.pageGrid.querySelectorAll('.page-card').forEach((c) => c.classList.remove('is-dragover'));
+        card.classList.add('is-dragover');
+      }
+    });
+    ui.pageGrid.addEventListener('dragleave', (e) => {
+      const card = e.target.closest('.page-card');
+      if (card) card.classList.remove('is-dragover');
+    });
+    ui.pageGrid.addEventListener('drop', (e) => {
+      e.preventDefault();
+      ui.pageGrid.querySelectorAll('.page-card').forEach((c) => c.classList.remove('is-dragover'));
+      const card = e.target.closest('.page-card');
+      if (!card || !app.draggedPageId) return;
+      const targetId = Number(card.dataset.id);
+      if (targetId !== app.draggedPageId) {
+        const from = app.pages.findIndex((p) => p.id === app.draggedPageId);
+        const to = app.pages.findIndex((p) => p.id === targetId);
+        if (from !== -1 && to !== -1) {
+          const [moved] = app.pages.splice(from, 1);
+          app.pages.splice(to, 0, moved);
+          renderPages();
+        }
+      }
+    });
+    ui.pageGrid.addEventListener('dragend', (e) => {
+      const card = e.target.closest('.page-card');
+      if (card) card.style.opacity = '1';
+      app.draggedPageId = null;
+      ui.pageGrid.querySelectorAll('.page-card').forEach((c) => c.classList.remove('is-dragover'));
+    });
+
+    // ==========================================
+    // 5. Import & detection
+    // ==========================================
+    function loadImageFromFile(file) {
+      return new Promise((resolve, reject) => {
+        const sourceUrl = URL.createObjectURL(file);
+        const image = new Image();
+        image.onload = () => {
+          if (!image.naturalWidth || !image.naturalHeight) {
+            URL.revokeObjectURL(sourceUrl);
+            reject(new Error(`Could not read image dimensions for ${file.name || 'this file'}.`));
+            return;
+          }
+          resolve({ image, sourceUrl });
+        };
+        image.onerror = () => {
+          URL.revokeObjectURL(sourceUrl);
+          reject(new Error(`Browser could not open ${file.name || 'selected file'}. Try JPG/PNG.`));
+        };
+        image.src = sourceUrl;
+      });
+    }
+
+    async function addFiles(fileList) {
+      if (app.busy) return;
+      const all = Array.from(fileList || []);
+      const files = all.filter((f) => f && (/^image\//i.test(f.type || '') || /\.(jpe?g|png|gif|webp|bmp|tiff?|heic|heif|avif)$/i.test(f.name || '')));
+      if (!files.length) {
+        if (all.length) setStatus('No supported image files were selected. Choose a photo (JPG/PNG).', true);
+        return;
+      }
+
+      setStatus(`Importing ${files.length} ${files.length === 1 ? 'image' : 'images'}…`, false, true);
+      setBusy(true);
+
+      let added = 0;
+      const firstAddedId = app.nextId;
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+        try {
+          const loaded = await loadImageFromFile(file);
+          setStatus(`Checking page edges in ${file.name || 'photo'}…`, false, true);
+          await nextFrame();
+          const detection = detectDocumentQuad(loaded.image);
+          const page = {
+            id: app.nextId++,
+            name: file.name || `Photo ${app.nextId - 1}`,
+            image: loaded.image,
+            sourceUrl: loaded.sourceUrl,
+            rotation: 0,
+            angle: 0,
+            tiltX: 0,
+            tiltY: 0,
+            crop: { x: 0, y: 0, w: 1, h: 1 },
+            quad: detection.quad,
+            detectedQuad: detection.quad ? detection.quad.map((p) => ({ ...p })) : null,
+            autoCorrect: Boolean(detection.quad),
+            detectionStatus: detection.quad ? 'detected' : 'not-found',
+            detectionScore: detection.score || 0,
+            shadowBoxes: [],
+            settings: { ...app.defaults },
+            outputUrl: null,
+            outputBlob: null,
+            outputWidth: 0,
+            outputHeight: 0,
+            settingsKey: '',
+            dirty: true,
+            previewUrl: null,
+            previewKey: '',
+            previewWidth: 0,
+            previewHeight: 0
+          };
+          app.pages.push(page);
+          added++;
+          if (added === 1) app.selectedId = page.id;
+          $('#progressBar').style.width = `${Math.round((added / files.length) * 100)}%`;
+          renderPages();
+          loadPageSettingsToUI(page);
+        } catch (err) {
+          setStatus(err.message || 'An image could not be imported.', true);
+        }
+      }
+
+      setBusy(false);
+      if (!added) {
+        if (!ui.statusMessage.classList.contains('is-error')) setStatus('No images could be imported.', true);
+        return;
+      }
+
+      const detectedCount = app.pages.filter((p) => p.id >= firstAddedId && p.autoCorrect).length;
+      setStatus(`Detected page edges on ${detectedCount} of ${added} ${added === 1 ? 'photo' : 'photos'}. Applying cleanup…`, false, true);
+      renderPages();
+
+      const pending = app.pages.filter(isPageDirty);
+      await processPages(pending, 'Enhancing newly added pages');
+
+      if (app.pages.some(isPageDirty)) {
+        setStatus('Some pages still need cleanup. Tap “Re-clean all pages” or try a smaller image.', true);
+      } else {
+        setStatus(`${app.pages.length} ${app.pages.length === 1 ? 'page is' : 'pages are'} ready. Review the preview, then save the PDF.`, false, true);
+      }
+
+      const firstNew = app.pages.find((p) => p.id === firstAddedId);
+      if (firstNew) {
+        app.selectedId = firstNew.id;
+        loadPageSettingsToUI(firstNew);
+        renderPages();
+      }
+    }
+
+    // Document quad detection (optimized)
+    function detectDocumentQuad(image) {
+      const maxEdge = 480;
+      const scale = Math.min(1, maxEdge / Math.max(image.naturalWidth, image.naturalHeight));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(2, Math.round(image.naturalWidth * scale));
+      canvas.height = Math.max(2, Math.round(image.naturalHeight * scale));
+      const w = canvas.width, h = canvas.height, count = w * h;
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      if (!ctx) return { quad: null, score: 0 };
+      ctx.drawImage(image, 0, 0, w, h);
+
+      let rgba;
+      try { rgba = ctx.getImageData(0, 0, w, h).data; }
+      catch (_) { return { quad: null, score: 0 }; }
+
+      const gray = new Uint8Array(count);
+      const hist = new Uint32Array(256);
+      for (let i = 0, p = 0; i < count; i++, p += 4) {
+        const v = (rgba[p] * 0.2126 + rgba[p + 1] * 0.7152 + rgba[p + 2] * 0.0722 + 0.5) | 0;
+        gray[i] = v;
+        hist[v]++;
+      }
+      cleanupCanvas(canvas);
+
+      let total = count, sum = 0;
+      for (let i = 0; i < 256; i++) sum += i * hist[i];
+
+      let bgW = 0, bgSum = 0, bestVar = -1, otsu = 128;
+      for (let t = 0; t < 255; t++) {
+        bgW += hist[t];
+        if (!bgW) continue;
+        const fgW = total - bgW;
+        if (!fgW) break;
+        bgSum += t * hist[t];
+        const meanB = bgSum / bgW;
+        const meanF = (sum - bgSum) / fgW;
+        const variance = bgW * fgW * (meanB - meanF) * (meanB - meanF);
+        if (variance > bestVar) { bestVar = variance; otsu = t; }
+      }
+
+      const thresholds = [...new Set([otsu - 20, otsu, otsu + 16, 170].map((v) => clamp(Math.round(v), 30, 230)))];
+      const minArea = Math.max(1000, Math.round(count * 0.09));
+      let best = null;
+      const queue = new Int32Array(count);
+
+      for (const threshold of thresholds) {
+        for (const lightSide of [true, false]) {
+          const seen = new Uint8Array(count);
+          const matches = (idx) => (lightSide ? gray[idx] >= threshold : gray[idx] <= threshold);
+          for (let start = 0; start < count; start++) {
+            if (seen[start]) continue;
+            seen[start] = 1;
+            if (!matches(start)) continue;
+
+            let head = 0, tail = 0;
+            queue[tail++] = start;
+            let minX = w, minY = h, maxX = -1, maxY = -1;
+            let touches = false;
+
+            while (head < tail) {
+              const idx = queue[head++];
+              const x = idx % w, y = (idx / w) | 0;
+              if (x < minX) minX = x; if (x > maxX) maxX = x;
+              if (y < minY) minY = y; if (y > maxY) maxY = y;
+              if (x === 0 || y === 0 || x === w - 1 || y === h - 1) touches = true;
+
+              if (x > 0) { const ni = idx - 1; if (!seen[ni]) { seen[ni] = 1; if (matches(ni)) queue[tail++] = ni; } }
+              if (x + 1 < w) { const ni = idx + 1; if (!seen[ni]) { seen[ni] = 1; if (matches(ni)) queue[tail++] = ni; } }
+              if (y > 0) { const ni = idx - w; if (!seen[ni]) { seen[ni] = 1; if (matches(ni)) queue[tail++] = ni; } }
+              if (y + 1 < h) { const ni = idx + w; if (!seen[ni]) { seen[ni] = 1; if (matches(ni)) queue[tail++] = ni; } }
+            }
+
+            if (tail < minArea || tail > count * 0.93 || touches) continue;
+            const bw = maxX - minX + 1, bh = maxY - minY + 1;
+            if (bw < w * 0.2 || bh < h * 0.2 || bw / Math.max(1, bh) < 0.16 || bw / Math.max(1, bh) > 5) continue;
+
+            let sumX = 0, sumY = 0;
+            for (let i = 0; i < tail; i++) {
+              sumX += queue[i] % w;
+              sumY += (queue[i] / w) | 0;
+            }
+            const cX = sumX / tail, cY = sumY / tail;
+
+            let m20 = 0, m02 = 0, m11 = 0;
+            for (let i = 0; i < tail; i++) {
+              const dx = (queue[i] % w) - cX, dy = ((queue[i] / w) | 0) - cY;
+              m20 += dx * dx; m02 += dy * dy; m11 += dx * dy;
+            }
+
+            const theta = 0.5 * Math.atan2(2 * m11, m20 - m02);
+            const d1x = Math.cos(theta + Math.PI / 4), d1y = Math.sin(theta + Math.PI / 4);
+            const d2x = Math.cos(theta - Math.PI / 4), d2y = Math.sin(theta - Math.PI / 4);
+
+            let max1 = -Infinity, min1 = Infinity, max2 = -Infinity, min2 = Infinity;
+            let c1 = null, c2 = null, c3 = null, c4 = null;
+
+            for (let i = 0; i < tail; i++) {
+              const x = queue[i] % w, y = (queue[i] / w) | 0;
+              const proj1 = x * d1x + y * d1y;
+              const proj2 = x * d2x + y * d2y;
+              if (proj1 > max1) { max1 = proj1; c1 = { x, y }; }
+              if (proj1 < min1) { min1 = proj1; c2 = { x, y }; }
+              if (proj2 > max2) { max2 = proj2; c3 = { x, y }; }
+              if (proj2 < min2) { min2 = proj2; c4 = { x, y }; }
+            }
+
+            const quad = [c1, c2, c3, c4];
+            if (new Set(quad.map((p) => `${p.x},${p.y}`)).size !== 4) continue;
+
+            const qCenter = quad.reduce((a, p) => ({ x: a.x + p.x / 4, y: a.y + p.y / 4 }), { x: 0, y: 0 });
+            quad.sort((a, b) => Math.atan2(a.y - qCenter.y, a.x - qCenter.x) - Math.atan2(b.y - qCenter.y, b.x - qCenter.x));
+
+            const polygonArea = Math.abs(quad.reduce((area, p, i) => {
+              const n = quad[(i + 1) % 4];
+              return area + p.x * n.y - n.x * p.y;
+            }, 0)) / 2;
+
+            const areaRatio = polygonArea / count;
+            const fillRatio = tail / Math.max(1, bw * bh);
+            if (areaRatio < 0.09 || areaRatio > 0.96 || fillRatio < 0.2) continue;
+            if (!isValidCropQuad(quad)) continue;
+
+            const score = Math.sqrt(areaRatio) * 0.7 + Math.min(1, fillRatio) * 0.3;
+            if (!best || score > best.score) best = { quad, score };
+          }
+        }
+      }
+
+      if (!best) return { quad: null, score: 0 };
+
+      const center = best.quad.reduce((a, p) => ({ x: a.x + p.x / 4, y: a.y + p.y / 4 }), { x: 0, y: 0 });
+      const expand = Math.max(1, Math.max(w, h) * 0.0025);
+      const expanded = best.quad.map((p) => {
+        const dx = p.x - center.x, dy = p.y - center.y;
+        const len = Math.max(1, Math.hypot(dx, dy));
+        return { x: clamp(p.x + (dx / len) * expand, 0, w - 1), y: clamp(p.y + (dy / len) * expand, 0, h - 1) };
+      });
+
+      return { quad: expanded.map((p) => ({ x: p.x / (w - 1), y: p.y / (h - 1) })), score: best.score };
+    }
+
+    // ==========================================
+    // 6. Geometry
+    // ==========================================
+    function solveEightByEight(rows) {
+      const m = rows.map((r) => r.slice());
+      for (let col = 0; col < 8; col++) {
+        let pivot = col;
+        for (let row = col + 1; row < 8; row++) if (Math.abs(m[row][col]) > Math.abs(m[pivot][col])) pivot = row;
+        if (Math.abs(m[pivot][col]) < 1e-10) return null;
+        [m[col], m[pivot]] = [m[pivot], m[col]];
+        const div = m[col][col];
+        for (let j = col; j <= 8; j++) m[col][j] /= div;
+        for (let row = 0; row < 8; row++) {
+          if (row === col) continue;
+          const f = m[row][col];
+          if (!f) continue;
+          for (let j = col; j <= 8; j++) m[row][j] -= f * m[col][j];
+        }
+      }
+      return m.map((r) => r[8]);
+    }
+
+    function rectToQuadHomography(width, height, quad) {
+      const from = [{ x: 0, y: 0 }, { x: width - 1, y: 0 }, { x: width - 1, y: height - 1 }, { x: 0, y: height - 1 }];
+      const rows = [];
+      for (let i = 0; i < 4; i++) {
+        const u = from[i].x, v = from[i].y, x = quad[i].x, y = quad[i].y;
+        rows.push([u, v, 1, 0, 0, 0, -x * u, -x * v, x]);
+        rows.push([0, 0, 0, u, v, 1, -y * u, -y * v, y]);
+      }
+      return solveEightByEight(rows);
+    }
+
+    function isValidCropQuad(quad) {
+      if (!quad || quad.length !== 4) return false;
+      let sign = 0;
+      for (let i = 0; i < 4; i++) {
+        const a = quad[i], b = quad[(i + 1) % 4], c = quad[(i + 2) % 4];
+        const cross = (b.x - a.x) * (c.y - b.y) - (b.y - a.y) * (c.x - b.x);
+        if (Math.abs(cross) < 0.0001) return false;
+        const current = Math.sign(cross);
+        if (sign && current !== sign) return false;
+        sign = current;
+      }
+      return true;
+    }
+
+    function canonicalizeQuad(normalizedQuad, width, height) {
+      if (!Array.isArray(normalizedQuad) || normalizedQuad.length !== 4) return null;
+      const points = normalizedQuad.map((p) => ({ x: Number(p.x) * (width - 1), y: Number(p.y) * (height - 1) }));
+      if (points.some((p) => !Number.isFinite(p.x) || !Number.isFinite(p.y) || p.x < -0.5 || p.x > width - 0.5 || p.y < -0.5 || p.y > height - 0.5)) return null;
+      if (!isValidCropQuad(points)) return null;
+
+      const center = points.reduce((s, p) => ({ x: s.x + p.x / 4, y: s.y + p.y / 4 }), { x: 0, y: 0 });
+      points.sort((a, b) => Math.atan2(a.y - center.y, a.x - center.x) - Math.atan2(b.y - center.y, b.x - center.x));
+
+      let first = 0;
+      for (let i = 1; i < 4; i++) {
+        const score = points[i].x + points[i].y;
+        const best = points[first].x + points[first].y;
+        if (score < best || (score === best && points[i].y < points[first].y)) first = i;
+      }
+
+      const ordered = points.slice(first).concat(points.slice(0, first));
+      const area = Math.abs(ordered.reduce((s, p, i) => {
+        const n = ordered[(i + 1) % 4];
+        return s + p.x * n.y - n.x * p.y;
+      }, 0)) / 2;
+      if (area < width * height * 0.004) return null;
+      return ordered.map((p) => ({ x: p.x, y: p.y }));
+    }
+
+    function rotateDetectedQuad(quad, degrees) {
+      if (!quad || quad.length !== 4) return quad;
+      let reordered;
+      if (degrees === 90) reordered = [quad[3], quad[0], quad[1], quad[2]];
+      else if (degrees === 270) reordered = [quad[1], quad[2], quad[3], quad[0]];
+      else if (degrees === 180) reordered = [quad[2], quad[3], quad[0], quad[1]];
+      else return quad;
+      return reordered.map((p) => {
+        if (degrees === 90) return { x: 1 - p.y, y: p.x };
+        if (degrees === 270) return { x: p.y, y: 1 - p.x };
+        return { x: 1 - p.x, y: 1 - p.y };
+      });
+    }
+
+    function slidersToQuad(angle, tiltX, tiltY) {
+      const rad = (angle * Math.PI) / 180;
+      const tx = tiltX / 100;
+      const ty = tiltY / 100;
+      let pts = [{ x: -0.5, y: -0.5 }, { x: 0.5, y: -0.5 }, { x: 0.5, y: 0.5 }, { x: -0.5, y: 0.5 }];
+      pts = pts.map((p) => {
+        const z = 1 - p.x * tx - p.y * ty;
+        return { x: p.x / z, y: p.y / z };
+      });
+      const cos = Math.cos(rad), sin = Math.sin(rad);
+      pts = pts.map((p) => ({ x: p.x * cos - p.y * sin, y: p.x * sin + p.y * cos }));
+      let maxAbs = 0;
+      pts.forEach((p) => { maxAbs = Math.max(maxAbs, Math.abs(p.x), Math.abs(p.y)); });
+      const scale = 0.5 / Math.max(0.5, maxAbs);
+      return pts.map((p) => ({
+        x: clamp(p.x * scale + 0.5, 0, 1),
+        y: clamp(p.y * scale + 0.5, 0, 1)
+      }));
+    }
+
+    // ==========================================
+    // 7. Image pipelines
+    // ==========================================
+    function makeRotatedCanvas(page, maxEdge, maxPixels) {
+      const sourceW = page.image.naturalWidth;
+      const sourceH = page.image.naturalHeight;
+      const rotationRad = ((page.rotation || 0) * Math.PI) / 180;
+      const absCos = Math.abs(Math.cos(rotationRad));
+      const absSin = Math.abs(Math.sin(rotationRad));
+      const rotatedW = sourceW * absCos + sourceH * absSin;
+      const rotatedH = sourceW * absSin + sourceH * absCos;
+      const scale = Math.min(1, maxEdge / Math.max(rotatedW, rotatedH), Math.sqrt(maxPixels / (rotatedW * rotatedH)));
+      const sw = Math.max(1, Math.round(sourceW * scale));
+      const sh = Math.max(1, Math.round(sourceH * scale));
+      const outW = Math.max(1, Math.round(rotatedW * scale));
+      const outH = Math.max(1, Math.round(rotatedH * scale));
+
+      const canvas = document.createElement('canvas');
+      canvas.width = outW;
+      canvas.height = outH;
+      const ctx = canvas.getContext('2d', { alpha: false });
+      if (!ctx) throw new Error('Canvas is unavailable.');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, outW, outH);
+      ctx.imageSmoothingEnabled = true;
+      if ('imageSmoothingQuality' in ctx) ctx.imageSmoothingQuality = 'high';
+      ctx.save();
+      ctx.translate(outW / 2, outH / 2);
+      ctx.rotate(rotationRad);
+      ctx.drawImage(page.image, -sw / 2, -sh / 2, sw, sh);
+      ctx.restore();
+      return canvas;
+    }
+
+    async function warpPerspectiveCanvas(source, normalizedQuad, maxEdge, maxPixels, cancelCheck, backgroundColor = null) {
+      const srcW = source.width, srcH = source.height;
+      const fill = Array.isArray(backgroundColor) && backgroundColor.length >= 3 ? backgroundColor : [255, 255, 255];
+      const q = canonicalizeQuad(normalizedQuad, srcW, srcH);
+      if (!q) throw new Error('The selected page corners are invalid or too close together. Adjust the four crop corners and try again.');
+
+      const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+      const naturalW = Math.max(2, Math.round((distance(q[0], q[1]) + distance(q[3], q[2])) / 2));
+      const naturalH = Math.max(2, Math.round((distance(q[0], q[3]) + distance(q[1], q[2])) / 2));
+      const scale = Math.min(1, maxEdge / Math.max(naturalW, naturalH), Math.sqrt(maxPixels / (naturalW * naturalH)));
+      const outW = Math.max(2, Math.round(naturalW * scale));
+      const outH = Math.max(2, Math.round(naturalH * scale));
+
+      const homography = rectToQuadHomography(outW, outH, q);
+      if (!homography || homography.some((v) => !Number.isFinite(v))) throw new Error('Could not calculate perspective.');
+
+      const inputCtx = source.getContext('2d', { willReadFrequently: true });
+      const input = inputCtx.getImageData(0, 0, srcW, srcH);
+      const output = document.createElement('canvas');
+      output.width = outW;
+      output.height = outH;
+      const outputCtx = output.getContext('2d', { alpha: false, willReadFrequently: true });
+      const result = outputCtx.createImageData(outW, outH);
+      const src = input.data, dst = result.data;
+      const [a, b, c, d, e, f, g, h] = homography;
+
+      const rowsPerChunk = Math.max(12, Math.floor(180000 / outW));
+      for (let firstY = 0; firstY < outH; firstY += rowsPerChunk) {
+        if (cancelCheck && cancelCheck()) {
+          cleanupCanvas(output);
+          const cancelled = new Error('Preview superseded by a newer request.');
+          cancelled.name = 'AbortError';
+          throw cancelled;
+        }
+        const lastY = Math.min(outH, firstY + rowsPerChunk);
+        for (let y = firstY; y < lastY; y++) {
+          const by = b * y + c, ey = e * y + f, hy = h * y + 1;
+          for (let x = 0; x < outW; x++) {
+            const denominator = g * x + hy;
+            if (Math.abs(denominator) < 1e-10) continue;
+            const rawSx = (a * x + by) / denominator;
+            const rawSy = (d * x + ey) / denominator;
+            const dest = (y * outW + x) * 4;
+            if (rawSx < -0.5 || rawSy < -0.5 || rawSx > srcW - 0.5 || rawSy > srcH - 0.5) {
+              dst[dest] = fill[0]; dst[dest + 1] = fill[1]; dst[dest + 2] = fill[2]; dst[dest + 3] = 255;
+              continue;
+            }
+            const sx = clamp(rawSx, 0, srcW - 1);
+            const sy = clamp(rawSy, 0, srcH - 1);
+            const x0 = Math.floor(sx), y0 = Math.floor(sy);
+            const x1 = Math.min(srcW - 1, x0 + 1), y1 = Math.min(srcH - 1, y0 + 1);
+            const fx = sx - x0, fy = sy - y0;
+            const p00 = (y0 * srcW + x0) * 4, p10 = (y0 * srcW + x1) * 4;
+            const p01 = (y1 * srcW + x0) * 4, p11 = (y1 * srcW + x1) * 4;
+            const w00 = (1 - fx) * (1 - fy), w10 = fx * (1 - fy), w01 = (1 - fx) * fy, w11 = fx * fy;
+            dst[dest] = src[p00] * w00 + src[p10] * w10 + src[p01] * w01 + src[p11] * w11;
+            dst[dest + 1] = src[p00 + 1] * w00 + src[p10 + 1] * w10 + src[p01 + 1] * w01 + src[p11 + 1] * w11;
+            dst[dest + 2] = src[p00 + 2] * w00 + src[p10 + 2] * w10 + src[p01 + 2] * w01 + src[p11 + 2] * w11;
+            dst[dest + 3] = 255;
+          }
+        }
+        await nextFrame();
+      }
+      outputCtx.putImageData(result, 0, 0);
+      return output;
+    }
+
+    async function makeOrthoCanvas(page, maxEdge = MAX_SOURCE_EDGE, maxPixels = MAX_SOURCE_PIXELS, cancelCheck = null, settings = null) {
+      const s = settings || page.settings;
+      const oriented = makeRotatedCanvas(page, maxEdge, maxPixels);
+      if (!page.quad) return oriented;
+      try {
+        const fill = resolveBackgroundColor(oriented, s, page.quad);
+        const corrected = await warpPerspectiveCanvas(oriented, page.quad, maxEdge, maxPixels, cancelCheck, fill);
+        cleanupCanvas(oriented);
+        return corrected;
+      } catch (error) {
+        if (error?.name === 'AbortError') { cleanupCanvas(oriented); throw error; }
+        console.warn('Perspective correction fell back:', error);
+        page.autoCorrect = false;
+        page.quad = null;
+        page.detectionStatus = 'fallback';
+        return oriented;
+      }
+    }
+
+    function normalizePageCanvas(source, maxEdge, maxPixels, fillColor, pageSizeMode = 'a4') {
+      const sourceWidth = source.width, sourceHeight = source.height;
+      const landscape = sourceWidth / Math.max(1, sourceHeight) > 1.08;
+      let pageRatio;
+      if (pageSizeMode === 'auto') {
+        pageRatio = sourceWidth / sourceHeight;
+      } else {
+        pageRatio = landscape ? Math.SQRT2 : 1 / Math.SQRT2;
+      }
+
+      let pageWidth, pageHeight;
+      if (sourceWidth / sourceHeight > pageRatio) {
+        pageWidth = sourceWidth;
+        pageHeight = Math.ceil(sourceWidth / pageRatio);
+      } else {
+        pageHeight = sourceHeight;
+        pageWidth = Math.ceil(sourceHeight * pageRatio);
+      }
+
+      const pageScale = Math.min(1, maxEdge / Math.max(pageWidth, pageHeight), Math.sqrt(maxPixels / Math.max(1, pageWidth * pageHeight)));
+      const outWidth = Math.max(2, Math.round(pageWidth * pageScale));
+      const outHeight = Math.max(2, Math.round(pageHeight * pageScale));
+      const contentWidth = Math.max(1, Math.round(sourceWidth * pageScale));
+      const contentHeight = Math.max(1, Math.round(sourceHeight * pageScale));
+      const x = Math.floor((outWidth - contentWidth) / 2);
+      const y = Math.floor((outHeight - contentHeight) / 2);
+
+      const output = document.createElement('canvas');
+      output.width = outWidth;
+      output.height = outHeight;
+      const ctx = output.getContext('2d', { alpha: false });
+      const fill = Array.isArray(fillColor) && fillColor.length >= 3 ? fillColor : [255, 255, 255];
+      ctx.fillStyle = `rgb(${Math.round(fill[0])}, ${Math.round(fill[1])}, ${Math.round(fill[2])})`;
+      ctx.fillRect(0, 0, outWidth, outHeight);
+      ctx.imageSmoothingEnabled = true;
+      if ('imageSmoothingQuality' in ctx) ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(source, x, y, contentWidth, contentHeight);
+      output._scanContentRect = { x, y, width: contentWidth, height: contentHeight };
+      return output;
+    }
+
+    async function makeCroppedCanvas(page, maxEdge = MAX_SOURCE_EDGE, maxPixels = MAX_SOURCE_PIXELS, cancelCheck = null, settings = null) {
+      const s = settings || page.settings;
+      let corrected = await makeOrthoCanvas(page, maxEdge, maxPixels, cancelCheck, s);
+      let cropped = null;
+      try {
+        const crop = page.crop || { x: 0, y: 0, w: 1, h: 1 };
+        const sx = clamp(Math.round(crop.x * corrected.width), 0, corrected.width - 1);
+        const sy = clamp(Math.round(crop.y * corrected.height), 0, corrected.height - 1);
+        const sw = clamp(Math.round(crop.w * corrected.width), 1, corrected.width - sx);
+        const sh = clamp(Math.round(crop.h * corrected.height), 1, corrected.height - sy);
+
+        if (sx === 0 && sy === 0 && sw === corrected.width && sh === corrected.height) {
+          cropped = corrected;
+          corrected = null;
+        } else {
+          cropped = document.createElement('canvas');
+          cropped.width = sw;
+          cropped.height = sh;
+          const ctx = cropped.getContext('2d', { alpha: false });
+          const fill = resolveBackgroundColor(corrected, s);
+          ctx.fillStyle = `rgb(${fill[0]}, ${fill[1]}, ${fill[2]})`;
+          ctx.fillRect(0, 0, sw, sh);
+          ctx.imageSmoothingEnabled = true;
+          if ('imageSmoothingQuality' in ctx) ctx.imageSmoothingQuality = 'high';
+          ctx.drawImage(corrected, sx, sy, sw, sh, 0, 0, sw, sh);
+        }
+        const pageFill = resolveBackgroundColor(cropped, s);
+        return normalizePageCanvas(cropped, maxEdge, maxPixels, pageFill, app.export.pageSize);
+      } finally {
+        if (corrected) cleanupCanvas(corrected);
+      }
+    }
+
+    function canvasToBlob(canvas, type = 'image/jpeg', quality = 0.94) {
+      return new Promise((resolve, reject) => {
+        if (typeof canvas.toBlob === 'function') {
+          canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('Browser could not create output image.'))), type, quality);
+        } else {
+          try {
+            const dataUrl = canvas.toDataURL(type, quality);
+            const parts = dataUrl.split(',');
+            const binary = atob(parts[1]);
+            const bytes = new Uint8Array(binary.length);
+            for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+            resolve(new Blob([bytes], { type }));
+          } catch (e) { reject(e); }
+        }
+      });
+    }
+
+    // ==========================================
+    // 8. Enhancement (per-page settings + sharpen)
+    // ==========================================
+    function parseHexColor(value) {
+      const match = /^#?([0-9a-f]{6})$/i.exec(String(value || '#ffffff'));
+      if (!match) return [255, 255, 255];
+      return [parseInt(match[1].slice(0, 2), 16), parseInt(match[1].slice(2, 4), 16), parseInt(match[1].slice(4, 6), 16)];
+    }
+
+    function resolveBackgroundColor(source, settings, quad = null) {
+      if (settings?.backgroundMode === 'white') return [255, 255, 255];
+      if (settings?.backgroundMode === 'custom') return parseHexColor(settings.backgroundColor);
+      return estimateEdgeBackgroundColor(source, quad);
+    }
+
+    function estimateEdgeBackgroundColor(source, normalizedQuad = null) {
+      const maxEdge = 120;
+      const scale = Math.min(1, maxEdge / Math.max(source.width, source.height));
+      const width = Math.max(8, Math.round(source.width * scale));
+      const height = Math.max(8, Math.round(source.height * scale));
+      const small = document.createElement('canvas');
+      small.width = width;
+      small.height = height;
+      const ctx = small.getContext('2d', { willReadFrequently: true });
+      if (!ctx) return [255, 255, 255];
+      try {
+        ctx.drawImage(source, 0, 0, width, height);
+        const pixels = ctx.getImageData(0, 0, width, height).data;
+        const samples = [[], [], []];
+        const pushPixel = (x, y) => {
+          const px = clamp(Math.round(x), 0, width - 1);
+          const py = clamp(Math.round(y), 0, height - 1);
+          const i = (py * width + px) * 4;
+          samples[0].push(pixels[i]); samples[1].push(pixels[i + 1]); samples[2].push(pixels[i + 2]);
+        };
+        if (normalizedQuad && normalizedQuad.length === 4) {
+          const points = normalizedQuad.map((p) => ({ x: p.x * (width - 1), y: p.y * (height - 1) }));
+          const center = points.reduce((s, p) => ({ x: s.x + p.x / 4, y: s.y + p.y / 4 }), { x: 0, y: 0 });
+          for (let edge = 0; edge < 4; edge++) {
+            const a = points[edge], b = points[(edge + 1) % 4];
+            for (let i = 0; i <= 36; i++) {
+              const t = 0.08 + 0.84 * i / 36;
+              const x = a.x * (1 - t) + b.x * t;
+              const y = a.y * (1 - t) + b.y * t;
+              pushPixel(x * 0.97 + center.x * 0.03, y * 0.97 + center.y * 0.03);
+            }
+          }
+        } else {
+          const inset = Math.max(1, Math.round(Math.min(width, height) * 0.012));
+          const stride = Math.max(1, Math.floor(Math.max(width, height) / 90));
+          for (let x = inset; x < width - inset; x += stride) { pushPixel(x, inset); pushPixel(x, height - 1 - inset); }
+          for (let y = inset; y < height - inset; y += stride) { pushPixel(inset, y); pushPixel(width - 1 - inset, y); }
+        }
+        return samples.map((ch) => {
+          ch.sort((a, b) => a - b);
+          return ch.length ? ch[(ch.length / 2) | 0] : 255;
+        });
+      } catch (_) { return [255, 255, 255]; }
+      finally { cleanupCanvas(small); }
+    }
+
+    function readLuminance(imageData) {
+      const rgba = imageData.data;
+      const grey = new Float32Array(imageData.width * imageData.height);
+      for (let i = 0, p = 0; i < rgba.length; i += 4, p++) {
+        grey[p] = rgba[i] * 0.2126 + rgba[i + 1] * 0.7152 + rgba[i + 2] * 0.0722;
+      }
+      return grey;
+    }
+
+    function maxFilterGrey(source, width, height, radius) {
+      const horizontal = new Float32Array(source.length);
+      const output = new Float32Array(source.length);
+      for (let y = 0; y < height; y++) {
+        const row = y * width;
+        for (let x = 0; x < width; x++) {
+          let maxVal = 0;
+          const start = Math.max(0, x - radius), end = Math.min(width - 1, x + radius);
+          for (let k = start; k <= end; k++) if (source[row + k] > maxVal) maxVal = source[row + k];
+          horizontal[row + x] = maxVal;
+        }
+      }
+      for (let x = 0; x < width; x++) {
+        for (let y = 0; y < height; y++) {
+          let maxVal = 0;
+          const start = Math.max(0, y - radius), end = Math.min(height - 1, y + radius);
+          for (let k = start; k <= end; k++) {
+            const val = horizontal[k * width + x];
+            if (val > maxVal) maxVal = val;
+          }
+          output[y * width + x] = maxVal;
+        }
+      }
+      return output;
+    }
+
+    function minFilterGrey(source, width, height, radius) {
+      const horizontal = new Float32Array(source.length);
+      const output = new Float32Array(source.length);
+      for (let y = 0; y < height; y++) {
+        const row = y * width;
+        for (let x = 0; x < width; x++) {
+          let minVal = 255;
+          const start = Math.max(0, x - radius), end = Math.min(width - 1, x + radius);
+          for (let k = start; k <= end; k++) if (source[row + k] < minVal) minVal = source[row + k];
+          horizontal[row + x] = minVal;
+        }
+      }
+      for (let x = 0; x < width; x++) {
+        for (let y = 0; y < height; y++) {
+          let minVal = 255;
+          const start = Math.max(0, y - radius), end = Math.min(height - 1, y + radius);
+          for (let k = start; k <= end; k++) {
+            const val = horizontal[k * width + x];
+            if (val < minVal) minVal = val;
+          }
+          output[y * width + x] = minVal;
+        }
+      }
+      return output;
+    }
+
+    function boxBlurGrey(source, width, height, radius) {
+      const horizontal = new Float32Array(source.length);
+      const output = new Float32Array(source.length);
+      const span = radius * 2 + 1;
+      for (let y = 0; y < height; y++) {
+        const row = y * width;
+        let sum = 0;
+        for (let k = -radius; k <= radius; k++) sum += source[row + clamp(k, 0, width - 1)];
+        for (let x = 0; x < width; x++) {
+          horizontal[row + x] = sum / span;
+          const leaving = clamp(x - radius, 0, width - 1);
+          const entering = clamp(x + radius + 1, 0, width - 1);
+          sum += source[row + entering] - source[row + leaving];
+        }
+      }
+      for (let x = 0; x < width; x++) {
+        let sum = 0;
+        for (let k = -radius; k <= radius; k++) sum += horizontal[clamp(k, 0, height - 1) * width + x];
+        for (let y = 0; y < height; y++) {
+          output[y * width + x] = sum / span;
+          const leaving = clamp(y - radius, 0, height - 1);
+          const entering = clamp(y + radius + 1, 0, height - 1);
+          sum += horizontal[entering * width + x] - horizontal[leaving * width + x];
+        }
+      }
+      return output;
+    }
+
+    function closedPaperModel(values, width, height, radius) {
+      const dilated = maxFilterGrey(values, width, height, radius);
+      const closed = minFilterGrey(dilated, width, height, radius);
+      const softRadius = Math.max(1, Math.round(radius * 0.7));
+      let soft = boxBlurGrey(closed, width, height, softRadius);
+      soft = boxBlurGrey(soft, width, height, softRadius);
+      const model = new Float32Array(closed.length);
+      for (let i = 0; i < model.length; i++) model[i] = Math.min(closed[i], soft[i]) * 0.985;
+      const safe = minFilterGrey(model, width, height, 2);
+      for (let i = 0; i < safe.length; i++) if (safe[i] < 1) safe[i] = 1;
+      return safe;
+    }
+
+    function estimateBackground(canvas, shadowBoxes = []) {
+      const maxEdge = 600;
+      const scale = Math.min(1, maxEdge / Math.max(canvas.width, canvas.height));
+      const width = Math.max(2, Math.round(canvas.width * scale));
+      const height = Math.max(2, Math.round(canvas.height * scale));
+      const small = document.createElement('canvas');
+      small.width = width;
+      small.height = height;
+      const ctx = small.getContext('2d', { willReadFrequently: true });
+      ctx.imageSmoothingEnabled = true;
+      try { ctx.imageSmoothingQuality = 'high'; } catch (_) {}
+      ctx.drawImage(canvas, 0, 0, width, height);
+
+      const values = readLuminance(ctx.getImageData(0, 0, width, height));
+      const radius = Math.max(3, Math.round(Math.min(width, height) * 0.0105));
+      let background = closedPaperModel(values, width, height, radius);
+      let spot = null;
+
+      if (shadowBoxes && shadowBoxes.length > 0) {
+        const heavyRadius = Math.max(radius + 2, Math.round(radius * 2.3));
+        const heavyBackground = closedPaperModel(values, width, height, heavyRadius);
+        spot = new Float32Array(width * height);
+        const feather = Math.max(2, Math.round(width * 0.028));
+
+        for (let y = 0; y < height; y++) {
+          const ny = (y + 0.5) / height;
+          for (let x = 0; x < width; x++) {
+            const nx = (x + 0.5) / width;
+            let maxWeight = 0;
+            for (const box of shadowBoxes) {
+              const dx = Math.max(0, box.x - nx, nx - (box.x + box.w));
+              const dy = Math.max(0, box.y - ny, ny - (box.y + box.h));
+              const dist = Math.hypot(dx * width, dy * height);
+              if (dist < feather) {
+                const t = 1 - dist / feather;
+                const weight = t * t * (3 - 2 * t);
+                if (weight > maxWeight) maxWeight = weight;
+              }
+            }
+            if (maxWeight > 0) {
+              const idx = y * width + x;
+              spot[idx] = maxWeight;
+              background[idx] = background[idx] * (1 - maxWeight) + Math.max(background[idx], heavyBackground[idx]) * maxWeight;
+            }
+          }
+        }
+      }
+
+      cleanupCanvas(small);
+      return { values: background, spot, width, height };
+    }
+
+    function unsharpMask(pixels, width, height, amount) {
+      if (amount < 0.01) return;
+      const strength = amount * 0.55;
+      const radius = 1;
+      const grey = new Float32Array(width * height);
+      for (let i = 0, p = 0; i < pixels.length; i += 4, p++) {
+        grey[p] = pixels[i] * 0.299 + pixels[i + 1] * 0.587 + pixels[i + 2] * 0.114;
+      }
+      const blurred = boxBlurGrey(grey, width, height, radius);
+      for (let i = 0, p = 0; i < pixels.length; i += 4, p++) {
+        const detail = grey[p] - blurred[p];
+        const v = clamp(grey[p] + detail * strength, 0, 255);
+        pixels[i] = pixels[i + 1] = pixels[i + 2] = v;
+      }
+    }
+
+    function enhanceCanvas(canvas, settings, shadowBoxes = []) {
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      if (!ctx) throw new Error('Canvas processing unavailable.');
+      const width = canvas.width, height = canvas.height;
+      const image = ctx.getImageData(0, 0, width, height);
+      const pixels = image.data;
+      const contrast = settings.contrast / 100;
+
+      if (settings.mode === 'document') {
+        const background = estimateBackground(canvas, shadowBoxes);
+        const shadowMix = 1 - Math.pow(1 - settings.shadow / 100, 2);
+        const inkStrength = settings.ink / 100;
+        const inkGain = 3.4 + inkStrength * 17.5;
+        const noiseCut = 0.45 + (100 - settings.ink) * 0.011;
+        const inkGamma = 1.45 + inkStrength * 3.8;
+        const spotMap = background.spot;
+        const bgW = background.width, bgH = background.height;
+        const scaleX = bgW / width, scaleY = bgH / height;
+        const x0Table = new Int32Array(width);
+        const xFractionTable = new Float32Array(width);
+
+        for (let x = 0; x < width; x++) {
+          const mx = (x + 0.5) * scaleX - 0.5;
+          x0Table[x] = clamp(Math.floor(mx), 0, bgW - 1);
+          xFractionTable[x] = clamp(mx - Math.floor(mx), 0, 1);
+        }
+
+        for (let y = 0; y < height; y++) {
+          const my = (y + 0.5) * scaleY - 0.5;
+          const yRaw = Math.floor(my);
+          const y0 = clamp(yRaw, 0, bgH - 1), y1 = clamp(yRaw + 1, 0, bgH - 1);
+          const fy = clamp(my - yRaw, 0, 1);
+          const yTop = y0 * bgW, yBottom = y1 * bgW;
+
+          for (let x = 0; x < width; x++) {
+            const i = (y * width + x) * 4;
+            const originalLuma = pixels[i] * 0.2126 + pixels[i + 1] * 0.7152 + pixels[i + 2] * 0.0722;
+            const ix = x0Table[x], fx = xFractionTable[x], ix1 = clamp(ix + 1, 0, bgW - 1);
+            const top = background.values[yTop + ix] * (1 - fx) + background.values[yTop + ix1] * fx;
+            const bottom = background.values[yBottom + ix] * (1 - fx) + background.values[yBottom + ix1] * fx;
+            const localPaper = top * (1 - fy) + bottom * fy;
+
+            let spotWeight = 0;
+            if (spotMap) {
+              const spotTop = spotMap[yTop + ix] * (1 - fx) + spotMap[yTop + ix1] * fx;
+              const spotBottom = spotMap[yBottom + ix] * (1 - fx) + spotMap[yBottom + ix1] * fx;
+              spotWeight = spotTop * (1 - fy) + spotBottom * fy;
+            }
+
+            const inkDifference = Math.max(0, localPaper - originalLuma - noiseCut);
+            let relativeDiff = inkDifference / Math.max(10, localPaper);
+            const deadZone = 0.032 + 0.32 * spotWeight;
+            relativeDiff = Math.max(0, relativeDiff - deadZone) / (1 - deadZone);
+            const inkDepth = clamp(relativeDiff * inkGain, 0, 1);
+            const uniformDepth = Math.pow(inkDepth, 1.0 / inkGamma);
+            const localMix = shadowMix + (1 - shadowMix) * spotWeight;
+            const paperColor = originalLuma * (1 - localMix) + 255 * localMix;
+            let value = paperColor * (1 - uniformDepth);
+            value = clamp((value - 128) * contrast + 128, 0, 255);
+            pixels[i] = pixels[i + 1] = pixels[i + 2] = value;
+            pixels[i + 3] = 255;
+          }
+        }
+        background.values = null;
+        background.spot = null;
+
+        if ((settings.sharpen || 0) > 0) {
+          unsharpMask(pixels, width, height, settings.sharpen / 100);
+        }
+      } else if (settings.mode === 'grayscale') {
+        for (let i = 0; i < pixels.length; i += 4) {
+          const grey = pixels[i] * 0.2126 + pixels[i + 1] * 0.7152 + pixels[i + 2] * 0.0722;
+          const value = clamp((grey - 128) * contrast + 128, 0, 255);
+          pixels[i] = pixels[i + 1] = pixels[i + 2] = value;
+          pixels[i + 3] = 255;
+        }
+        if ((settings.sharpen || 0) > 0) unsharpMask(pixels, width, height, settings.sharpen / 100);
+      } else {
+        for (let i = 0; i < pixels.length; i += 4) {
+          pixels[i] = clamp((pixels[i] - 128) * contrast + 128, 0, 255);
+          pixels[i + 1] = clamp((pixels[i + 1] - 128) * contrast + 128, 0, 255);
+          pixels[i + 2] = clamp((pixels[i + 2] - 128) * contrast + 128, 0, 255);
+        }
+      }
+      ctx.putImageData(image, 0, 0);
+    }
+
+    function restoreCustomPagePadding(canvas, settings) {
+      if (!canvas || !canvas._scanContentRect || settings?.backgroundMode !== 'custom') return;
+      const rect = canvas._scanContentRect;
+      const color = parseHexColor(settings.backgroundColor);
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      ctx.save();
+      ctx.fillStyle = `rgb(${color[0]}, ${color[1]}, ${color[2]})`;
+      ctx.fillRect(0, 0, canvas.width, rect.y);
+      ctx.fillRect(0, rect.y + rect.height, canvas.width, canvas.height - rect.y - rect.height);
+      ctx.fillRect(0, rect.y, rect.x, rect.height);
+      ctx.fillRect(rect.x + rect.width, rect.y, canvas.width - rect.x - rect.width, rect.height);
+      ctx.restore();
+    }
+
+    // ==========================================
+    // 9. Process workflows (per-page settings)
+    // ==========================================
+    async function processPage(page) {
+      const settingsSnapshot = { ...page.settings };
+      const target = await makeCroppedCanvas(page, MAX_SOURCE_EDGE, MAX_SOURCE_PIXELS, null, settingsSnapshot);
+      enhanceCanvas(target, settingsSnapshot, page.shadowBoxes);
+      restoreCustomPagePadding(target, settingsSnapshot);
+
+      const quality = Number(app.export.quality) || 0.92;
+      const blob = await canvasToBlob(target, 'image/jpeg', quality);
+      const outputUrl = URL.createObjectURL(blob);
+
+      revokeOutput(page);
+      page.outputBlob = blob;
+      page.outputUrl = outputUrl;
+      page.outputWidth = target.width;
+      page.outputHeight = target.height;
+      page.settingsKey = settingsKey(settingsSnapshot);
+      page.dirty = false;
+
+      if (page.previewUrl) URL.revokeObjectURL(page.previewUrl);
+      page.previewUrl = null;
+      page.previewKey = '';
+
+      cleanupCanvas(target);
+      return true;
+    }
+
+    async function processPages(pages, label = 'Enhancing pages') {
+      if (app.busy || !pages?.length) {
+        if (pages && !pages.length) setStatus('All pages are already up to date.', false, true);
+        return;
+      }
+      setBusy(true);
+      let completed = 0, failed = 0;
+      setStatus(`${label}…`, false, true);
+
+      for (const page of pages) {
+        if (!app.pages.some((c) => c.id === page.id)) continue;
+        $('#progressBar').style.width = `${Math.round((completed / pages.length) * 100)}%`;
+        setStatus(`${label}: page ${completed + 1} of ${pages.length} — ${page.name}`, false, true);
+        await nextFrame();
+        try {
+          await processPage(page);
+        } catch (error) {
+          failed++;
+          page.dirty = true;
+          console.error('Page processing failed:', error);
+          setStatus(`Could not process “${page.name}”. ${error.message || 'Try a smaller photo.'}`, true, true);
+        }
+        completed++;
+        $('#progressBar').style.width = `${Math.round((completed / pages.length) * 100)}%`;
+        renderPages();
+        await nextFrame();
+      }
+
+      setBusy(false);
+      renderPages();
+      if (failed) setStatus(`${completed - failed} page(s) enhanced. ${failed} page(s) failed. Try reducing image size.`, true, true);
+      else setStatus(`${completed} ${completed === 1 ? 'page enhanced' : 'pages enhanced'} successfully. Ready to export.`, false, true);
+    }
+
+    async function processPendingPages() {
+      const pending = app.pages.filter(isPageDirty);
+      if (pending.length) await processPages(pending, 'Preparing pages for export');
+    }
+
+    function scheduleLivePreview(immediate = false) {
+      const page = activePage();
+      clearTimeout(app.previewTimer);
+      const requestId = ++app.previewRequestId;
+
+      if (!page || app.busy) {
+        $('#previewViewport').classList.remove('is-updating');
+        $('#previewLoading').hidden = true;
+        return;
+      }
+
+      const sk = settingsKey(page.settings);
+      if (!isPageDirty(page) || (page.previewUrl && page.previewKey === sk)) {
+        $('#previewViewport').classList.remove('is-updating');
+        $('#previewLoading').hidden = true;
+        renderPages();
+        return;
+      }
+
+      $('#previewViewport').classList.add('is-updating');
+      $('#previewLoading').hidden = false;
+      $('#previewBadge').textContent = 'Updating';
+      $('#previewStatus').textContent = 'Applying this page’s settings…';
+      $('#previewStateDot').className = 'state-dot waiting';
+
+      app.previewTimer = setTimeout(async () => {
+        let target = null;
+        try {
+          if (requestId !== app.previewRequestId || app.busy || activePage()?.id !== page.id) return;
+          await nextFrame();
+          const settingsSnapshot = { ...page.settings };
+          const snapshotKey = settingsKey(settingsSnapshot);
+          target = await makeCroppedCanvas(page, PREVIEW_MAX_EDGE, PREVIEW_MAX_PIXELS, () => requestId !== app.previewRequestId || app.busy || activePage()?.id !== page.id, settingsSnapshot);
+          const previewWidth = target.width, previewHeight = target.height;
+          enhanceCanvas(target, settingsSnapshot, page.shadowBoxes);
+          restoreCustomPagePadding(target, settingsSnapshot);
+          const blob = await canvasToBlob(target, 'image/jpeg', 0.88);
+          if (requestId !== app.previewRequestId || app.busy || activePage()?.id !== page.id || snapshotKey !== settingsKey(page.settings)) return;
+
+          const previewUrl = URL.createObjectURL(blob);
+          const previous = page.previewUrl;
+          page.previewUrl = previewUrl;
+          page.previewKey = snapshotKey;
+          page.previewWidth = previewWidth;
+          page.previewHeight = previewHeight;
+
+          renderPages();
+          $('#previewViewport').classList.remove('is-updating');
+          $('#previewLoading').hidden = true;
+
+          if (previous && previous !== previewUrl) {
+            const finish = () => URL.revokeObjectURL(previous);
+            if (ui.mainPreview.dataset.previewSource === previewUrl && !ui.mainPreview.complete) {
+              ui.mainPreview.addEventListener('load', finish, { once: true });
+              ui.mainPreview.addEventListener('error', finish, { once: true });
+              setTimeout(finish, 2500);
+            } else finish();
+          }
+        } catch (error) {
+          if (requestId === app.previewRequestId) {
+            $('#previewViewport').classList.remove('is-updating');
+            $('#previewLoading').hidden = true;
+            $('#previewBadge').textContent = 'Preview error';
+            $('#previewStatus').textContent = 'Could not update preview';
+            setStatus(`Preview update failed. ${error.message || 'Try a smaller image.'}`, true, true);
+          }
+        } finally {
+          if (target) cleanupCanvas(target);
+          if (requestId === app.previewRequestId) {
+            $('#previewViewport').classList.remove('is-updating');
+            $('#previewLoading').hidden = true;
+          }
+        }
+      }, immediate ? 0 : 90);
+    }
+
+    function clearAllPages() {
+      if (app.busy || !app.pages.length) return;
+      clearTimeout(app.previewTimer);
+      app.previewRequestId++;
+      $('#previewViewport').classList.remove('is-updating');
+      $('#previewLoading').hidden = true;
+      app.pages.forEach(releasePage);
+      app.pages = [];
+      app.selectedId = null;
+      renderPages();
+      setStatus('All pages cleared. Your original photos are no longer held by this page.', false, true);
+    }
+
+    function removePage(id) {
+      const index = app.pages.findIndex((p) => p.id === id);
+      if (index < 0) return;
+      const wasSelected = app.selectedId === id;
+      releasePage(app.pages[index]);
+      app.pages.splice(index, 1);
+      if (wasSelected) {
+        app.selectedId = app.pages[Math.min(index, app.pages.length - 1)]?.id ?? null;
+        loadPageSettingsToUI(activePage());
+      }
+      renderPages();
+      scheduleLivePreview();
+      setStatus('Page removed.', false, true);
+    }
+
+    function movePage(id, direction) {
+      const index = app.pages.findIndex((p) => p.id === id);
+      const next = index + direction;
+      if (index < 0 || next < 0 || next >= app.pages.length) return;
+      const [page] = app.pages.splice(index, 1);
+      app.pages.splice(next, 0, page);
+      renderPages();
+    }
+
+    function applySettingsToAll() {
+      const page = activePage();
+      if (!page || app.busy) return;
+      const src = { ...page.settings };
+      app.pages.forEach((p) => {
+        p.settings = { ...src };
+        p.dirty = true;
+        revokeOutput(p);
+      });
+      setStatus('Settings from the selected page applied to all pages. Re-cleaning…', false, true);
+      processPages([...app.pages], 'Applying settings to all pages');
+    }
+
+    function resetPageSettings() {
+      const page = activePage();
+      if (!page || app.busy) return;
+      page.settings = { ...DEFAULT_SETTINGS };
+      page.dirty = true;
+      revokeOutput(page);
+      loadPageSettingsToUI(page);
+      renderPages();
+      scheduleLivePreview(true);
+      setStatus('This page reset to default settings.', false, true);
+    }
+
+    // ==========================================
+    // 10. Crop editor
+    // ==========================================
+    const cropDefault = () => ({ x: 0, y: 0, w: 1, h: 1 });
+
+    function fitCropSurface() {
+      const session = app.cropSession;
+      if (!session) return;
+      const w = session.preview.width, h = session.preview.height;
+      const stageStyle = getComputedStyle(ui.cropStage);
+      const horizontalPadding = parseFloat(stageStyle.paddingLeft || 0) + parseFloat(stageStyle.paddingRight || 0);
+      const availableWidth = Math.max(140, ui.cropStage.clientWidth - horizontalPadding);
+      const mobile = window.matchMedia && window.matchMedia('(max-width: 540px)').matches;
+      const availableHeight = mobile ? Math.max(160, window.innerHeight * 0.5) : Math.max(160, Math.min(window.innerHeight * 0.55, 560));
+      const factor = Math.min(1, availableWidth / w, availableHeight / h);
+      const displayW = Math.max(1, Math.round(w * factor));
+      const displayH = Math.max(1, Math.round(h * factor));
+      ui.cropSurface.style.width = `${displayW}px`;
+      ui.cropSurface.style.height = `${displayH}px`;
+      ui.cropCanvas.style.width = `${displayW}px`;
+      ui.cropCanvas.style.height = `${displayH}px`;
+      updateCropOverlay();
+    }
+
+    function positionCropRect() {
+      const session = app.cropSession;
+      if (!session) return;
+      const width = ui.cropSurface.clientWidth, height = ui.cropSurface.clientHeight;
+      const crop = session.crop;
+      ui.cropRect.style.left = `${crop.x * width}px`;
+      ui.cropRect.style.top = `${crop.y * height}px`;
+      ui.cropRect.style.width = `${crop.w * width}px`;
+      ui.cropRect.style.height = `${crop.h * height}px`;
+    }
+
+    function rectangleToQuad(rect) {
+      return [
+        { x: rect.x, y: rect.y },
+        { x: rect.x + rect.w, y: rect.y },
+        { x: rect.x + rect.w, y: rect.y + rect.h },
+        { x: rect.x, y: rect.y + rect.h }
+      ];
+    }
+
+    function updateCropOverlay() {
+      const session = app.cropSession;
+      if (!session) return;
+      const isManualQuad = session.mode === 'corners';
+      ui.cropRect.hidden = isManualQuad;
+      ui.cropQuadUi.hidden = !isManualQuad;
+      if (!isManualQuad) { positionCropRect(); return; }
+
+      const width = Math.max(1, ui.cropSurface.clientWidth);
+      const height = Math.max(1, ui.cropSurface.clientHeight);
+      const activeQuad = session.quad || rectangleToQuad(cropDefault());
+      const points = activeQuad.map((p) => ({ x: p.x * width, y: p.y * height }));
+      const svg = ui.cropQuadUi.querySelector('svg');
+      svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+      ui.cropQuadPolygon.setAttribute('points', points.map((p) => `${p.x},${p.y}`).join(' '));
+      const innerPath = points.map((p, i) => `${i ? 'L' : 'M'}${p.x} ${p.y}`).join(' ') + 'Z';
+      ui.cropQuadShade.setAttribute('d', `M0 0H${width}V${height}H0Z ${innerPath}`);
+      ui.cropQuadUi.querySelectorAll('[data-quad-corner]').forEach((btn) => {
+        const index = Number(btn.dataset.quadCorner);
+        btn.style.left = `${points[index].x}px`;
+        btn.style.top = `${points[index].y}px`;
+      });
+    }
+
+    async function drawCropEditor() {
+      const session = app.cropSession;
+      if (!session) return;
+      const page = app.pages.find((p) => p.id === session.id);
+      if (!page) return;
+      const drawId = ++session.drawRequestId;
+      try {
+        if (session.preview) cleanupCanvas(session.preview);
+        let targetQuad = null;
+        if (session.mode === 'auto' && page.detectedQuad) targetQuad = page.detectedQuad;
+        else if (session.mode === 'sliders') targetQuad = slidersToQuad(session.angle, session.tiltX, session.tiltY);
+
+        let preview;
+        const rotatedRaw = makeRotatedCanvas(page, PREVIEW_MAX_EDGE, PREVIEW_MAX_PIXELS);
+        if (targetQuad) {
+          preview = await warpPerspectiveCanvas(rotatedRaw, targetQuad, PREVIEW_MAX_EDGE, PREVIEW_MAX_PIXELS, () => session.drawRequestId !== drawId, [255, 255, 255]);
+          cleanupCanvas(rotatedRaw);
+        } else preview = rotatedRaw;
+
+        if (app.cropSession !== session || drawId !== session.drawRequestId) {
+          if (preview) cleanupCanvas(preview);
+          return;
+        }
+        session.preview = preview;
+        ui.cropCanvas.width = preview.width;
+        ui.cropCanvas.height = preview.height;
+        ui.cropCanvas.getContext('2d').drawImage(preview, 0, 0);
+        fitCropSurface();
+      } catch (error) {
+        if (error?.name !== 'AbortError') setStatus(`Could not open crop editor: ${error.message || 'Canvas error.'}`, true);
+      }
+    }
+
+    function syncModeUi(mode) {
+      $('#modeAutoBtn').className = `btn btn-small ${mode === 'auto' ? 'btn-primary' : 'btn-secondary'}`;
+      $('#modeSlidersBtn').className = `btn btn-small ${mode === 'sliders' ? 'btn-primary' : 'btn-secondary'}`;
+      $('#modeCornersBtn').className = `btn btn-small ${mode === 'corners' ? 'btn-primary' : 'btn-secondary'}`;
+      $('#modeNoneBtn').className = `btn btn-small ${mode === 'none' ? 'btn-primary' : 'btn-secondary'}`;
+      $('#cropSlidersGroup').style.display = mode === 'sliders' ? 'flex' : 'none';
+      const instructions = {
+        auto: 'Auto: using detected edges. Draw a rectangle to fine-tune.',
+        sliders: 'Sliders: adjust 3D tilt, then draw a rectangle to crop.',
+        corners: 'Corners: drag the 4 points to match the page boundary.',
+        none: 'Full Image: standard rectangular crop without straightening.'
+      };
+      $('#cropInstructions').textContent = instructions[mode] || '';
+    }
+
+    function setPerspectiveMode(mode) {
+      const session = app.cropSession;
+      const page = app.pages.find((p) => p.id === session?.id);
+      if (!session || !page) return;
+      session.mode = mode;
+      if (mode === 'auto') session.crop = cropDefault();
+      else if (mode === 'sliders') {
+        $('#angleSlider').value = session.angle;
+        $('#angleVal').textContent = session.angle + '°';
+        $('#tiltXSlider').value = session.tiltX;
+        $('#tiltXVal').textContent = session.tiltX + '°';
+        $('#tiltYSlider').value = session.tiltY;
+        $('#tiltYVal').textContent = session.tiltY + '°';
+        session.crop = cropDefault();
+      } else if (mode === 'corners') {
+        if (!session.quad) session.quad = page.detectedQuad ? page.detectedQuad.map((p) => ({ ...p })) : rectangleToQuad(cropDefault());
+      } else session.crop = cropDefault();
+      syncModeUi(mode);
+      drawCropEditor();
+    }
+
+    function openCrop(id) {
+      if (app.busy) return;
+      const page = app.pages.find((p) => p.id === id);
+      if (!page) return;
+      app.selectedId = page.id;
+      loadPageSettingsToUI(page);
+
+      let initialMode = 'none';
+      if (page.autoCorrect && page.detectedQuad && !page.tiltX && !page.tiltY && !page.angle) initialMode = 'auto';
+      else if (page.angle || page.tiltX || page.tiltY) initialMode = 'sliders';
+      else if (page.quad && !page.autoCorrect) initialMode = 'corners';
+
+      app.cropSession = {
+        id: page.id,
+        originalRotation: page.rotation,
+        mode: initialMode,
+        angle: page.angle || 0,
+        tiltX: page.tiltX || 0,
+        tiltY: page.tiltY || 0,
+        crop: { ...page.crop },
+        quad: page.quad ? page.quad.map((p) => ({ ...p })) : null,
+        preview: null,
+        drawRequestId: 0,
+        drag: null
+      };
+
+      $('#cropTitle').textContent = `Crop: ${page.name}`;
+      $('#angleSlider').value = app.cropSession.angle;
+      $('#tiltXSlider').value = app.cropSession.tiltX;
+      $('#tiltYSlider').value = app.cropSession.tiltY;
+      $('#angleVal').textContent = app.cropSession.angle + '°';
+      $('#tiltXVal').textContent = app.cropSession.tiltX + '°';
+      $('#tiltYVal').textContent = app.cropSession.tiltY + '°';
+      syncModeUi(initialMode);
+      ui.cropModal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      renderPages();
+      drawCropEditor();
+    }
+
+    function closeCrop(commit) {
+      const session = app.cropSession;
+      if (!session) return;
+      const page = app.pages.find((p) => p.id === session.id);
+      session.drawRequestId++;
+      if (session.preview) cleanupCanvas(session.preview);
+      app.cropSession = null;
+      ui.cropModal.hidden = true;
+      document.body.style.overflow = '';
+
+      if (commit && page) {
+        page.dirty = true;
+        page.rotation = session.originalRotation;
+        if (session.mode === 'auto') {
+          page.autoCorrect = true;
+          page.quad = page.detectedQuad ? page.detectedQuad.map((p) => ({ ...p })) : null;
+          page.angle = 0; page.tiltX = 0; page.tiltY = 0;
+          page.crop = { ...session.crop };
+        } else if (session.mode === 'sliders') {
+          page.autoCorrect = false;
+          page.quad = slidersToQuad(session.angle, session.tiltX, session.tiltY);
+          page.angle = session.angle; page.tiltX = session.tiltX; page.tiltY = session.tiltY;
+          page.crop = { ...session.crop };
+        } else if (session.mode === 'corners') {
+          page.autoCorrect = false;
+          page.quad = session.quad ? session.quad.map((p) => ({ ...p })) : null;
+          page.angle = 0; page.tiltX = 0; page.tiltY = 0;
+          page.crop = cropDefault();
+        } else {
+          page.autoCorrect = false;
+          page.quad = null;
+          page.angle = 0; page.tiltX = 0; page.tiltY = 0;
+          page.crop = { ...session.crop };
+        }
+        revokeOutput(page);
+        renderPages();
+        processPages([page], 'Applying crop and cleaning page');
+      } else {
+        if (page) page.rotation = session.originalRotation;
+        renderPages();
+      }
+    }
+
+    function rotateCrop(degrees) {
+      const session = app.cropSession;
+      const page = app.pages.find((p) => p.id === session?.id);
+      if (!session || !page) return;
+      page.rotation = (page.rotation + degrees + 360) % 360;
+      session.originalRotation = page.rotation;
+      if (page.detectedQuad) page.detectedQuad = rotateDetectedQuad(page.detectedQuad, ((degrees % 360) + 360) % 360);
+      if (session.quad) session.quad = rotateDetectedQuad(session.quad, ((degrees % 360) + 360) % 360);
+      session.crop = cropDefault();
+      drawCropEditor();
+    }
+
+    let sliderThrottleTimer = null;
+    function handleCropSliders() {
+      const session = app.cropSession;
+      if (!session) return;
+      session.angle = Number($('#angleSlider').value);
+      session.tiltX = Number($('#tiltXSlider').value);
+      session.tiltY = Number($('#tiltYSlider').value);
+      $('#angleVal').textContent = session.angle + '°';
+      $('#tiltXVal').textContent = session.tiltX + '°';
+      $('#tiltYVal').textContent = session.tiltY + '°';
+      if (session.mode !== 'sliders') setPerspectiveMode('sliders');
+      else {
+        clearTimeout(sliderThrottleTimer);
+        sliderThrottleTimer = setTimeout(() => drawCropEditor(), 30);
+      }
+    }
+
+    function startCropDrag(event) {
+      const session = app.cropSession;
+      if (!session || (event.button !== undefined && event.button > 0)) return;
+      const quadHandle = event.target.closest && event.target.closest('[data-quad-corner]');
+      const handle = event.target.closest && event.target.closest('[data-handle]');
+      if (session.mode === 'corners') {
+        if (!quadHandle && event.target !== ui.cropQuadPolygon) return;
+        event.preventDefault();
+        session.drag = {
+          kind: quadHandle ? 'quad-corner' : 'move-quad',
+          corner: quadHandle ? Number(quadHandle.dataset.quadCorner) : -1,
+          startX: event.clientX, startY: event.clientY,
+          quad: session.quad.map((p) => ({ ...p })),
+          pointerId: event.pointerId
+        };
+      } else {
+        event.preventDefault();
+        session.drag = {
+          kind: handle ? 'resize' : 'move',
+          handle: handle ? handle.dataset.handle : '',
+          startX: event.clientX, startY: event.clientY,
+          rect: { ...session.crop },
+          pointerId: event.pointerId
+        };
+      }
+      const captureTarget = quadHandle || (session.mode === 'corners' ? ui.cropQuadPolygon : ui.cropRect);
+      if (captureTarget && captureTarget.setPointerCapture && event.pointerId !== undefined) {
+        try { captureTarget.setPointerCapture(event.pointerId); } catch (_) {}
+      }
+    }
+
+    function continueCropDrag(event) {
+      const session = app.cropSession;
+      if (!session || !session.drag) return;
+      event.preventDefault();
+      const drag = session.drag;
+      const displayW = Math.max(1, ui.cropSurface.clientWidth);
+      const displayH = Math.max(1, ui.cropSurface.clientHeight);
+      const dx = (event.clientX - drag.startX) / displayW;
+      const dy = (event.clientY - drag.startY) / displayH;
+
+      if (drag.kind === 'quad-corner' || drag.kind === 'move-quad') {
+        let candidate;
+        if (drag.kind === 'quad-corner') {
+          candidate = drag.quad.map((p) => ({ ...p }));
+          candidate[drag.corner] = { x: clamp(candidate[drag.corner].x + dx, 0, 1), y: clamp(candidate[drag.corner].y + dy, 0, 1) };
+        } else {
+          const minX = Math.min(...drag.quad.map((p) => p.x));
+          const maxX = Math.max(...drag.quad.map((p) => p.x));
+          const minY = Math.min(...drag.quad.map((p) => p.y));
+          const maxY = Math.max(...drag.quad.map((p) => p.y));
+          const shiftX = clamp(dx, -minX, 1 - maxX);
+          const shiftY = clamp(dy, -minY, 1 - maxY);
+          candidate = drag.quad.map((p) => ({ x: p.x + shiftX, y: p.y + shiftY }));
+        }
+        if (isValidCropQuad(candidate)) {
+          session.quad = candidate;
+          updateCropOverlay();
+        }
+        return;
+      }
+
+      const minW = Math.min(0.08, 28 / displayW);
+      const minH = Math.min(0.08, 28 / displayH);
+      let { x, y, w, h } = drag.rect;
+      if (drag.kind === 'move') {
+        x = clamp(drag.rect.x + dx, 0, 1 - w);
+        y = clamp(drag.rect.y + dy, 0, 1 - h);
+      } else {
+        const handle = drag.handle;
+        let left = drag.rect.x, top = drag.rect.y, right = drag.rect.x + drag.rect.w, bottom = drag.rect.y + drag.rect.h;
+        if (handle.includes('w')) left = clamp(drag.rect.x + dx, 0, right - minW);
+        if (handle.includes('e')) right = clamp(drag.rect.x + drag.rect.w + dx, left + minW, 1);
+        if (handle.includes('n')) top = clamp(drag.rect.y + dy, 0, bottom - minH);
+        if (handle.includes('s')) bottom = clamp(drag.rect.y + drag.rect.h + dy, top + minH, 1);
+        x = left; y = top; w = right - left; h = bottom - top;
+      }
+      session.crop = { x, y, w, h };
+      positionCropRect();
+    }
+
+    function endCropDrag() {
+      if (app.cropSession?.drag) app.cropSession.drag = null;
+    }
+
+    // ==========================================
+    // 11. Shadow fix (per-page)
+    // ==========================================
+    function fitShadowSurface() {
+      const session = app.shadowSession;
+      if (!session || !session.preview) return;
+      const w = session.preview.width, h = session.preview.height;
+      const stageStyle = getComputedStyle(ui.shadowStage);
+      const horizontalPadding = parseFloat(stageStyle.paddingLeft || 0) + parseFloat(stageStyle.paddingRight || 0);
+      const availableWidth = Math.max(140, ui.shadowStage.clientWidth - horizontalPadding);
+      const mobile = window.matchMedia && window.matchMedia('(max-width: 540px)').matches;
+      const availableHeight = mobile ? Math.max(160, window.innerHeight * 0.5) : Math.max(160, Math.min(window.innerHeight * 0.55, 560));
+      const factor = Math.min(1, availableWidth / w, availableHeight / h);
+      const displayW = Math.max(1, Math.round(w * factor));
+      const displayH = Math.max(1, Math.round(h * factor));
+      ui.shadowSurface.style.width = `${displayW}px`;
+      ui.shadowSurface.style.height = `${displayH}px`;
+      ui.shadowCanvas.style.width = `${displayW}px`;
+      ui.shadowCanvas.style.height = `${displayH}px`;
+    }
+
+    function renderShadowBoxes() {
+      const session = app.shadowSession;
+      if (!session) return;
+      ui.shadowBoxContainer.innerHTML = '';
+      const drawBox = (box, isActive) => {
+        const div = document.createElement('div');
+        div.className = 'shadow-box-overlay';
+        div.style.left = `${box.x * 100}%`;
+        div.style.top = `${box.y * 100}%`;
+        div.style.width = `${box.w * 100}%`;
+        div.style.height = `${box.h * 100}%`;
+        if (isActive) div.style.borderStyle = 'solid';
+        ui.shadowBoxContainer.appendChild(div);
+      };
+      session.boxes.forEach((b) => drawBox(b, false));
+      if (session.activeBox) drawBox(session.activeBox, true);
+    }
+
+    async function openShadowFix(id) {
+      if (app.busy) return;
+      const page = app.pages.find((p) => p.id === id);
+      if (!page) return;
+      app.selectedId = page.id;
+      loadPageSettingsToUI(page);
+      app.shadowSession = {
+        id: page.id,
+        boxes: page.shadowBoxes ? page.shadowBoxes.map((b) => ({ ...b })) : [],
+        activeBox: null,
+        startX: 0,
+        startY: 0,
+        preview: null
+      };
+      ui.shadowModal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      try {
+        const raw = await makeCroppedCanvas(page, PREVIEW_MAX_EDGE, PREVIEW_MAX_PIXELS, null, page.settings);
+        app.shadowSession.preview = raw;
+        ui.shadowCanvas.width = raw.width;
+        ui.shadowCanvas.height = raw.height;
+        ui.shadowCanvas.getContext('2d').drawImage(raw, 0, 0);
+        fitShadowSurface();
+        renderShadowBoxes();
+      } catch (error) {
+        setStatus(`Could not open shadow fixer: ${error.message}`, true);
+      }
+    }
+
+    function closeShadowFix(commit) {
+      const session = app.shadowSession;
+      if (!session) return;
+      const page = app.pages.find((p) => p.id === session.id);
+      if (session.preview) cleanupCanvas(session.preview);
+      ui.shadowModal.hidden = true;
+      document.body.style.overflow = '';
+      app.shadowSession = null;
+      if (commit && page) {
+        page.shadowBoxes = session.boxes.map((b) => ({ ...b }));
+        page.dirty = true;
+        revokeOutput(page);
+        renderPages();
+        processPages([page], 'Applying localized shadow fixes');
+      }
+    }
+
+    ui.shadowSurface.addEventListener('pointerdown', (e) => {
+      const session = app.shadowSession;
+      if (!session || e.button > 0) return;
+      const rect = ui.shadowSurface.getBoundingClientRect();
+      session.startX = clamp((e.clientX - rect.left) / rect.width, 0, 1);
+      session.startY = clamp((e.clientY - rect.top) / rect.height, 0, 1);
+      session.activeBox = { x: session.startX, y: session.startY, w: 0, h: 0 };
+      try { ui.shadowSurface.setPointerCapture(e.pointerId); } catch (_) {}
+      renderShadowBoxes();
+    });
+    ui.shadowSurface.addEventListener('pointermove', (e) => {
+      const session = app.shadowSession;
+      if (!session || !session.activeBox) return;
+      const rect = ui.shadowSurface.getBoundingClientRect();
+      const curX = clamp((e.clientX - rect.left) / rect.width, 0, 1);
+      const curY = clamp((e.clientY - rect.top) / rect.height, 0, 1);
+      session.activeBox.x = Math.min(session.startX, curX);
+      session.activeBox.y = Math.min(session.startY, curY);
+      session.activeBox.w = Math.abs(curX - session.startX);
+      session.activeBox.h = Math.abs(curY - session.startY);
+      renderShadowBoxes();
+    });
+    function endShadowDrag(e) {
+      const session = app.shadowSession;
+      if (!session || !session.activeBox) return;
+      if (session.activeBox.w > 0.01 && session.activeBox.h > 0.01) session.boxes.push(session.activeBox);
+      session.activeBox = null;
+      try { ui.shadowSurface.releasePointerCapture(e.pointerId); } catch (_) {}
+      renderShadowBoxes();
+    }
+    ui.shadowSurface.addEventListener('pointerup', endShadowDrag);
+    ui.shadowSurface.addEventListener('pointercancel', endShadowDrag);
+    ui.shadowSurface.addEventListener('lostpointercapture', endShadowDrag);
+
+    // ==========================================
+    // 12. PDF export
+    // ==========================================
+    function encodePdfHexString(str) {
+      return '<' + Array.from(str).map((c) => c.charCodeAt(0).toString(16).padStart(4, '0')).join('') + '>';
+    }
+    function asciiBytes(text) {
+      const bytes = new Uint8Array(text.length);
+      for (let i = 0; i < text.length; i++) bytes[i] = text.charCodeAt(i) & 255;
+      return bytes;
+    }
+    function joinBytes(parts) {
+      const length = parts.reduce((sum, p) => sum + p.length, 0);
+      const result = new Uint8Array(length);
+      let offset = 0;
+      for (const part of parts) { result.set(part, offset); offset += part.length; }
+      return result;
+    }
+    async function blobToBytes(blob) {
+      if (typeof blob.arrayBuffer === 'function') return new Uint8Array(await blob.arrayBuffer());
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(new Uint8Array(reader.result));
+        reader.onerror = () => reject(new Error('Could not read processed page for PDF.'));
+        reader.readAsArrayBuffer(blob);
+      });
+    }
+
+    async function createPdfBlob(pages) {
+      const sizeKey = app.export.pageSize === 'letter' ? 'letter' : 'a4';
+      const sizes = PDF_SIZES[sizeKey];
+      const jpegPages = [];
+      for (const page of pages) {
+        if (!page.outputBlob) throw new Error(`“${page.name}” has not been enhanced yet.`);
+        const jpegBytes = await blobToBytes(page.outputBlob);
+        const landscape = page.outputWidth / page.outputHeight > 1.08;
+        let pageW, pageH;
+        if (app.export.pageSize === 'auto') {
+          const scale = 72 / 96;
+          pageW = page.outputWidth * scale;
+          pageH = page.outputHeight * scale;
+        } else {
+          [pageW, pageH] = landscape ? sizes.landscape : sizes.portrait;
+        }
+        const fitScale = Math.min(pageW / page.outputWidth, pageH / page.outputHeight);
+        const imageW = page.outputWidth * fitScale;
+        const imageH = page.outputHeight * fitScale;
+        const imageX = (pageW - imageW) / 2;
+        const imageY = (pageH - imageH) / 2;
+        jpegPages.push({ page, jpegBytes, pageW, pageH, imageW, imageH, imageX, imageY });
+      }
+
+      const objectCount = 3 + jpegPages.length * 3;
+      const objects = new Array(objectCount + 1);
+      objects[1] = asciiBytes('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+      const kids = jpegPages.map((_, i) => `${4 + i * 3} 0 R`).join(' ');
+      objects[2] = asciiBytes(`2 0 obj\n<< /Type /Pages /Count ${jpegPages.length} /Kids [ ${kids} ] >>\nendobj\n`);
+      const titleHex = encodePdfHexString('Scanned Document');
+      objects[3] = asciiBytes(`3 0 obj\n<< /Title ${titleHex} /Producer (K210209 Scan Studio) >>\nendobj\n`);
+
+      jpegPages.forEach((data, index) => {
+        const pageObject = 4 + index * 3;
+        const contentObject = pageObject + 1;
+        const imageObject = pageObject + 2;
+        const content = `q\n${data.imageW.toFixed(3)} 0 0 ${data.imageH.toFixed(3)} ${data.imageX.toFixed(3)} ${data.imageY.toFixed(3)} cm\n/Im0 Do\nQ\n`;
+        objects[pageObject] = asciiBytes(`${pageObject} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${data.pageW.toFixed(3)} ${data.pageH.toFixed(3)}] /Resources << /XObject << /Im0 ${imageObject} 0 R >> >> /Contents ${contentObject} 0 R >>\nendobj\n`);
+        objects[contentObject] = asciiBytes(`${contentObject} 0 obj\n<< /Length ${asciiBytes(content).length} >>\nstream\n${content}endstream\nendobj\n`);
+        objects[imageObject] = joinBytes([
+          asciiBytes(`${imageObject} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${data.page.outputWidth} /Height ${data.page.outputHeight} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${data.jpegBytes.length} >>\nstream\n`),
+          data.jpegBytes,
+          asciiBytes('\nendstream\nendobj\n')
+        ]);
+      });
+
+      const chunks = [asciiBytes('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n')];
+      const offsets = new Array(objectCount + 1).fill(0);
+      let byteOffset = chunks[0].length;
+      for (let id = 1; id <= objectCount; id++) {
+        offsets[id] = byteOffset;
+        chunks.push(objects[id]);
+        byteOffset += objects[id].length;
+      }
+      const xrefOffset = byteOffset;
+      let xref = `xref\n0 ${objectCount + 1}\n0000000000 65535 f \n`;
+      for (let id = 1; id <= objectCount; id++) xref += `${String(offsets[id]).padStart(10, '0')} 00000 n \n`;
+      xref += `trailer\n<< /Size ${objectCount + 1} /Root 1 0 R /Info 3 0 R >>\nstartxref\n${xrefOffset}\n%%EOF\n`;
+      chunks.push(asciiBytes(xref));
+      return new Blob(chunks, { type: 'application/pdf' });
+    }
+
+    async function savePdf() {
+      if (app.busy || !app.pages.length) return;
+      try {
+        await processPendingPages();
+        if (app.pages.some(isPageDirty)) {
+          setStatus('PDF not created because one or more pages could not be enhanced. Fix those pages and try again.', true, true);
+          return;
+        }
+        setBusy(true);
+        setStatus('Assembling the PDF…', false, true);
+        $('#progressBar').style.width = '55%';
+        await nextFrame();
+        const pdfBlob = await createPdfBlob(app.pages);
+        $('#progressBar').style.width = '100%';
+        const url = URL.createObjectURL(pdfBlob);
+        const anchor = document.createElement('a');
+        anchor.href = url;
+        const timestamp = new Date().toISOString().replace(/[:.]/g, '-').substring(0, 19);
+        anchor.download = `K210209-Scan-${timestamp}.pdf`;
+        anchor.style.display = 'none';
+        document.body.appendChild(anchor);
+        anchor.click();
+        anchor.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 30000);
+        setBusy(false);
+        setStatus('Your PDF is ready. Check your browser downloads.', false, true);
+      } catch (error) {
+        setBusy(false);
+        console.error('PDF export failed:', error);
+        setStatus(`PDF export failed. ${error.message || 'Try fewer pages or a smaller image.'}`, true, true);
+      }
+    }
+
+    // ==========================================
+    // 13. Theme
+    // ==========================================
+    function initTheme() {
+      const stored = localStorage.getItem('scan-studio-theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const theme = stored || (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+      updateThemeIcon(theme);
+    }
+    function updateThemeIcon(theme) {
+      const btn = $('#themeBtn');
+      if (!btn) return;
+      btn.innerHTML = theme === 'dark'
+        ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>'
+        : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+    }
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || 'light';
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('scan-studio-theme', next);
+      updateThemeIcon(next);
+    }
+
+    // ==========================================
+    // 14. Event wiring
+    // ==========================================
+    $('#browseBtn').addEventListener('click', () => ui.galleryInput.click());
+    $('#cameraBtn').addEventListener('click', () => ui.cameraInput.click());
+    ui.galleryInput.addEventListener('change', async (e) => { await addFiles(e.target.files); e.target.value = ''; });
+    ui.cameraInput.addEventListener('change', async (e) => { await addFiles(e.target.files); e.target.value = ''; });
+    ui.dropZone.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ui.galleryInput.click(); }
+    });
+    ['dragenter', 'dragover'].forEach((evt) => ui.dropZone.addEventListener(evt, (e) => {
+      e.preventDefault(); ui.dropZone.classList.add('is-dragover');
+    }));
+    ['dragleave', 'drop'].forEach((evt) => ui.dropZone.addEventListener(evt, (e) => {
+      e.preventDefault(); ui.dropZone.classList.remove('is-dragover');
+    }));
+    ui.dropZone.addEventListener('drop', (e) => addFiles(e.dataTransfer?.files));
+
+    ui.pageGrid.addEventListener('click', (e) => {
+      const actionBtn = e.target.closest('[data-action]');
+      const card = e.target.closest('.page-card');
+      if (!card) return;
+      const id = Number(card.dataset.id);
+      const action = actionBtn ? actionBtn.dataset.action : 'select';
+      if (action === 'select') {
+        app.selectedId = id;
+        loadPageSettingsToUI(activePage());
+        renderPages();
+        scheduleLivePreview();
+      } else if (action === 'crop') openCrop(id);
+      else if (action === 'remove' && !app.busy) removePage(id);
+      else if (action === 'up' && !app.busy) movePage(id, -1);
+      else if (action === 'down' && !app.busy) movePage(id, 1);
+    });
+
+    ['modeSelect', 'inkRange', 'shadowRange', 'contrastRange', 'sharpenRange', 'backgroundMode', 'backgroundColor'].forEach((id) => {
+      const el = $(`#${id}`);
+      if (el) {
+        el.addEventListener('input', updateSettingFromControls);
+        el.addEventListener('change', updateSettingFromControls);
+      }
+    });
+
+    $('#pageSizeSelect').addEventListener('change', () => {
+      app.export.pageSize = $('#pageSizeSelect').value;
+    });
+    $('#qualitySelect').addEventListener('change', () => {
+      app.export.quality = Number($('#qualitySelect').value) || 0.92;
+    });
+
+    $('#enhanceBtn').addEventListener('click', () => processPages([...app.pages], 'Re-cleaning all pages'));
+    $('#pdfBtn').addEventListener('click', savePdf);
+    $('#clearBtn').addEventListener('click', clearAllPages);
+    $('#applyToAllBtn').addEventListener('click', applySettingsToAll);
+    $('#resetPageBtn').addEventListener('click', resetPageSettings);
+    $('#themeBtn').addEventListener('click', toggleTheme);
+
+    // Crop
+    $('#cropCloseBtn').addEventListener('click', () => closeCrop(false));
+    $('#cancelCropBtn').addEventListener('click', () => closeCrop(false));
+    $('#applyCropBtn').addEventListener('click', () => closeCrop(true));
+    $('#rotateLeftBtn').addEventListener('click', () => rotateCrop(-90));
+    $('#rotateRightBtn').addEventListener('click', () => rotateCrop(90));
+    $('#modeAutoBtn').addEventListener('click', () => setPerspectiveMode('auto'));
+    $('#modeSlidersBtn').addEventListener('click', () => setPerspectiveMode('sliders'));
+    $('#modeCornersBtn').addEventListener('click', () => setPerspectiveMode('corners'));
+    $('#modeNoneBtn').addEventListener('click', () => setPerspectiveMode('none'));
+    $('#angleSlider').addEventListener('input', handleCropSliders);
+    $('#tiltXSlider').addEventListener('input', handleCropSliders);
+    $('#tiltYSlider').addEventListener('input', handleCropSliders);
+    [ui.cropRect, ui.cropQuadUi].forEach((el) => {
+      el.addEventListener('pointerdown', startCropDrag);
+      el.addEventListener('pointermove', continueCropDrag);
+      el.addEventListener('pointerup', endCropDrag);
+      el.addEventListener('pointercancel', endCropDrag);
+      el.addEventListener('lostpointercapture', endCropDrag);
+    });
+    ui.cropModal.addEventListener('click', (e) => { if (e.target === ui.cropModal) closeCrop(false); });
+
+    // Shadow
+    $('#openShadowFixBtn').addEventListener('click', () => { if (app.selectedId) openShadowFix(app.selectedId); });
+    $('#shadowCloseBtn').addEventListener('click', () => closeShadowFix(false));
+    $('#cancelShadowBtn').addEventListener('click', () => closeShadowFix(false));
+    $('#applyShadowBtn').addEventListener('click', () => closeShadowFix(true));
+    $('#shadowClearBtn').addEventListener('click', () => {
+      if (app.shadowSession) { app.shadowSession.boxes = []; renderShadowBoxes(); }
+    });
+    ui.shadowModal.addEventListener('click', (e) => { if (e.target === ui.shadowModal) closeShadowFix(false); });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (!ui.cropModal.hidden) closeCrop(false);
+        if (!ui.shadowModal.hidden) closeShadowFix(false);
+      }
+    });
+    window.addEventListener('resize', () => {
+      if (!ui.cropModal.hidden && app.cropSession) fitCropSurface();
+      if (!ui.shadowModal.hidden && app.shadowSession) fitShadowSurface();
+    });
+
+    // Init
+    initTheme();
+    loadPageSettingsToUI(null);
+    renderPages();
+  })();
+  </script>
+</body>
+</html>
