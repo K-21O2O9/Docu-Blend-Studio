@@ -26,9 +26,9 @@ PageCraft's proprietary notice does not apply to these components. Their origina
 
 This table is an initial inventory, not a legal certification. Licence metadata can change between versions and a package may include separately licensed fonts, icons, models or other assets. The licence file shipped with the exact package version is the controlling source.
 
-## Runtime fallback discrepancy to resolve
+## Runtime fallback version check
 
-The main public/index.html references a CDN fallback for fabric@5.3.1, while package.json declares fabric@5.3.0. These versions must be reconciled and the actual runtime version recorded. Do not assume the package pin and browser fallback are identical.
+The previous Fabric mismatch has been corrected: public/index.html now references fabric@5.3.0, matching package.json. Verify the deployed asset and repeat this check after upgrades.
 
 The application also references Google Fonts and jsDelivr fallback URLs. Record the exact font families, font files, library versions and applicable upstream terms used by the deployed build.
 
