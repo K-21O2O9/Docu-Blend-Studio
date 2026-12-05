@@ -117,7 +117,7 @@ If a provision is unlawful or unenforceable, it will be limited or severed only 
 ## 17. Contact and notices
 
 Legal operator: **K210209 (individual creator using a public project handle; not a registered business)**  
-Business address: **[INSERT VALID BUSINESS / SERVICE ADDRESS IF REQUIRED]**  
+Business address: **Not supplied in this public draft; disclose an address if required by applicable law.**  
 Legal and privacy email: **k210209.studios@gmail.com**
 
-Do not launch with placeholder contact information. The operator must provide a working route for legal notices, privacy requests and copyright complaints.
+Do not treat this draft as final. The public project handle is not a substitute for the creator's legal identity where required by law. Confirm contact/address disclosure requirements with an adult/guardian and qualified Mauritius counsel.
