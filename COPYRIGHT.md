@@ -6,13 +6,13 @@ PageCraft is the project name used by the repository at https://github.com/K-21O
 
 ## Rights holder
 
-- Full legal name of rights holder: **[INSERT AND VERIFY]**
-- Legal form / registration number, if applicable: **[INSERT OR MARK NOT APPLICABLE]**
-- Correspondence address: **[INSERT]**
-- Copyright/licensing contact: **[INSERT MONITORED EMAIL]**
-- Effective date: **[INSERT DATE RIGHTS HOLDER APPROVES]**
+- Public project attribution: **K210209** (individual creator's project handle; not a registered business)
+- Legal form: **Individual creator; no registered company or business entity**
+- Public correspondence route: **k210209.studios@gmail.com**
+- Copyright/licensing contact: **k210209.studios@gmail.com**
+- Effective date: **5 December 2026 (subject to creator confirmation)**
 
-Do not treat the GitHub account name K-21O2O9, a studio label, or the project name as proof of a legal person's identity or ownership.
+K210209 is the creator's supplied public project attribution, not a registered company or verified legal name. Where law requires disclosure of the natural person's legal identity, this public alias alone may be insufficient.
 
 ## Scope
 
