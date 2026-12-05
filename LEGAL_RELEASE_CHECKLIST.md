@@ -5,11 +5,11 @@ This checklist is a practical work plan, not a legal certification.
 
 ## A. Identity and ownership — must complete
 
-- [ ] Identify the actual natural person or registered legal entity operating PageCraft.
+- [ ] K210209 is currently only the creator's public project handle; confirm with an adult/guardian and qualified Mauritius counsel how the natural person's legal identity and responsibilities must be represented before launch.
 - [ ] Confirm who owns each original source file, design, logo, text and graphic.
 - [ ] Obtain written assignments or contributor agreements where needed.
 - [ ] Replace every [INSERT ...] placeholder in legal documents.
-- [ ] Set up a monitored legal/privacy/security email address and valid contact address.
+- [x] Public contact email supplied: k210209.studios@gmail.com. Confirm that it is monitored and determine whether a postal/contact address must also be published.
 - [ ] Keep private evidence of authorship, assignments and asset purchases.
 - [ ] Conduct trademark clearance for PageCraft in every intended market. Similar product names exist; do not assume the name is available.
 
@@ -33,8 +33,8 @@ This checklist is a practical work plan, not a legal certification.
 - [ ] Confirm which request fields are logged and the retention period for each provider.
 - [ ] Confirm whether any documents, extracted text, thumbnails or OCR results ever leave the browser.
 - [ ] Identify all international transfers and applicable safeguards.
-- [ ] Determine controller/processor roles and registration obligations under the Mauritius Data Protection Act 2017.
-- [ ] Determine whether a Data Protection Officer or other statutory appointment is required.
+- [ ] Confirm controller/processor status and registration obligations with the Mauritius Data Protection Office. Do not assume being 17 or not having a registered company creates an exemption.
+- [ ] Confirm whether a Data Protection Officer or other statutory appointment is required; arrange adult/guardian assistance before processing public users' personal data.
 - [ ] Establish processes for access, correction, deletion, objection and complaints.
 - [ ] Establish a breach response and notification procedure.
 - [ ] Have a Mauritius-qualified lawyer or data-protection professional review the Privacy Policy.
