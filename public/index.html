@@ -7800,6 +7800,11 @@
         closeButton.focus({ preventScroll: true });
       });
       closeButton.addEventListener('click', closeScanner);
+      window.addEventListener('message', function (event) {
+        if (event.origin !== window.location.origin) return;
+        if (event.source !== frame.contentWindow) return;
+        if (event.data && event.data.type === 'PAGECRAFT_CLOSE_DOCUMENT_SCANNER') closeScanner();
+      });
       document.addEventListener('keydown', function (event) {
         if (event.key === 'Escape' && !overlay.classList.contains('hidden')) closeScanner();
       });
