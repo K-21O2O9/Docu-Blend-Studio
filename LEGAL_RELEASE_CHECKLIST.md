@@ -8,7 +8,7 @@ This checklist is a practical work plan, not a legal certification.
 - [ ] K210209 is currently only the creator's public project handle; confirm with an adult/guardian and qualified Mauritius counsel how the natural person's legal identity and responsibilities must be represented before launch.
 - [ ] Confirm who owns each original source file, design, logo, text and graphic.
 - [ ] Obtain written assignments or contributor agreements where needed.
-- [ ] Replace every [INSERT ...] placeholder in legal documents.
+- [ ] Confirm all legal documents contain accurate identity/contact disclosures and no unresolved placeholders.
 - [x] Public contact email supplied: k210209.studios@gmail.com. Confirm that it is monitored and determine whether a postal/contact address must also be published.
 - [ ] Keep private evidence of authorship, assignments and asset purchases.
 - [ ] Conduct trademark clearance for PageCraft in every intended market. Similar product names exist; do not assume the name is available.
