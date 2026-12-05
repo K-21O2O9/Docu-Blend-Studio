@@ -17,7 +17,7 @@ This checklist is a practical work plan, not a legal certification.
 
 - [ ] Decide whether the original PageCraft code is proprietary or open source. Current LICENSE is a custom proprietary all-rights-reserved draft, not an OSI-approved licence.
 - [ ] Confirm the rights holder has authority to impose that licence.
-- [ ] Reconcile the Fabric version discrepancy: package.json says 5.3.0; the browser fallback references 5.3.1.
+- [x] Reconciled Fabric fallback: public/index.html now uses 5.3.0 to match package.json.
 - [ ] Commit package-lock.json; it was not present in the reviewed repository.
 - [ ] Generate a complete transitive SBOM for the exact production build.
 - [ ] Inspect exact package licence files, notices and bundled assets.
