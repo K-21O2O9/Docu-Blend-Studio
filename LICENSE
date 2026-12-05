@@ -1,0 +1,38 @@
+PROPRIETARY SOFTWARE NOTICE — ALL RIGHTS RESERVED
+
+Copyright (c) 2026 [INSERT THE FULL LEGAL NAME OF THE COPYRIGHT OWNER].
+Project: PageCraft
+Repository: https://github.com/K-21O2O9/Page-Craft-Pro
+
+IMPORTANT: This is a custom proprietary rights notice, not an OSI-approved open-source licence and not a substitute for separate licences covering third-party components.
+
+1. OWNERSHIP
+Except for third-party components identified in THIRD_PARTY_NOTICES.md, the original source code, application design, original text, original graphics, branding elements and other original materials in this repository (the "PageCraft Materials") are reserved to their respective lawful rights holders.
+
+Do not insert a person's name or business name unless that person or entity actually owns, or is authorised to administer, the relevant rights. If ownership is shared, employment-related, commissioned or otherwise disputed, obtain legal advice before publishing this notice.
+
+2. NO GENERAL REUSE LICENCE
+To the maximum extent permitted by applicable law, no licence is granted to copy, modify, adapt, translate, publish, distribute, sublicense, sell, commercially exploit, create derivative works from, or redistribute the PageCraft Materials, in whole or in substantial part, except where:
+(a) the relevant rights holder gives prior written permission;
+(b) applicable law grants a non-waivable right; or
+(c) a separate third-party licence expressly permits the relevant use of a third-party component.
+
+Viewing this public repository through GitHub and actions that GitHub's own Terms of Service permit are governed by those platform terms. This notice does not attempt to remove rights that GitHub's terms or applicable law grant.
+
+3. THIRD-PARTY MATERIALS
+This notice does not apply to third-party libraries, fonts, icons, models, OCR language data or other materials. Those materials remain under their respective licences and notices. See THIRD_PARTY_NOTICES.md. If a third-party licence conflicts with this notice, the third-party licence governs that third-party material.
+
+4. TRADEMARKS
+No right to use the PageCraft name, logos, marks, product names or confusingly similar branding is granted by this notice. Third-party names and marks belong to their respective owners.
+
+5. PERMISSION REQUESTS
+For permission requests, contact: [INSERT A MONITORED LEGAL/LICENSING EMAIL ADDRESS].
+Do not publish this file with placeholders. Replace placeholders only after confirming the legal rights holder and contact route.
+
+6. NO WARRANTY
+The PageCraft Materials are provided for inspection and development purposes on an "AS IS" basis, without warranties to the extent permitted by applicable law. Nothing in this paragraph excludes a warranty or right that cannot lawfully be excluded.
+
+7. GOVERNING LAW
+This notice is subject to applicable mandatory law. Any governing-law or jurisdiction clause must be confirmed by the rights holder's lawyer before commercial publication.
+
+This file is not legal advice. A custom proprietary notice cannot cure an ownership defect or override third-party licence obligations.
