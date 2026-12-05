@@ -966,6 +966,80 @@
  #pc-desktop-bar .pc-view-controls{display:flex;flex-wrap:wrap;max-width:100%;gap:4px}
  #pc-desktop-bar .pc-view-btn{min-height:36px;min-width:36px}
 }
+
+/* PAGECRAFT UNIVERSAL RESPONSIVE PASS — every non-PDF format surface */
+#universal-editor,#uf-content,#uf-content>*{min-width:0;max-width:100%;box-sizing:border-box}
+#universal-editor{width:100%;overflow:visible}
+#universal-editor .uf-document-bar{min-width:0;max-width:100%;flex-wrap:wrap}
+#universal-editor .uf-document-bar>div{min-width:0}
+#universal-editor .uf-document-bar button{flex:0 0 auto}
+#uf-content{width:100%;max-width:100%;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#uf-content img,#uf-content video,#uf-content canvas,#uf-content svg{max-width:100%;height:auto}
+#uf-content input,#uf-content select,#uf-content textarea{box-sizing:border-box;max-width:100%;min-width:0}
+#uf-toolbar{max-width:100%;min-width:0;box-sizing:border-box}
+#uf-toolbar .uf-tool-btn{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#universal-editor .uf-rich-editor{width:100%;max-width:100%;min-width:0;overflow-wrap:anywhere}
+#universal-editor .uf-word-stage,#universal-editor .uf-slide-stage,#universal-editor .uf-image-stage{min-width:0;max-width:100%;box-sizing:border-box}
+#universal-editor .uf-grid{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+#universal-editor .uf-grid table{width:max-content;min-width:100%;max-width:none}
+#universal-editor .uf-table-wrap{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+#universal-editor .uf-code-editor{width:100%;max-width:100%;min-width:0;overflow:auto;overflow-wrap:anywhere;white-space:pre-wrap}
+#universal-editor .uf-preview,#universal-editor .uf-preview iframe{max-width:100%;min-width:0}
+#universal-editor .uf-split{min-width:0;max-width:100%}
+#universal-editor .uf-split>*{min-width:0;max-width:100%}
+#universal-editor .uf-slide{max-width:100%;height:auto}
+#universal-editor.pc-workspace-collapsed>.uf-document-bar{display:none!important}
+#universal-editor.pc-workspace-collapsed>.uf-tools-show{display:inline-flex!important;align-items:center;gap:7px}
+#universal-editor .uf-tools-show{touch-action:manipulation;cursor:pointer}
+@media(max-width:900px){
+ #universal-editor{gap:8px;padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+ #uf-content{min-height:0;max-height:none}
+ #universal-editor .uf-rich-editor .uf-doc-page{width:100%;max-width:100%;min-width:0;overflow-wrap:anywhere}
+ #universal-editor .uf-document-bar{gap:8px;padding:10px}
+ #universal-editor .uf-document-bar>div:last-child{display:flex;flex-wrap:wrap;align-items:center}
+ #universal-editor .uf-document-bar button{min-width:38px;min-height:38px}
+ #uf-toolbar.pc-toolbar-expanded:not(.hidden){display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-height:min(42dvh,360px)!important;overflow:auto!important;overscroll-behavior:contain}
+ #uf-toolbar .uf-tool-btn,#uf-toolbar button,#uf-toolbar select,#uf-toolbar label{min-width:0;max-width:100%;min-height:40px;justify-content:center;overflow-wrap:anywhere}
+ #universal-editor .uf-modal-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:560px){
+ #universal-editor .uf-document-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+ #universal-editor .uf-document-bar>div:first-child{grid-column:1;min-width:0}
+ #universal-editor .uf-document-bar>div:last-child{grid-column:2;grid-row:1;max-width:48vw;gap:4px}
+ #universal-editor .uf-document-bar h2{max-width:42vw;overflow:hidden;text-overflow:ellipsis}
+ #uf-toolbar.pc-toolbar-expanded:not(.hidden){grid-template-columns:repeat(3,minmax(0,1fr));max-height:min(38dvh,300px)!important;padding:8px!important}
+ #uf-toolbar .uf-tool-btn{min-height:42px;padding:6px 4px;font-size:10px;line-height:1.15}
+ #uf-toolbar .uf-tool-btn span{max-width:100%;overflow-wrap:anywhere}
+ #universal-editor .uf-slide-stage{padding:8px;min-height:38dvh}
+ #universal-editor .uf-image-stage{padding:8px;min-height:38dvh}
+ #universal-editor .uf-rich-editor .uf-doc-page{padding:18px 12px;min-height:0}
+ #universal-editor .uf-grid td{min-width:76px}
+ #universal-editor .uf-code-editor{font-size:12px;padding:10px}
+ #universal-editor .uf-preview iframe{height:50dvh;min-height:240px}
+ #universal-editor .uf-tools-show{position:sticky;top:4px;z-index:35;align-self:flex-end;min-height:42px}
+}
+@media(max-width:380px){
+ #universal-editor .uf-document-bar>div:last-child{max-width:46vw}
+ #uf-toolbar.pc-toolbar-expanded:not(.hidden){grid-template-columns:repeat(2,minmax(0,1fr))}
+ #universal-editor .uf-document-bar button{min-width:36px;min-height:36px}
+}
+/* Keep PPTX's complete tools panel collapsible and its restore control visible. */
+.pc-pptx-workspace.pc-pptx-tools-collapsed .pc-pptx-toolbar{display:none!important}
+.pc-pptx-workspace.pc-pptx-tools-collapsed>.pc-pptx-tools-show{display:inline-flex!important;align-items:center;justify-content:center}
+.pc-pptx-tools-show,.pc-pptx-toolbar #pc-pptx-tools-hide{touch-action:manipulation;min-height:42px;cursor:pointer}
+@media(max-width:720px){
+ .pc-pptx-toolbar{display:flex!important;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:7px;padding:8px}
+ .pc-pptx-toolbar-group{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;gap:6px;width:100%;min-width:0}
+ .pc-pptx-toolbar-group button,.pc-pptx-toolbar-group select{width:100%;min-width:0;max-width:100%;min-height:44px;padding:6px 3px;font-size:10px;line-height:1.15;white-space:normal;overflow-wrap:anywhere;justify-content:center}
+ .pc-pptx-toolbar-group button span{display:inline!important;white-space:normal;overflow-wrap:anywhere;text-align:center}
+ .pc-pptx-toolbar-group .pc-pptx-divider{display:none!important}
+ .pc-pptx-toolbar-group.pc-pptx-navigation{grid-template-columns:36px 36px minmax(52px,1fr) auto 36px 36px}
+ .pc-pptx-toolbar-group.pc-pptx-view-tools select{grid-column:span 2}
+ .pc-pptx-toolbar #pc-pptx-tools-hide{grid-column:1/-1}
+ .pc-pptx-tools-show{min-height:44px;margin:8px;align-self:stretch}
+}
+@media(prefers-reduced-motion:reduce){#uf-toolbar,#universal-editor .uf-tools-show,.pc-pptx-toolbar,.pc-pptx-tools-show{transition:none!important}}
+
 </style>
 </head>
 
