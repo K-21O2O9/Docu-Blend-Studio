@@ -1,6 +1,6 @@
 # PageCraft — Third-Party Software and Asset Notices
 
-**Inventory status: preliminary direct-dependency register; NOT a completed software bill of materials (SBOM).**  
+**Inventory status: preliminary direct-dependency register plus automated package-notice collection; NOT a completed software bill of materials (SBOM).**  
 Reviewed against the repository's package.json and application source. Versions below are the versions pinned in package.json, unless an application fallback is separately noted.
 
 PageCraft's proprietary notice does not apply to these components. Their original authors retain their rights. Each component is governed by its own licence. Before distributing a production build, inspect the exact package tarballs and bundled assets, retain the complete licence texts and copyright notices required by each licence, and audit all transitive dependencies.
@@ -38,9 +38,14 @@ The OCR endpoint retrieves .traineddata.gz language packs from https://tessdata.
 
 If ONNX models or other model files are added, record each model's source, version, licence, attribution and any usage restrictions separately.
 
+## Automated licence collection
+
+The build runs `scripts/collect-third-party-licenses.mjs` after copying browser dependencies. It scans the installed `node_modules` tree, including nested/transitive packages, records each package's declared licence metadata, copies root-level LICENSE/LICENCE/COPYING/NOTICE files into `public/third-party-licenses/`, and generates `THIRD_PARTY_LICENSES.md` and `public/third-party-licenses.html`. Packages with no detected root-level notice are flagged for manual review. This is a best-effort collection tool, not a legal interpretation or proof that every embedded asset is cleared. Run `npm install` and `npm run build` to generate the current report. The report can only be reproducible once package-lock.json is committed.
+
 ## Required release work
 
 1. Generate and commit package-lock.json; the repository reviewed did not contain one. Use npm ci for reproducible builds.
+2. Run `npm run build` and review the generated `THIRD_PARTY_LICENSES.md` and `public/third-party-licenses.html`; manually resolve every package with a missing notice.
 2. Generate a complete direct and transitive SBOM, for example in SPDX or CycloneDX format, from the exact release build.
 3. Inspect each installed package's LICENSE, COPYING, NOTICE and asset-specific notices.
 4. Include the required full licence texts and copyright notices in the distributed source and/or product notice page as required by each licence.
