@@ -1033,6 +1033,49 @@
 }
 
 
+
+/* FINAL DRAWER FLOW FIX: use the full available viewport; only the whole drawer
+   scrolls when its natural content is taller than the screen. */
+#left-drawer-panel{
+  width:min(100vw,420px)!important;
+  max-width:100vw!important;
+  height:var(--pc-app-height,100dvh)!important;
+  max-height:none!important;
+  min-height:0!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  padding-bottom:var(--pc-safe-bottom,env(safe-area-inset-bottom,0px))!important;
+}
+#left-drawer-panel>div:first-child{
+  position:relative;
+  flex:0 0 64px!important;
+  min-height:64px!important;
+}
+#left-drawer-panel>div:nth-child(2){
+  flex:0 0 auto!important;
+  min-height:min-content!important;
+  height:auto!important;
+  max-height:none!important;
+  overflow:visible!important;
+  padding-bottom:calc(1.25rem + var(--pc-safe-bottom,env(safe-area-inset-bottom,0px)))!important;
+}
+#left-drawer-panel #uf-menu-content,
+#left-drawer-panel #uf-menu-summary,
+#left-drawer-panel nav{min-width:0;max-width:100%;overflow-wrap:anywhere}
+@media(max-width:600px){
+  #left-drawer-panel{width:100vw!important;max-width:100vw!important}
+}
+@media(max-height:560px){
+  #left-drawer-panel{height:var(--pc-app-height,100dvh)!important;max-height:none!important}
+  #left-drawer-panel>div:nth-child(2){max-height:none!important}
+}
+/* PPTX keeps its presentation controls; there is no separate tools hide/show
+   control. The shared editor toolbar remains the sole tools toggle. */
+.pc-pptx-toolbar #pc-pptx-tools-hide{display:none!important}
+.pc-pptx-tools-show{display:none!important}
+
 </style>
 </head>
 
