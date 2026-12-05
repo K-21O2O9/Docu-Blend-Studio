@@ -7695,8 +7695,11 @@
         return template.innerHTML;
       }
       function pptxPlainTextForExport(obj){
-        const stored=String(obj?.text??'').replace(/\u00a0/g,' ').replace(/\r\n?/g,'\n');
-        if(stored.trim())return stored;
+        // The rich markup is what the editor renders and what the OOXML writer walks,
+        // so it is the canonical text. obj.text is only a plain-text summary that some
+        // mobile browsers truncate when innerText is unavailable. Reading the markup
+        // first keeps the writer, the overlay renderer and the export validator in
+        // agreement instead of comparing two different derivations.
         const template=document.createElement('template');
         template.innerHTML=resolvePptxTextHtml(obj?.textHtml||'');
         const output=[];
@@ -7711,7 +7714,9 @@
           if(block&&output.length&&output[output.length-1]!=='\n')output.push('\n');
         };
         for(const child of template.content.childNodes)walk(child);
-        return output.join('').replace(/\u00a0/g,' ').replace(/[\t ]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
+        const fromMarkup=output.join('').replace(/\u00a0/g,' ').replace(/[\t ]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
+        if(fromMarkup)return fromMarkup;
+        return String(obj?.text??'').replace(/\u00a0/g,' ').replace(/\r\n?/g,'\n').trim();
       }
       async function slideToSvg(slide, width=1920, options={}) {
         const c=S.current,ratio=num(c?.slideSettings?.widthEmu,12192000)/num(c?.slideSettings?.heightEmu,6858000),height=Math.round(width/ratio);
@@ -8057,6 +8062,7 @@
             if(ext==='svg')c.kind='svg';else if(ext==='html'||ext==='htm')c.kind='web';else if(ext==='md')c.kind='markdown';else c.kind='code';
           } else if(['xlsx','xls','xlsm','csv','tsv','ods'].includes(ext)){
             const XLSX=await needXLSX();c.workbook=XLSX.read(buffer,{type:'array',cellStyles:true,cellDates:true,bookVBA:true,raw:false});
+            if(ext==='xlsx'||ext==='xlsm')await importXlsxCellStyles(buffer,c.workbook);
             if(!c.workbook.SheetNames.length){c.workbook.SheetNames=['Sheet1'];c.workbook.Sheets.Sheet1={A1:{t:'s',v:''},'!ref':'A1'};}
             if(ext==='xlsm')c.warning=c.workbook.vbaraw?'VBA project data was detected. Macros are never executed in this browser editor. Verify the exported macro-enabled workbook in Microsoft Excel before replacing the original.':'No VBA project was detected. This editor does not execute macros; an original VBA project cannot be recovered if it was absent from the imported file.';
             if(['xlsx','xls','xlsm','ods'].includes(ext))c.warning=(c.warning?c.warning+' ':'')+'Workbook engine note: cells and supported formulas are editable, but charts, drawings, uncommon styles, custom XML and other advanced workbook features may not round-trip. Export to a separate copy and verify it in Excel or LibreOffice.';
@@ -8904,6 +8910,117 @@
         const comparable=obj=>{const copy={...obj};delete copy.text;delete copy.textHtml;return pptxVisualObjectFingerprint(copy);};
         return comparable(before)===comparable(after);
       }
+      function pptxMarkupRunSpecs(obj){
+        // Inline formatting the editor shows must survive a paragraph rebuild, so read the
+        // same rich markup the canvas renders and turn it into per-paragraph run specs.
+        const template=document.createElement('template');
+        template.innerHTML=resolvePptxTextHtml(obj?.textHtml||'');
+        const paragraphs=[];let runs=[];
+        const flush=()=>{paragraphs.push(runs);runs=[];};
+        const push=(text,style)=>{const value=String(text||'').replace(/\u00a0/g,' ');if(value)runs.push({text:value,...style});};
+        const toHex=value=>{
+          const text=String(value||'').trim();
+          if(/^#[0-9a-f]{6}$/i.test(text))return text.slice(1).toUpperCase();
+          if(/^#[0-9a-f]{3}$/i.test(text))return text.slice(1).split('').map(ch=>ch+ch).join('').toUpperCase();
+          const rgb=/rgba?\(\s*(\d+)[,\s]+(\d+)[,\s]+(\d+)/i.exec(text);
+          return rgb?[1,2,3].map(index=>Number(rgb[index]).toString(16).padStart(2,'0')).join('').toUpperCase():'';
+        };
+        const inheritStyle=(element,style)=>{
+          const next={...style};if(element.nodeType!==1)return next;
+          const tag=String(element.tagName||'').toUpperCase();
+          if(tag==='B'||tag==='STRONG')next.bold=true;
+          if(tag==='I'||tag==='EM')next.italic=true;
+          if(tag==='U')next.underline=true;
+          if(['S','STRIKE','DEL'].includes(tag))next.strike=true;
+          const css=String(element.getAttribute('style')||'');
+          if(!css)return next;
+          const weight=/font-weight\s*:\s*([\w]+)/i.exec(css)?.[1];
+          if(weight){if(['bold','bolder','700','800','900','600'].includes(weight.toLowerCase()))next.bold=true;else if(['normal','lighter','400','300','200','100'].includes(weight.toLowerCase()))next.bold=false;}
+          if(/font-style\s*:\s*italic|font-style\s*:\s*oblique/i.test(css))next.italic=true;
+          if(/text-decoration[^;]*line-through/i.test(css))next.strike=true;
+          if(/text-decoration[^;]*underline/i.test(css))next.underline=true;
+          const color=toHex(/color\s*:\s*([^;]+)/i.exec(css)?.[1]||'');
+          if(color)next.color=color;
+          const size=/font-size\s*:\s*([\d.]+)\s*(px|pt)/i.exec(css);
+          if(size){const points=Number(size[1])*(size[2].toLowerCase()==='px'?0.75:1);if(points>0)next.size=points;}
+          return next;
+        };
+        const walk=(node,style)=>{
+          if(node.nodeType===3){push(node.nodeValue,style);return;}
+          if(node.nodeType!==1)return;
+          const tag=String(node.tagName||'').toUpperCase();
+          if(tag==='BR'){flush();return;}
+          const block=tag==='P'||tag==='DIV'||tag==='LI';
+          if(block&&runs.length)flush();
+          const next=inheritStyle(node,style);
+          for(const child of node.childNodes)walk(child,next);
+          if(block&&runs.length)flush();
+        };
+        for(const child of template.content.childNodes)walk(child,{});
+        if(runs.length)flush();
+        return paragraphs;
+      }
+      function pptxRebuildNativeParagraphs(txBody,paragraphs,nextTexts,specs){
+        // Adding or removing a paragraph used to abandon the whole native save and rebuild
+        // every slide. Rebuild only the text body instead: each new paragraph is cloned
+        // from the nearest original paragraph so alignment and bullets survive, and each
+        // run keeps the formatting the editor shows.
+        const aNs='http://schemas.openxmlformats.org/drawingml/2006/main';
+        for(const paragraph of paragraphs){
+          if([...paragraph.getElementsByTagName('*')].some(node=>['fld','br','tab'].includes(node.localName)))return false;
+        }
+        const styled=Array.isArray(specs)&&specs.length===nextTexts.length?specs:null;
+        const templateAt=index=>paragraphs[Math.min(Math.max(index,0),paragraphs.length-1)];
+        const built=nextTexts.map((raw,index)=>{
+          const template=templateAt(index);
+          const pPr=[...template.children].find(node=>node.localName==='pPr');
+          // Rich markup describes the whole text box, so its runs inherit the box's first
+          // paragraph style instead of the styling of whichever paragraph they replaced;
+          // otherwise plain typed text silently picks up a neighbour's bold or colour.
+          const baseTemplate=styled?paragraphs[0]:template;
+          const firstRun=[...baseTemplate.children].find(node=>node.localName==='r');
+          const baseRPr=firstRun?[...firstRun.children].find(node=>node.localName==='rPr'):null;
+          const spec=styled?styled[index]:null;
+          const runs=spec&&spec.length?spec.map(run=>({...run})):[{text:String(raw??'')}];
+          if(pPr){
+            const bullet=[...pPr.children].find(node=>node.localName==='buChar');
+            const autoBullet=[...pPr.children].find(node=>node.localName==='buAutoNum');
+            if(bullet){const prefix=attr(bullet,'char','•')+' ';if(runs[0]?.text.startsWith(prefix))runs[0].text=runs[0].text.slice(prefix.length);}
+            else if(autoBullet&&runs[0]?.text.startsWith('• '))runs[0].text=runs[0].text.slice(2);
+          }
+          const paragraph=txBody.ownerDocument.createElementNS(aNs,'a:p');
+          if(pPr)paragraph.appendChild(pPr.cloneNode(true));
+          const drawn=runs.filter(run=>run.text);
+          for(const run of drawn){
+            const element=txBody.ownerDocument.createElementNS(aNs,'a:r');
+            const rPr=baseRPr?baseRPr.cloneNode(true):txBody.ownerDocument.createElementNS(aNs,'a:rPr');
+            if(run.bold!==undefined)rPr.setAttribute('b',run.bold?'1':'0');
+            if(run.italic!==undefined)rPr.setAttribute('i',run.italic?'1':'0');
+            if(run.strike)rPr.setAttribute('strike','sngStrike');
+            if(run.underline)rPr.setAttribute('u','sng');
+            if(run.size)rPr.setAttribute('sz',String(Math.round(run.size*100)));
+            if(run.color){
+              const existing=[...rPr.children].find(node=>node.localName==='solidFill');
+              if(existing)rPr.removeChild(existing);
+              const fill=txBody.ownerDocument.createElementNS(aNs,'a:solidFill'),colour=txBody.ownerDocument.createElementNS(aNs,'a:srgbClr');
+              colour.setAttribute('val',String(run.color));fill.appendChild(colour);rPr.insertBefore(fill,rPr.firstChild);
+            }
+            element.appendChild(rPr);
+            const text=txBody.ownerDocument.createElementNS(aNs,'a:t');
+            text.textContent=run.text;
+            if(/^\s|\s$/.test(run.text))text.setAttributeNS('http://www.w3.org/XML/1998/namespace','xml:space','preserve');
+            element.appendChild(text);paragraph.appendChild(element);
+          }
+          if(!drawn.length){
+            const end=[...template.children].find(node=>node.localName==='endParaRPr');
+            if(end)paragraph.appendChild(end.cloneNode(true));
+          }
+          return paragraph;
+        });
+        for(const paragraph of paragraphs)txBody.removeChild(paragraph);
+        for(const paragraph of built)txBody.appendChild(paragraph);
+        return true;
+      }
       function pptxPatchNativeTextShape(slideDoc,shapeId,originalObject,currentObject,slideNumber){
         const matches=[...slideDoc.getElementsByTagName('*')].filter(node=>node.localName==='cNvPr'&&String(node.getAttribute('id')||'')===String(shapeId));
         if(matches.length!==1)return false;
@@ -8911,8 +9028,9 @@
         if(!shape)return false;
         const txBody=[...shape.children].find(node=>node.localName==='txBody');if(!txBody)return false;
         const paragraphs=[...txBody.children].filter(node=>node.localName==='p');
-        const nextParagraphs=String(currentObject?.text??'').replace(/\r\n?/g,'\n').split('\n');
-        if(!paragraphs.length||paragraphs.length!==nextParagraphs.length)return false;
+        const nextParagraphs=pptxPlainTextForExport(currentObject).replace(/\r\n?/g,'\n').split('\n');
+        if(!paragraphs.length)return false;
+        if(paragraphs.length!==nextParagraphs.length)return pptxRebuildNativeParagraphs(txBody,paragraphs,nextParagraphs,pptxMarkupRunSpecs(currentObject));
         const updates=[];
         for(let i=0;i<paragraphs.length;i++){
           const paragraph=paragraphs[i];
@@ -8937,6 +9055,40 @@
         return true;
       }
 
+      async function pptxVerifyOverlayInk(png,width,height,objects,slideNumber){
+        // A reconstructed layer hides the original shapes beneath it. If the text failed to
+        // render into that layer the slide would arrive blank, so check that every text
+        // object that was rendered actually left visible pixels inside its own rectangle.
+        const inspect=(objects||[]).filter(obj=>obj&&obj.type!=='image'&&pptxPlainTextForExport(obj)&&num(obj.opacity,1)>0.05);
+        if(!inspect.length||typeof createImageBitmap!=='function')return true;
+        let bitmap=null,canvas=null;
+        try{
+          bitmap=await createImageBitmap(png);
+          canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
+          const ctx=canvas.getContext('2d',{willReadFrequently:true});
+          if(!ctx)return true;
+          ctx.clearRect(0,0,width,height);ctx.drawImage(bitmap,0,0,width,height);
+          const pixels=ctx.getImageData(0,0,width,height).data;
+          const hasInk=(x0,y0,x1,y1)=>{
+            const left=Math.max(0,Math.floor(x0)),top=Math.max(0,Math.floor(y0)),right=Math.min(width,Math.ceil(x1)),bottom=Math.min(height,Math.ceil(y1));
+            if(right<=left||bottom<=top)return false;
+            for(let y=top;y<bottom;y++){
+              let offset=(y*width+left)*4;
+              for(let x=left;x<right;x++,offset+=4)if(pixels[offset+3]>8)return true;
+            }
+            return false;
+          };
+          for(const obj of inspect){
+            const x=num(obj.x)/100*width,y=num(obj.y)/100*height,w=Math.max(1,num(obj.w)/100*width),h=Math.max(1,num(obj.h)/100*height);
+            if(x+w<0||y+h<0||x>width||y>height)continue;
+            if(!hasInk(x,y,x+w,y+h))throw new Error('PowerPoint text validation failed: the text from "'+String(obj.name||'text object').slice(0,60)+'" on slide '+slideNumber+' did not render into the reconstructed layer, so it would be missing from the saved presentation. No file was delivered; adjust that text box (colour, size or position) and retry.');
+          }
+          return true;
+        }finally{
+          if(bitmap&&bitmap.close)bitmap.close();
+          if(canvas){canvas.width=0;canvas.height=0;}
+        }
+      }
       async function applyPptxEditsToOriginal(sourceBuffer,editedSlides,settings={}){
         if(!sourceBuffer)throw new Error('The original PowerPoint package is unavailable. Reopen the original PPTX before saving edits.');
         const JSZip=await needZip(),zip=await JSZip.loadAsync(sourceBuffer),baseline=await PCPptx.importPresentation(sourceBuffer,zip);
@@ -9009,6 +9161,7 @@
             const render=await slideToSvg({background:'transparent',backgroundColor:'transparent',objects:deltaObjects},renderWidth,{robustText:true});
             const png=await svgToPngBlob(render.svg,render.width,render.height,{transparent:true,context:'slide '+(i+1)});
             if(!png.size)throw new Error('The edited objects on slide '+(i+1)+' could not be rendered.');
+            await pptxVerifyOverlayInk(png,render.width,render.height,deltaObjects,i+1);
             await pptxAddDeltaPicture(zip,slideDoc,slidePart,png,i+1,oldW,oldH);deltaSlides++;
             setStatus('Reconstructing PowerPoint · slide '+(i+1)+' of '+baseline.slides.length);
           }
@@ -9088,6 +9241,259 @@
       }
       function makeODFContent(name,html){return html;}
       function validateCurrent(){const c=S.current;if(!c)return;try{if(c.ext==='json')JSON.parse($('uf-code').value);else if(c.ext==='xml'||c.ext==='svg'){const d=new DOMParser().parseFromString($('uf-code').value,'application/xml');if(d.querySelector('parsererror'))throw new Error('XML syntax is not well-formed.');}else if(c.ext==='html'){const d=new DOMParser().parseFromString($('uf-code').value,'text/html');if(!d.documentElement)throw new Error('HTML document is invalid.');}setStatus('Validation passed');alert('Validation passed. No syntax errors were detected.');}catch(e){setStatus('Validation failed');alert('Validation failed: '+e.message);}}
+      async function importXlsxCellStyles(bytes,workbook){
+        // SheetJS community reading exposes almost no cell formatting, which made an
+        // imported workbook look unstyled and then export unstyled. Read the package's
+        // own style table and attach the formatting SheetJS can write back.
+        try{
+          const JSZip=await needZip(),zip=await JSZip.loadAsync(bytes);
+          const stylesEntry=zip.file('xl/styles.xml'),workbookEntry=zip.file('xl/workbook.xml'),relsEntry=zip.file('xl/_rels/workbook.xml.rels');
+          if(!stylesEntry||!workbookEntry||!relsEntry)return 0;
+          const parse=text=>{const doc=new DOMParser().parseFromString(text,'application/xml');return doc.querySelector('parsererror')?null:doc;};
+          const stylesDoc=parse(await stylesEntry.async('string')),workbookDoc=parse(await workbookEntry.async('string')),relsDoc=parse(await relsEntry.async('string'));
+          if(!stylesDoc||!workbookDoc||!relsDoc)return 0;
+          const root=stylesDoc.documentElement;
+          const kids=(node,name)=>node?[...node.children].filter(child=>child.localName===name):[];
+          const first=(node,name)=>kids(node,name)[0];
+          const hex=node=>{const rgb=String(node?.getAttribute('rgb')||'');return /^[0-9a-f]{6,8}$/i.test(rgb)?rgb.slice(-6).toUpperCase():'';};
+          const fonts=kids(first(root,'fonts'),'font').map(font=>{
+            const color=hex(first(font,'color')),size=Number(first(font,'sz')?.getAttribute('val'));
+            const style={};
+            if(first(font,'name')?.getAttribute('val'))style.name=first(font,'name').getAttribute('val');
+            if(Number.isFinite(size)&&size>0)style.sz=size;
+            if(first(font,'b'))style.bold=true;
+            if(first(font,'i'))style.italic=true;
+            if(first(font,'u'))style.underline=true;
+            if(first(font,'strike'))style.strike=true;
+            if(color)style.color={rgb:color};
+            return Object.keys(style).length?style:null;
+          });
+          const fills=kids(first(root,'fills'),'fill').map(fill=>{
+            const pattern=first(fill,'patternFill');if(!pattern)return null;
+            const fg=hex(first(pattern,'fgColor')),bg=hex(first(pattern,'bgColor'));
+            const type=pattern.getAttribute('patternType')||'none';
+            if(!fg&&!bg)return null;
+            const style={patternType:type==='none'?'solid':type};
+            if(fg)style.fgColor={rgb:fg};
+            if(bg)style.bgColor={rgb:bg};
+            return style;
+          });
+          const borders=kids(first(root,'borders'),'border').map(border=>{
+            const style={};
+            for(const side of ['left','right','top','bottom']){
+              const element=first(border,side),lineStyle=element?.getAttribute('style');
+              if(!lineStyle)continue;
+              style[side]={style:lineStyle};
+              const color=hex(first(element,'color'));
+              if(color)style[side].color={rgb:color};
+            }
+            return Object.keys(style).length?style:null;
+          });
+          const formats={};
+          kids(first(root,'numFmts'),'numFmt').forEach(node=>{formats[node.getAttribute('numFmtId')]=node.getAttribute('formatCode')||'';});
+          const builtin={'1':'0','2':'0.00','3':'#,##0','4':'#,##0.00','9':'0%','10':'0.00%','14':'mm-dd-yy','22':'m/d/yy h:mm','49':'@'};
+          const xfs=kids(first(root,'cellXfs'),'xf').map(xf=>{
+            const alignment=first(xf,'alignment'),style={};
+            if(alignment){
+              const config={};
+              if(alignment.getAttribute('horizontal'))config.horizontal=alignment.getAttribute('horizontal');
+              if(alignment.getAttribute('vertical'))config.vertical=alignment.getAttribute('vertical');
+              if(alignment.getAttribute('wrapText')==='1'||alignment.getAttribute('wrapText')==='true')config.wrapText=true;
+              if(Object.keys(config).length)style.alignment=config;
+            }
+            style.fontId=Number(xf.getAttribute('fontId')||0);
+            style.fillId=Number(xf.getAttribute('fillId')||0);
+            style.borderId=Number(xf.getAttribute('borderId')||0);
+            style.numFmtId=Number(xf.getAttribute('numFmtId')||0);
+            return style;
+          });
+          const rels={};
+          [...relsDoc.getElementsByTagName('*')].filter(node=>node.localName==='Relationship').forEach(node=>{rels[node.getAttribute('Id')]=node.getAttribute('Target');});
+          let applied=0;
+          const sheets=[...workbookDoc.getElementsByTagName('*')].filter(node=>node.localName==='sheet');
+          for(const sheet of sheets){
+            const name=sheet.getAttribute('name');
+            const rid=[...sheet.attributes].find(attribute=>attribute.localName==='id')?.value;
+            let target=String(rels[rid]||'');
+            if(!target)continue;
+            if(target.startsWith('/'))target=target.slice(1);
+            else if(target.startsWith('../'))target=target.slice(3);
+            else target='xl/'+target;
+            const entry=zip.file(target);if(!entry)continue;
+            const worksheet=workbook.Sheets[name];if(!worksheet)continue;
+            const xml=await entry.async('string');
+            for(const match of xml.matchAll(/<c\b([^>]*)>/g)){
+              const address=/\br="([^"]+)"/.exec(match[1])?.[1];
+              const index=/\bs="([^"]+)"/.exec(match[1])?.[1];
+              if(!address||index===undefined)continue;
+              const cell=worksheet[address],xf=xfs[Number(index)];
+              if(!cell||!xf)continue;
+              const style={};
+              if(fonts[xf.fontId])style.font={...fonts[xf.fontId]};
+              if(fills[xf.fillId])style.fill={...fills[xf.fillId]};
+              if(borders[xf.borderId])style.border={...borders[xf.borderId]};
+              if(xf.alignment)style.alignment={...xf.alignment};
+              if(Object.keys(style).length)cell.s={...(cell.s||{}),...style};
+              const code=formats[xf.numFmtId]||builtin[String(xf.numFmtId)]||'';
+              if(code&&!cell.z)cell.z=code;
+              applied++;
+            }
+          }
+          return applied;
+        }catch(error){
+          console.warn('Imported spreadsheet formatting could not be read; values are unaffected.',error);
+          return 0;
+        }
+      }
+      async function writeXlsxStyles(bytes,workbook){
+        // The pinned SheetJS community build writes no cell styles even with
+        // cellStyles:true, so bold, fills, borders, alignment and number formats were
+        // silently dropped from every exported workbook. Package them directly into the
+        // generated OOXML, and return the untouched workbook if anything is unexpected
+        // so a styling problem can never cost the user their data.
+        try{
+          const JSZip=await needZip(),zip=await JSZip.loadAsync(bytes);
+          const stylesEntry=zip.file('xl/styles.xml'),workbookEntry=zip.file('xl/workbook.xml'),relsEntry=zip.file('xl/_rels/workbook.xml.rels');
+          if(!stylesEntry||!workbookEntry||!relsEntry)return bytes;
+          const aNs='http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+          const parse=text=>{const doc=new DOMParser().parseFromString(text,'application/xml');return doc.querySelector('parsererror')?null:doc;};
+          const stylesDoc=parse(await stylesEntry.async('string')),workbookDoc=parse(await workbookEntry.async('string')),relsDoc=parse(await relsEntry.async('string'));
+          if(!stylesDoc||!workbookDoc||!relsDoc)return bytes;
+          const root=stylesDoc.documentElement;
+          const kids=(node,name)=>[...node.children].filter(child=>child.localName===name);
+          const fontsNode=kids(root,'fonts')[0],fillsNode=kids(root,'fills')[0],bordersNode=kids(root,'borders')[0],cellXfsNode=kids(root,'cellXfs')[0];
+          if(!fontsNode||!fillsNode||!bordersNode||!cellXfsNode)return bytes;
+          const styledSheets=workbook.SheetNames.filter(name=>Object.keys(workbook.Sheets[name]||{}).some(addr=>addr[0]!=='!'&&(workbook.Sheets[name][addr]?.s||workbook.Sheets[name][addr]?.z)));
+          if(!styledSheets.length)return bytes;
+          const argb=value=>'FF'+String(value||'').replace('#','').trim().slice(-6).toUpperCase().padStart(6,'0');
+          const make=name=>stylesDoc.createElementNS(aNs,name);
+          const counts={font:kids(fontsNode,'font').length,fill:kids(fillsNode,'fill').length,border:kids(bordersNode,'border').length,xf:kids(cellXfsNode,'xf').length};
+          const cache={font:new Map(),fill:new Map(),border:new Map(),xf:new Map()};
+          const numFmtsNode=kids(root,'numFmts')[0];
+          const formatIds=new Map();
+          if(numFmtsNode)kids(numFmtsNode,'numFmt').forEach(node=>formatIds.set(node.getAttribute('formatCode'),Number(node.getAttribute('numFmtId'))));
+          let nextFormatId=164;
+          const numFmtFor=code=>{
+            if(!code||/^general$/i.test(String(code)))return 0;
+            if(formatIds.has(code))return formatIds.get(code);
+            let container=kids(root,'numFmts')[0];
+            if(!container){container=make('numFmts');root.insertBefore(container,fontsNode);}
+            while(formatIds.has('__used'+nextFormatId))nextFormatId++;
+            const node=make('numFmt');node.setAttribute('numFmtId',String(nextFormatId));node.setAttribute('formatCode',String(code));container.appendChild(node);
+            formatIds.set(code,nextFormatId);formatIds.set('__used'+nextFormatId,'1');
+            container.setAttribute('count',String(kids(container,'numFmt').length));
+            return nextFormatId++;
+          };
+          const fontFor=font=>{
+            const key=JSON.stringify(font||{});
+            if(!font)return 0;
+            if(cache.font.has(key))return cache.font.get(key);
+            const node=make('font');
+            if(font.bold)node.appendChild(make('b'));
+            if(font.italic)node.appendChild(make('i'));
+            if(font.strike)node.appendChild(make('strike'));
+            if(font.underline)node.appendChild(make('u'));
+            if(font.sz){const sz=make('sz');sz.setAttribute('val',String(font.sz));node.appendChild(sz);}
+            if(font.color?.rgb){const color=make('color');color.setAttribute('rgb',argb(font.color.rgb));node.appendChild(color);}
+            if(font.name){const name=make('name');name.setAttribute('val',String(font.name));node.appendChild(name);}
+            fontsNode.appendChild(node);
+            const index=counts.font++;cache.font.set(key,index);return index;
+          };
+          const fillFor=fill=>{
+            const key=JSON.stringify(fill||{});
+            if(!fill||!fill.patternType)return 0;
+            if(cache.fill.has(key))return cache.fill.get(key);
+            const node=make('fill'),pattern=make('patternFill');
+            pattern.setAttribute('patternType',String(fill.patternType));
+            if(fill.fgColor?.rgb){const fg=make('fgColor');fg.setAttribute('rgb',argb(fill.fgColor.rgb));pattern.appendChild(fg);}
+            if(fill.bgColor?.rgb){const bg=make('bgColor');bg.setAttribute('rgb',argb(fill.bgColor.rgb));pattern.appendChild(bg);}
+            node.appendChild(pattern);fillsNode.appendChild(node);
+            const index=counts.fill++;cache.fill.set(key,index);return index;
+          };
+          const borderFor=border=>{
+            const key=JSON.stringify(border||{});
+            if(!border)return 0;
+            if(cache.border.has(key))return cache.border.get(key);
+            const node=make('border');
+            for(const side of ['left','right','top','bottom']){
+              const element=make(side),config=border[side];
+              if(config?.style){element.setAttribute('style',String(config.style));if(config.color?.rgb){const color=make('color');color.setAttribute('rgb',argb(config.color.rgb));element.appendChild(color);}}
+              node.appendChild(element);
+            }
+            node.appendChild(make('diagonal'));bordersNode.appendChild(node);
+            const index=counts.border++;cache.border.set(key,index);return index;
+          };
+          const xfFor=(fontId,fillId,borderId,alignment,numFmtId)=>{
+            const xf=make('xf');
+            xf.setAttribute('numFmtId',String(numFmtId||0));xf.setAttribute('fontId',String(fontId));xf.setAttribute('fillId',String(fillId));xf.setAttribute('borderId',String(borderId));xf.setAttribute('xfId','0');
+            if(fontId)xf.setAttribute('applyFont','1');
+            if(fillId)xf.setAttribute('applyFill','1');
+            if(numFmtId)xf.setAttribute('applyNumberFormat','1');
+            if(alignment&&Object.keys(alignment).length){
+              const node=make('alignment');
+              if(alignment.horizontal)node.setAttribute('horizontal',String(alignment.horizontal));
+              if(alignment.vertical)node.setAttribute('vertical',String(alignment.vertical));
+              if(alignment.wrapText)node.setAttribute('wrapText','1');
+              xf.appendChild(node);xf.setAttribute('applyAlignment','1');
+            }
+            cellXfsNode.appendChild(xf);
+            return counts.xf++;
+          };
+          const rels={};
+          [...relsDoc.getElementsByTagName('*')].filter(node=>node.localName==='Relationship').forEach(node=>{rels[node.getAttribute('Id')]=node.getAttribute('Target');});
+          const sheetParts=new Map();
+          [...workbookDoc.getElementsByTagName('*')].filter(node=>node.localName==='sheet').forEach(node=>{
+            const rid=[...node.attributes].find(attr=>attr.localName==='id')?.value;
+            let target=String(rels[rid]||'');
+            if(!target)return;
+            if(target.startsWith('/'))target=target.slice(1);
+            else if(target.startsWith('../'))target=target.slice(3);
+            else target='xl/'+target;
+            sheetParts.set(node.getAttribute('name'),target);
+          });
+          const updates=new Map();
+          for(const name of styledSheets){
+            const sheet=workbook.Sheets[name]||{},map=new Map();
+            for(const addr of Object.keys(sheet)){
+              if(addr[0]==='!')continue;
+              const cell=sheet[addr];if(!cell)continue;
+              const style=cell.s||null,format=cell.z||null;
+              if(!style&&!format)continue;
+              const key=JSON.stringify([style,format]);
+              let index=cache.xf.get(key);
+              if(index===undefined){
+                index=xfFor(fontFor(style?.font),fillFor(style?.fill),borderFor(style?.border),style?.alignment,numFmtFor(format));
+                cache.xf.set(key,index);
+              }
+              map.set(addr,index);
+            }
+            if(map.size)updates.set(name,map);
+          }
+          fontsNode.setAttribute('count',String(counts.font));
+          fillsNode.setAttribute('count',String(counts.fill));
+          bordersNode.setAttribute('count',String(counts.border));
+          cellXfsNode.setAttribute('count',String(counts.xf));
+          let patchedAny=false;
+          for(const [name,map] of updates){
+            const part=sheetParts.get(name);if(!part)continue;
+            const entry=zip.file(part);if(!entry)continue;
+            const xml=await entry.async('string');
+            const patched=xml.replace(/<c\b[^>]*>/g,tag=>{
+              const match=/\sr="([^"]+)"/.exec(tag);if(!match)return tag;
+              const index=map.get(match[1]);if(index===undefined)return tag;
+              const cleaned=tag.replace(/\ss="[^"]*"/,'');
+              return /\/>$/.test(cleaned)?cleaned.replace(/\/>$/,' s="'+index+'"/>'):cleaned.replace(/>$/,' s="'+index+'">');
+            });
+            if(patched!==xml){zip.file(part,patched);patchedAny=true;}
+          }
+          if(!patchedAny)return bytes;
+          zip.file('xl/styles.xml',new XMLSerializer().serializeToString(stylesDoc));
+          return await zip.generateAsync({type:'uint8array',mimeType:MIME.xlsx,compression:'DEFLATE',compressionOptions:{level:5},streamFiles:false});
+        }catch(error){
+          console.warn('Spreadsheet cell styles could not be packaged; the workbook keeps its values, formulas and layout.',error);
+          return bytes;
+        }
+      }
       async function exportCurrent(options={}){
         const c=S.current;
         if(!c){if(AppState.pdfDoc)return ExportEngine.exportPDF(options);alert('Open or create a document first.');return;}
@@ -9153,7 +9559,9 @@
               blob=new Blob([csv],{type:MIME[c.ext]+';charset=utf-8'});
             }else{
               const output=XLSX.write(c.workbook,{bookType,type:'array',cellStyles:true,bookVBA:true});
-              blob=new Blob([output],{type:MIME[c.ext]});
+              let payload=output;
+              if(bookType==='xlsx'||bookType==='xlsm')payload=await writeXlsxStyles(output,c.workbook);
+              blob=new Blob([payload],{type:MIME[c.ext]});
             }
           }else if(c.kind==='slides'){
             if(c.ext==='pptx'){

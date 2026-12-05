@@ -425,4 +425,52 @@ if (!html.includes("if(failedState)failedState.textContent='Export failed — no
   throw new Error("A failed export must clear the stale Download ready label.");
 }
 
+// Cell styling must actually be packaged: the pinned SheetJS community build writes no
+// styles, so the exporter has to inject them and must fall back safely.
+if (!html.includes("async function writeXlsxStyles(bytes,workbook)")) {
+  throw new Error("The spreadsheet style packager is missing.");
+}
+if (!html.includes("if(bookType==='xlsx'||bookType==='xlsm')payload=await writeXlsxStyles(output,c.workbook)")) {
+  throw new Error("XLSX/XLSM export must run the style packager.");
+}
+if (!html.includes("return bytes;") || !html.includes("Spreadsheet cell styles could not be packaged")) {
+  throw new Error("The spreadsheet style packager must fall back to the untouched workbook.");
+}
+// PowerPoint paragraph-structure edits must stay native instead of forcing a rebuild.
+if (!html.includes("function pptxRebuildNativeParagraphs(txBody,paragraphs,nextTexts,specs)")) {
+  throw new Error("Native paragraph rebuilding is required for paragraph-count edits.");
+}
+if (!html.includes("return pptxRebuildNativeParagraphs(txBody,paragraphs,nextParagraphs,pptxMarkupRunSpecs(currentObject))")) {
+  throw new Error("A paragraph-count change must rebuild the text body natively.");
+}
+if (!html.includes("function pptxMarkupRunSpecs(obj)")) {
+  throw new Error("Rebuilt paragraphs must carry the editor's inline run formatting.");
+}
+// Imported workbook formatting must be read from the package, not silently dropped.
+if (!html.includes("async function importXlsxCellStyles(bytes,workbook)")) {
+  throw new Error("Imported spreadsheet cell styles must be read.");
+}
+if (!html.includes("if(ext==='xlsx'||ext==='xlsm')await importXlsxCellStyles(buffer,c.workbook)")) {
+  throw new Error("XLSX/XLSM import must restore cell styles.");
+}
+// A reconstructed overlay that rendered no text must abort the export.
+if (!html.includes("await pptxVerifyOverlayInk(png,render.width,render.height,deltaObjects,i+1)")) {
+  throw new Error("Reconstructed PowerPoint layers must be checked for visible text.");
+}
+const overlayCheckAt = html.indexOf("await pptxVerifyOverlayInk(png");
+const deltaPictureAt = html.indexOf("await pptxAddDeltaPicture(zip,slideDoc,slidePart,png,i+1,oldW,oldH)");
+if (overlayCheckAt < 0 || deltaPictureAt < 0 || overlayCheckAt > deltaPictureAt) {
+  throw new Error("The overlay text check must run before the layer is attached.");
+}
+// Editor text must have one canonical source across writer, renderer and validator.
+const plainTextStart = html.indexOf("function pptxPlainTextForExport(obj)");
+const plainTextEnd = html.indexOf("async function slideToSvg", plainTextStart);
+const plainTextBody = html.slice(plainTextStart, plainTextEnd);
+if (plainTextStart < 0 || plainTextEnd < 0 || !plainTextBody.includes("resolvePptxTextHtml(obj?.textHtml||'')")) {
+  throw new Error("pptxPlainTextForExport must read the rich markup first.");
+}
+if (plainTextBody.indexOf("resolvePptxTextHtml") > plainTextBody.indexOf("obj?.text??''")) {
+  throw new Error("Plain text must not be preferred over the rich markup the writer uses.");
+}
+
 console.log("PageCraft source checks passed.");
