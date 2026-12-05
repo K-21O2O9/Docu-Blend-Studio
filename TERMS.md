@@ -1,8 +1,8 @@
 # PageCraft — Terms and Conditions
 
 **Draft for legal review. Proposed publication date: 5 December 2026.**  
-**Operator:** [INSERT FULL LEGAL NAME / REGISTERED BUSINESS NAME]  
-**Contact:** [INSERT MONITORED CONTACT EMAIL]  
+**Operator:** K210209 (individual project creator/publisher using a public project handle; not a registered business)  
+**Contact:** k210209.studios@gmail.com  
 **Service:** PageCraft web application and related document-editing/scanning tools.
 
 > Do not publish these terms as final until every square-bracket placeholder is completed, the operator's identity and contact details are verified, the actual production deployment is checked, and a Mauritius-qualified lawyer reviews the document. These terms are a drafting aid, not a legal opinion.
@@ -13,7 +13,7 @@ These Terms and Conditions ("Terms") govern access to and use of PageCraft, incl
 
 By accessing or using the Service, you agree to these Terms. If you do not agree, do not use the Service. If you use the Service on behalf of an organisation, you confirm that you are authorised to bind that organisation.
 
-The operator is the legal person identified above ("we", "us" or "our"). A project name, GitHub account or studio label is not necessarily a registered legal entity.
+The project is published under the public handle K210209 by an individual creator who has stated that no company or business is registered. K210209 is a project handle, not a registered legal entity or necessarily the creator's full legal name. Where applicable law requires the operator's legal identity or address, this public alias and email alone may not be sufficient; obtain appropriate adult and legal assistance before offering the Service to the public.
 
 ## 2. What PageCraft does
 
@@ -116,8 +116,8 @@ If a provision is unlawful or unenforceable, it will be limited or severed only 
 
 ## 17. Contact and notices
 
-Legal operator: **[INSERT FULL LEGAL NAME]**  
+Legal operator: **K210209 (individual creator using a public project handle; not a registered business)**  
 Business address: **[INSERT VALID BUSINESS / SERVICE ADDRESS IF REQUIRED]**  
-Legal and privacy email: **[INSERT MONITORED EMAIL]**
+Legal and privacy email: **k210209.studios@gmail.com**
 
 Do not launch with placeholder contact information. The operator must provide a working route for legal notices, privacy requests and copyright complaints.
