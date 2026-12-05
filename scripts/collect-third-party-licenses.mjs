@@ -1,4 +1,4 @@
-import { readdir, readFile, mkdir, writeFile, copyFile } from 'node:fs/promises';
+import { readdir, readFile, mkdir, writeFile, copyFile, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -25,6 +25,7 @@ function safeName(value) { return String(value).replace(/[^a-zA-Z0-9._-]+/g, '-'
 function escapeHtml(value) { return String(value).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]); }
 await scanNodeModules(nodeModules);
 packages.sort((a, b) => String(a.manifest.name).localeCompare(String(b.manifest.name)) || String(a.manifest.version).localeCompare(String(b.manifest.version)));
+await rm(outputDir, { recursive: true, force: true });
 await mkdir(outputDir, { recursive: true });
 const markdown = ['# PageCraft — Generated Third-Party JavaScript and Asset Licences', '', '> Generated from the exact installed node_modules tree during the build. This records installed packages, declared licence metadata and copies package-provided licence/notice files. Review missing notices and separately licensed assets before release.', '', 'Generated: ' + new Date().toISOString(), 'Installed package instances scanned: ' + packages.length, ''];
 const htmlRows = [];
