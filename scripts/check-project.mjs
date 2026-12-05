@@ -347,6 +347,10 @@ if (!html.includes("originalMatchesOutput") ||
     !html.includes("!changed&&Math.abs(q-.92)<.001&&originalMatchesOutput")) {
   throw new Error("Image export must not relabel non-PNG source bytes as PNG.");
 }
+// DOCX headings must keep their outline level; styles.xml already defines Heading1-6.
+if (!html.includes("ppr=heading+jc") || !html.includes("'<w:pStyle w:val=\"Heading'")) {
+  throw new Error("DOCX export must map h1-h6 to Word Heading styles.");
+}
 // JSZip defaults blob output to application/zip; writers must declare their real MIME type.
 for (const token of ["mimeType:MIME.docx", "mimeType:MIME.odt", "mimeType:MIME.odp"]) {
   if (!html.includes(token)) throw new Error("Office/OpenDocument export is missing its declared MIME type: " + token);
