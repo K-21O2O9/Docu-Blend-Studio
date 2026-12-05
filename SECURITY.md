@@ -4,7 +4,7 @@
 
 Please do not publish exploitable vulnerability details in a public issue.
 
-Report suspected vulnerabilities to: **[INSERT A MONITORED SECURITY EMAIL ADDRESS]**.
+Report suspected vulnerabilities to: **k210209.studios@gmail.com**.
 
 Include the affected URL, release or commit; a clear description and reproducible steps; potential impact; proof-of-concept only where safe and lawful; and your preferred acknowledgement name, if any.
 
