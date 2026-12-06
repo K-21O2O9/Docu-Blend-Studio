@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>PageCraft Ultimate — Unified Document Workspace</title>
-  <meta name="description" content="PageCraft is an adaptive, local-first workspace for editing documents, spreadsheets, presentations, PDFs, code, and images across phones, tablets, laptops, and desktop PCs.">
+  <title>Docu Blend Studio — Unified Document Workspace</title>
+  <meta name="description" content="Docu Blend Studio is an adaptive, local-first workspace for editing documents, spreadsheets, presentations, PDFs, code, and images across phones, tablets, laptops, and desktop PCs.">
   <meta name="theme-color" content="#08080a">
 
   <!-- Same-origin asset routing for safe cross-origin image/font reads and exports. -->
@@ -1109,7 +1109,7 @@
           <i class="fa-solid fa-file-signature text-white text-xs sm:text-sm"></i>
         </div>
         <div class="flex flex-col justify-center">
-            <h1 class="text-sm sm:text-base font-bold tracking-tight text-white flex items-center truncate leading-tight">PageCraft</h1>
+            <h1 class="text-sm sm:text-base font-bold tracking-tight text-white flex items-center truncate leading-tight">Docu Blend Studio</h1>
             <span id="save-status" class="text-[9px] font-medium text-rose-400/80 tracking-wide transition-opacity duration-300 opacity-0 leading-tight">Saved</span>
         </div>
       </div>
@@ -1195,7 +1195,7 @@
       <div class="h-16 px-4 flex items-center justify-between border-b border-rose-950/80 shrink-0">
         <div class="flex items-center space-x-2.5">
           <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-rose-700 to-red-600 flex items-center justify-center text-white shadow-md shadow-rose-950/50"><i class="fa-solid fa-file-signature text-sm"></i></div>
-          <div><h2 class="text-sm font-bold text-white">PageCraft</h2><p class="text-[10px] text-rose-400 font-medium">Multi-Format Document Workspace</p></div>
+          <div><h2 class="text-sm font-bold text-white">Docu Blend Studio</h2><p class="text-[10px] text-rose-400 font-medium">Multi-Format Document Workspace</p></div>
         </div>
         <button id="btn-close-left-drawer" class="w-8 h-8 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-neutral-400 hover:text-rose-400 border border-neutral-800 flex items-center justify-center transition"><i class="fa-solid fa-xmark text-sm"></i></button>
       </div>
@@ -1628,7 +1628,7 @@
   <!-- New document dialog -->
   <div id="new-document-modal" class="fixed inset-0 z-[90] hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
     <div class="w-full max-w-xl max-h-[92dvh] overflow-y-auto rounded-2xl border border-rose-900/60 bg-neutral-950 shadow-2xl">
-      <div class="p-5 border-b border-neutral-800 flex items-start justify-between"><div><p class="text-[10px] uppercase tracking-[.2em] text-rose-400 font-bold">PageCraft</p><h3 class="text-xl font-bold text-white mt-1">Create a new document</h3><p class="text-xs text-neutral-400 mt-1">Choose the native format and its starting structure.</p></div><button id="new-doc-close" class="w-9 h-9 rounded-lg bg-neutral-900 text-neutral-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button></div>
+      <div class="p-5 border-b border-neutral-800 flex items-start justify-between"><div><p class="text-[10px] uppercase tracking-[.2em] text-rose-400 font-bold">Docu Blend Studio</p><h3 class="text-xl font-bold text-white mt-1">Create a new document</h3><p class="text-xs text-neutral-400 mt-1">Choose the native format and its starting structure.</p></div><button id="new-doc-close" class="w-9 h-9 rounded-lg bg-neutral-900 text-neutral-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button></div>
       <div class="p-5 space-y-4">
         <div><label class="block text-xs text-neutral-300 mb-1.5" for="new-format">File format</label><select id="new-format" class="w-full bg-neutral-900 border border-neutral-700 rounded-xl p-3 text-sm text-white"><option value="" selected disabled>Choose an extension…</option><optgroup label="Documents"><option value="docx">Word document (.docx)</option><option value="odt">OpenDocument text (.odt)</option><option value="rtf">Rich Text Format (.rtf)</option><option value="txt">Plain text (.txt)</option><option value="md">Markdown (.md)</option><option value="pdf">PDF document (.pdf)</option></optgroup><optgroup label="Spreadsheets"><option value="xlsx">Excel workbook (.xlsx)</option><option value="xlsm">Excel macro-enabled workbook (.xlsm)</option><option value="ods">OpenDocument spreadsheet (.ods)</option><option value="csv">CSV dataset (.csv)</option><option value="tsv">TSV dataset (.tsv)</option></optgroup><optgroup label="Presentations"><option value="pptx">PowerPoint presentation (.pptx)</option><option value="odp">OpenDocument presentation (.odp)</option></optgroup><optgroup label="Web & data"><option value="html">HTML document (.html)</option><option value="xml">XML document (.xml)</option><option value="json">JSON document (.json)</option></optgroup><optgroup label="Images & graphics"><option value="png">PNG image (.png)</option><option value="jpg">JPEG image (.jpg)</option><option value="jpeg">JPEG image (.jpeg)</option><option value="webp">WebP image (.webp)</option><option value="svg">SVG graphic (.svg)</option></optgroup></select></div>
         <div id="new-quantity-wrap"><label id="new-quantity-label" class="block text-xs text-neutral-300 mb-1.5" for="new-quantity">Starting pages / slides / worksheets</label><input id="new-quantity" type="number" min="1" max="100" value="10" class="w-full bg-neutral-900 border border-neutral-700 rounded-xl p-3 text-sm text-white"></div>
@@ -2479,7 +2479,7 @@
       async chooseOpen() {
         if (!window.showOpenFilePicker) return null;
         const accept={}; for (const [ext,mime] of Object.entries(this.mimeByExt)) (accept[mime] ||= []).push('.'+ext);
-        const [handle]=await window.showOpenFilePicker({multiple:false,types:[{description:'PageCraft supported documents',accept}]});
+        const [handle]=await window.showOpenFilePicker({multiple:false,types:[{description:'Docu Blend Studio supported documents',accept}]});
         return handle;
       },
       async chooseSave(name,ext) {
@@ -2547,7 +2547,7 @@
         panel.style.cssText='position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);left:12px;right:12px;margin-left:auto;width:min(440px,calc(100vw - 24px));z-index:2147483646;padding:13px 15px;border:1px solid rgba(251,113,133,.72);border-radius:14px;background:rgba(20,14,19,.98);color:#fff;box-shadow:0 12px 42px rgba(0,0,0,.58);font:600 13px/1.45 Inter,system-ui,sans-serif;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);';
         const top=document.createElement('div');
         top.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:7px;';
-        heading=document.createElement('strong');heading.textContent='PageCraft';
+        heading=document.createElement('strong');heading.textContent='Docu Blend Studio';
         heading.style.cssText='font-size:13px;color:#fff;';
         percent=document.createElement('span');percent.textContent='0%';
         percent.style.cssText='font-size:12px;font-variant-numeric:tabular-nums;color:#fda4af;white-space:nowrap;';
@@ -2571,7 +2571,7 @@
       function start(title,message){
         ensure();
         lastPercent=0;
-        heading.textContent=title||'PageCraft';
+        heading.textContent=title||'Docu Blend Studio';
         panel.hidden=false;
         update(message||'Preparing…',0);
       }
@@ -9261,7 +9261,7 @@
         const manifest='<?xml version="1.0" encoding="UTF-8"?><manifest:manifest xmlns:manifest="urn:oasis:names:tc:opendocument:xmlns:manifest:1.0" manifest:version="1.3"><manifest:file-entry manifest:full-path="/" manifest:media-type="application/vnd.oasis.opendocument.presentation"/><manifest:file-entry manifest:full-path="content.xml" manifest:media-type="text/xml"/><manifest:file-entry manifest:full-path="styles.xml" manifest:media-type="text/xml"/><manifest:file-entry manifest:full-path="meta.xml" manifest:media-type="text/xml"/>'+manifestEntries+'</manifest:manifest>';
         zip.file('mimetype','application/vnd.oasis.opendocument.presentation',{compression:'STORE'});
         zip.file('content.xml',content);zip.file('styles.xml',styles);
-        zip.file('meta.xml','<?xml version="1.0"?><office:document-meta xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:dc="http://purl.org/dc/elements/1.1/" office:version="1.3"><office:meta><dc:title>PageCraft Presentation</dc:title><dc:creator>PageCraft</dc:creator></office:meta></office:document-meta>');
+        zip.file('meta.xml','<?xml version="1.0"?><office:document-meta xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:dc="http://purl.org/dc/elements/1.1/" office:version="1.3"><office:meta><dc:title>Docu Blend Studio Presentation</dc:title><dc:creator>Docu Blend Studio</dc:creator></office:meta></office:document-meta>');
         zip.file('META-INF/manifest.xml',manifest);
         for(const item of items)zip.file(item.path,item.blob,{compression:'STORE'});
         return zip.generateAsync({type:'blob',mimeType:MIME.odp,compression:'DEFLATE',compressionOptions:{level:5}});
