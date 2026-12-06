@@ -1478,6 +1478,56 @@
       #image-editor-overlay .ie-accordion-chevron { transition: none; }
     }
 
+
+    /* Mobile image editor: keep controls deliberate and the canvas unobstructed. */
+    #image-editor-overlay .ie-header-freehand {
+      min-height:36px; min-width:40px; display:inline-flex; align-items:center; justify-content:center; gap:6px;
+      padding:7px 10px; border:1px solid rgba(190,24,93,.55); border-radius:9px;
+      background:#25121b; color:#fda4af; font-size:11px; font-weight:750; touch-action:manipulation;
+    }
+    #image-editor-overlay .ie-header-freehand[aria-pressed="true"] {
+      background:linear-gradient(110deg,#9f1239,#e11d48); border-color:#fb7185;
+      color:#fff; box-shadow:0 0 0 2px rgba(251,113,133,.2);
+    }
+    #image-editor-overlay .ie-freehand-label { display:flex; align-items:center; gap:8px; color:#fda4af; font-size:10px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; }
+    @media (max-width:767px) {
+      #image-editor-overlay header { min-height:58px; height:auto; padding:7px 9px; gap:6px; }
+      #image-editor-overlay header > div:first-child { min-width:0; }
+      #image-editor-overlay header h2 { max-width:25vw; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+      #image-editor-overlay header > div:last-child { gap:5px; }
+      #image-editor-overlay .ie-header-freehand { min-height:42px; padding:7px 9px; font-size:10px; }
+      #image-editor-overlay #btn-ie-toggle-tools,
+      #image-editor-overlay #btn-ie-download,
+      #image-editor-overlay #btn-close-ie { min-height:42px; display:inline-flex; align-items:center; justify-content:center; }
+      #image-editor-overlay #ie-tools-panel {
+        position:absolute; z-index:30; top:8px; left:8px; right:8px; bottom:auto;
+        width:auto; max-width:none; max-height:min(48dvh,420px); min-height:0;
+        border:1px solid rgba(190,24,93,.55); border-radius:14px;
+        box-shadow:0 14px 36px rgba(0,0,0,.55); background:rgba(8,7,10,.97);
+        padding:10px; gap:10px; touch-action:pan-y;
+      }
+      #image-editor-overlay.pc-ie-tools-collapsed #ie-tools-panel { display:none !important; }
+      #image-editor-overlay .ie-panel-section { padding:0 12px; gap:12px; }
+      #image-editor-overlay .ie-panel-section > .ie-section-heading { min-height:54px; padding:0 2px; }
+      #image-editor-overlay .ie-panel-section:not(.ie-mobile-collapsed) { padding-top:8px; padding-bottom:14px; }
+      #image-editor-overlay .ie-panel-section.ie-mobile-collapsed { padding-top:0; padding-bottom:0; }
+      #image-editor-overlay .ie-editor-action { min-height:52px; padding:12px; }
+      #image-editor-overlay .ie-adjustment-control { min-height:64px; padding:8px 2px; }
+      #image-editor-overlay .ie-field { gap:8px; margin:2px 0; }
+      #image-editor-overlay .ie-field input:not([type="color"]),
+      #image-editor-overlay .ie-field select,
+      #image-editor-overlay .ie-side-field input { min-height:48px; }
+      #image-editor-overlay #ie-workspace { min-height:0; }
+      #image-editor-overlay > .flex-1 > main { min-height:0; padding:8px; }
+    }
+    @media (max-width:390px) {
+      #image-editor-overlay header h2 { display:none; }
+      #image-editor-overlay header > div:last-child { flex:1; justify-content:flex-end; }
+      #image-editor-overlay .ie-header-freehand span { display:none; }
+      #image-editor-overlay .ie-header-freehand { width:42px; padding:7px; }
+      #image-editor-overlay #btn-ie-download { padding-left:9px; padding-right:9px; }
+    }
+
 </style>
 </head>
 
@@ -1878,7 +1928,8 @@
         <h2 class="text-sm font-bold text-white">Image Editor Suite</h2>
       </div>
       <div class="flex space-x-2 items-center">
-        <button id="btn-ie-toggle-tools" type="button" class="px-3 py-1.5 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-200 text-xs font-semibold transition" aria-controls="ie-tools-panel" aria-expanded="true" title="Hide image tools"><i class="fa-solid fa-bars mr-1"></i><span>Tools</span></button>
+        <button id="btn-ie-freehand-mode" type="button" class="ie-header-freehand" aria-pressed="false" title="Move, resize or rotate the image directly on the canvas"><i class="fa-solid fa-hand"></i><span>Freehand</span></button>
+        <button id="btn-ie-toggle-tools" type="button" class="px-3 py-1.5 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-200 text-xs font-semibold transition" aria-controls="ie-tools-panel" aria-expanded="true" title="Hide image tools"><i class="fa-solid fa-sliders mr-1"></i><span>Tools</span></button>
         <button id="btn-ie-download" type="button" class="px-4 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition shadow-lg shadow-rose-900/30">Download image</button>
         <button id="btn-close-ie" class="px-4 py-1.5 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-200 text-xs font-medium transition">Close</button>
       </div>
@@ -1891,10 +1942,8 @@
           <input type="file" id="ie-upload" accept="image/*" class="hidden">
         </label>
         <div id="ie-freehand-quick-tool" class="ie-freehand-quick-tool">
-          <button id="btn-ie-freehand-mode" type="button" class="ie-editor-action ie-editor-action-primary ie-action-wide" aria-pressed="false" title="Move, resize or rotate the image directly on the canvas">
-            <i class="fa-solid fa-hand"></i><span>Freehand</span>
-          </button>
-          <p id="ie-freehand-hint" class="ie-panel-hint" role="status" aria-live="polite">Touch the image to move it. Drag a corner to resize, or use the round handle above it to rotate.</p>
+          <div class="ie-freehand-label"><i class="fa-solid fa-hand"></i><span>Freehand controls</span></div>
+          <p id="ie-freehand-hint" class="ie-panel-hint" role="status" aria-live="polite">Tap Freehand in the top bar, then drag the image to move it. Pull a corner to resize or the round handle above it to rotate.</p>
         </div>
 
         <section class="ie-panel-section" aria-labelledby="ie-export-heading">
@@ -4950,6 +4999,15 @@
         document.getElementById('btn-open-image-editor').addEventListener('click', () => {
           DrawerController.closeLeft();
           overlay.classList.remove('hidden');
+          const mobileTools = window.matchMedia && window.matchMedia('(max-width: 767px)').matches;
+          overlay.classList.toggle('pc-ie-tools-collapsed', !!mobileTools);
+          const toolsToggle = document.getElementById('btn-ie-toggle-tools');
+          if (toolsToggle) {
+            toolsToggle.setAttribute('aria-expanded', String(!mobileTools));
+            toolsToggle.title = mobileTools ? 'Show image tools' : 'Hide image tools';
+            const toolsLabel = toolsToggle.querySelector('span');
+            if (toolsLabel) toolsLabel.textContent = 'Tools';
+          }
           requestAnimationFrame(() => overlay.classList.remove('opacity-0'));
           this.isUp = true;
           setTimeout(() => this.setupCanvas(), 50);
@@ -5057,6 +5115,26 @@
         this.mobileToolSectionsReady = true;
         let openIndex = -1;
         const isMobile = () => window.matchMedia && window.matchMedia('(max-width: 767px)').matches;
+
+        // Suppress click events that browsers may emit at the end of a finger-scroll gesture.
+        let pointerStart = null;
+        let suppressTapUntil = 0;
+        panel.addEventListener('pointerdown', (event) => {
+          if (event.pointerType === 'mouse') return;
+          pointerStart = { x: event.clientX, y: event.clientY, id: event.pointerId };
+        }, { passive: true });
+        panel.addEventListener('pointermove', (event) => {
+          if (!pointerStart || pointerStart.id !== event.pointerId) return;
+          if (Math.hypot(event.clientX - pointerStart.x, event.clientY - pointerStart.y) > 9) suppressTapUntil = Date.now() + 450;
+        }, { passive: true });
+        const clearPointerStart = () => { pointerStart = null; };
+        panel.addEventListener('pointerup', clearPointerStart, { passive: true });
+        panel.addEventListener('pointercancel', clearPointerStart, { passive: true });
+        panel.addEventListener('click', (event) => {
+          if (!isMobile() || Date.now() > suppressTapUntil) return;
+          event.preventDefault();
+          event.stopImmediatePropagation();
+        }, true);
 
         const syncSections = () => {
           const mobile = isMobile();
