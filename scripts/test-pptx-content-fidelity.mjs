@@ -60,10 +60,20 @@ assert.ok(Object.keys(zip.files).some(path => /^ppt\/media\//.test(path) && !zip
 // Source guards: the app must fail an export that loses editor text instead of
 // only logging a warning, and the writer must keep its plain-text fallback.
 const html = await readFile(new URL("../public/index.html", import.meta.url), "utf8");
+const visualDeltaStart = html.indexOf("async function pptxSlideHasVisualDelta");
+assert.ok(visualDeltaStart >= 0, "source-preserving export must detect reconstruction layers from actual slide XML");
+const visualDeltaEnd = html.indexOf("async function validatePptxExport", visualDeltaStart);
+assert.ok(visualDeltaEnd > visualDeltaStart, "visual reconstruction detector must precede PPTX validation");
+const visualDeltaDetector = html.slice(visualDeltaStart, visualDeltaEnd);
+assert.match(visualDeltaDetector, /localName==='cNvPr'/, "reconstruction detection must inspect non-visual shape properties in slide XML");
+assert.match(visualDeltaDetector, /PageCraft Edited Elements - Slide/, "reconstruction detection must use the exporter-owned slide marker");
+assert.match(visualDeltaDetector, /parent\.localName==='pic'/, "the marker must belong to an actual picture element");
 const validatorStart = html.indexOf("async function validatePptxExport");
 assert.ok(validatorStart >= 0, "validatePptxExport must exist");
 const validator = html.slice(validatorStart, html.indexOf("function validateImageBlob", validatorStart));
 assert.match(validator, /pptxSlideNativeText\(zip,slideParts\[i\]\)/, "validation must read text from the written slide XML");
+assert.match(validator, /await pptxSlideHasVisualDelta\(zip,slideParts\[i\]\)/, "validation must detect reconstructed slides from the actual slide XML, not importer output");
+assert.doesNotMatch(validator, /actualObjects\.some\(o=>\^?\/\^PageCraft Edited Elements/, "validation must not rely on the browser importer's reconstructed-object list to detect visual-delta slides");
 assert.match(validator, /throw new Error\('PowerPoint text validation failed/, "missing slide text must abort the export");
 assert.doesNotMatch(validator, /was not recovered by the browser importer/, "missing text must no longer be a warning only");
 const helperAt = html.indexOf("async function pptxSlideNativeText");
