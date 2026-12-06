@@ -7,6 +7,7 @@
   <meta name="description" content="Professional browser-based document scanner. Per-page editing, perspective correction, shadow removal, and high-quality PDF export — everything stays on your device.">
   <meta name="color-scheme" content="light dark">
   <title>K210209♤ Scan Studio</title>
+  <script>if (window.parent !== window) document.documentElement.classList.add("scanner-embedded");</script>
   <style>
     /* K210209♤ Scan Studio — professional, adaptive, per-page editing */
     :root {
@@ -938,31 +939,45 @@
     }
 
 
-    /* Mobile-first section access and compact control layout */
+    /* =========================================================
+       Scanner section navigation and embedded presentation
+       ========================================================= */
     html {
-      scroll-padding-top: 136px;
       scroll-behavior: smooth;
+      scroll-padding-top: 76px;
+    }
+    html.scanner-embedded .topbar {
+      display: none !important;
+    }
+    html.scanner-embedded .shell {
+      padding-top: 14px;
     }
     .scanner-quick-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 7px;
+      width: 100%;
       margin: 0 0 16px;
-      padding: 9px;
-      position: sticky;
-      top: 66px;
-      z-index: 40;
+      padding: 8px;
       border: 1px solid var(--line);
-      border-radius: 14px;
+      border-radius: 13px;
       background: var(--paper);
-      background: color-mix(in srgb, var(--paper) 94%, transparent);
-      box-shadow: 0 8px 24px rgba(15,16,20,.08);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 8px 24px rgba(15,16,20,.10);
+      isolation: isolate;
     }
-    .scanner-quick-nav a {
+    .scanner-quick-nav button {
+      appearance: none;
+      -webkit-appearance: none;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
       min-width: 0;
-      min-height: 40px;
+      min-height: 42px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -972,28 +987,41 @@
       border-radius: 9px;
       color: var(--ink);
       background: var(--canvas);
-      text-decoration: none;
       font-size: 11px;
-      line-height: 1.1;
+      line-height: 1.15;
       font-weight: 750;
       white-space: nowrap;
-      transition: background .15s var(--ease), border-color .15s var(--ease), color .15s var(--ease);
+      cursor: pointer;
+      outline: none;
+      box-shadow: none;
+      transition: background .16s var(--ease), border-color .16s var(--ease), color .16s var(--ease), transform .12s var(--ease);
     }
-    .scanner-quick-nav a span {
+    .scanner-quick-nav button span {
       color: var(--accent);
       font-size: 9px;
       font-weight: 900;
       font-variant-numeric: tabular-nums;
     }
-    .scanner-quick-nav a:hover,
-    .scanner-quick-nav a:focus-visible,
-    .scanner-quick-nav a:target {
-      border-color: var(--accent);
+    .scanner-quick-nav button:hover,
+    .scanner-quick-nav button.is-active {
       color: var(--accent-dark);
       background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+    .scanner-quick-nav button:active {
+      transform: scale(.98);
+      background: var(--accent-soft);
+    }
+    .scanner-quick-nav button:focus:not(:focus-visible) {
+      outline: none;
+      box-shadow: none;
+    }
+    .scanner-quick-nav button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
     }
     #import-title, #pages-title, #preview-title, #cleanup-title, #export-title {
-      scroll-margin-top: 138px;
+      scroll-margin-top: 76px;
     }
 
     .scanner-adjustment-grid {
@@ -1031,35 +1059,34 @@
       margin: 0;
     }
 
-    @media (max-width: 1024px) {
-      .scanner-quick-nav {
-        top: 66px;
-      }
-    }
+    /* Native section scrolling remains smooth but never sits underneath the tabs. */
     @media (max-width: 640px) {
       html {
-        scroll-padding-top: 126px;
+        scroll-padding-top: 68px;
+      }
+      html.scanner-embedded .shell {
+        padding: 10px 10px calc(18px + env(safe-area-inset-bottom));
       }
       .scanner-quick-nav {
-        top: calc(44px + max(10px, env(safe-area-inset-top)));
+        top: 0;
         grid-template-columns: repeat(5, minmax(0, 1fr));
         gap: 5px;
-        margin: 0 0 12px;
+        margin-bottom: 12px;
         padding: 6px;
-        border-radius: 12px;
+        border-radius: 11px;
       }
-      .scanner-quick-nav a {
-        min-height: 42px;
+      .scanner-quick-nav button {
+        min-height: 46px;
         flex-direction: column;
         gap: 3px;
-        padding: 5px 2px;
+        padding: 4px 2px;
         font-size: 9px;
       }
-      .scanner-quick-nav a span {
+      .scanner-quick-nav button span {
         font-size: 8px;
       }
       #import-title, #pages-title, #preview-title, #cleanup-title, #export-title {
-        scroll-margin-top: 126px;
+        scroll-margin-top: 68px;
       }
       .preview-viewport {
         aspect-ratio: 16 / 10;
@@ -1087,6 +1114,12 @@
       .scanner-adjustment-grid .slider-hint {
         font-size: 8px;
       }
+      .export-top {
+        align-items: center;
+      }
+      .export-options {
+        grid-template-columns: minmax(0, 1fr);
+      }
     }
     @media (min-width: 440px) and (max-width: 640px) {
       .page-grid {
@@ -1098,7 +1131,7 @@
         gap: 3px;
         padding: 5px;
       }
-      .scanner-quick-nav a {
+      .scanner-quick-nav button {
         font-size: 8px;
       }
       .scanner-adjustment-grid {
@@ -1113,7 +1146,7 @@
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .scanner-quick-nav a { transition: none; }
+      .scanner-quick-nav button { transition: none; }
     }
 
   </style>
@@ -1153,11 +1186,11 @@
 
 
     <nav class="scanner-quick-nav" aria-label="Scanner sections">
-      <a href="#import-title"><span>01</span> Import</a>
-      <a href="#pages-title"><span>02</span> Pages</a>
-      <a href="#preview-title"><span>03</span> Preview</a>
-      <a href="#cleanup-title"><span>04</span> Adjust</a>
-      <a href="#export-title"><span>05</span> Export</a>
+      <button type="button" data-scanner-target="import-title" aria-controls="import-title" aria-pressed="false"><span>01</span> Import</button>
+      <button type="button" data-scanner-target="pages-title" aria-controls="pages-title" aria-pressed="false"><span>02</span> Pages</button>
+      <button type="button" data-scanner-target="preview-title" aria-controls="preview-title" aria-pressed="false"><span>03</span> Preview</button>
+      <button type="button" data-scanner-target="cleanup-title" aria-controls="cleanup-title" aria-pressed="false"><span>04</span> Adjust</button>
+      <button type="button" data-scanner-target="export-title" aria-controls="export-title" aria-pressed="false"><span>05</span> Export</button>
     </nav>
 
     <div class="workspace">
@@ -1328,7 +1361,6 @@
               <div class="pdf-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h8l4 4V21H6z"/><path d="M14 3.5V8h4M8.5 14h7M8.5 17h7"/><path d="M9 11.5h.01"/></svg></div>
               <div>
                 <div class="export-title" id="export-title">Ready to save?</div>
-                <div class="export-copy">Create one polished PDF with all pages in current order.</div>
               </div>
             </div>
             <div class="export-options">
@@ -1357,15 +1389,10 @@
             <button class="btn btn-secondary" id="clearBtn" type="button" disabled>Clear all pages</button>
             <div class="progress-track" id="progressTrack" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
             <div class="status-message" id="statusMessage" role="status" aria-live="polite"></div>
-            <div class="export-footnote">High-quality image-based PDF · Files remain on this device · Per-page settings preserved</div>
           </div>
         </section>
       </div>
     </div>
-    <footer class="site-footer">
-      <span><strong>Made by K210209♤ Studios</strong> · Local-first document tools</span>
-      <span>Standalone HTML · No sign-in or external service</span>
-    </footer>
   </main>
 
   <!-- Crop Modal -->
@@ -3609,6 +3636,68 @@
     loadPageSettingsToUI(null);
     renderPages();
   })();
+  </script>
+
+  <script>
+    (function () {
+      window.addEventListener('message', function (event) {
+        if (event.origin !== window.location.origin) return;
+        if (event.source !== window.parent) return;
+        if (event.data && event.data.type === 'DOCU_BLEND_SCANNER_TOGGLE_THEME') {
+          if (typeof toggleTheme === 'function') toggleTheme();
+        }
+      });
+    })();
+  </script>
+  <script>
+    /* Section shortcuts: scroll to existing scanner content and keep the
+       selected tab in sync. No document processing logic is changed. */
+    (function () {
+      const nav = document.querySelector('.scanner-quick-nav');
+      if (!nav) return;
+      const buttons = Array.from(nav.querySelectorAll('[data-scanner-target]'));
+      const sections = buttons
+        .map(button => document.getElementById(button.dataset.scannerTarget))
+        .filter(Boolean);
+
+      function setActive(id) {
+        buttons.forEach(button => {
+          const active = button.dataset.scannerTarget === id;
+          button.classList.toggle('is-active', active);
+          button.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+      }
+
+      buttons.forEach(button => {
+        button.addEventListener('click', function () {
+          const section = document.getElementById(button.dataset.scannerTarget);
+          if (!section) return;
+          setActive(section.id);
+          const reduceMotion = window.matchMedia &&
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          section.scrollIntoView({
+            behavior: reduceMotion ? 'auto' : 'smooth',
+            block: 'start'
+          });
+        });
+      });
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(entries => {
+          const visible = entries
+            .filter(entry => entry.isIntersecting)
+            .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+          if (visible.length) setActive(visible[0].target.id);
+        }, {
+          root: null,
+          rootMargin: '-76px 0px -62% 0px',
+          threshold: [0, 0.05, 0.2]
+        });
+        sections.forEach(section => observer.observe(section));
+      } else {
+        setActive(sections[0] && sections[0].id);
+      }
+    })();
   </script>
 </body>
 </html>
