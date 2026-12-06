@@ -12264,9 +12264,42 @@ $('uf-undo').addEventListener('click',undoMultiFormat);$('uf-redo').addEventList
 
     /** INITIALIZATION */
     document.addEventListener('DOMContentLoaded', async () => {
-      DeviceAdaptationEngine.init(); DrawerController.init(); ToolController.init(); SmartHandwritingEngine.init(); MemoryManager.init(); ViewportEngine.init(); UniversalViewportEngine.init(); ImageEditorEngine.init(); WatermarkEngine.init(); AccuWriteEngine.init(); MultiFormatEngine.init();
-      
-      await DBManager.init();
+      // Boot each subsystem independently: one optional engine must never
+      // prevent the rest of the workspace controls from becoming interactive.
+      const safeInit = (name, engine) => {
+        try {
+          if (engine && typeof engine.init === 'function') engine.init();
+        } catch (error) {
+          console.error('[Docu Blend] ' + name + ' failed to initialise; continuing with remaining tools.', error);
+        }
+      };
+      safeInit('Device adaptation', DeviceAdaptationEngine);
+      safeInit('Navigation drawers', DrawerController);
+      safeInit('Tool controller', ToolController);
+      safeInit('Handwriting', SmartHandwritingEngine);
+      safeInit('Session memory', MemoryManager);
+      safeInit('PDF viewport', ViewportEngine);
+      safeInit('Universal viewport', UniversalViewportEngine);
+      safeInit('Image editor', ImageEditorEngine);
+      safeInit('Watermark tools', WatermarkEngine);
+      safeInit('AccuWrite', AccuWriteEngine);
+      safeInit('Multi-format editor', MultiFormatEngine);
+
+      // IndexedDB is optional. A blocked or slow storage request must not
+      // hold the entire interface hostage; DBManager has an in-memory fallback.
+      try {
+        await Promise.race([
+          DBManager.init(),
+          new Promise(resolve => setTimeout(() => {
+            console.warn('[Docu Blend] Storage initialisation timed out; continuing with in-memory session storage.');
+            DBManager.memoryOnly = true;
+            resolve(null);
+          }, 3500))
+        ]);
+      } catch (error) {
+        console.warn('[Docu Blend] Persistent storage unavailable; continuing without it.', error);
+        DBManager.memoryOnly = true;
+      }
       const btnRes = document.getElementById('btn-restore-session');
       const hasMultiSession = !!(await DBManager.get('multiDocument').catch(()=>null));
       if (hasMultiSession || await DBManager.hasSession()) {
