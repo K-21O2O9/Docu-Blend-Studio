@@ -1831,18 +1831,22 @@
           <div id="uf-menu-content"></div>
         </div>
 
-        <!-- K2-X AI launcher -->
-        <div class="space-y-2" id="k2x-module">
-          <button type="button" id="btn-open-k2x" class="k2x-launch-card" aria-label="Open K2-X AI document workspace" aria-haspopup="dialog" aria-controls="k2x-overlay">
+        <!-- K2-X AI workspace — dedicated module above the Image Editor -->
+        <section class="k2x-module-shell" id="k2x-module" aria-labelledby="k2x-module-heading">
+          <div class="k2x-module-heading">
+            <span class="k2x-module-heading-icon" aria-hidden="true"><i class="fa-solid fa-sparkles"></i></span>
+            <span id="k2x-module-heading">K2-X</span>
+            <span class="k2x-module-tag">AI WORKSPACE</span>
+          </div>
+          <button type="button" id="btn-open-k2x" class="k2x-launch-card" aria-label="Open K2-X AI document workspace" aria-haspopup="dialog" aria-controls="k2x-overlay" aria-describedby="k2x-launch-help">
             <span class="k2x-launch-mark" aria-hidden="true"><i class="fa-solid fa-brain"></i></span>
             <span class="k2x-launch-copy">
-              <span class="k2x-launch-kicker">AI DOCUMENT INTELLIGENCE</span>
-              <span class="k2x-launch-title">K2-X</span>
-              <span class="k2x-launch-description">Create, edit and refine documents with AI</span>
+              <span class="k2x-launch-title">K2-X AI</span>
+              <span class="k2x-launch-description" id="k2x-launch-help">Create, edit and refine documents with intelligent assistance.</span>
             </span>
             <span class="k2x-launch-action"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i><span>Open</span></span>
           </button>
-        </div>
+        </section>
 
         <!-- Image Editor -->
         <div class="space-y-2">
@@ -9872,7 +9876,39 @@
         else if(c.kind==='slides'){renderSlides();}
         else if(c.kind==='image'){host.innerHTML='<div class="uf-image-stage"><div class="uf-image-canvas-wrap"><canvas id="uf-image-canvas"></canvas><div id="uf-image-ocr-overlay" aria-label="OCR text regions"></div></div></div><div class="p-3 text-xs text-neutral-500" id="uf-image-dimensions"></div><div class="px-3 pb-2 text-[10px] text-amber-300" id="uf-image-ocr-status" role="status" aria-live="polite"></div><div class="px-3 pb-3 text-[10px] text-neutral-500">OCR text regions are editable overlays. The underlying image remains unchanged until export; textured backgrounds may need manual cleanup.</div>';}
       }
-      function renderPreviewIfNeeded(){const c=S.current;if(!c)return;const frame=$('uf-preview-frame');if(frame){const source=$('uf-code').value;let clean=safeHtml(source);const doc='<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data: blob:; style-src \'unsafe-inline\'; font-src data:;">'+(c.ext==='svg'?'':'<style>body{font:16px system-ui;padding:16px;color:#222}img{max-width:100%}</style>')+'</head><body>'+clean+'</body></html>';frame.srcdoc=doc;}const preview=$('uf-preview');if(preview&&!frame){preview.innerHTML=simpleMarkdown($('uf-markdown').value);preview.querySelectorAll('a').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer';});}}
+      function renderPreviewIfNeeded(){const c=S.current;if(!c)return;const frame=$('uf-preview-frame');if(frame){const source=$('uf-code').value;let clean=safeHtml(source);const doc='<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data: blob:; style-src \'unsafe-inline\'; font-src data:;">'+(c.ext==='svg'?'':'<style>body{font:16px system-ui;padding:16px;color:#222}img{max-width:100%}
+/* K2-X module card: distinct, compact and responsive above Image Editor. */
+.k2x-module-shell{display:grid;gap:8px;width:100%;min-width:0;padding:11px;border:1px solid rgba(225,29,72,.34);border-radius:15px;background:linear-gradient(145deg,rgba(31,15,23,.92),rgba(10,10,14,.96));box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 7px 20px rgba(0,0,0,.13)}
+.k2x-module-heading{display:flex;align-items:center;gap:7px;min-width:0;color:#fda4af;font-size:10px;font-weight:850;letter-spacing:.09em;text-transform:uppercase}
+.k2x-module-heading-icon{display:grid;place-items:center;width:21px;height:21px;flex:0 0 21px;border-radius:7px;background:rgba(225,29,72,.17);color:#fb7185}
+.k2x-module-tag{margin-left:auto;color:#a1a1aa;font-size:8px;letter-spacing:.1em}
+.k2x-launch-card{min-height:66px}
+.k2x-close{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:36px;min-height:36px;padding:0 9px}
+.k2x-close-label{display:inline}
+.k2x-overlay{overscroll-behavior:contain}
+.k2x-frame{height:100%;min-width:0;min-height:0}
+@media(max-width:520px){
+  .k2x-module-shell{padding:9px;gap:7px}
+  .k2x-launch-card{min-height:60px;gap:9px;padding:10px}
+  .k2x-launch-mark{width:36px;height:36px;flex-basis:36px}
+  .k2x-launch-action span{display:none}
+  .k2x-shell-header{min-height:56px;padding-left:9px;padding-right:9px;gap:6px}
+  .k2x-shell-brand{gap:7px}
+  .k2x-shell-mark{width:32px;height:32px;flex-basis:32px}
+  .k2x-shell-subtitle{font-size:8px}
+  .k2x-shell-actions{gap:5px}
+  .k2x-open-new{width:34px;min-height:34px;padding:0;font-size:12px}
+  .k2x-open-new span{display:none}
+  .k2x-close{width:34px;min-width:34px;height:34px;min-height:34px;padding:0}
+  .k2x-close-label{display:none}
+}
+@media(max-width:360px){
+  .k2x-shell-kicker{font-size:7px}
+  .k2x-shell-title{font-size:13px}
+  .k2x-shell-subtitle{max-width:150px}
+  .k2x-module-tag{font-size:7px}
+}
+</style>')+'</head><body>'+clean+'</body></html>';frame.srcdoc=doc;}const preview=$('uf-preview');if(preview&&!frame){preview.innerHTML=simpleMarkdown($('uf-markdown').value);preview.querySelectorAll('a').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer';});}}
       function spreadsheetCellCss(cell){const st=cell?.s||{},rgb=v=>{if(!v)return '';const str=String(v.rgb||v);return '#'+str.slice(-6);};const bits=[];if(st.fill?.fgColor?.rgb)bits.push('background:'+rgb(st.fill.fgColor.rgb));if(st.font?.color?.rgb)bits.push('color:'+rgb(st.font.color.rgb));if(st.font?.sz)bits.push('font-size:'+st.font.sz+'px');if(st.font?.bold)bits.push('font-weight:700');if(st.font?.italic)bits.push('font-style:italic');if(st.alignment?.horizontal)bits.push('text-align:'+st.alignment.horizontal);if(st.alignment?.wrapText)bits.push('white-space:normal');return bits.length?' style="'+bits.join(';')+'"':'';}
       function renderSheet(){
         const c=S.current,XLSX=window.XLSX;if(!XLSX)return;
@@ -12584,7 +12620,7 @@ $('uf-undo').addEventListener('click',undoMultiFormat);$('uf-redo').addEventList
       </div>
       <div class="k2x-shell-actions">
         <a class="k2x-open-new" href="https://k2-x.onrender.com/" target="_blank" rel="noopener noreferrer" aria-label="Open K2-X in a new tab"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i><span>New tab</span></a>
-        <button type="button" id="btn-close-k2x" class="k2x-close" aria-label="Close K2-X" title="Close K2-X"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+        <button type="button" id="btn-close-k2x" class="k2x-close" aria-label="Close K2-X workspace" title="Close K2-X"><i class="fa-solid fa-xmark" aria-hidden="true"></i><span class="k2x-close-label">Close</span></button>
       </div>
     </header>
     <iframe id="k2x-frame" class="k2x-frame" src="about:blank" title="K2-X AI — document creation and editing" loading="lazy" allow="clipboard-read; clipboard-write; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
