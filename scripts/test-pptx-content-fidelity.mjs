@@ -65,7 +65,7 @@ assert.ok(visualDeltaStart >= 0, "source-preserving export must detect reconstru
 const visualDeltaEnd = html.indexOf("async function validatePptxExport", visualDeltaStart);
 assert.ok(visualDeltaEnd > visualDeltaStart, "visual reconstruction detector must precede PPTX validation");
 const visualDeltaDetector = html.slice(visualDeltaStart, visualDeltaEnd);
-assert.match(visualDeltaDetector, /localName==='cNvPr'/, "reconstruction detection must inspect non-visual shape properties in slide XML");
+assert.match(visualDeltaDetector, /localName!==['\"]cNvPr['\"]/, "reconstruction detection must inspect non-visual shape properties in slide XML");
 assert.match(visualDeltaDetector, /PageCraft Edited Elements - Slide/, "reconstruction detection must use the exporter-owned slide marker");
 assert.match(visualDeltaDetector, /parent\.localName==='pic'/, "the marker must belong to an actual picture element");
 const validatorStart = html.indexOf("async function validatePptxExport");
