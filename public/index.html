@@ -12400,14 +12400,155 @@ $('uf-undo').addEventListener('click',undoMultiFormat);$('uf-redo').addEventList
   </script>
   <!-- ================= DOCUMENT SCANNER INTERNAL VIEW ================= -->
   <section id="document-scanner-overlay" class="fixed inset-0 z-[100] hidden bg-neutral-950 flex flex-col" role="dialog" aria-modal="true" aria-label="Document Scanner">
-    <header class="h-14 shrink-0 flex items-center justify-between gap-3 px-3 sm:px-5 bg-neutral-950 border-b border-rose-950/60">
-      <div class="flex min-w-0 items-center gap-2">
-        <i class="fa-solid fa-camera text-rose-400"></i>
-        <h2 class="text-sm font-bold text-white truncate">Document Scanner</h2>
+    <style>
+      #document-scanner-overlay .scanner-shell-header {
+        min-height: 78px;
+        padding: 8px 14px;
+        gap: 10px;
+        background: #0b0b0f;
+        border-bottom: 1px solid rgba(225,29,72,.22);
+      }
+      #document-scanner-overlay .scanner-shell-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+        flex: 1 1 auto;
+      }
+      #document-scanner-overlay .scanner-shell-mark {
+        width: 40px;
+        height: 40px;
+        flex: 0 0 40px;
+        display: grid;
+        place-items: center;
+        border-radius: 12px;
+        background: linear-gradient(145deg,#e11d48,#9f1239);
+        color: #fff;
+        font-size: 14px;
+        font-weight: 900;
+        box-shadow: 0 5px 16px rgba(225,29,72,.22), inset 0 0 0 1px rgba(255,255,255,.14);
+      }
+      #document-scanner-overlay .scanner-shell-kicker {
+        margin: 0 0 2px;
+        color: #fb7185;
+        font-size: 8px;
+        line-height: 1.2;
+        font-weight: 800;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+      }
+      #document-scanner-overlay .scanner-shell-title {
+        margin: 0;
+        color: #f8fafc;
+        font-size: 14px;
+        line-height: 1.2;
+        font-weight: 850;
+        letter-spacing: -.02em;
+        white-space: nowrap;
+      }
+      #document-scanner-overlay .scanner-shell-subtitle {
+        margin: 3px 0 0;
+        color: #9ca3af;
+        font-size: 8px;
+        line-height: 1.2;
+        font-weight: 650;
+        letter-spacing: .10em;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+      #document-scanner-overlay .scanner-shell-actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 7px;
+        flex: 0 0 auto;
+      }
+      #document-scanner-overlay #btn-scanner-theme-toggle {
+        width: 42px;
+        height: 42px;
+        flex: 0 0 42px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid #363640;
+        border-radius: 11px;
+        background: #17171e;
+        color: #e5e7eb;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+      }
+      #document-scanner-overlay #btn-scanner-theme-toggle:hover {
+        border-color: #be123c;
+        background: #24202a;
+        color: #fda4af;
+      }
+      #document-scanner-overlay #btn-scanner-theme-toggle:focus-visible,
+      #document-scanner-overlay #btn-close-document-scanner:focus-visible {
+        outline: 2px solid #fb7185;
+        outline-offset: 2px;
+      }
+      #document-scanner-overlay #btn-close-document-scanner {
+        min-height: 42px;
+        padding: 0 13px;
+        white-space: nowrap;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+      }
+      @media (max-width: 380px) {
+        #document-scanner-overlay .scanner-shell-header {
+          min-height: 70px;
+          padding: 7px 9px;
+          gap: 6px;
+        }
+        #document-scanner-overlay .scanner-shell-brand {
+          gap: 7px;
+        }
+        #document-scanner-overlay .scanner-shell-mark {
+          width: 35px;
+          height: 35px;
+          flex-basis: 35px;
+          border-radius: 10px;
+          font-size: 12px;
+        }
+        #document-scanner-overlay .scanner-shell-title {
+          font-size: 12px;
+        }
+        #document-scanner-overlay .scanner-shell-subtitle {
+          font-size: 7px;
+          letter-spacing: .07em;
+        }
+        #document-scanner-overlay .scanner-shell-actions {
+          gap: 5px;
+        }
+        #document-scanner-overlay #btn-scanner-theme-toggle {
+          width: 38px;
+          height: 38px;
+          flex-basis: 38px;
+        }
+        #document-scanner-overlay #btn-close-document-scanner {
+          min-height: 38px;
+          padding: 0 9px;
+          font-size: 11px;
+        }
+      }
+    </style>
+    <header class="scanner-shell-header shrink-0 flex items-center justify-between border-b">
+      <div class="scanner-shell-brand">
+        <div class="scanner-shell-mark" aria-hidden="true">K♤</div>
+        <div class="min-w-0">
+          <p class="scanner-shell-kicker">Document Scanner</p>
+          <h2 class="scanner-shell-title">K210209♤ Scan Studio</h2>
+          <p class="scanner-shell-subtitle">Document cleaner · PDF maker</p>
+        </div>
       </div>
-      <button type="button" id="btn-close-document-scanner" class="shrink-0 px-3 py-2 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-200 text-xs font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500" aria-label="Close Document Scanner">
-        <i class="fa-solid fa-xmark mr-1" aria-hidden="true"></i>Close
-      </button>
+      <div class="scanner-shell-actions">
+        <button type="button" id="btn-scanner-theme-toggle" aria-label="Toggle light/dark theme" title="Toggle theme">
+          <i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i>
+        </button>
+        <button type="button" id="btn-close-document-scanner" class="shrink-0 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-200 text-xs font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500" aria-label="Close Document Scanner">
+          <i class="fa-solid fa-xmark mr-1" aria-hidden="true"></i>Close
+        </button>
+      </div>
     </header>
     <iframe id="document-scanner-frame" src="about:blank" title="PageCraft Document Scanner" class="block w-full flex-1 min-h-0 border-0 bg-white" allow="camera; clipboard-read; clipboard-write" loading="lazy"></iframe>
   </section>
@@ -12418,7 +12559,17 @@ $('uf-undo').addEventListener('click',undoMultiFormat);$('uf-redo').addEventList
       const overlay = document.getElementById('document-scanner-overlay');
       const frame = document.getElementById('document-scanner-frame');
       const closeButton = document.getElementById('btn-close-document-scanner');
+      const themeButton = document.getElementById('btn-scanner-theme-toggle');
       if (!openButton || !overlay || !frame || !closeButton) return;
+      if (themeButton) {
+        themeButton.addEventListener('click', function () {
+          if (!frame.contentWindow) return;
+          frame.contentWindow.postMessage(
+            { type: 'DOCU_BLEND_SCANNER_TOGGLE_THEME' },
+            window.location.origin
+          );
+        });
+      }
       function closeScanner() {
         overlay.classList.add('hidden');
         frame.src = 'about:blank';
