@@ -6852,7 +6852,7 @@
         const doc=new DOMParser().parseFromString(await entry.async('string'),'application/xml');
         if(doc.querySelector('parsererror'))throw new Error('PowerPoint validation failed: slide XML is malformed ('+part+').');
         return [...doc.getElementsByTagName('*')].some(node=>{
-          if(node.localName!=='cNvPr'||!/^PageCraft Edited Elements - Slide \\d+$/i.test(String(node.getAttribute('name')||'')))return false;
+          if(node.localName!=='cNvPr'||!/^PageCraft Edited Elements - Slide \d+$/i.test(String(node.getAttribute('name')||'')))return false;
           let parent=node.parentElement;
           while(parent&&parent!==doc.documentElement){if(parent.localName==='pic')return true;parent=parent.parentElement;}
           return false;
