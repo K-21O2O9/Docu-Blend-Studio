@@ -6,6 +6,19 @@
   <title>Docu Blend Studio — Unified Document Workspace</title>
   <meta name="description" content="Docu Blend Studio is an adaptive, local-first workspace for editing documents, spreadsheets, presentations, PDFs, code, and images across phones, tablets, laptops, and desktop PCs.">
   <meta name="theme-color" content="#08080a">
+  <!-- Critical visibility guard: overlays must never cover the workspace when closed,
+       even if the generated utility stylesheet fails to load or omits .hidden. -->
+  <style id="docu-critical-visibility">
+    .hidden,
+    [hidden],
+    #document-scanner-overlay.hidden,
+    #k2x-overlay.hidden,
+    #image-editor-overlay.hidden { display: none !important; }
+    #document-scanner-overlay:not(.hidden),
+    #k2x-overlay:not(.hidden),
+    #image-editor-overlay:not(.hidden) { pointer-events: auto; }
+    button, [role="button"], input, select, textarea, label { -webkit-tap-highlight-color: transparent; }
+  </style>
 
   <!-- Same-origin asset routing for safe cross-origin image/font reads and exports. -->
   <script src="/src/utils/assetProxy.js"></script>
