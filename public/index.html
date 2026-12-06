@@ -5011,6 +5011,10 @@
         this.updateBrushPreview(document.getElementById('ie-brush-size').value);
         const shadow = document.getElementById('ie-shadow-blur');
         if (shadow) shadow.value = '0';
+        const frameWidth = document.getElementById('ie-frame-width');
+        if (frameWidth) frameWidth.value = '0';
+        const textInput = document.getElementById('ie-text-content');
+        if (textInput) textInput.value = '';
         this.updateShadowReadout();
       },
 
@@ -5381,12 +5385,14 @@
         const absolute = model.points.map((point) => ({ x: model.x + point.x, y: model.y + point.y }));
         const innerPath = 'M ' + absolute.map((point) => point.x + ' ' + point.y).join(' L ') + ' Z';
         const outerPath = 'M 0 0 H ' + this.fCanvas.width + ' V ' + this.fCanvas.height + ' H 0 Z ' + innerPath;
+        const localOutlinePath = 'M ' + model.points.map((point) => point.x + ' ' + point.y).join(' L ') + ' Z';
         this.maskRect = new fabric.Path(outerPath, {
           left: 0, top: 0, fill: 'rgba(10,10,15,0.80)', selectable: false, evented: false,
           fillRule: 'evenodd', objectCaching: false
         });
-        this.shapeOutline = new fabric.Path(innerPath, {
-          left: 0, top: 0, fill: 'rgba(251,113,133,0.025)', stroke: '#fb7185',
+        this.shapeOutline = new fabric.Path(localOutlinePath, {
+          left: model.x, top: model.y, originX: 'left', originY: 'top',
+          fill: 'rgba(251,113,133,0.025)', stroke: '#fb7185',
           strokeWidth: 1.5, strokeDashArray: [6, 4], selectable: false, evented: false, objectCaching: false
         });
         this.fCanvas.add(this.maskRect);
