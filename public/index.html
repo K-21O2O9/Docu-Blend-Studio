@@ -6836,12 +6836,47 @@
         }
         try{return decodeURIComponent(parts.join('/'));}catch(_){return parts.join('/');}
       }
-      async function pptxSlideNativeText(zip,part){
-        const entry=zip?.file?.(part);if(!entry)return '';
-        const doc=new DOMParser().parseFromString(await entry.async('string'),'application/xml');
-        if(doc.querySelector('parsererror'))throw new Error('PowerPoint validation failed: slide XML is malformed ('+part+').');
-        // Join every run so paragraphs and run splits still compare as words in order.
-        return [...doc.getElementsByTagName('*')].filter(node=>node.localName==='t').map(node=>node.textContent||'').join(' ');
+      function pptxTextFromDocument(doc){
+        // Runs inside one paragraph are contiguous pieces of the same word as often as
+        // not (PowerPoint splits them at spell-check and autocorrect boundaries), so
+        // joining them with a space would invent word breaks. Join runs per paragraph,
+        // and separate paragraphs, then compare with whitespace removed entirely.
+        if(!doc)return '';
+        const paragraphs=new Map();let loose='';
+        for(const node of [...doc.getElementsByTagName('*')]){
+          if(node.localName!=='t')continue;
+          const value=node.textContent||'';
+          let parent=node.parentElement;
+          while(parent&&parent.localName!=='p')parent=parent.parentElement;
+          if(parent)paragraphs.set(parent,(paragraphs.get(parent)||'')+value);else loose+=value+' ';
+        }
+        return [...paragraphs.values()].join('\n')+'\n'+loose;
+      }
+      async function pptxPartNativeText(zip,part,cache){
+        if(!part)return '';
+        if(cache&&cache.has(part))return cache.get(part);
+        const entry=zip?.file?.(part);let text='';
+        if(entry){
+          const doc=new DOMParser().parseFromString(await entry.async('string'),'application/xml');
+          if(doc.querySelector('parsererror'))throw new Error('PowerPoint validation failed: package part is malformed ('+part+').');
+          text=pptxTextFromDocument(doc);
+        }
+        if(cache)cache.set(part,text);
+        return text;
+      }
+      async function pptxSlideNativeText(zip,part){return pptxPartNativeText(zip,part,null);}
+      function comparablePptxText(value){
+        // Compare character content, not layout: line breaks, run splits, non-breaking
+        // spaces and typographic substitutions differ between the editor model and the
+        // written OOXML without any text being lost.
+        return String(value??'')
+          .replace(/[\u2018\u2019\u201a\u201b\u2032]/g,"'")
+          .replace(/[\u201c\u201d\u201e\u201f\u2033]/g,'"')
+          .replace(/[\u2010-\u2015\u2212]/g,'-')
+          .replace(/\u2026/g,'...')
+          .replace(/[\u00ad\u200b\u200c\u200d\ufeff]/g,'')
+          .replace(/\s+/g,'')
+          .toLocaleLowerCase();
       }
       async function pptxSlideHasVisualDelta(zip,part){
         // The source-preserving exporter hides changed source shapes and inserts a
@@ -6876,7 +6911,7 @@
         const slideList=[...presentationDoc.getElementsByTagName('*')].find(n=>n.localName==='sldIdLst');
         const slideIds=slideList?[...slideList.children].filter(n=>n.localName==='sldId'):[];
         if(slideIds.length!==(sourceSlides||[]).length)throw new Error('PowerPoint validation failed: expected '+(sourceSlides||[]).length+' slides but the file contains '+slideIds.length+'.');
-        const slideParts=[];
+        const partTextCache=new Map(),slideParts=[];
         for(let i=0;i<slideIds.length;i++){
           const rid=[...slideIds[i].attributes].find(a=>a.localName==='id'&&a.namespaceURI==='http://schemas.openxmlformats.org/officeDocument/2006/relationships')?.value;
           const target=rels[rid];
@@ -6928,11 +6963,22 @@
           // browser importer. A deck whose slides arrive without their text is the exact
           // failure this export must never report as successful, so missing text for a
           // slide that is not covered by a visual reconstruction layer is a hard error.
-          const nativeText=normalizePptxComparableText(await pptxSlideNativeText(zip,slideParts[i]));
+          const nativeText=comparablePptxText(await pptxSlideNativeText(zip,slideParts[i]));
           if(!hasVisualDelta){
             for(const obj of expectedObjects.filter(o=>o.type==='text'||(o.type==='shape'&&pptxPlainTextForExport(o)))){
-              const wanted=normalizePptxComparableText(pptxPlainTextForExport(obj));
-              if(wanted&&!nativeText.includes(wanted))throw new Error('PowerPoint text validation failed: the text from "'+String(obj.name||'text object').slice(0,60)+'" on slide '+(i+1)+' is missing from the exported slide XML. No file was delivered or reported as saved; the presentation remains open so the text can be corrected.');
+              const wanted=comparablePptxText(pptxPlainTextForExport(obj));
+              if(!wanted)continue;
+              if(nativeText.includes(wanted))continue;
+              // Not every text box PageCraft shows is stored in the slide part: the importer
+              // also reads the slide's layout and master, and PowerPoint keeps a shape's text
+              // in the part that owns the shape. Check the object against the part it came
+              // from before calling the text lost, otherwise an untouched inherited text box
+              // (a layout "TextBox 4") fails a save that preserved it perfectly.
+              const originPart=String(obj.sourcePart||'');
+              if(originPart&&originPart!==slideParts[i]&&zip.file(originPart)){
+                if(comparablePptxText(await pptxPartNativeText(zip,originPart,partTextCache)).includes(wanted))continue;
+              }
+              throw new Error('PowerPoint text validation failed: the text from "'+String(obj.name||'text object').slice(0,60)+'" on slide '+(i+1)+' is missing from the exported '+(originPart||slideParts[i])+'. No file was delivered or reported as saved; the presentation remains open so the text can be corrected.');
             }
           }
         }

@@ -472,5 +472,36 @@ if (plainTextStart < 0 || plainTextEnd < 0 || !plainTextBody.includes("resolvePp
 if (plainTextBody.indexOf("resolvePptxTextHtml") > plainTextBody.indexOf("obj?.text??''")) {
   throw new Error("Plain text must not be preferred over the rich markup the writer uses.");
 }
+// Text validation must read runs paragraph-by-paragraph: PowerPoint splits one word
+// across runs, so joining every run with a space invents word breaks and fails valid
+// slides. It must also accept text that the package stores outside the slide part
+// (layout/master inherited text boxes) instead of reporting that text as lost.
+const nativeTextAt = html.indexOf("async function pptxSlideNativeText");
+const nativeTextBody = html.slice(html.indexOf("function pptxTextFromDocument"), nativeTextAt);
+if (!html.includes("function pptxTextFromDocument(doc)")) {
+  throw new Error("Native PowerPoint text must be read per paragraph, not run-by-run.");
+}
+const pptxValidatorAt = html.indexOf("async function validatePptxExport");
+const pptxValidator = html.slice(pptxValidatorAt, html.indexOf("function validateImageBlob", pptxValidatorAt));
+if (pptxValidatorAt < 0 || /localName==='t'\)\.map\(node=>node\.textContent\|\|''\)\.join\(' '\)/.test(pptxValidator)) {
+  throw new Error("Runs must not be joined with inserted spaces when validating text.");
+}
+if (!nativeTextBody.includes("parent&&parent.localName!=='p'")) {
+  throw new Error("Run text must be grouped inside its paragraph before comparison.");
+}
+if (!html.includes("function comparablePptxText(value)")) {
+  throw new Error("PowerPoint text comparison must ignore whitespace and typographic splits.");
+}
+if (!html.includes("if(originPart&&originPart!==slideParts[i]&&zip.file(originPart))")) {
+  throw new Error("Validation must check the package part a text box was imported from.");
+}
+const originPartAt = html.indexOf("if(originPart&&originPart!==slideParts[i]&&zip.file(originPart))");
+const textFailureAt = html.indexOf("PowerPoint text validation failed");
+if (originPartAt < 0 || textFailureAt < 0 || originPartAt > textFailureAt) {
+  throw new Error("Inherited layout/master text must be checked before an export is failed.");
+}
+if (!html.includes("const partTextCache=new Map(),slideParts=[]")) {
+  throw new Error("Package part text must be cached across the validation pass.");
+}
 
 console.log("PageCraft source checks passed.");
