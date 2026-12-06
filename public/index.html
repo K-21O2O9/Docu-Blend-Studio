@@ -6843,6 +6843,21 @@
         // Join every run so paragraphs and run splits still compare as words in order.
         return [...doc.getElementsByTagName('*')].filter(node=>node.localName==='t').map(node=>node.textContent||'').join(' ');
       }
+      async function pptxSlideHasVisualDelta(zip,part){
+        // The source-preserving exporter hides changed source shapes and inserts a
+        // full-slide reconstruction picture. The browser importer is not authoritative
+        // for detecting that picture: it can omit a valid picture from its object model
+        // while the actual OOXML slide and media relationship remain intact.
+        const entry=zip?.file?.(part);if(!entry)return false;
+        const doc=new DOMParser().parseFromString(await entry.async('string'),'application/xml');
+        if(doc.querySelector('parsererror'))throw new Error('PowerPoint validation failed: slide XML is malformed ('+part+').');
+        return [...doc.getElementsByTagName('*')].some(node=>{
+          if(node.localName!=='cNvPr'||!/^PageCraft Edited Elements - Slide \\d+$/i.test(String(node.getAttribute('name')||'')))return false;
+          let parent=node.parentElement;
+          while(parent&&parent!==doc.documentElement){if(parent.localName==='pic')return true;parent=parent.parentElement;}
+          return false;
+        });
+      }
       async function validatePptxExport(blob,sourceSlides){
         if(!(blob instanceof Blob)||!blob.size)throw new Error('PowerPoint export produced an empty or non-Blob file.');
         const buffer=await blob.arrayBuffer();
@@ -6887,7 +6902,9 @@
         if(parsed.slides.length!==sourceSlides.length)warnings.push('The browser importer reopened '+parsed.slides.length+' of '+sourceSlides.length+' slides; the presentation slide list and all internal package relationships passed structural validation.');
         for(let i=0;i<Math.min(sourceSlides.length,parsed.slides.length);i++){
           const expected=sourceSlides[i],actual=parsed.slides[i],expectedObjects=expected.objects||[],actualObjects=actual.objects||[];
-          const hasVisualDelta=actualObjects.some(o=>/^PageCraft Edited Elements - Slide /i.test(String(o.name||'')));
+          // Detect the reconstruction layer from the exported slide XML itself.
+          // Do not depend on the browser importer surfacing the picture as an object.
+          const hasVisualDelta=await pptxSlideHasVisualDelta(zip,slideParts[i]);
           const expectedImages=expectedObjects.filter(o=>o.type==='image');
           const actualImages=actualObjects.filter(o=>o.type==='image');
           // Text boxes can be split into multiple Open XML runs by PowerPoint.
