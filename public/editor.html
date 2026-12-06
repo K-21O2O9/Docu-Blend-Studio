@@ -952,9 +952,12 @@
     html.scanner-embedded .shell {
       padding-top: 14px;
     }
+    html.scanner-embedded .scanner-quick-nav {
+      top: 0;
+    }
     .scanner-quick-nav {
       position: sticky;
-      top: 0;
+      top: 66px;
       z-index: 40;
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -1067,8 +1070,11 @@
       html.scanner-embedded .shell {
         padding: 10px 10px calc(18px + env(safe-area-inset-bottom));
       }
-      .scanner-quick-nav {
+      html.scanner-embedded .scanner-quick-nav {
         top: 0;
+      }
+      .scanner-quick-nav {
+        top: 56px;
         grid-template-columns: repeat(5, minmax(0, 1fr));
         gap: 5px;
         margin-bottom: 12px;
