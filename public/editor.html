@@ -3644,7 +3644,8 @@
         if (event.origin !== window.location.origin) return;
         if (event.source !== window.parent) return;
         if (event.data && event.data.type === 'DOCU_BLEND_SCANNER_TOGGLE_THEME') {
-          if (typeof toggleTheme === 'function') toggleTheme();
+          const originalThemeButton = document.getElementById('themeBtn');
+          if (originalThemeButton) originalThemeButton.click();
         }
       });
     })();
