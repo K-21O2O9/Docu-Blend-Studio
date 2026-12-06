@@ -489,6 +489,454 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
     }
+
+    /* =========================================================
+       Scan Studio responsive workspace refinement
+       Layout-only: existing controls, IDs, processing and events
+       remain unchanged.
+       ========================================================= */
+    :root {
+      --scanner-max-width: 1440px;
+    }
+
+    html { min-height: 100%; }
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      min-height: 100svh;
+      overflow-x: hidden;
+    }
+
+    .topbar {
+      padding-left: max(16px, env(safe-area-inset-left));
+      padding-right: max(16px, env(safe-area-inset-right));
+    }
+    .topbar-inner,
+    .shell {
+      width: min(var(--scanner-max-width), 100%);
+    }
+    .shell {
+      padding: clamp(16px, 2vw, 28px)
+               clamp(12px, 2vw, 24px)
+               calc(28px + env(safe-area-inset-bottom));
+    }
+
+    /* Desktop: keep source pages and document controls in two
+       clearly separated work areas. */
+    .workspace {
+      grid-template-columns: minmax(280px, .86fr) minmax(0, 1.14fr);
+      gap: clamp(14px, 1.6vw, 22px);
+      align-items: start;
+    }
+    .column {
+      min-width: 0;
+      gap: clamp(12px, 1.25vw, 18px);
+    }
+    .left-column,
+    .right-column {
+      min-width: 0;
+      order: 0;
+    }
+    .card {
+      border-radius: clamp(14px, 1.2vw, 20px);
+    }
+    .section-title-row {
+      align-items: flex-start;
+    }
+    .preview-viewport {
+      width: auto;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      min-height: 280px;
+      max-height: 520px;
+    }
+    .preview-viewport img {
+      object-fit: contain;
+    }
+    .export-options {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: end;
+    }
+
+    /* Tablet and compact laptop: one readable flow, in task order.
+       Import and page selection now stay before preview and cleanup. */
+    @media (max-width: 1024px) {
+      .workspace {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .left-column,
+      .right-column {
+        order: 0;
+      }
+      .page-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .preview-viewport {
+        aspect-ratio: 16 / 10;
+        min-height: 260px;
+        max-height: 520px;
+      }
+      .shell {
+        width: min(900px, 100%);
+      }
+    }
+
+    /* Touch-first layout for phones and narrow browser windows. */
+    @media (max-width: 640px) {
+      .topbar {
+        padding-top: max(10px, env(safe-area-inset-top));
+        padding-bottom: 10px;
+        padding-left: max(12px, env(safe-area-inset-left));
+        padding-right: max(12px, env(safe-area-inset-right));
+      }
+      .topbar-inner {
+        gap: 8px;
+      }
+      .brand {
+        gap: 8px;
+      }
+      .brand-title {
+        font-size: 12px;
+      }
+      .topbar-actions {
+        flex: 0 0 auto;
+        gap: 6px;
+      }
+      .home-btn,
+      .theme-btn {
+        min-height: 42px;
+      }
+      .theme-btn {
+        width: 42px;
+        height: 42px;
+        flex-basis: 42px;
+      }
+
+      .shell {
+        width: 100%;
+        padding: 16px 12px
+                 calc(22px + env(safe-area-inset-bottom));
+      }
+      .intro {
+        display: block;
+        margin-bottom: 16px;
+      }
+      h1 {
+        font-size: clamp(25px, 7vw, 34px);
+        line-height: 1.12;
+      }
+      .intro-copy {
+        max-width: 62ch;
+        font-size: 12px;
+        line-height: 1.6;
+      }
+      .version-label {
+        display: none;
+      }
+      .workspace,
+      .column {
+        gap: 12px;
+      }
+      .card {
+        border-radius: 15px;
+      }
+      .card-pad {
+        padding: 15px;
+      }
+      .pages-heading {
+        padding: 15px 15px 0;
+      }
+      .page-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+        padding: 0 15px 15px;
+        min-height: 0;
+      }
+      .page-thumb {
+        height: clamp(108px, 31vw, 150px);
+      }
+      .page-card-body {
+        padding: 9px;
+      }
+      .page-card-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 5px;
+      }
+      .mini-action {
+        min-width: 0;
+        min-height: 36px;
+        padding: 6px 7px;
+        font-size: 10px;
+      }
+
+      .drop-zone {
+        min-height: 138px;
+        padding: 18px 12px;
+      }
+      .button-row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .button-row .btn {
+        width: 100%;
+        min-width: 0;
+        min-height: 46px;
+        padding: 9px 8px;
+        white-space: normal;
+        text-align: center;
+      }
+      .helper-note {
+        font-size: 10px;
+        line-height: 1.55;
+      }
+
+      .preview-head {
+        padding: 15px 15px 11px;
+      }
+      .preview-viewport {
+        margin: 0 12px 12px;
+        aspect-ratio: 4 / 3;
+        min-height: 220px;
+        max-height: 360px;
+      }
+      .preview-footer {
+        padding: 0 15px 15px;
+        flex-wrap: wrap;
+      }
+
+      .settings-card .card-pad {
+        padding: 15px;
+      }
+      .select-control {
+        min-height: 46px;
+        padding: 0 12px;
+      }
+      .mode-select-wrap {
+        gap: 7px;
+        margin-bottom: 15px;
+      }
+      .slider-row {
+        grid-template-columns: minmax(0, 1fr) 46px;
+        gap: 7px 10px;
+        margin-top: 15px;
+      }
+      .slider-label-line label {
+        font-size: 12px;
+      }
+      .slider-hint {
+        font-size: 10px;
+        line-height: 1.4;
+      }
+      .slider-value {
+        width: 46px;
+        min-height: 32px;
+      }
+      input[type="range"] {
+        min-height: 34px;
+        margin: 0;
+        touch-action: pan-x;
+      }
+      .settings-actions {
+        gap: 8px;
+      }
+      .settings-actions .btn {
+        min-height: 46px;
+        padding: 10px 12px;
+        white-space: normal;
+        text-align: center;
+      }
+
+      .export-card .card-pad {
+        padding: 16px;
+      }
+      .export-options {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+      }
+      .export-card .btn-primary,
+      .export-card .btn-secondary {
+        min-height: 48px;
+      }
+
+      /* Crop and shadow tools retain their existing full-screen mobile
+         dialogs while giving every toolbar control enough room. */
+      .crop-modal {
+        padding:
+          max(0px, env(safe-area-inset-top))
+          max(0px, env(safe-area-inset-right))
+          max(0px, env(safe-area-inset-bottom))
+          max(0px, env(safe-area-inset-left));
+      }
+      .crop-dialog {
+        width: 100%;
+        height: 100%;
+        max-height: 100%;
+        border-radius: 0;
+      }
+      .crop-dialog-head {
+        padding: 12px 14px;
+      }
+      .crop-toolbar {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        justify-content: stretch;
+        gap: 9px;
+        padding: 10px 12px;
+      }
+      .crop-toolbar-group,
+      .crop-toolbar-group:not(:last-child) {
+        width: 100%;
+        justify-content: center;
+        padding-right: 0;
+        border-right: 0;
+      }
+      .crop-toolbar-group .btn {
+        min-height: 40px;
+      }
+      .sliders-group {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .slider-item {
+        min-width: 0;
+        width: 100%;
+      }
+      .slider-item label {
+        font-size: 9px;
+        gap: 3px;
+      }
+      .slider-item input {
+        width: 100%;
+        min-height: 34px;
+      }
+      .crop-stage {
+        flex: 1 1 auto;
+        min-height: 0;
+        max-height: none;
+        padding: 10px;
+      }
+      .crop-instructions {
+        padding: 8px 12px 10px;
+      }
+      .crop-dialog-foot {
+        flex-wrap: wrap;
+        padding: 10px 12px
+                calc(10px + env(safe-area-inset-bottom));
+      }
+      .crop-dialog-foot .btn {
+        min-height: 44px;
+      }
+      .crop-dialog-foot > .btn {
+        flex: 1 1 auto;
+      }
+      .crop-dialog-foot .right {
+        flex: 1 1 auto;
+        justify-content: flex-end;
+      }
+      .crop-dialog-foot .right .btn {
+        min-width: 120px;
+      }
+      .site-footer {
+        flex-direction: column;
+        gap: 5px;
+        padding: 16px 2px 0;
+      }
+    }
+
+    @media (min-width: 480px) and (max-width: 640px) {
+      .export-options {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 380px) {
+      .topbar-inner {
+        gap: 6px;
+      }
+      .brand {
+        min-width: 0;
+      }
+      .brand-title {
+        max-width: 112px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 11px;
+      }
+      .brand-subtitle {
+        display: none;
+      }
+      .home-btn {
+        gap: 5px;
+        padding: 0 8px;
+        font-size: 10px;
+      }
+      .home-btn svg {
+        width: 14px;
+        height: 14px;
+      }
+      .theme-btn {
+        width: 38px;
+        height: 38px;
+        flex-basis: 38px;
+      }
+      .button-row .btn {
+        gap: 5px;
+        font-size: 11px;
+      }
+      .page-grid {
+        gap: 7px;
+      }
+      .page-card-body {
+        padding: 7px;
+      }
+      .mini-action {
+        font-size: 9px;
+      }
+    }
+
+    @media (orientation: landscape) and (max-height: 560px) {
+      .shell {
+        padding-top: 12px;
+      }
+      .intro {
+        margin-bottom: 12px;
+      }
+      .crop-stage {
+        min-height: 120px;
+      }
+    }
+
+    @media (hover: none) and (pointer: coarse) {
+      .btn,
+      .home-btn,
+      .theme-btn,
+      .mini-action,
+      .crop-handle,
+      .crop-quad-handle {
+        -webkit-touch-callout: none;
+      }
+      .btn,
+      .home-btn,
+      .theme-btn {
+        touch-action: manipulation;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .drop-zone,
+      .page-card,
+      .card,
+      .btn,
+      .mini-action,
+      .preview-viewport img {
+        transition: none !important;
+      }
+    }
+
   </style>
 </head>
 <body>
