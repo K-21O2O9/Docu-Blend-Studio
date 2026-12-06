@@ -937,6 +937,184 @@
       }
     }
 
+
+    /* Mobile-first section access and compact control layout */
+    html {
+      scroll-padding-top: 136px;
+      scroll-behavior: smooth;
+    }
+    .scanner-quick-nav {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 7px;
+      margin: 0 0 16px;
+      padding: 9px;
+      position: sticky;
+      top: 66px;
+      z-index: 40;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: color-mix(in srgb, var(--paper) 94%, transparent);
+      box-shadow: 0 8px 24px rgba(15,16,20,.08);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .scanner-quick-nav a {
+      min-width: 0;
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 7px 9px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      color: var(--ink);
+      background: var(--canvas);
+      text-decoration: none;
+      font-size: 11px;
+      line-height: 1.1;
+      font-weight: 750;
+      white-space: nowrap;
+      transition: background .15s var(--ease), border-color .15s var(--ease), color .15s var(--ease);
+    }
+    .scanner-quick-nav a span {
+      color: var(--accent);
+      font-size: 9px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+    .scanner-quick-nav a:hover,
+    .scanner-quick-nav a:focus-visible,
+    .scanner-quick-nav a:target {
+      border-color: var(--accent);
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+    }
+    #import-title, #pages-title, #preview-title, #cleanup-title, #export-title {
+      scroll-margin-top: 138px;
+    }
+
+    .scanner-adjustment-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      margin: 4px 0 14px;
+    }
+    .scanner-adjustment-grid .slider-row {
+      min-width: 0;
+      margin: 0;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: var(--canvas);
+      grid-template-columns: minmax(0, 1fr) 42px;
+      gap: 7px 5px;
+    }
+    .scanner-adjustment-grid .slider-label-line label {
+      font-size: 11px;
+      line-height: 1.3;
+    }
+    .scanner-adjustment-grid .slider-hint {
+      font-size: 9px;
+      line-height: 1.35;
+    }
+    .scanner-adjustment-grid .slider-value {
+      width: 42px;
+      min-height: 28px;
+    }
+    .scanner-adjustment-grid input[type="range"] {
+      min-width: 0;
+      width: 100%;
+      grid-column: 1 / -1;
+      margin: 0;
+    }
+
+    @media (max-width: 1024px) {
+      .scanner-quick-nav {
+        top: 64px;
+      }
+    }
+    @media (max-width: 640px) {
+      html {
+        scroll-padding-top: 126px;
+      }
+      .scanner-quick-nav {
+        top: 56px;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 5px;
+        margin: 0 0 12px;
+        padding: 6px;
+        border-radius: 12px;
+      }
+      .scanner-quick-nav a {
+        min-height: 42px;
+        flex-direction: column;
+        gap: 3px;
+        padding: 5px 2px;
+        font-size: 9px;
+      }
+      .scanner-quick-nav a span {
+        font-size: 8px;
+      }
+      #import-title, #pages-title, #preview-title, #cleanup-title, #export-title {
+        scroll-margin-top: 126px;
+      }
+      .preview-viewport {
+        aspect-ratio: 16 / 10;
+        min-height: 184px;
+        max-height: 300px;
+      }
+      .page-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .scanner-adjustment-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px;
+      }
+      .scanner-adjustment-grid .slider-row {
+        padding: 8px;
+        grid-template-columns: minmax(0, 1fr) 38px;
+      }
+      .scanner-adjustment-grid .slider-value {
+        width: 38px;
+        font-size: 9px;
+      }
+      .scanner-adjustment-grid .slider-label-line label {
+        font-size: 10px;
+      }
+      .scanner-adjustment-grid .slider-hint {
+        font-size: 8px;
+      }
+    }
+    @media (min-width: 440px) and (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 360px) {
+      .scanner-quick-nav {
+        gap: 3px;
+        padding: 5px;
+      }
+      .scanner-quick-nav a {
+        font-size: 8px;
+      }
+      .scanner-adjustment-grid {
+        gap: 6px;
+      }
+      .scanner-adjustment-grid .slider-row {
+        padding: 7px;
+      }
+      .scanner-adjustment-grid .slider-hint {
+        overflow-wrap: anywhere;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .scanner-quick-nav a { transition: none; }
+    }
+
   </style>
 </head>
 <body>
@@ -971,6 +1149,15 @@
       </div>
       <div class="version-label">STANDALONE · NO ACCOUNT · NO UPLOADS</div>
     </section>
+
+
+    <nav class="scanner-quick-nav" aria-label="Scanner sections">
+      <a href="#import-title"><span>01</span> Import</a>
+      <a href="#pages-title"><span>02</span> Pages</a>
+      <a href="#preview-title"><span>03</span> Preview</a>
+      <a href="#cleanup-title"><span>04</span> Adjust</a>
+      <a href="#export-title"><span>05</span> Export</a>
+    </nav>
 
     <div class="workspace">
       <div class="column left-column">
@@ -1062,6 +1249,7 @@
               </select>
             </div>
 
+            <div class="scanner-adjustment-grid">
             <div class="slider-row" id="inkControl">
               <div>
                 <div class="slider-label-line"><label for="inkRange">Ink strength</label></div>
@@ -1093,6 +1281,7 @@
               </div>
               <output class="slider-value" id="sharpenValue" for="sharpenRange">0%</output>
               <input id="sharpenRange" type="range" min="0" max="100" value="0">
+            </div>
             </div>
 
             <div class="mode-select-wrap" style="margin-top:14px">
