@@ -93,25 +93,25 @@
 
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #08080a; }
-    ::-webkit-scrollbar-thumb { background: #3b0d17; border-radius: 4px; }
-    ::-webkit-scrollbar-thumb:hover { background: #e11d48; }
+    ::-webkit-scrollbar-thumb { background: #123047; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #38bdf8; }
 
     .glass-panel {
       background: rgba(13, 10, 14, 0.92); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(225, 29, 72, 0.22);
+      border: 1px solid rgba(56, 189, 248, 0.22);
     }
 
     .tool-btn { transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); white-space: nowrap; }
     .tool-btn.active {
-      background: rgba(225, 29, 72, 0.25); color: #fb7185;
-      box-shadow: 0 0 0 1.5px rgba(225, 29, 72, 0.75), 0 4px 16px rgba(225, 29, 72, 0.4);
+      background: rgba(56, 189, 248, 0.25); color: #7dd3fc;
+      box-shadow: 0 0 0 1.5px rgba(56, 189, 248, 0.75), 0 4px 16px rgba(56, 189, 248, 0.4);
     }
 
     #document-wrapper { transform-origin: top left; transition: transform 0.05s ease-out; will-change: transform; }
 
     .pdf-page-container {
       position: relative; margin: 0 auto 1.75rem auto; 
-      background: white; box-shadow: 0 16px 45px -10px rgba(0, 0, 0, 0.95), 0 0 24px rgba(159, 18, 57, 0.18);
+      background: white; box-shadow: 0 16px 45px -10px rgba(0, 0, 0, 0.95), 0 0 24px rgba(14, 116, 144, 0.18);
       border-radius: 4px; overflow: hidden; contain: layout paint style; flex-shrink: 0;
     }
 
@@ -121,8 +121,8 @@
     .accuwrite-overlay {
       position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none !important; display: none;
       background-size: calc(30px * var(--aw-scale, 1)) calc(30px * var(--aw-scale, 1));
-      background-image: linear-gradient(to right, rgba(225, 29, 72, 0.2) 1px, transparent 1px),
-                        linear-gradient(to bottom, rgba(225, 29, 72, 0.2) 1px, transparent 1px);
+      background-image: linear-gradient(to right, rgba(56, 189, 248, 0.2) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(56, 189, 248, 0.2) 1px, transparent 1px);
     }
     body.accuwrite-active .accuwrite-overlay { display: block; }
 
@@ -132,14 +132,14 @@
     .text-layer { position: absolute; top: 0; left: 0; z-index: 3; pointer-events: none; opacity: 1; line-height: 1.0; transform-origin: 0 0; }
     .text-layer.active-select { pointer-events: auto !important; user-select: text; }
     .text-layer span { color: transparent; position: absolute; white-space: pre; cursor: text; transform-origin: 0% 0%; }
-    .text-layer.active-select span[data-pc-pdf-ocr="true"] { cursor: text; outline: 1px dashed rgba(225,29,72,.42); outline-offset: 1px; touch-action: manipulation; }
-    .text-layer.active-select span[data-pc-pdf-ocr="true"].pc-pdf-text-editing { outline: 2px solid rgba(225,29,72,.78); }
-    .text-layer.active-select ::selection { background: rgba(225, 29, 72, 0.45); color: transparent; }
+    .text-layer.active-select span[data-pc-pdf-ocr="true"] { cursor: text; outline: 1px dashed rgba(56,189,248,.42); outline-offset: 1px; touch-action: manipulation; }
+    .text-layer.active-select span[data-pc-pdf-ocr="true"].pc-pdf-text-editing { outline: 2px solid rgba(56,189,248,.78); }
+    .text-layer.active-select ::selection { background: rgba(56, 189, 248, 0.45); color: transparent; }
 
     .accurate-write-mode .pdf-page-container::after {
       content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 6; pointer-events: none;
-      background-image: repeating-linear-gradient(to right, rgba(225, 29, 72, 0.16) 0, rgba(225, 29, 72, 0.16) 1px, transparent 1px, transparent 28px),
-                        repeating-linear-gradient(to bottom, rgba(225, 29, 72, 0.16) 0, rgba(225, 29, 72, 0.16) 1px, transparent 1px, transparent 28px);
+      background-image: repeating-linear-gradient(to right, rgba(56, 189, 248, 0.16) 0, rgba(56, 189, 248, 0.16) 1px, transparent 1px, transparent 28px),
+                        repeating-linear-gradient(to bottom, rgba(56, 189, 248, 0.16) 0, rgba(56, 189, 248, 0.16) 1px, transparent 1px, transparent 28px);
     }
 
     .no-scrollbar::-webkit-scrollbar { display: none; } .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -155,18 +155,18 @@
 
     /* PageCraft adaptive editing surfaces */
     .uf-small-btn{width:34px;height:34px;border-radius:10px;background:#171717;border:1px solid #404040;color:#d4d4d4;display:inline-flex;align-items:center;justify-content:center}
-    .uf-small-btn:hover,.uf-tool-btn:hover{border-color:#be123c;color:#fda4af;background:rgba(136,19,55,.18)}
-    .uf-primary-btn{border-radius:10px;background:linear-gradient(110deg,#be123c,#e11d48);padding:9px 13px;color:#fff;font-size:12px;font-weight:700;white-space:nowrap}
+    .uf-small-btn:hover,.uf-tool-btn:hover{border-color:#0284c7;color:#bae6fd;background:rgba(8,145,178,.18)}
+    .uf-primary-btn{border-radius:10px;background:linear-gradient(110deg,#0284c7,#38bdf8);padding:9px 13px;color:#fff;font-size:12px;font-weight:700;white-space:nowrap}
     .uf-tool-btn{border:1px solid #404040;background:#171717;color:#d4d4d4;border-radius:9px;padding:7px 10px;font-size:11px;white-space:nowrap}
     #universal-editor{color:#e5e5e5;user-select:text;-webkit-user-select:text}
     #uf-content{user-select:text;-webkit-user-select:text;touch-action:pan-x pan-y}
     .uf-rich-editor{min-height:62vh;max-width:900px;margin:0 auto;padding:clamp(18px,4vw,56px);background:#fff;color:#171717;outline:none;line-height:1.65;font-size:15px;overflow-wrap:anywhere}
-    .uf-rich-editor:focus{box-shadow:inset 0 0 0 2px rgba(225,29,72,.18)}.uf-doc-page{min-height:760px;padding:12px 0;position:relative}.uf-doc-page[data-page-break="true"]{border-top:1px dashed #d4d4d8;margin-top:34px}.uf-doc-page[data-page-break="true"]:before{content:'Page break';position:absolute;top:-22px;left:0;color:#a1a1aa;font:10px Inter, sans-serif}
+    .uf-rich-editor:focus{box-shadow:inset 0 0 0 2px rgba(56,189,248,.18)}.uf-doc-page{min-height:760px;padding:12px 0;position:relative}.uf-doc-page[data-page-break="true"]{border-top:1px dashed #d4d4d8;margin-top:34px}.uf-doc-page[data-page-break="true"]:before{content:'Page break';position:absolute;top:-22px;left:0;color:#a1a1aa;font:10px Inter, sans-serif}
     .uf-rich-editor h1,.uf-rich-editor h2,.uf-rich-editor h3{font-weight:700;line-height:1.2;margin:1.2em 0 .55em}
     .uf-rich-editor table{border-collapse:collapse;width:100%;margin:1em 0}.uf-rich-editor td,.uf-rich-editor th{border:1px solid #999;padding:7px;min-width:55px}
     .uf-code-editor{width:100%;min-height:62vh;resize:vertical;background:#0b0b0e;color:#f5f5f5;border:0;outline:none;padding:18px;font:13px/1.65 'JetBrains Mono',monospace;tab-size:2;white-space:pre;overflow:auto;user-select:text;-webkit-user-select:text}
     .uf-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:62vh}.uf-preview{background:#fff;color:#171717;min-width:0;overflow:auto;padding:16px}.uf-preview iframe{width:100%;height:100%;min-height:60vh;border:0;background:white}
-    .uf-grid-wrap{overflow:auto;max-height:68vh;background:#fff;color:#171717}.uf-grid{border-collapse:collapse;min-width:100%;font-size:12px}.uf-grid th{position:sticky;top:0;background:#f1f5f9;z-index:2;color:#475569;font-weight:700}.uf-grid th,.uf-grid td{border:1px solid #d4d4d8;min-width:96px;height:32px;padding:0}.uf-grid th:first-child{min-width:42px;left:0;z-index:3}.uf-grid td input,.uf-grid td textarea{width:100%;height:31px;border:0;background:transparent;padding:5px 7px;outline:none;color:#171717;font-size:12px}.uf-grid td textarea{min-height:var(--uf-cell-height,36px);height:var(--uf-cell-height,36px);resize:none;white-space:pre-wrap;overflow:auto;line-height:1.2}.uf-grid td input:focus,.uf-grid td textarea:focus{box-shadow:inset 0 0 0 2px #e11d48;background:#fff}.uf-sheet-tab{border:1px solid #404040;background:#171717;border-radius:8px 8px 0 0;padding:7px 11px;font-size:11px;color:#d4d4d4}.uf-sheet-tab.active{background:#fff;color:#be123c;border-color:#fff;font-weight:700}.uf-formula{display:flex;gap:8px;align-items:center;padding:9px;background:#171717;border-bottom:1px solid #404040}.uf-formula input{min-width:0;flex:1;border:1px solid #404040;background:#0b0b0e;border-radius:7px;padding:7px 9px;color:#fff;font-size:12px}.uf-slide-stage{padding:20px;overflow:auto;background:#171717;display:flex;flex-direction:column;align-items:center;gap:16px}.uf-slide{width:min(100%,900px);aspect-ratio:16/9;background:#fff;color:#171717;box-shadow:0 8px 30px #0008;padding:clamp(18px,4vw,55px);display:flex;flex-direction:column;justify-content:center;outline:none;white-space:pre-wrap;overflow:auto}.uf-slide:focus{box-shadow:0 0 0 2px #e11d48,0 8px 30px #0008}.uf-slide-list{display:flex;gap:7px;overflow-x:auto;padding:10px;background:#0a0a0b}.uf-slide-thumb{flex:0 0 110px;aspect-ratio:16/9;background:#fff;color:#333;border:2px solid transparent;border-radius:5px;overflow:hidden;padding:6px;text-align:left;font-size:9px}.uf-slide-thumb.active{border-color:#fb7185}.uf-image-stage{min-height:55vh;background-color:#222;background-image:linear-gradient(45deg,#2d2d2d 25%,transparent 25%),linear-gradient(-45deg,#2d2d2d 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#2d2d2d 75%),linear-gradient(-45deg,transparent 75%,#2d2d2d 75%);background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0;display:flex;align-items:center;justify-content:center;overflow:auto;padding:20px}.uf-image-stage canvas{max-width:100%;max-height:65vh;object-fit:contain;box-shadow:0 8px 35px #0009}.uf-muted{color:#737373;font-size:11px;padding:14px}.uf-validation{padding:9px 12px;border-top:1px solid #404040;font-size:11px;color:#a3a3a3}.uf-content-scroll{overflow:auto;max-height:none}
+    .uf-grid-wrap{overflow:auto;max-height:68vh;background:#fff;color:#171717}.uf-grid{border-collapse:collapse;min-width:100%;font-size:12px}.uf-grid th{position:sticky;top:0;background:#f1f5f9;z-index:2;color:#475569;font-weight:700}.uf-grid th,.uf-grid td{border:1px solid #d4d4d8;min-width:96px;height:32px;padding:0}.uf-grid th:first-child{min-width:42px;left:0;z-index:3}.uf-grid td input,.uf-grid td textarea{width:100%;height:31px;border:0;background:transparent;padding:5px 7px;outline:none;color:#171717;font-size:12px}.uf-grid td textarea{min-height:var(--uf-cell-height,36px);height:var(--uf-cell-height,36px);resize:none;white-space:pre-wrap;overflow:auto;line-height:1.2}.uf-grid td input:focus,.uf-grid td textarea:focus{box-shadow:inset 0 0 0 2px #38bdf8;background:#fff}.uf-sheet-tab{border:1px solid #404040;background:#171717;border-radius:8px 8px 0 0;padding:7px 11px;font-size:11px;color:#d4d4d4}.uf-sheet-tab.active{background:#fff;color:#0284c7;border-color:#fff;font-weight:700}.uf-formula{display:flex;gap:8px;align-items:center;padding:9px;background:#171717;border-bottom:1px solid #404040}.uf-formula input{min-width:0;flex:1;border:1px solid #404040;background:#0b0b0e;border-radius:7px;padding:7px 9px;color:#fff;font-size:12px}.uf-slide-stage{padding:20px;overflow:auto;background:#171717;display:flex;flex-direction:column;align-items:center;gap:16px}.uf-slide{width:min(100%,900px);aspect-ratio:16/9;background:#fff;color:#171717;box-shadow:0 8px 30px #0008;padding:clamp(18px,4vw,55px);display:flex;flex-direction:column;justify-content:center;outline:none;white-space:pre-wrap;overflow:auto}.uf-slide:focus{box-shadow:0 0 0 2px #38bdf8,0 8px 30px #0008}.uf-slide-list{display:flex;gap:7px;overflow-x:auto;padding:10px;background:#0a0a0b}.uf-slide-thumb{flex:0 0 110px;aspect-ratio:16/9;background:#fff;color:#333;border:2px solid transparent;border-radius:5px;overflow:hidden;padding:6px;text-align:left;font-size:9px}.uf-slide-thumb.active{border-color:#7dd3fc}.uf-image-stage{min-height:55vh;background-color:#222;background-image:linear-gradient(45deg,#2d2d2d 25%,transparent 25%),linear-gradient(-45deg,#2d2d2d 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#2d2d2d 75%),linear-gradient(-45deg,transparent 75%,#2d2d2d 75%);background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0;display:flex;align-items:center;justify-content:center;overflow:auto;padding:20px}.uf-image-stage canvas{max-width:100%;max-height:65vh;object-fit:contain;box-shadow:0 8px 35px #0009}.uf-muted{color:#737373;font-size:11px;padding:14px}.uf-validation{padding:9px 12px;border-top:1px solid #404040;font-size:11px;color:#a3a3a3}.uf-content-scroll{overflow:auto;max-height:none}
 
     /* Responsive, scroll-first multi-format workspace */
     #viewport-container{min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y pan-x;}
@@ -187,13 +187,13 @@
     .uf-image-stage canvas{max-width:100%;max-height:75dvh;touch-action:pan-x pan-y;}
     .uf-document-bar{flex-wrap:wrap;}
     .uf-menu-card{border:1px solid rgba(63,63,70,.85);background:rgba(23,23,23,.82);border-radius:13px;padding:12px;display:flex;flex-direction:column;gap:9px;}
-    .uf-menu-label{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:#fb7185;font-weight:800;}
+    .uf-menu-label{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:#7dd3fc;font-weight:800;}
     .uf-menu-row{display:flex;flex-wrap:wrap;align-items:center;gap:7px;}
     .uf-menu-select,.uf-menu-input{min-width:0;width:100%;background:#09090b;border:1px solid #404040;color:#f5f5f5;border-radius:9px;padding:9px 10px;font-size:12px;}
     .uf-menu-field{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1 1 120px;color:#a3a3a3;font-size:10px;}
     .uf-menu-action{border:1px solid #404040;background:#171717;color:#e5e5e5;border-radius:10px;padding:9px 11px;font-size:11px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;}
-    .uf-menu-action:active{transform:scale(.98);background:rgba(136,19,55,.3);border-color:#be123c;}
-    .uf-menu-action.primary{background:linear-gradient(110deg,#9f1239,#e11d48);border-color:#e11d48;color:#fff;}
+    .uf-menu-action:active{transform:scale(.98);background:rgba(8,145,178,.3);border-color:#0284c7;}
+    .uf-menu-action.primary{background:linear-gradient(110deg,#0e7490,#38bdf8);border-color:#38bdf8;color:#fff;}
     .uf-menu-hint{font-size:10px;line-height:1.45;color:#737373;}
     #uf-menu-section{scroll-margin-top:12px;}
     #uf-menu-content{display:flex;flex-direction:column;gap:10px;}
@@ -237,12 +237,12 @@
     .uf-rich-editor table[data-uf-style="academic"]{font-family:Georgia,serif}
     .uf-rich-editor table[data-uf-style="striped"] tbody tr:nth-child(even) td{background:#f1f5f9}
     .uf-rich-editor table[data-uf-style="dark"] td,.uf-rich-editor table[data-uf-style="dark"] th{background:#20242c;color:#f8fafc;border-color:#64748b!important}
-    .uf-rich-editor table td.uf-cell-selected,.uf-rich-editor table th.uf-cell-selected{outline:2px solid #e11d48;outline-offset:-2px;background-image:linear-gradient(#fb718522,#fb718522)}
-    .uf-rich-editor [data-uf-shape]{display:inline-flex;align-items:center;justify-content:center;min-width:70px;min-height:42px;margin:8px;padding:10px;border:2px solid #be123c;background:#ffe4e6;color:#881337;vertical-align:middle;resize:both;overflow:auto;max-width:100%;}
+    .uf-rich-editor table td.uf-cell-selected,.uf-rich-editor table th.uf-cell-selected{outline:2px solid #38bdf8;outline-offset:-2px;background-image:linear-gradient(#7dd3fc22,#7dd3fc22)}
+    .uf-rich-editor [data-uf-shape]{display:inline-flex;align-items:center;justify-content:center;min-width:70px;min-height:42px;margin:8px;padding:10px;border:2px solid #0284c7;background:#ffe4e6;color:#164e63;vertical-align:middle;resize:both;overflow:auto;max-width:100%;}
     .uf-rich-editor [data-uf-shape="ellipse"]{border-radius:999px}
     .uf-rich-editor [data-uf-shape="round"]{border-radius:14px}
     .uf-rich-editor img.uf-rich-image{max-width:100%;height:auto;vertical-align:middle;cursor:pointer}
-    .uf-rich-editor .uf-object-selected{outline:2px solid #e11d48!important;outline-offset:3px}
+    .uf-rich-editor .uf-object-selected{outline:2px solid #38bdf8!important;outline-offset:3px}
     .uf-modal-backdrop{position:fixed;inset:0;z-index:95;background:#000c;backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:12px}
     .uf-modal-backdrop.open{display:flex}
     .uf-modal{width:min(760px,100%);max-height:min(92dvh,900px);overflow:auto;background:#09090b;border:1px solid #7f1d3a;border-radius:20px;box-shadow:0 28px 90px #000b;color:#f4f4f5}
@@ -253,16 +253,16 @@
     .uf-table-preview{overflow:auto;background:#1c1c20;border:1px solid #3f3f46;border-radius:12px;padding:12px;min-height:90px}
     .uf-table-preview table{border-collapse:collapse;width:100%;background:#fff;color:#171717;font-size:11px}
     .uf-table-preview td,.uf-table-preview th{border:1px solid #a1a1aa;padding:6px;text-align:left}
-    .uf-table-context{border:1px solid #9f123955;background:linear-gradient(140deg,#29111b,#101013);border-radius:13px;padding:11px;display:flex;flex-direction:column;gap:9px}
-    .uf-context-badge{font-size:10px;color:#fda4af;background:#88133744;border:1px solid #9f123955;border-radius:999px;padding:4px 8px;display:inline-flex;align-self:flex-start}
+    .uf-table-context{border:1px solid #0e749055;background:linear-gradient(140deg,#29111b,#101013);border-radius:13px;padding:11px;display:flex;flex-direction:column;gap:9px}
+    .uf-context-badge{font-size:10px;color:#bae6fd;background:#164e6344;border:1px solid #0e749055;border-radius:999px;padding:4px 8px;display:inline-flex;align-self:flex-start}
     .uf-mini-input{min-width:0;width:100%;background:#09090b;border:1px solid #404040;color:#f5f5f5;border-radius:8px;padding:8px;font-size:12px}
     .uf-rich-toolbar{display:flex;flex-wrap:wrap;gap:6px}
     .uf-rich-toolbar button{border:1px solid #52525b;background:#27272a;color:#fafafa;border-radius:8px;min-height:36px;padding:7px 10px;font-size:11px}
-    .uf-rich-toolbar button:active{background:#881337}
+    .uf-rich-toolbar button:active{background:#164e63}
     .uf-rich-editor p{margin:.45em 0}
     .uf-rich-editor figure{max-width:100%;margin:1em auto;text-align:center}
     .uf-rich-editor figure img{max-width:100%}
-    .uf-grid td.uf-grid-selected{outline:2px solid #e11d48;outline-offset:-2px}
+    .uf-grid td.uf-grid-selected{outline:2px solid #38bdf8;outline-offset:-2px}
     .uf-grid td input,.uf-grid td textarea{touch-action:manipulation}
     .uf-slide-thumb[draggable=true]{cursor:grab}
     .uf-slide-thumb.dragging{opacity:.45}
@@ -311,7 +311,7 @@
     body > header { min-width:0; max-width:100%; }
     button, [role="button"], input, select, textarea { max-width:100%; touch-action:manipulation; }
     button { overflow-wrap:anywhere; }
-    button:focus-visible, [role="button"]:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline:2px solid #fb7185; outline-offset:2px; }
+    button:focus-visible, [role="button"]:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline:2px solid #7dd3fc; outline-offset:2px; }
     #viewport-container { min-width:0; min-height:0; width:100%; max-width:100%; overflow-x:auto; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; touch-action:pan-x pan-y; }
     #universal-editor, #uf-content, #document-wrapper { min-width:0; max-width:100%; box-sizing:border-box; }
     #uf-content { overflow-wrap:anywhere; }
@@ -391,35 +391,35 @@
 
     /* PDF inline text editing: existing PDF text becomes directly clickable in View mode. */
     .pdf-text-edit-mode .text-layer span { pointer-events:auto; cursor:text; }
-    .pdf-text-edit-mode .text-layer span:hover { text-decoration:underline dotted rgba(225,29,72,.35); text-underline-offset:2px; }
+    .pdf-text-edit-mode .text-layer span:hover { text-decoration:underline dotted rgba(56,189,248,.35); text-underline-offset:2px; }
     .text-layer span.pc-pdf-text-edited { display:inline-block!important; white-space:pre-wrap!important; overflow-wrap:break-word; padding:0; border-radius:1px; box-sizing:border-box; }
-    .text-layer span[contenteditable="true"].pc-pdf-text-editing { outline:2px solid rgba(225,29,72,.72); box-shadow:0 2px 12px #0002; cursor:text; user-select:text; -webkit-user-select:text; }
-    .text-layer span[contenteditable="true"] { caret-color:#be123c; }
+    .text-layer span[contenteditable="true"].pc-pdf-text-editing { outline:2px solid rgba(56,189,248,.72); box-shadow:0 2px 12px #0002; cursor:text; user-select:text; -webkit-user-select:text; }
+    .text-layer span[contenteditable="true"] { caret-color:#0284c7; }
     @media (pointer:coarse) { .pdf-text-edit-mode .text-layer span { cursor:text; } }
-    .pc-pdf-edit-tip { position:fixed; right:18px; bottom:76px; z-index:42; max-width:min(390px,calc(100vw - 36px)); padding:10px 13px; border:1px solid #9f123955; border-radius:12px; background:#111116ed; color:#e5e5e5; box-shadow:0 12px 34px #0007; font-size:11px; line-height:1.5; pointer-events:none; opacity:0; transform:translateY(7px); transition:opacity .18s,transform .18s; }
+    .pc-pdf-edit-tip { position:fixed; right:18px; bottom:76px; z-index:42; max-width:min(390px,calc(100vw - 36px)); padding:10px 13px; border:1px solid #0e749055; border-radius:12px; background:#111116ed; color:#e5e5e5; box-shadow:0 12px 34px #0007; font-size:11px; line-height:1.5; pointer-events:none; opacity:0; transform:translateY(7px); transition:opacity .18s,transform .18s; }
     .pc-pdf-edit-tip.visible { opacity:1; transform:translateY(0); }
 
     .pc-image-canvas-wrap{position:relative;display:inline-block;max-width:100%;line-height:0;vertical-align:middle}
     .pc-image-canvas-wrap canvas{display:block;max-width:100%;height:auto}
     #uf-image-ocr-overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden;line-height:normal}
-    .pc-image-ocr-region{position:absolute;box-sizing:border-box;min-width:8px;padding:0 1px;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.12;outline:none;pointer-events:auto;user-select:text;-webkit-user-select:text;touch-action:manipulation;caret-color:#9f1239}
-    .pc-image-ocr-region:focus{z-index:5;outline:2px solid #e11d48!important;box-shadow:0 2px 10px #0003}
+    .pc-image-ocr-region{position:absolute;box-sizing:border-box;min-width:8px;padding:0 1px;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.12;outline:none;pointer-events:auto;user-select:text;-webkit-user-select:text;touch-action:manipulation;caret-color:#0e7490}
+    .pc-image-ocr-region:focus{z-index:5;outline:2px solid #38bdf8!important;box-shadow:0 2px 10px #0003}
     .pc-image-ocr-region.needs-review:not(:focus){border-style:dashed!important}
-    #pc-engine-report{display:none;margin:8px clamp(8px,2vw,22px);padding:9px 12px;border:1px solid rgba(225,29,72,.22);border-radius:10px;background:#110d12;color:#c8c1cc;font-size:10px;line-height:1.45}
+    #pc-engine-report{display:none;margin:8px clamp(8px,2vw,22px);padding:9px 12px;border:1px solid rgba(56,189,248,.22);border-radius:10px;background:#110d12;color:#c8c1cc;font-size:10px;line-height:1.45}
     #pc-engine-report.visible{display:block}
-    #pc-engine-report strong{color:#fda4af}
+    #pc-engine-report strong{color:#bae6fd}
     @media(max-width:720px){#pc-engine-report{margin:6px 8px;padding:8px 10px;font-size:9px}.pc-image-canvas-wrap{width:min(100%,100vw - 28px)}.pc-image-ocr-region{padding:0}}
     @media(max-width:420px){.uf-image-stage{padding:6px;min-height:42dvh}.uf-image-stage canvas{max-height:58dvh}.pc-image-ocr-region{font-size:10px!important}}
     @media(hover:none){.pdf-text-edit-mode .text-layer span:hover{text-decoration:none}}
     /* Adaptive workspace controls: the same file actions remain available on phone, tablet and desktop. */
-    #pc-desktop-bar { display:flex; min-height:44px; flex:0 0 auto; padding:5px clamp(8px,2.2vw,22px); align-items:center; justify-content:space-between; gap:10px; background:#0c0b0e; border-bottom:1px solid rgba(225,29,72,.22); }
+    #pc-desktop-bar { display:flex; min-height:44px; flex:0 0 auto; padding:5px clamp(8px,2.2vw,22px); align-items:center; justify-content:space-between; gap:10px; background:#0c0b0e; border-bottom:1px solid rgba(56,189,248,.22); }
     .pc-desktop-group { display:flex; align-items:center; gap:7px; min-width:0; }
     .pc-desktop-btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:36px; padding:7px 12px; border:1px solid #37343b; border-radius:8px; background:#17151a; color:#e5e5e5; font-size:11px; font-weight:650; transition:background .15s,border-color .15s; }
-    .pc-desktop-btn:hover { background:#29212a; border-color:#9f1239; }
-    .pc-desktop-btn i { color:#fda4af; }
-    .pc-desktop-primary { background:#881337; border-color:#be123c; color:white; }
+    .pc-desktop-btn:hover { background:#29212a; border-color:#0e7490; }
+    .pc-desktop-btn i { color:#bae6fd; }
+    .pc-desktop-primary { background:#164e63; border-color:#0284c7; color:white; }
     .pc-desktop-primary i { color:white; }
-    .pc-desktop-primary:hover { background:#9f1239; }
+    .pc-desktop-primary:hover { background:#0e7490; }
     .pc-desktop-divider { height:22px; width:1px; background:#39343c; margin:0 5px; }
     .pc-desktop-hint,.pc-desktop-state { color:#85808a; font-size:10px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     #pc-desktop-file-state { max-width:min(34vw,420px); }
@@ -527,8 +527,8 @@
     #uf-image-ocr-overlay { width:100%; height:100%; }
     #pc-desktop-bar .pc-view-controls { display:flex; align-items:center; gap:5px; min-width:0; flex-wrap:nowrap; }
     #pc-desktop-bar .pc-view-btn { min-height:34px; padding:6px 9px; border:1px solid #37343b; border-radius:8px; background:#17151a; color:#e5e5e5; font-size:10px; font-weight:650; display:inline-flex; align-items:center; justify-content:center; gap:6px; white-space:nowrap; }
-    #pc-desktop-bar .pc-view-btn:hover,#pc-desktop-bar .pc-view-btn.active { background:#29212a; border-color:#be123c; color:#fda4af; }
-    #pc-desktop-bar .pc-view-btn i { color:#fda4af; }
+    #pc-desktop-bar .pc-view-btn:hover,#pc-desktop-bar .pc-view-btn.active { background:#29212a; border-color:#0284c7; color:#bae6fd; }
+    #pc-desktop-bar .pc-view-btn i { color:#bae6fd; }
     @media(max-width:900px) { #pc-desktop-bar .pc-view-btn { width:34px; min-width:34px; padding:0; font-size:0; gap:0; } #pc-desktop-bar .pc-view-btn i {font-size:12px;} #pc-desktop-bar .pc-view-controls { gap:4px; } }
     @media(max-width:520px) { #pc-desktop-bar .pc-view-btn { width:30px; min-width:30px; min-height:32px; } #pc-desktop-bar .pc-view-controls { gap:3px; } }
     @media(prefers-reduced-motion:reduce) { #viewport-container.pan-mode-active * { transition:none!important; } }
@@ -549,7 +549,7 @@
     }
     #pc-desktop-bar #btn-toggle-pan[aria-pressed="true"],
     #pc-desktop-bar #pc-toggle-toolbar[aria-expanded="true"] {
-      background:rgba(136,19,55,.42); border-color:#be123c; color:#fda4af;
+      background:rgba(8,145,178,.42); border-color:#0284c7; color:#bae6fd;
     }
     /* Collapse the complete format tab chrome, not just its formatting strip. */
     #universal-editor.pc-workspace-collapsed > .uf-document-bar {
@@ -576,11 +576,11 @@
     body.pc-app-fullscreen-fallback .pc-pptx-stage {
       min-height:calc(var(--pc-app-height, 100dvh) - 160px) !important;
     }
-    #pc-fullscreen[aria-pressed="true"] { background:rgba(136,19,55,.42); border-color:#be123c; color:#fda4af; }
+    #pc-fullscreen[aria-pressed="true"] { background:rgba(8,145,178,.42); border-color:#0284c7; color:#bae6fd; }
     #pc-fullscreen { min-width:38px; touch-action:manipulation; cursor:pointer; }
-    #pc-fullscreen:focus-visible { outline:2px solid #fb7185; outline-offset:2px; }
+    #pc-fullscreen:focus-visible { outline:2px solid #7dd3fc; outline-offset:2px; }
     #uf-toolbar-toggle { flex:0 0 auto; }
-    #uf-toolbar-toggle[aria-expanded="false"] { color:#fda4af; border-color:#9f1239; }
+    #uf-toolbar-toggle[aria-expanded="false"] { color:#bae6fd; border-color:#0e7490; }
     #pc-toggle-toolbar { min-width:74px; }
     .pc-swipe-mode .text-layer,
     .pc-swipe-mode .text-layer span { pointer-events:none !important; }
@@ -606,14 +606,14 @@
     .pc-pptx-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px;background:#111015;border-bottom:1px solid #39202b;flex:0 0 auto}
     .pc-pptx-toolbar-group{display:flex;align-items:center;gap:5px;min-width:0;flex-wrap:wrap}
     .pc-pptx-toolbar button,.pc-pptx-toolbar select,.pc-pptx-present-controls button{min-height:34px;border:1px solid #40343b;background:#1b171c;color:#e7e1e5;border-radius:8px;padding:6px 9px;font-size:10px;font-weight:650;display:inline-flex;align-items:center;justify-content:center;gap:6px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-    .pc-pptx-toolbar button:hover{border-color:#be123c;color:#fda4af;background:#29141d}
-    .pc-pptx-toolbar button.danger{color:#fda4af}
+    .pc-pptx-toolbar button:hover{border-color:#0284c7;color:#bae6fd;background:#29141d}
+    .pc-pptx-toolbar button.danger{color:#bae6fd}
     .pc-pptx-toolbar button:disabled{opacity:.35;pointer-events:none}
     .pc-pptx-toolbar select{max-width:125px;padding:6px 7px}
-    .pc-pptx-toolbar i{color:#fda4af}
+    .pc-pptx-toolbar i{color:#bae6fd}
     .pc-pptx-divider{height:24px;width:1px;background:#40343b;margin:0 3px}
     #pc-pptx-slide-count{font-size:10px;color:#a1a1aa;white-space:nowrap}
-    #pc-pptx-zoom-value{font-size:10px;color:#fda4af;min-width:40px;text-align:center;font-variant-numeric:tabular-nums}
+    #pc-pptx-zoom-value{font-size:10px;color:#bae6fd;min-width:40px;text-align:center;font-variant-numeric:tabular-nums}
     .pc-pptx-main{display:grid;grid-template-columns:190px minmax(0,1fr) 238px;flex:1 1 auto;min-height:0;min-width:0;overflow:hidden}
     .pc-pptx-slide-panel,.pc-pptx-properties-panel{min-width:0;background:#100e12;border-right:1px solid #30242b;display:flex;flex-direction:column;min-height:0;overflow:hidden}
     .pc-pptx-properties-panel{border-right:0;border-left:1px solid #30242b}
@@ -622,7 +622,7 @@
     .pc-pptx-thumbnails{padding:9px;display:flex;flex-direction:column;gap:10px;overflow:auto;min-height:0;flex:1 1 auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin}
     .pc-pptx-thumb{display:flex;flex-direction:column;gap:5px;align-items:stretch;flex:0 0 auto;background:transparent;color:#c9c2c8;border:1px solid transparent;border-radius:9px;padding:5px;text-align:left;min-width:0;content-visibility:auto;contain-intrinsic-size:150px 126px}
     .pc-pptx-thumb:hover{background:#21171e;border-color:#6b263e}
-    .pc-pptx-thumb.active{background:#28131d;border-color:#e11d48;box-shadow:0 0 0 1px #e11d4840}
+    .pc-pptx-thumb.active{background:#28131d;border-color:#38bdf8;box-shadow:0 0 0 1px #38bdf840}
     .pc-pptx-thumb-number{font-size:9px;color:#aaa0a7;font-variant-numeric:tabular-nums}
     .pc-pptx-thumb-frame{position:relative;display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/9;overflow:hidden;background:#fff;border-radius:4px;box-shadow:0 4px 12px #0007}
     .pc-pptx-thumb-scene{position:relative;left:auto;top:auto;display:block;flex:0 0 auto}
@@ -660,18 +660,18 @@
     .pc-pptx-object.is-text{overflow:visible}
     .pc-pptx-object.is-image{background:transparent}
     .pc-pptx-object.is-shape{overflow:visible}
-    .pc-pptx-object.selected{outline:2px solid #e11d48!important;outline-offset:0;z-index:1000!important}
+    .pc-pptx-object.selected{outline:2px solid #38bdf8!important;outline-offset:0;z-index:1000!important}
     .pc-pptx-presenting .pc-pptx-object.selected{outline:none!important;box-shadow:none!important}
     .pc-pptx-presenting .pc-pptx-move-handle,
     .pc-pptx-presenting .pc-pptx-resize-handle{display:none!important;visibility:hidden!important;pointer-events:none!important}
-    .pc-pptx-text{display:block;width:100%;height:100%;min-width:0;min-height:0;overflow:visible;outline:none;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;line-height:1.25;color:inherit;user-select:text;-webkit-user-select:text;caret-color:#be123c}
+    .pc-pptx-text{display:block;width:100%;height:100%;min-width:0;min-height:0;overflow:visible;outline:none;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;line-height:1.25;color:inherit;user-select:text;-webkit-user-select:text;caret-color:#0284c7}
     .pc-pptx-text>div,.pc-pptx-text>p{max-width:100%;min-width:0;}
     .pc-pptx-image-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:8px;text-align:center;background:repeating-linear-gradient(135deg,#fff7ed,#fff7ed 9px,#ffedd5 9px,#ffedd5 18px);border:1px dashed #c2410c;color:#9a3412;font:600 11px/1.35 Inter,system-ui,sans-serif;overflow-wrap:anywhere}
     .pc-pptx-image-fallback[hidden]{display:none!important}
     .pc-pptx-render-audit{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:7px 11px;background:#100e12;border-top:1px solid #30242b;color:#aaa1a9;font-size:10px;line-height:1.4}
     .pc-pptx-render-audit strong{color:#f4eaf0;font-weight:700}
-    .pc-pptx-render-audit .has-errors{color:#fda4af}
-    .pc-pptx-render-audit button{border:1px solid #7f1d3a;background:#28131d;color:#fda4af;border-radius:7px;padding:5px 8px;font-size:10px;font-weight:700}
+    .pc-pptx-render-audit .has-errors{color:#bae6fd}
+    .pc-pptx-render-audit button{border:1px solid #7f1d3a;background:#28131d;color:#bae6fd;border-radius:7px;padding:5px 8px;font-size:10px;font-weight:700}
     .pc-pptx-text:focus{outline:none}
     .pc-pptx-image{display:block;width:100%;height:100%;max-width:none;object-fit:fill;pointer-events:none;visibility:visible;opacity:1}
     .pc-pptx-object.is-unsupported{border:1px dashed #c2410c!important;background:#fff7ed!important;color:#9a3412!important}
@@ -680,8 +680,8 @@
     .pc-pptx-chart svg{display:block;width:100%;height:100%;max-width:100%;max-height:100%;font-family:Arial,sans-serif}
     .pc-pptx-chart-empty{width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:12px;text-align:center;background:#fff7ed;color:#9a3412;font:600 11px/1.4 Inter,system-ui,sans-serif}
     .pc-pptx-unsupported i{font-size:22px}.pc-pptx-unsupported strong{font-size:12px}.pc-pptx-unsupported span{font-size:10px}.pc-pptx-unsupported small{font-size:8px;opacity:.7}
-    .pc-pptx-move-handle{position:absolute;z-index:1002;left:2px;top:2px;width:26px;height:24px;background:#9f1239;color:white;border:1px solid white;border-radius:5px;display:flex;align-items:center;justify-content:center;cursor:move;touch-action:none;font-size:10px}
-    .pc-pptx-resize-handle{position:absolute;z-index:1002;right:-1px;bottom:-1px;width:16px;height:16px;background:#e11d48;border:2px solid white;border-radius:3px;cursor:nwse-resize;touch-action:none}
+    .pc-pptx-move-handle{position:absolute;z-index:1002;left:2px;top:2px;width:26px;height:24px;background:#0e7490;color:white;border:1px solid white;border-radius:5px;display:flex;align-items:center;justify-content:center;cursor:move;touch-action:none;font-size:10px}
+    .pc-pptx-resize-handle{position:absolute;z-index:1002;right:-1px;bottom:-1px;width:16px;height:16px;background:#38bdf8;border:2px solid white;border-radius:3px;cursor:nwse-resize;touch-action:none}
     .pc-pptx-bottom-nav{height:40px;flex:0 0 auto;border-top:1px solid #302a32;display:flex;justify-content:center;align-items:center;gap:22px;color:#a8a1a8;font-size:10px}
     .pc-pptx-bottom-nav button{border:1px solid #45313b;border-radius:7px;background:#211920;color:#e5dce2;padding:6px 10px;font-size:10px}
     .pc-pptx-properties{padding:12px;display:flex;flex-direction:column;gap:12px;overflow:auto;max-height:calc(78dvh - 100px);overscroll-behavior:contain}
@@ -693,12 +693,12 @@
     .pc-pptx-field input[type=color]{padding:3px}
     .pc-pptx-prop-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
     .pc-pptx-prop-actions button{min-height:34px;border:1px solid #45323c;background:#211920;color:#e8e0e6;border-radius:7px;padding:6px;font-size:9px}
-    .pc-pptx-prop-actions button.danger{border-color:#7f1d1d;color:#fda4af}
+    .pc-pptx-prop-actions button.danger{border-color:#7f1d1d;color:#bae6fd}
     .pc-pptx-property-note{font-size:9px;line-height:1.5;color:#918790;margin:0}
     .pc-pptx-render-error{max-width:680px;margin:clamp(18px,5vw,56px) auto;padding:clamp(18px,4vw,34px);border:1px solid #7f1d3a;border-radius:14px;background:linear-gradient(145deg,#171017,#0c0b0e);color:#f4eaf0;box-shadow:0 18px 60px #0008}
     .pc-pptx-render-error strong{display:block;font-size:16px;margin-bottom:8px}
-    .pc-pptx-render-error p{font-size:12px;line-height:1.55;color:#fda4af;overflow-wrap:anywhere}
-    .pc-pptx-render-error button{margin-top:8px;padding:10px 14px;border-radius:9px;background:#9f1239;color:white;font-size:12px;font-weight:700}
+    .pc-pptx-render-error p{font-size:12px;line-height:1.55;color:#bae6fd;overflow-wrap:anywhere}
+    .pc-pptx-render-error button{margin-top:8px;padding:10px 14px;border-radius:9px;background:#0e7490;color:white;font-size:12px;font-weight:700}
     .pc-pptx-render-error small{display:block;margin-top:12px;color:#a1a1aa;font-size:10px;line-height:1.5}
     .pc-pptx-present-controls{display:none}
     .pc-pptx-presenting #viewport-container{position:fixed!important;inset:0!important;z-index:2147482000!important;width:100vw!important;height:100dvh!important;max-width:none!important;padding:0!important;margin:0!important;background:#050508!important;overflow:hidden!important}
@@ -766,7 +766,7 @@
     /* Desktop / laptop: comfortable stage and keyboard-friendly focus */
     @media(min-width:721px){
       .pc-pptx-stage-view{padding:14px 18px}
-      .pc-pptx-toolbar button:focus-visible,.pc-pptx-present-controls button:focus-visible,.pc-pptx-thumb:focus-visible{outline:2px solid #fb7185;outline-offset:2px}
+      .pc-pptx-toolbar button:focus-visible,.pc-pptx-present-controls button:focus-visible,.pc-pptx-thumb:focus-visible{outline:2px solid #7dd3fc;outline-offset:2px}
       .pc-pptx-workspace{height:min(88dvh,calc(var(--pc-app-height,100dvh) - 112px))}
       .pc-pptx-main{grid-template-columns:200px minmax(0,1fr) 248px}
       .pc-pptx-toolbar button{transition:border-color .12s ease,background .12s ease,color .12s ease}
@@ -924,8 +924,8 @@
 .pc-pptx-prop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .pc-pptx-field{min-width:0}.pc-pptx-field input,.pc-pptx-field select{width:100%;min-width:0}
 .pc-pptx-object.is-image.selected{overflow:visible!important}
-.pc-pptx-rotate-handle{position:absolute;left:50%;top:-44px;transform:translateX(-50%);width:36px;height:36px;border:2px solid white;border-radius:50%;background:#be123c;color:white;display:flex;align-items:center;justify-content:center;z-index:1005;touch-action:none;box-shadow:0 2px 8px #0008}
-.pc-pptx-rotate-handle:after{content:"";position:absolute;top:32px;left:50%;height:12px;width:2px;background:#fb7185;transform:translateX(-50%);pointer-events:none}
+.pc-pptx-rotate-handle{position:absolute;left:50%;top:-44px;transform:translateX(-50%);width:36px;height:36px;border:2px solid white;border-radius:50%;background:#0284c7;color:white;display:flex;align-items:center;justify-content:center;z-index:1005;touch-action:none;box-shadow:0 2px 8px #0008}
+.pc-pptx-rotate-handle:after{content:"";position:absolute;top:32px;left:50%;height:12px;width:2px;background:#7dd3fc;transform:translateX(-50%);pointer-events:none}
 .pc-pptx-resize-handle{width:30px!important;height:30px!important;border-radius:8px!important;touch-action:none}
 .pc-pptx-resize-handle.pc-pptx-resize-nw{left:-14px;top:-14px;right:auto;bottom:auto}
 .pc-pptx-resize-handle.pc-pptx-resize-ne{right:-14px;top:-14px;left:auto;bottom:auto}
@@ -1092,9 +1092,9 @@
 
 
 /* Single control for collapsing and restoring the complete PPTX tools panel. */
-.pc-pptx-tools-toggle{flex:0 0 auto;min-height:34px;padding:6px 10px;border:1px solid #6b263e;border-radius:8px;background:#25121b;color:#fda4af;font-size:10px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;touch-action:manipulation}
-.pc-pptx-tools-toggle:hover{background:#351522;border-color:#be123c}
-.pc-pptx-tools-toggle i{color:#fda4af}
+.pc-pptx-tools-toggle{flex:0 0 auto;min-height:34px;padding:6px 10px;border:1px solid #6b263e;border-radius:8px;background:#25121b;color:#bae6fd;font-size:10px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;touch-action:manipulation}
+.pc-pptx-tools-toggle:hover{background:#351522;border-color:#0284c7}
+.pc-pptx-tools-toggle i{color:#bae6fd}
 .pc-pptx-workspace.pc-pptx-tools-collapsed .pc-pptx-toolbar{justify-content:flex-end;min-height:42px;padding:4px 7px;border-bottom:1px solid #39202b}
 .pc-pptx-workspace.pc-pptx-tools-collapsed .pc-pptx-toolbar-group{display:none!important}
 .pc-pptx-workspace.pc-pptx-tools-collapsed .pc-pptx-tools-toggle{min-height:30px;padding:4px 9px;font-size:10px}
@@ -1128,7 +1128,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      color: #fda4af;
+      color: #bae6fd;
       font-size: 11px;
       font-weight: 800;
       letter-spacing: .07em;
@@ -1176,7 +1176,7 @@
     }
     #image-editor-overlay .ie-value-readout,
     #image-editor-overlay .ie-adjustment-control output {
-      color: #fda4af;
+      color: #bae6fd;
       font-size: 10px;
       font-variant-numeric: tabular-nums;
     }
@@ -1244,17 +1244,17 @@
       touch-action: manipulation;
     }
     #image-editor-overlay .ie-editor-action:hover {
-      border-color: #be123c;
-      background: rgba(136, 19, 55, .24);
+      border-color: #0284c7;
+      background: rgba(8, 145, 178, .24);
       color: #fff;
     }
     #image-editor-overlay .ie-editor-action-primary {
-      border-color: #9f1239;
-      background: linear-gradient(110deg, #881337, #be123c);
+      border-color: #0e7490;
+      background: linear-gradient(110deg, #164e63, #0284c7);
       color: #fff;
     }
     #image-editor-overlay .ie-editor-action-danger {
-      color: #fda4af;
+      color: #bae6fd;
       border-color: #713044;
     }
     #image-editor-overlay .ie-action-wide {
@@ -1284,7 +1284,7 @@
     #image-editor-overlay .ie-adjustment-control input[type="range"] {
       width: 100%;
       min-width: 0;
-      accent-color: #e11d48;
+      accent-color: #38bdf8;
     }
     #image-editor-overlay .ie-brush-settings {
       display: flex;
@@ -1314,7 +1314,7 @@
       width: 20px;
       height: 20px;
       flex: 0 0 auto;
-      border: 1px solid #fda4af;
+      border: 1px solid #bae6fd;
       border-radius: 50%;
       background: rgba(244, 63, 94, .3);
       box-shadow: 0 0 0 1px rgba(0,0,0,.8);
@@ -1382,9 +1382,9 @@
       letter-spacing:.02em;
     }
     #image-editor-overlay #btn-ie-freehand-mode.ie-freehand-active {
-      border-color:#fb7185;
-      background:linear-gradient(110deg,#9f1239,#e11d48);
-      box-shadow:0 0 0 2px rgba(251,113,133,.2),0 8px 22px rgba(159,18,57,.25);
+      border-color:#7dd3fc;
+      background:linear-gradient(110deg,#0e7490,#38bdf8);
+      box-shadow:0 0 0 2px rgba(56,189,248,.2),0 8px 22px rgba(14,116,144,.25);
     }
     #image-editor-overlay .ie-accordion-chevron { display:none; }
     @media (max-width: 767px) {
@@ -1443,7 +1443,7 @@
       }
       #image-editor-overlay .ie-panel-section:not(.ie-mobile-collapsed) > .ie-section-heading .ie-accordion-chevron {
         transform:rotate(180deg);
-        color:#fda4af;
+        color:#bae6fd;
       }
       #image-editor-overlay .ie-editor-action {
         min-height:48px;
@@ -1496,13 +1496,13 @@
     #image-editor-overlay .ie-header-freehand {
       min-height:36px; min-width:40px; display:inline-flex; align-items:center; justify-content:center; gap:6px;
       padding:7px 10px; border:1px solid rgba(190,24,93,.55); border-radius:9px;
-      background:#25121b; color:#fda4af; font-size:11px; font-weight:750; touch-action:manipulation;
+      background:#25121b; color:#bae6fd; font-size:11px; font-weight:750; touch-action:manipulation;
     }
     #image-editor-overlay .ie-header-freehand[aria-pressed="true"] {
-      background:linear-gradient(110deg,#9f1239,#e11d48); border-color:#fb7185;
-      color:#fff; box-shadow:0 0 0 2px rgba(251,113,133,.2);
+      background:linear-gradient(110deg,#0e7490,#38bdf8); border-color:#7dd3fc;
+      color:#fff; box-shadow:0 0 0 2px rgba(56,189,248,.2);
     }
-    #image-editor-overlay .ie-freehand-label { display:flex; align-items:center; gap:8px; color:#fda4af; font-size:10px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; }
+    #image-editor-overlay .ie-freehand-label { display:flex; align-items:center; gap:8px; color:#bae6fd; font-size:10px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; }
     @media (max-width:767px) {
       #image-editor-overlay header { min-height:58px; height:auto; padding:7px 9px; gap:6px; }
       #image-editor-overlay header > div:first-child { min-width:0; }
@@ -1548,7 +1548,7 @@
         padding: 8px 14px;
         gap: 10px;
         background: #0b0b0f;
-        border-bottom: 1px solid rgba(225,29,72,.22);
+        border-bottom: 1px solid rgba(56,189,248,.22);
       }
       #document-scanner-overlay .scanner-shell-brand {
         display: flex;
@@ -1564,15 +1564,15 @@
         display: grid;
         place-items: center;
         border-radius: 12px;
-        background: linear-gradient(145deg,#e11d48,#9f1239);
+        background: linear-gradient(145deg,#38bdf8,#0e7490);
         color: #fff;
         font-size: 14px;
         font-weight: 900;
-        box-shadow: 0 5px 16px rgba(225,29,72,.22), inset 0 0 0 1px rgba(255,255,255,.14);
+        box-shadow: 0 5px 16px rgba(56,189,248,.22), inset 0 0 0 1px rgba(255,255,255,.14);
       }
       #document-scanner-overlay .scanner-shell-kicker {
         margin: 0 0 2px;
-        color: #fb7185;
+        color: #7dd3fc;
         font-size: 8px;
         line-height: 1.2;
         font-weight: 800;
@@ -1620,13 +1620,13 @@
         touch-action: manipulation;
       }
       #document-scanner-overlay #btn-scanner-theme-toggle:hover {
-        border-color: #be123c;
+        border-color: #0284c7;
         background: #24202a;
-        color: #fda4af;
+        color: #bae6fd;
       }
       #document-scanner-overlay #btn-scanner-theme-toggle:focus-visible,
       #document-scanner-overlay #btn-close-document-scanner:focus-visible {
-        outline: 2px solid #fb7185;
+        outline: 2px solid #7dd3fc;
         outline-offset: 2px;
       }
       #document-scanner-overlay #btn-close-document-scanner {
@@ -1675,67 +1675,144 @@
       }
     </style>
 <style>
-.k2x-launch-card{display:flex;align-items:center;gap:12px;width:100%;min-width:0;padding:12px;border:1px solid rgba(225,29,72,.48);border-radius:14px;color:#f8fafc;text-align:left;cursor:pointer;touch-action:manipulation;background:radial-gradient(ellipse at 0 0,rgba(190,24,93,.22),transparent 65%),linear-gradient(135deg,#171116,#09090d 78%);box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 8px 22px rgba(0,0,0,.16);transition:border-color .18s,transform .18s}
-.k2x-launch-card:hover{border-color:rgba(251,113,133,.85);background:radial-gradient(ellipse at 0 0,rgba(190,24,93,.3),transparent 68%),#111014}
+.k2x-launch-card{display:flex;align-items:center;gap:12px;width:100%;min-width:0;padding:12px;border:1px solid rgba(56,189,248,.48);border-radius:14px;color:#f8fafc;text-align:left;cursor:pointer;touch-action:manipulation;background:radial-gradient(ellipse at 0 0,rgba(190,24,93,.22),transparent 65%),linear-gradient(135deg,#171116,#09090d 78%);box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 8px 22px rgba(0,0,0,.16);transition:border-color .18s,transform .18s}
+.k2x-launch-card:hover{border-color:rgba(56,189,248,.85);background:radial-gradient(ellipse at 0 0,rgba(190,24,93,.3),transparent 68%),#111014}
 .k2x-launch-card:active{transform:scale(.99)}
-.k2x-launch-card:focus-visible,.k2x-close:focus-visible,.k2x-open-new:focus-visible{outline:2px solid #fb7185;outline-offset:3px}
-.k2x-launch-mark{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#e11d48,#881337);color:#fff;font-size:16px}
+.k2x-launch-card:focus-visible,.k2x-close:focus-visible,.k2x-open-new:focus-visible{outline:2px solid #7dd3fc;outline-offset:3px}
+.k2x-launch-mark{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#38bdf8,#164e63);color:#fff;font-size:16px}
 .k2x-launch-copy{display:flex;flex:1 1 auto;min-width:0;flex-direction:column;gap:3px}
-.k2x-launch-kicker{color:#fb7185;font-size:8px;font-weight:850;letter-spacing:.13em;line-height:1.3}
+.k2x-launch-kicker{color:#7dd3fc;font-size:8px;font-weight:850;letter-spacing:.13em;line-height:1.3}
 .k2x-launch-title{color:#fff;font-size:14px;font-weight:850;line-height:1.2}
 .k2x-launch-description{color:#a1a1aa;font-size:10px;line-height:1.4;overflow-wrap:anywhere}
-.k2x-launch-action{display:flex;align-items:center;gap:6px;flex:0 0 auto;color:#fda4af;font-size:10px;font-weight:750}
+.k2x-launch-action{display:flex;align-items:center;gap:6px;flex:0 0 auto;color:#bae6fd;font-size:10px;font-weight:750}
 .k2x-overlay{position:fixed;inset:0;z-index:110;display:flex;flex-direction:column;min-width:0;width:100%;height:100vh;height:100dvh;overflow:hidden;background:#08080c;color:#f8fafc}
 .k2x-overlay.hidden{display:none!important}
-.k2x-shell-header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:0 0 auto;min-height:64px;padding:8px 14px;padding-top:max(8px,env(safe-area-inset-top));border-bottom:1px solid rgba(225,29,72,.25);background:#0b0b10}
+.k2x-shell-header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:0 0 auto;min-height:64px;padding:8px 14px;padding-top:max(8px,env(safe-area-inset-top));border-bottom:1px solid rgba(56,189,248,.25);background:#0b0b10}
 .k2x-shell-brand{display:flex;align-items:center;gap:10px;min-width:0}
-.k2x-shell-mark{display:grid;place-items:center;width:38px;height:38px;flex:0 0 38px;border-radius:11px;background:linear-gradient(145deg,#e11d48,#9f1239);color:#fff;font-size:15px}
+.k2x-shell-mark{display:grid;place-items:center;width:38px;height:38px;flex:0 0 38px;border-radius:11px;background:linear-gradient(145deg,#38bdf8,#0e7490);color:#fff;font-size:15px}
 .k2x-shell-heading{display:flex;flex-direction:column;gap:2px;min-width:0}
-.k2x-shell-kicker{color:#fb7185;font-size:8px;font-weight:850;letter-spacing:.13em}
+.k2x-shell-kicker{color:#7dd3fc;font-size:8px;font-weight:850;letter-spacing:.13em}
 .k2x-shell-title{color:#fff;font-size:14px;font-weight:850;line-height:1.2}
 .k2x-shell-subtitle{color:#9ca3af;font-size:9px;line-height:1.3;overflow-wrap:anywhere}
 .k2x-shell-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
-.k2x-open-new{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:0 11px;border:1px solid #3f2730;border-radius:9px;background:#191116;color:#fda4af;text-decoration:none;font-size:11px;font-weight:700}
+.k2x-open-new{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:0 11px;border:1px solid #3f2730;border-radius:9px;background:#191116;color:#bae6fd;text-decoration:none;font-size:11px;font-weight:700}
 .k2x-close{display:grid;place-items:center;width:36px;height:36px;flex:0 0 36px;border:1px solid #3f3f46;border-radius:9px;background:#202027;color:#e5e7eb;font-size:15px;cursor:pointer;touch-action:manipulation}
-.k2x-close:hover{border-color:#be123c;background:#2b1720;color:#fff}
+.k2x-close:hover{border-color:#0284c7;background:#2b1720;color:#fff}
 .k2x-frame{display:block;width:100%;height:100%;min-width:0;min-height:0;flex:1 1 auto;border:0;background:#08080c}
 @media(max-width:420px){.k2x-launch-card{gap:9px;padding:10px}.k2x-launch-mark{width:36px;height:36px;flex-basis:36px}.k2x-launch-action span{display:none}.k2x-shell-header{min-height:58px;padding-left:9px;padding-right:9px;gap:6px}.k2x-shell-mark{width:34px;height:34px;flex-basis:34px}.k2x-shell-subtitle{font-size:8px}.k2x-open-new{width:34px;min-height:34px;padding:0;font-size:12px}.k2x-open-new span{display:none}.k2x-close{width:34px;height:34px;flex-basis:34px}}
 @media(prefers-reduced-motion:reduce){.k2x-launch-card{transition:none}}
+</style>
+<style id="k210209-studio-redesign">
+:root{
+ --studio-bg:#070c13;--studio-panel:#0d1723;--studio-card:#111e2c;
+ --studio-line:#23394d;--studio-accent:#38bdf8;--studio-accent-strong:#0284c7;
+ --studio-text:#edf6fc;--studio-muted:#9bb0c2;
+}
+html,body{background-color:var(--studio-bg);color:var(--studio-text)}
+body{font-family:Inter,system-ui,-apple-system,sans-serif}
+.studio-identity{display:block;color:#7dd3fc;font-size:7px;line-height:1.1;font-weight:850;letter-spacing:.17em;margin-bottom:2px;white-space:nowrap}
+.glass-panel{background:rgba(8,15,24,.94)!important;border-color:rgba(56,189,248,.2)!important;box-shadow:0 8px 28px rgba(0,0,0,.22)}
+.k2x-module-shell{display:grid;gap:9px;width:100%;min-width:0;padding:12px;border:1px solid rgba(56,189,248,.3);border-radius:15px;background:linear-gradient(145deg,rgba(10,43,63,.68),rgba(9,16,26,.98));box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 8px 24px rgba(0,0,0,.18)}
+.k2x-module-heading{display:flex;align-items:center;gap:8px;min-width:0;color:#7dd3fc;font-size:10px;font-weight:850;letter-spacing:.1em;text-transform:uppercase}
+.k2x-module-heading-icon{display:grid;place-items:center;width:24px;height:24px;flex:0 0 24px;border-radius:8px;background:rgba(56,189,248,.14);color:#7dd3fc}
+.k2x-module-tag{margin-left:auto;color:#9bb0c2;font-size:8px;letter-spacing:.1em}
+.k2x-launch-card{display:flex;align-items:center;gap:12px;width:100%;min-height:68px;padding:12px;border:1px solid rgba(56,189,248,.22);border-radius:12px;background:linear-gradient(110deg,rgba(12,45,67,.82),rgba(13,23,35,.96));color:#edf6fc;text-align:left;transition:border-color .18s ease,background .18s ease,transform .18s ease}
+.k2x-launch-card:hover{border-color:rgba(56,189,248,.58);background:linear-gradient(110deg,rgba(12,58,82,.92),rgba(13,23,35,.98))}
+.k2x-launch-card:active{transform:scale(.99)}
+.k2x-launch-mark{display:grid;place-items:center;width:40px;height:40px;flex:0 0 40px;border-radius:11px;background:linear-gradient(145deg,#0284c7,#0e7490);color:white;font-size:17px}
+.k2x-launch-copy{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.k2x-launch-title{font-size:13px;font-weight:800;color:#f0f9ff}
+.k2x-launch-description{font-size:10px;line-height:1.45;color:#9bb0c2}
+.k2x-launch-action{display:inline-flex;align-items:center;gap:6px;color:#7dd3fc;font-size:10px;font-weight:800;white-space:nowrap}
+.k2x-shell-header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:0 0 auto;min-height:60px;padding:8px max(12px,env(safe-area-inset-right));padding-left:max(12px,env(safe-area-inset-left));padding-top:max(8px,env(safe-area-inset-top));border-bottom:1px solid rgba(56,189,248,.2);background:#091321}
+.k2x-shell-brand{display:flex;align-items:center;gap:9px;min-width:0}
+.k2x-shell-mark{display:grid;place-items:center;width:36px;height:36px;flex:0 0 36px;border-radius:10px;background:linear-gradient(145deg,#0284c7,#0e7490);color:#fff;font-size:15px}
+.k2x-shell-heading{display:flex;flex-direction:column;gap:2px;min-width:0}
+.k2x-shell-kicker{color:#7dd3fc;font-size:8px;font-weight:850;letter-spacing:.13em}
+.k2x-shell-title{color:#fff;font-size:14px;font-weight:850;line-height:1.2}
+.k2x-shell-subtitle{color:#9bb0c2;font-size:9px;line-height:1.3;overflow-wrap:anywhere}
+.k2x-shell-actions{display:flex;align-items:center;gap:7px;flex:0 0 auto}
+.k2x-open-new{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:35px;padding:0 10px;border:1px solid #24475d;border-radius:9px;background:#102235;color:#bae6fd;text-decoration:none;font-size:10px;font-weight:700}
+.k2x-close{display:grid;place-items:center;width:34px;height:34px;min-width:34px;flex:0 0 34px;border:1px solid #31556c;border-radius:9px;background:#142536;color:#e0f2fe;font-size:14px;cursor:pointer;touch-action:manipulation}
+.k2x-close:hover{border-color:#38bdf8;background:#123047;color:#fff}
+.k2x-close-label{display:none}
+.k2x-frame{display:block;width:100%;height:100%;min-width:0;min-height:0;flex:1 1 auto;border:0;background:#080d14}
+.k2x-overlay{position:fixed;inset:0;z-index:120;display:flex;flex-direction:column;overflow:hidden;overscroll-behavior:contain;background:#080d14}
+.k2x-overlay.hidden{display:none!important}
+.k2x-overlay:not(.hidden){display:flex!important}
+#left-drawer-panel,#right-drawer-panel{background:#0a1420;border-color:#1d3448}
+#left-drawer-panel>div:nth-child(2){overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#right-drawer-panel{padding-bottom:env(safe-area-inset-bottom)}
+button,a,input,select,textarea{touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #7dd3fc;outline-offset:2px}
+@media(max-width:640px){
+ .studio-identity{font-size:6px;letter-spacing:.14em}
+ .k2x-module-shell{padding:9px;gap:7px}
+ .k2x-launch-card{min-height:60px;padding:10px;gap:9px}
+ .k2x-launch-mark{width:36px;height:36px;flex-basis:36px}
+ .k2x-launch-title{font-size:12px}
+ .k2x-launch-description{font-size:9px}
+ .k2x-launch-action span{display:none}
+ .k2x-shell-header{min-height:54px;padding-left:8px;padding-right:8px;gap:6px}
+ .k2x-shell-brand{gap:7px}
+ .k2x-shell-mark{width:32px;height:32px;flex-basis:32px}
+ .k2x-shell-title{font-size:13px}
+ .k2x-shell-subtitle{font-size:8px;max-width:175px}
+ .k2x-shell-actions{gap:5px}
+ .k2x-open-new{width:34px;min-width:34px;height:34px;min-height:34px;padding:0;font-size:12px}
+ .k2x-open-new span{display:none}
+ .k2x-close{width:32px;min-width:32px;height:32px;min-height:32px;flex-basis:32px;padding:0}
+ #left-drawer-panel{width:min(88vw,340px);max-width:88vw}
+ #right-drawer-panel{width:min(88vw,340px);max-width:88vw}
+ #write-history-controls button{width:26px;height:27px}
+ #pdf-zoom-controls button{width:26px;height:27px}
+ #pdf-zoom-controls span{min-width:34px}
+}
+@media(max-width:360px){
+ .k2x-shell-kicker{font-size:7px}
+ .k2x-shell-title{font-size:12px}
+ .k2x-shell-subtitle{max-width:145px}
+ .k2x-module-tag{font-size:7px}
+}
+@media(prefers-reduced-motion:reduce){
+ .k2x-launch-card,.tool-btn,.drawer-overlay,.drawer-content{transition:none!important}
+}
 </style>
 </head>
 
 <body class="h-full flex flex-col font-sans overflow-hidden select-none bg-black text-neutral-100">
 
   <!-- ================= TOP HEADER ================= -->
-  <header class="h-14 sm:h-16 glass-panel border-b border-rose-950/60 shrink-0 z-30 px-3 sm:px-5 flex items-center justify-between gap-2">
+  <header class="h-14 sm:h-16 glass-panel border-b border-cyan-950/60 shrink-0 z-30 px-3 sm:px-5 flex items-center justify-between gap-2">
     
     <div class="flex items-center space-x-2 sm:space-x-3 shrink-0">
-      <button id="btn-open-left-drawer" title="Menu" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-neutral-900/90 hover:bg-neutral-800 active:scale-95 border border-rose-900/40 text-rose-300 flex items-center justify-center transition shadow-sm hover:border-rose-600/60">
+      <button id="btn-open-left-drawer" title="Menu" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-neutral-900/90 hover:bg-neutral-800 active:scale-95 border border-cyan-900/40 text-cyan-300 flex items-center justify-center transition shadow-sm hover:border-cyan-600/60">
         <i class="fa-solid fa-bars text-sm sm:text-base"></i>
       </button>
 
       <div class="flex items-center space-x-2 sm:space-x-2.5">
-        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-tr from-rose-700 to-red-600 flex items-center justify-center shadow-lg shadow-rose-950/50 border border-rose-500/30 shrink-0">
+        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-tr from-cyan-700 to-cyan-600 flex items-center justify-center shadow-lg shadow-cyan-950/50 border border-cyan-500/30 shrink-0">
           <i class="fa-solid fa-file-signature text-white text-xs sm:text-sm"></i>
         </div>
         <div class="flex flex-col justify-center">
+            <span class="studio-identity">K210209♤ STUDIOS</span>
             <h1 class="text-sm sm:text-base font-bold tracking-tight text-white flex items-center truncate leading-tight">Docu Blend Studio</h1>
-            <span id="save-status" class="text-[9px] font-medium text-rose-400/80 tracking-wide transition-opacity duration-300 opacity-0 leading-tight">Saved</span>
+            <span id="save-status" class="text-[9px] font-medium text-cyan-400/80 tracking-wide transition-opacity duration-300 opacity-0 leading-tight">Saved</span>
         </div>
       </div>
     </div>
 
     <div class="flex items-center space-x-2 sm:space-x-3 shrink-0">
       <!-- Quick Nav & Undo -->
-      <div class="flex items-center space-x-1 border-r border-rose-950/80 pr-3">
-        <button id="btn-undo" title="Undo (Ctrl+Z)" class="w-8 h-8 rounded-lg hover:bg-neutral-800 text-neutral-300 hover:text-rose-300 disabled:opacity-30 flex items-center justify-center transition"><i class="fa-solid fa-rotate-left text-xs"></i></button>
-        <button id="btn-redo" title="Redo (Ctrl+Y)" class="w-8 h-8 rounded-lg hover:bg-neutral-800 text-neutral-300 hover:text-rose-300 disabled:opacity-30 flex items-center justify-center transition"><i class="fa-solid fa-rotate-right text-xs"></i></button>
+      <div class="flex items-center space-x-1 border-r border-cyan-950/80 pr-3">
+        <button id="btn-undo" title="Undo (Ctrl+Z)" class="w-8 h-8 rounded-lg hover:bg-neutral-800 text-neutral-300 hover:text-cyan-300 disabled:opacity-30 flex items-center justify-center transition"><i class="fa-solid fa-rotate-left text-xs"></i></button>
+        <button id="btn-redo" title="Redo (Ctrl+Y)" class="w-8 h-8 rounded-lg hover:bg-neutral-800 text-neutral-300 hover:text-cyan-300 disabled:opacity-30 flex items-center justify-center transition"><i class="fa-solid fa-rotate-right text-xs"></i></button>
       </div>
 
-      <div id="pdf-zoom-controls" aria-label="Document zoom controls" class="flex items-center bg-neutral-950/90 p-0.5 rounded-xl border border-rose-950/60">
-        <button id="btn-zoom-out" title="Zoom Out" class="w-6 h-7 sm:w-7 sm:h-8 rounded-lg hover:bg-neutral-800 text-neutral-400 hover:text-rose-300 flex items-center justify-center transition"><i class="fa-solid fa-minus text-[10px]"></i></button>
-        <span id="zoom-percentage" class="px-1 text-[11px] sm:text-xs font-mono font-bold text-rose-400 min-w-[38px] sm:min-w-[46px] text-center">100%</span>
-        <button id="btn-zoom-in" title="Zoom In" class="w-6 h-7 sm:w-7 sm:h-8 rounded-lg hover:bg-neutral-800 text-neutral-400 hover:text-rose-300 flex items-center justify-center transition"><i class="fa-solid fa-plus text-[10px]"></i></button>
+      <div id="pdf-zoom-controls" aria-label="Document zoom controls" class="flex items-center bg-neutral-950/90 p-0.5 rounded-xl border border-cyan-950/60">
+        <button id="btn-zoom-out" title="Zoom Out" class="w-6 h-7 sm:w-7 sm:h-8 rounded-lg hover:bg-neutral-800 text-neutral-400 hover:text-cyan-300 flex items-center justify-center transition"><i class="fa-solid fa-minus text-[10px]"></i></button>
+        <span id="zoom-percentage" class="px-1 text-[11px] sm:text-xs font-mono font-bold text-cyan-400 min-w-[38px] sm:min-w-[46px] text-center">100%</span>
+        <button id="btn-zoom-in" title="Zoom In" class="w-6 h-7 sm:w-7 sm:h-8 rounded-lg hover:bg-neutral-800 text-neutral-400 hover:text-cyan-300 flex items-center justify-center transition"><i class="fa-solid fa-plus text-[10px]"></i></button>
       </div>
 
       <!--
@@ -1758,18 +1835,18 @@
         See the "WriteHistory" script object for the actual logic.
         ================================================================
       -->
-      <div id="write-history-controls" class="flex items-center bg-neutral-950/90 p-0.5 rounded-xl border border-rose-950/60 space-x-0.5">
+      <div id="write-history-controls" class="flex items-center bg-neutral-950/90 p-0.5 rounded-xl border border-cyan-950/60 space-x-0.5">
         <!-- Undo last writing/pen action. Disabled automatically when there is nothing to undo. -->
-        <button id="btn-write-undo" title="Undo Writing/Pen" disabled class="w-6 h-7 sm:w-7 sm:h-8 rounded-lg hover:bg-neutral-800 text-neutral-400 hover:text-rose-300 disabled:opacity-30 flex items-center justify-center transition">
+        <button id="btn-write-undo" title="Undo Writing/Pen" disabled class="w-6 h-7 sm:w-7 sm:h-8 rounded-lg hover:bg-neutral-800 text-neutral-400 hover:text-cyan-300 disabled:opacity-30 flex items-center justify-center transition">
           <i class="fa-solid fa-rotate-left text-[10px]"></i>
         </button>
         <!-- Redo the last undone writing/pen action. Disabled automatically when there is nothing to redo. -->
-        <button id="btn-write-redo" title="Redo Writing/Pen" disabled class="w-6 h-7 sm:w-7 sm:h-8 rounded-lg hover:bg-neutral-800 text-neutral-400 hover:text-rose-300 disabled:opacity-30 flex items-center justify-center transition">
+        <button id="btn-write-redo" title="Redo Writing/Pen" disabled class="w-6 h-7 sm:w-7 sm:h-8 rounded-lg hover:bg-neutral-800 text-neutral-400 hover:text-cyan-300 disabled:opacity-30 flex items-center justify-center transition">
           <i class="fa-solid fa-rotate-right text-[10px]"></i>
         </button>
       </div>
 
-      <button id="btn-open-right-drawer" title="Tools" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-r from-rose-900/40 to-neutral-900/90 hover:bg-neutral-800 active:scale-95 border border-rose-600/40 text-rose-300 flex items-center justify-center transition shadow-sm hover:border-rose-500/60">
+      <button id="btn-open-right-drawer" title="Tools" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-r from-cyan-900/40 to-neutral-900/90 hover:bg-neutral-800 active:scale-95 border border-cyan-600/40 text-cyan-300 flex items-center justify-center transition shadow-sm hover:border-cyan-500/60">
         <i class="fa-solid fa-pen-ruler text-sm sm:text-base"></i>
       </button>
     </div>
@@ -1801,46 +1878,46 @@
   <!-- ================= LEFT HAMBURGER DRAWER (Doc & Modules) ================= -->
   <div id="left-drawer-container" class="fixed inset-0 z-50 pointer-events-none">
     <div id="left-drawer-backdrop" class="drawer-overlay absolute inset-0 bg-black/80 backdrop-blur-sm opacity-0 transition-opacity"></div>
-    <div id="left-drawer-panel" class="drawer-content absolute top-0 left-0 bottom-0 w-[310px] sm:w-[350px] max-w-[88vw] bg-neutral-950 border-r border-rose-950/80 flex flex-col shadow-2xl shadow-rose-950/30 translate-x-[-100%] transition-transform">
-      <div class="h-16 px-4 flex items-center justify-between border-b border-rose-950/80 shrink-0">
+    <div id="left-drawer-panel" class="drawer-content absolute top-0 left-0 bottom-0 w-[310px] sm:w-[350px] max-w-[88vw] bg-neutral-950 border-r border-cyan-950/80 flex flex-col shadow-2xl shadow-cyan-950/30 translate-x-[-100%] transition-transform">
+      <div class="h-16 px-4 flex items-center justify-between border-b border-cyan-950/80 shrink-0">
         <div class="flex items-center space-x-2.5">
-          <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-rose-700 to-red-600 flex items-center justify-center text-white shadow-md shadow-rose-950/50"><i class="fa-solid fa-file-signature text-sm"></i></div>
-          <div><h2 class="text-sm font-bold text-white">Docu Blend Studio</h2><p class="text-[10px] text-rose-400 font-medium">Multi-Format Document Workspace</p></div>
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-cyan-700 to-cyan-600 flex items-center justify-center text-white shadow-md shadow-cyan-950/50"><i class="fa-solid fa-file-signature text-sm"></i></div>
+          <div><h2 class="text-sm font-bold text-white">Docu Blend Studio</h2><p class="text-[10px] text-cyan-400 font-medium">Multi-Format Document Workspace</p></div>
         </div>
-        <button id="btn-close-left-drawer" class="w-8 h-8 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-neutral-400 hover:text-rose-400 border border-neutral-800 flex items-center justify-center transition"><i class="fa-solid fa-xmark text-sm"></i></button>
+        <button id="btn-close-left-drawer" class="w-8 h-8 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-neutral-400 hover:text-cyan-400 border border-neutral-800 flex items-center justify-center transition"><i class="fa-solid fa-xmark text-sm"></i></button>
       </div>
 
       <div class="flex-1 overflow-y-auto p-4 space-y-5" style="padding-bottom: calc(2.5rem + var(--safe-bottom));">
         <!-- Core PDF Document -->
         <div class="space-y-2">
-          <span class="text-[10px] font-bold tracking-wider text-rose-400/80 uppercase">Document</span>
-          <label for="pdf-upload" class="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl bg-neutral-900/90 hover:bg-rose-950/40 hover:border-rose-600/50 border border-neutral-800 text-neutral-200 hover:text-white cursor-pointer transition text-xs font-medium">
-            <i class="fa-solid fa-folder-open text-rose-500 text-sm"></i>
+          <span class="text-[10px] font-bold tracking-wider text-cyan-400/80 uppercase">Document</span>
+          <label for="pdf-upload" class="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl bg-neutral-900/90 hover:bg-cyan-950/40 hover:border-cyan-600/50 border border-neutral-800 text-neutral-200 hover:text-white cursor-pointer transition text-xs font-medium">
+            <i class="fa-solid fa-folder-open text-cyan-500 text-sm"></i>
             <span>Open Any Document</span>
             <input type="file" id="pdf-upload" accept=".pdf,.docx,.odt,.rtf,.txt,.md,.xlsx,.xls,.xlsm,.csv,.tsv,.ods,.pptx,.ppt,.odp,.html,.htm,.css,.xml,.json,.png,.jpg,.jpeg,.webp,.bmp,.svg,.tif,.tiff" class="hidden">
           </label>
 
-          <button id="btn-clear-session" class="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl bg-neutral-900/90 hover:bg-rose-950/40 border border-neutral-800 text-neutral-400 hover:text-rose-400 transition text-xs font-medium mt-1">
+          <button id="btn-clear-session" class="w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl bg-neutral-900/90 hover:bg-cyan-950/40 border border-neutral-800 text-neutral-400 hover:text-cyan-400 transition text-xs font-medium mt-1">
             <i class="fa-solid fa-trash-can text-sm"></i><span>Clear Saved Session</span>
           </button>
         </div>
 
         <!-- New Document -->
         <div class="space-y-2">
-          <span class="text-[10px] font-bold tracking-wider text-rose-400/80 uppercase">New Document</span>
-          <button id="btn-new-blank-pdf" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-neutral-900/90 hover:bg-rose-950/40 border border-neutral-800 hover:border-rose-600/50 text-neutral-200 hover:text-white transition text-xs font-medium">
+          <span class="text-[10px] font-bold tracking-wider text-cyan-400/80 uppercase">New Document</span>
+          <button id="btn-new-blank-pdf" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-neutral-900/90 hover:bg-cyan-950/40 border border-neutral-800 hover:border-cyan-600/50 text-neutral-200 hover:text-white transition text-xs font-medium">
             <div class="flex items-center space-x-3">
-              <i class="fa-solid fa-file-circle-plus text-rose-400 text-sm"></i>
+              <i class="fa-solid fa-file-circle-plus text-cyan-400 text-sm"></i>
               <div class="text-left"><span class="block text-xs font-semibold text-white">Create New Document</span><span class="block text-[10px] text-neutral-400">Choose a format and start creating</span></div>
             </div>
-            <i class="fa-solid fa-chevron-right text-xs text-rose-400"></i>
+            <i class="fa-solid fa-chevron-right text-xs text-cyan-400"></i>
           </button>
         </div>
 
         <!-- Format-aware workspace tools: shown for every non-PDF document -->
         <div id="uf-menu-section" class="hidden space-y-2">
-          <span class="text-[10px] font-bold tracking-wider text-rose-400/80 uppercase">Current workspace</span>
-          <div id="uf-menu-summary" class="rounded-xl bg-rose-950/20 border border-rose-900/40 px-3 py-2 text-xs text-neutral-300"></div>
+          <span class="text-[10px] font-bold tracking-wider text-cyan-400/80 uppercase">Current workspace</span>
+          <div id="uf-menu-summary" class="rounded-xl bg-cyan-950/20 border border-cyan-900/40 px-3 py-2 text-xs text-neutral-300"></div>
           <div id="uf-menu-content"></div>
         </div>
 
@@ -1863,40 +1940,40 @@
 
         <!-- Image Editor -->
         <div class="space-y-2">
-          <span class="text-[10px] font-bold tracking-wider text-rose-400/80 uppercase">Advanced Modules</span>
-          <button id="btn-open-image-editor" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-neutral-900/90 hover:bg-rose-950/40 border border-neutral-800 hover:border-rose-600/50 text-neutral-200 hover:text-white transition text-xs font-medium">
+          <span class="text-[10px] font-bold tracking-wider text-cyan-400/80 uppercase">Advanced Modules</span>
+          <button id="btn-open-image-editor" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-neutral-900/90 hover:bg-cyan-950/40 border border-neutral-800 hover:border-cyan-600/50 text-neutral-200 hover:text-white transition text-xs font-medium">
             <div class="flex items-center space-x-3">
-              <i class="fa-solid fa-wand-magic-sparkles text-rose-400 text-sm"></i>
+              <i class="fa-solid fa-wand-magic-sparkles text-cyan-400 text-sm"></i>
               <div class="text-left"><span class="block text-xs font-semibold text-white">Image Editor Suite</span><span class="block text-[10px] text-neutral-400">Crop, Mask, Background removal</span></div>
             </div>
-            <i class="fa-solid fa-external-link-alt text-[10px] text-rose-400"></i>
+            <i class="fa-solid fa-external-link-alt text-[10px] text-cyan-400"></i>
           </button>
-          <button type="button" id="btn-open-document-scanner" class="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-neutral-900/90 hover:bg-rose-950/40 border border-neutral-800 hover:border-rose-600/50 text-neutral-200 hover:text-white transition text-xs font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500" aria-label="Open Document Scanner">
+          <button type="button" id="btn-open-document-scanner" class="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-neutral-900/90 hover:bg-cyan-950/40 border border-neutral-800 hover:border-cyan-600/50 text-neutral-200 hover:text-white transition text-xs font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500" aria-label="Open Document Scanner">
             <span class="flex min-w-0 items-center gap-3">
-              <i class="fa-solid fa-camera text-rose-400 text-sm shrink-0"></i>
+              <i class="fa-solid fa-camera text-cyan-400 text-sm shrink-0"></i>
               <span class="min-w-0 text-left"><span class="block text-xs font-semibold text-white">Document Scanner</span><span class="block text-[10px] text-neutral-400">Scan and edit documents</span></span>
             </span>
-            <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-rose-400 shrink-0" aria-hidden="true"></i>
+            <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-cyan-400 shrink-0" aria-hidden="true"></i>
           </button>
         </div>
 
         <!-- View & Scaling -->
         <div class="space-y-2">
-          <span class="text-[10px] font-bold tracking-wider text-rose-400/80 uppercase">View & Scaling</span>
+          <span class="text-[10px] font-bold tracking-wider text-cyan-400/80 uppercase">View & Scaling</span>
           <div class="grid grid-cols-2 gap-2">
-            <button id="btn-fit-width" class="px-3 py-2 rounded-xl bg-neutral-900/90 hover:bg-neutral-800 hover:text-rose-300 border border-neutral-800 text-neutral-300 text-xs font-medium flex items-center justify-center space-x-1.5 transition"><i class="fa-solid fa-arrows-left-right text-[11px]"></i><span>Fit Width</span></button>
-            <button id="btn-fit-page" class="px-3 py-2 rounded-xl bg-neutral-900/90 hover:bg-neutral-800 hover:text-rose-300 border border-neutral-800 text-neutral-300 text-xs font-medium flex items-center justify-center space-x-1.5 transition"><i class="fa-solid fa-compress text-[11px]"></i><span>Fit Page</span></button>
-            <button id="btn-reset-zoom" class="px-3 py-2 rounded-xl bg-neutral-900/90 hover:bg-neutral-800 hover:text-rose-300 border border-neutral-800 text-neutral-300 text-xs font-medium flex items-center justify-center space-x-1.5 transition col-span-2"><i class="fa-solid fa-rotate text-[11px]"></i><span>Original Size (100%)</span></button>
+            <button id="btn-fit-width" class="px-3 py-2 rounded-xl bg-neutral-900/90 hover:bg-neutral-800 hover:text-cyan-300 border border-neutral-800 text-neutral-300 text-xs font-medium flex items-center justify-center space-x-1.5 transition"><i class="fa-solid fa-arrows-left-right text-[11px]"></i><span>Fit Width</span></button>
+            <button id="btn-fit-page" class="px-3 py-2 rounded-xl bg-neutral-900/90 hover:bg-neutral-800 hover:text-cyan-300 border border-neutral-800 text-neutral-300 text-xs font-medium flex items-center justify-center space-x-1.5 transition"><i class="fa-solid fa-compress text-[11px]"></i><span>Fit Page</span></button>
+            <button id="btn-reset-zoom" class="px-3 py-2 rounded-xl bg-neutral-900/90 hover:bg-neutral-800 hover:text-cyan-300 border border-neutral-800 text-neutral-300 text-xs font-medium flex items-center justify-center space-x-1.5 transition col-span-2"><i class="fa-solid fa-rotate text-[11px]"></i><span>Original Size (100%)</span></button>
           </div>
         </div>
-        <div class="mt-6 pt-4 border-t border-rose-950/60">
+        <div class="mt-6 pt-4 border-t border-cyan-950/60">
           <p class="mb-2 text-[10px] font-bold tracking-wider text-neutral-500 uppercase">Legal & Privacy</p>
           <nav aria-label="Legal and privacy documents" class="flex flex-wrap gap-x-4 gap-y-2 text-[11px] leading-relaxed">
-            <a class="text-neutral-300 hover:text-rose-300 underline underline-offset-2" href="/terms.html">Terms</a>
-            <a class="text-neutral-300 hover:text-rose-300 underline underline-offset-2" href="/privacy.html">Privacy</a>
-            <a class="text-neutral-300 hover:text-rose-300 underline underline-offset-2" href="/third-party-notices.html">Third-party notices</a>
-            <a class="text-neutral-300 hover:text-rose-300 underline underline-offset-2" href="/third-party-licenses.html">JS licences</a>
-            <a class="text-neutral-300 hover:text-rose-300 underline underline-offset-2" href="/license-proof.html">Licence verification</a>
+            <a class="text-neutral-300 hover:text-cyan-300 underline underline-offset-2" href="/terms.html">Terms</a>
+            <a class="text-neutral-300 hover:text-cyan-300 underline underline-offset-2" href="/privacy.html">Privacy</a>
+            <a class="text-neutral-300 hover:text-cyan-300 underline underline-offset-2" href="/third-party-notices.html">Third-party notices</a>
+            <a class="text-neutral-300 hover:text-cyan-300 underline underline-offset-2" href="/third-party-licenses.html">JS licences</a>
+            <a class="text-neutral-300 hover:text-cyan-300 underline underline-offset-2" href="/license-proof.html">Licence verification</a>
           </nav>
         </div>
       </div>
@@ -1906,12 +1983,12 @@
   <!-- ================= RIGHT HAMBURGER DRAWER (Tools) ================= -->
   <div id="right-drawer-container" class="fixed inset-0 z-50 pointer-events-none">
     <div id="right-drawer-backdrop" class="drawer-overlay absolute inset-0 bg-black/80 backdrop-blur-sm opacity-0 transition-opacity"></div>
-    <div id="right-drawer-panel" class="drawer-content absolute top-0 right-0 bottom-0 w-[310px] sm:w-[350px] max-w-[88vw] bg-neutral-950 border-l border-rose-950/80 flex flex-col shadow-2xl shadow-rose-950/30 translate-x-[100%] transition-transform">
-      <div class="h-16 px-4 flex items-center justify-between border-b border-rose-950/80 shrink-0">
-        <button id="btn-close-right-drawer" class="w-8 h-8 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-neutral-400 hover:text-rose-400 border border-neutral-800 flex items-center justify-center transition"><i class="fa-solid fa-xmark text-sm"></i></button>
+    <div id="right-drawer-panel" class="drawer-content absolute top-0 right-0 bottom-0 w-[310px] sm:w-[350px] max-w-[88vw] bg-neutral-950 border-l border-cyan-950/80 flex flex-col shadow-2xl shadow-cyan-950/30 translate-x-[100%] transition-transform">
+      <div class="h-16 px-4 flex items-center justify-between border-b border-cyan-950/80 shrink-0">
+        <button id="btn-close-right-drawer" class="w-8 h-8 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-neutral-400 hover:text-cyan-400 border border-neutral-800 flex items-center justify-center transition"><i class="fa-solid fa-xmark text-sm"></i></button>
         <div class="flex flex-col text-right">
           <h2 class="text-sm font-bold text-white">Tool Palette</h2>
-          <p class="text-[10px] text-rose-400 font-medium">Draw & Annotate</p>
+          <p class="text-[10px] text-cyan-400 font-medium">Draw & Annotate</p>
         </div>
       </div>
 
@@ -1919,7 +1996,7 @@
         
         <!-- Core Selection -->
         <div class="space-y-2">
-          <span class="text-[10px] font-bold tracking-wider text-rose-400/80 uppercase">Interaction</span>
+          <span class="text-[10px] font-bold tracking-wider text-cyan-400/80 uppercase">Interaction</span>
           <div class="grid grid-cols-2 gap-2">
             <button data-tool="view" class="tool-btn active w-full py-2.5 rounded-xl bg-neutral-900/90 border border-neutral-800 text-neutral-300 flex items-center justify-center space-x-2"><i class="fa-solid fa-hand text-xs"></i><span class="text-xs font-medium">Pan / View</span></button>
             <button data-tool="select" class="tool-btn w-full py-2.5 rounded-xl bg-neutral-900/90 border border-neutral-800 text-neutral-300 flex items-center justify-center space-x-2"><i class="fa-solid fa-arrow-pointer text-xs"></i><span class="text-xs font-medium">Select</span></button>
@@ -1928,7 +2005,7 @@
 
         <!-- Drawing & Annotation -->
         <div class="space-y-2">
-          <span class="text-[10px] font-bold tracking-wider text-rose-400/80 uppercase">Drawing & Annotation</span>
+          <span class="text-[10px] font-bold tracking-wider text-cyan-400/80 uppercase">Drawing & Annotation</span>
           <div class="grid grid-cols-3 gap-2">
             <button data-tool="pen" class="tool-btn w-full py-2.5 rounded-xl bg-neutral-900/90 border border-neutral-800 text-neutral-300 flex flex-col items-center justify-center space-y-1"><i class="fa-solid fa-pen-nib text-sm"></i><span class="text-[10px] font-medium">Pen</span></button>
             <button data-tool="highlight" class="tool-btn w-full py-2.5 rounded-xl bg-neutral-900/90 border border-neutral-800 text-neutral-300 flex flex-col items-center justify-center space-y-1"><i class="fa-solid fa-highlighter text-sm"></i><span class="text-[10px] font-medium">Highlight</span></button>
@@ -1938,7 +2015,7 @@
             <button data-tool="text-select" class="tool-btn w-full py-2.5 rounded-xl bg-neutral-900/90 border border-neutral-800 text-neutral-300 flex flex-col items-center justify-center space-y-1"><i class="fa-solid fa-i-cursor text-sm"></i><span class="text-[10px] font-medium">Select PDF Text</span></button>
           </div>
           <div class="grid grid-cols-2 gap-2 pt-1">
-            <button id="btn-pdf-ocr-all" type="button" class="tool-btn rounded-xl bg-neutral-900/90 border border-neutral-800 text-neutral-300 px-2 py-2 text-[10px] font-semibold"><i class="fa-solid fa-layer-group mr-1 text-rose-400"></i> OCR Entire PDF</button>
+            <button id="btn-pdf-ocr-all" type="button" class="tool-btn rounded-xl bg-neutral-900/90 border border-neutral-800 text-neutral-300 px-2 py-2 text-[10px] font-semibold"><i class="fa-solid fa-layer-group mr-1 text-cyan-400"></i> OCR Entire PDF</button>
             <label class="flex flex-col gap-1 text-[10px] text-neutral-400">OCR languages
               <select id="pc-ocr-language" class="bg-neutral-900 border border-neutral-700 rounded-lg px-2 py-2 text-[11px] text-neutral-200">
                 <option value="eng">English</option><option value="eng+fra">English + French</option><option value="fra">French</option><option value="eng+hin">English + Hindi</option><option value="hin">Hindi</option><option value="eng+ara">English + Arabic</option><option value="ara">Arabic</option><option value="eng+deu">English + German</option><option value="deu">German</option><option value="eng+spa">English + Spanish</option><option value="spa">Spanish</option>
@@ -1949,25 +2026,25 @@
         </div>
 
         <!-- Tool Properties -->
-        <div class="p-3 rounded-xl bg-neutral-900/90 border border-rose-950/70 space-y-4">
+        <div class="p-3 rounded-xl bg-neutral-900/90 border border-cyan-950/70 space-y-4">
           <div class="flex items-center justify-between">
-            <span class="text-[10px] font-bold tracking-wider text-rose-400/80 uppercase">Tool Properties</span>
-            <button id="btn-delete-selected" class="hidden text-[10px] bg-rose-950/40 text-rose-400 px-2 py-1 rounded border border-rose-600/40 hover:bg-rose-900/60"><i class="fa-solid fa-trash-can mr-1"></i>Delete Selected</button>
+            <span class="text-[10px] font-bold tracking-wider text-cyan-400/80 uppercase">Tool Properties</span>
+            <button id="btn-delete-selected" class="hidden text-[10px] bg-cyan-950/40 text-cyan-400 px-2 py-1 rounded border border-cyan-600/40 hover:bg-cyan-900/60"><i class="fa-solid fa-trash-can mr-1"></i>Delete Selected</button>
           </div>
           <div class="flex items-center gap-3">
-            <div class="w-8 h-8 rounded-full overflow-hidden border-2 border-rose-500 relative cursor-pointer shadow-inner shrink-0">
-              <input type="color" id="prop-color" value="#e11d48" class="absolute -top-3 -left-3 w-14 h-14 cursor-pointer">
+            <div class="w-8 h-8 rounded-full overflow-hidden border-2 border-cyan-500 relative cursor-pointer shadow-inner shrink-0">
+              <input type="color" id="prop-color" value="#38bdf8" class="absolute -top-3 -left-3 w-14 h-14 cursor-pointer">
             </div>
             <div class="flex-1 flex flex-col space-y-2">
-              <div class="flex items-center space-x-2"><i class="fa-solid fa-circle text-[8px] text-rose-500/70 w-3 text-center"></i><input type="range" id="prop-size" min="1" max="50" value="4" class="w-full accent-rose-600 cursor-pointer"></div>
-              <div class="flex items-center space-x-2"><i class="fa-solid fa-droplet text-[10px] text-rose-500/70 w-3 text-center"></i><input type="range" id="prop-opacity" min="0.1" max="1.0" step="0.05" value="1.0" class="w-full accent-rose-600 cursor-pointer"></div>
+              <div class="flex items-center space-x-2"><i class="fa-solid fa-circle text-[8px] text-cyan-500/70 w-3 text-center"></i><input type="range" id="prop-size" min="1" max="50" value="4" class="w-full accent-cyan-600 cursor-pointer"></div>
+              <div class="flex items-center space-x-2"><i class="fa-solid fa-droplet text-[10px] text-cyan-500/70 w-3 text-center"></i><input type="range" id="prop-opacity" min="0.1" max="1.0" step="0.05" value="1.0" class="w-full accent-cyan-600 cursor-pointer"></div>
             </div>
           </div>
-          <div class="mt-3 rounded-xl border border-rose-950/70 bg-neutral-950/70 p-3 space-y-3" id="smart-handwriting-panel">
+          <div class="mt-3 rounded-xl border border-cyan-950/70 bg-neutral-950/70 p-3 space-y-3" id="smart-handwriting-panel">
             <div class="flex items-center justify-between gap-2">
               <span class="text-[11px] font-semibold text-neutral-200">Smart handwriting</span>
               <div class="flex items-center gap-1.5">
-                <button id="btn-smart-handwriting" type="button" aria-pressed="false" class="shrink-0 rounded-lg border border-neutral-700 bg-neutral-900 px-3 py-1.5 text-[10px] font-bold text-neutral-300 hover:border-rose-600 hover:text-white">Enable</button>
+                <button id="btn-smart-handwriting" type="button" aria-pressed="false" class="shrink-0 rounded-lg border border-neutral-700 bg-neutral-900 px-3 py-1.5 text-[10px] font-bold text-neutral-300 hover:border-cyan-600 hover:text-white">Enable</button>
                 <span id="smart-handwriting-badge" class="rounded-md bg-neutral-800 px-2 py-1 text-[9px] font-bold text-neutral-400">OFF</span>
               </div>
             </div>
@@ -1975,7 +2052,7 @@
 
             <div id="smart-handwriting-controls" class="space-y-2.5 opacity-60 pointer-events-none transition-opacity">
               <div class="flex flex-col gap-1">
-                <label class="text-[10px] font-semibold text-rose-300/90 uppercase tracking-wide">Style</label>
+                <label class="text-[10px] font-semibold text-cyan-300/90 uppercase tracking-wide">Style</label>
                 <select id="sh-style" class="w-full bg-neutral-900 border border-neutral-700 rounded-lg px-2 py-1.5 text-[11px] text-neutral-200">
                   <option value="natural">Natural — keep your character</option>
                   <option value="elegant">Elegant — refined script</option>
@@ -1988,34 +2065,34 @@
 
               <div class="grid grid-cols-2 gap-2">
                 <label class="flex flex-col gap-1 text-[10px] text-neutral-400">Intensity
-                  <input type="range" id="sh-intensity" min="0" max="100" value="70" class="w-full accent-rose-600">
+                  <input type="range" id="sh-intensity" min="0" max="100" value="70" class="w-full accent-cyan-600">
                 </label>
                 <label class="flex flex-col gap-1 text-[10px] text-neutral-400">Auto-apply threshold
-                  <input type="range" id="sh-sensitivity" min="30" max="95" value="80" class="w-full accent-rose-600">
+                  <input type="range" id="sh-sensitivity" min="30" max="95" value="80" class="w-full accent-cyan-600">
                 </label>
                 <label class="flex flex-col gap-1 text-[10px] text-neutral-400">Letter spacing
-                  <input type="range" id="sh-letter-spacing" min="-5" max="20" value="2" class="w-full accent-rose-600">
+                  <input type="range" id="sh-letter-spacing" min="-5" max="20" value="2" class="w-full accent-cyan-600">
                 </label>
                 <label class="flex flex-col gap-1 text-[10px] text-neutral-400">Word spacing
-                  <input type="range" id="sh-word-spacing" min="0" max="40" value="8" class="w-full accent-rose-600">
+                  <input type="range" id="sh-word-spacing" min="0" max="40" value="8" class="w-full accent-cyan-600">
                 </label>
                 <label class="flex flex-col gap-1 text-[10px] text-neutral-400">Size scale
-                  <input type="range" id="sh-size" min="50" max="160" value="100" class="w-full accent-rose-600">
+                  <input type="range" id="sh-size" min="50" max="160" value="100" class="w-full accent-cyan-600">
                 </label>
                 <label class="flex flex-col gap-1 text-[10px] text-neutral-400">Thickness
-                  <input type="range" id="sh-thickness" min="50" max="200" value="100" class="w-full accent-rose-600">
+                  <input type="range" id="sh-thickness" min="50" max="200" value="100" class="w-full accent-cyan-600">
                 </label>
                 <label class="flex flex-col gap-1 text-[10px] text-neutral-400">Slant
-                  <input type="range" id="sh-slant" min="-25" max="25" value="0" class="w-full accent-rose-600">
+                  <input type="range" id="sh-slant" min="-25" max="25" value="0" class="w-full accent-cyan-600">
                 </label>
                 <label class="flex flex-col gap-1 text-[10px] text-neutral-400">Smoothness
-                  <input type="range" id="sh-smoothness" min="0" max="100" value="55" class="w-full accent-rose-600">
+                  <input type="range" id="sh-smoothness" min="0" max="100" value="55" class="w-full accent-cyan-600">
                 </label>
                 <label class="flex flex-col gap-1 text-[10px] text-neutral-400">Natural variation
-                  <input type="range" id="sh-variation" min="0" max="40" value="12" class="w-full accent-rose-600">
+                  <input type="range" id="sh-variation" min="0" max="40" value="12" class="w-full accent-cyan-600">
                 </label>
                 <label class="flex flex-col gap-1 text-[10px] text-neutral-400">Pause delay (ms)
-                  <input type="range" id="sh-delay" min="400" max="3000" step="50" value="1500" class="w-full accent-rose-600">
+                  <input type="range" id="sh-delay" min="400" max="3000" step="50" value="1500" class="w-full accent-cyan-600">
                 </label>
               </div>
 
@@ -2030,14 +2107,14 @@
             </div>
           </div>
           <div id="sh-preview-modal" class="hidden fixed inset-0 z-[90] bg-black/80 backdrop-blur-sm flex items-center justify-center p-3" role="dialog" aria-modal="true" aria-labelledby="sh-preview-title">
-            <div class="w-full max-w-lg rounded-2xl border border-rose-800/70 bg-neutral-950 p-4 shadow-2xl space-y-3">
+            <div class="w-full max-w-lg rounded-2xl border border-cyan-800/70 bg-neutral-950 p-4 shadow-2xl space-y-3">
               <div class="flex items-center justify-between gap-3">
                 <h3 id="sh-preview-title" class="text-sm font-bold text-white">Recognition preview</h3>
                 <button type="button" id="sh-preview-cancel-top" class="uf-small-btn" aria-label="Close preview"><i class="fa-solid fa-xmark"></i></button>
               </div>
               <p id="sh-preview-score" class="text-[10px] text-neutral-400">Model score</p>
               <label for="sh-preview-text" class="block text-[10px] text-neutral-400">Review and correct the recognised English text before applying it.</label>
-              <textarea id="sh-preview-text" rows="3" spellcheck="true" class="w-full rounded-xl border border-neutral-700 bg-neutral-900 p-3 text-sm text-white outline-none focus:border-rose-500" placeholder="Recognised text appears here…"></textarea>
+              <textarea id="sh-preview-text" rows="3" spellcheck="true" class="w-full rounded-xl border border-neutral-700 bg-neutral-900 p-3 text-sm text-white outline-none focus:border-cyan-500" placeholder="Recognised text appears here…"></textarea>
               <p class="text-[10px] leading-relaxed text-neutral-500">Nothing on the page changes until you apply this result. Keeping the preview closed leaves the original pen strokes unchanged.</p>
               <div class="flex flex-wrap justify-end gap-2">
                 <button type="button" id="sh-preview-cancel" class="uf-tool-btn">Keep original ink</button>
@@ -2049,37 +2126,37 @@
 
         <!-- Inserts & Watermarks -->
         <div class="space-y-2">
-          <span class="text-[10px] font-bold tracking-wider text-rose-400/80 uppercase">Media & Precision Tools</span>
+          <span class="text-[10px] font-bold tracking-wider text-cyan-400/80 uppercase">Media & Precision Tools</span>
           
-          <button id="btn-toggle-accuwrite" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-neutral-900/90 hover:bg-rose-950/40 border border-rose-950/70 hover:border-rose-600/50 text-neutral-200 hover:text-white transition mb-2 mt-2">
-            <div class="flex items-center space-x-3"><i class="fa-solid fa-table-cells text-rose-400 text-sm"></i><span class="text-xs font-semibold">AccuWrite Guide</span></div>
+          <button id="btn-toggle-accuwrite" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-neutral-900/90 hover:bg-cyan-950/40 border border-cyan-950/70 hover:border-cyan-600/50 text-neutral-200 hover:text-white transition mb-2 mt-2">
+            <div class="flex items-center space-x-3"><i class="fa-solid fa-table-cells text-cyan-400 text-sm"></i><span class="text-xs font-semibold">AccuWrite Guide</span></div>
             <span id="accuwrite-badge" class="text-[10px] font-bold text-neutral-500 bg-neutral-800 px-2 py-0.5 rounded transition-colors">OFF</span>
           </button>
 
-          <label for="pdf-image-upload" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-neutral-900/90 hover:bg-rose-950/40 border border-rose-950/70 hover:border-rose-600/50 text-neutral-200 hover:text-white transition cursor-pointer">
-            <div class="flex items-center space-x-3"><i class="fa-solid fa-image text-rose-400 text-sm"></i><span class="text-xs font-semibold">Insert Image</span></div>
-            <i class="fa-solid fa-plus text-xs text-rose-400"></i>
+          <label for="pdf-image-upload" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-neutral-900/90 hover:bg-cyan-950/40 border border-cyan-950/70 hover:border-cyan-600/50 text-neutral-200 hover:text-white transition cursor-pointer">
+            <div class="flex items-center space-x-3"><i class="fa-solid fa-image text-cyan-400 text-sm"></i><span class="text-xs font-semibold">Insert Image</span></div>
+            <i class="fa-solid fa-plus text-xs text-cyan-400"></i>
             <input type="file" id="pdf-image-upload" accept="image/*" class="hidden">
           </label>
 
-          <button id="btn-open-watermark" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-neutral-900/90 hover:bg-rose-950/40 border border-rose-950/70 hover:border-rose-600/50 text-neutral-200 hover:text-white transition mt-2">
-            <div class="flex items-center space-x-3"><i class="fa-solid fa-copyright text-rose-400 text-sm"></i><span class="text-xs font-semibold">Add Watermark</span></div>
-            <i class="fa-solid fa-plus text-xs text-rose-400"></i>
+          <button id="btn-open-watermark" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-neutral-900/90 hover:bg-cyan-950/40 border border-cyan-950/70 hover:border-cyan-600/50 text-neutral-200 hover:text-white transition mt-2">
+            <div class="flex items-center space-x-3"><i class="fa-solid fa-copyright text-cyan-400 text-sm"></i><span class="text-xs font-semibold">Add Watermark</span></div>
+            <i class="fa-solid fa-plus text-xs text-cyan-400"></i>
           </button>
 
-          <button id="btn-insert-ruler" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-neutral-900/90 hover:bg-rose-950/40 border border-rose-950/70 hover:border-rose-600/50 text-neutral-200 hover:text-white transition mt-2">
-            <div class="flex items-center space-x-3"><i class="fa-solid fa-ruler-combined text-rose-400 text-sm"></i><span class="text-xs font-semibold">Insert Ruler</span></div>
-            <i class="fa-solid fa-plus text-xs text-rose-400"></i>
+          <button id="btn-insert-ruler" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-neutral-900/90 hover:bg-cyan-950/40 border border-cyan-950/70 hover:border-cyan-600/50 text-neutral-200 hover:text-white transition mt-2">
+            <div class="flex items-center space-x-3"><i class="fa-solid fa-ruler-combined text-cyan-400 text-sm"></i><span class="text-xs font-semibold">Insert Ruler</span></div>
+            <i class="fa-solid fa-plus text-xs text-cyan-400"></i>
           </button>
 
-          <div class="p-3 rounded-xl bg-neutral-900/90 border border-rose-950/70 space-y-3 mt-2">
-            <div class="flex items-center justify-between"><div class="flex items-center space-x-2"><i class="fa-solid fa-border-all text-rose-400 text-xs"></i><span class="text-xs font-semibold text-neutral-200">Cartesian Graph</span></div></div>
+          <div class="p-3 rounded-xl bg-neutral-900/90 border border-cyan-950/70 space-y-3 mt-2">
+            <div class="flex items-center justify-between"><div class="flex items-center space-x-2"><i class="fa-solid fa-border-all text-cyan-400 text-xs"></i><span class="text-xs font-semibold text-neutral-200">Cartesian Graph</span></div></div>
             <div class="grid grid-cols-3 gap-2 text-left">
-              <div><label class="block text-[10px] text-neutral-400 mb-1">Rows</label><input type="number" id="graph-rows" value="10" min="4" max="60" class="w-full bg-neutral-950 border border-neutral-800 rounded-lg px-2 py-1 text-xs text-rose-300 font-mono focus:outline-none focus:border-rose-500"></div>
-              <div><label class="block text-[10px] text-neutral-400 mb-1">Cols</label><input type="number" id="graph-cols" value="10" min="4" max="60" class="w-full bg-neutral-950 border border-neutral-800 rounded-lg px-2 py-1 text-xs text-rose-300 font-mono focus:outline-none focus:border-rose-500"></div>
-              <div><label class="block text-[10px] text-neutral-400 mb-1">Space</label><input type="number" id="graph-spacing" value="28" min="10" max="150" step="2" class="w-full bg-neutral-950 border border-neutral-800 rounded-lg px-2 py-1 text-xs text-rose-300 font-mono focus:outline-none focus:border-rose-500"></div>
+              <div><label class="block text-[10px] text-neutral-400 mb-1">Rows</label><input type="number" id="graph-rows" value="10" min="4" max="60" class="w-full bg-neutral-950 border border-neutral-800 rounded-lg px-2 py-1 text-xs text-cyan-300 font-mono focus:outline-none focus:border-cyan-500"></div>
+              <div><label class="block text-[10px] text-neutral-400 mb-1">Cols</label><input type="number" id="graph-cols" value="10" min="4" max="60" class="w-full bg-neutral-950 border border-neutral-800 rounded-lg px-2 py-1 text-xs text-cyan-300 font-mono focus:outline-none focus:border-cyan-500"></div>
+              <div><label class="block text-[10px] text-neutral-400 mb-1">Space</label><input type="number" id="graph-spacing" value="28" min="10" max="150" step="2" class="w-full bg-neutral-950 border border-neutral-800 rounded-lg px-2 py-1 text-xs text-cyan-300 font-mono focus:outline-none focus:border-cyan-500"></div>
             </div>
-            <button id="btn-create-graph" class="w-full py-1.5 rounded-lg bg-rose-950/60 hover:bg-rose-900/80 border border-rose-700/40 text-rose-200 text-[11px] font-semibold flex items-center justify-center space-x-1 transition active:scale-95"><span>Generate Graph</span></button>
+            <button id="btn-create-graph" class="w-full py-1.5 rounded-lg bg-cyan-950/60 hover:bg-cyan-900/80 border border-cyan-700/40 text-cyan-200 text-[11px] font-semibold flex items-center justify-center space-x-1 transition active:scale-95"><span>Generate Graph</span></button>
           </div>
         </div>
 
@@ -2089,45 +2166,45 @@
 
   <!-- ================= WATERMARK MODAL ================= -->
   <div id="watermark-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm opacity-0 transition-opacity">
-    <div class="bg-neutral-950 border border-rose-950/80 rounded-2xl p-5 w-full max-w-sm shadow-2xl shadow-rose-950/40 transform scale-95 transition-transform">
-      <h3 class="text-base font-bold text-white mb-4"><i class="fa-solid fa-copyright text-rose-500 mr-2"></i>Configure Watermark</h3>
+    <div class="bg-neutral-950 border border-cyan-950/80 rounded-2xl p-5 w-full max-w-sm shadow-2xl shadow-cyan-950/40 transform scale-95 transition-transform">
+      <h3 class="text-base font-bold text-white mb-4"><i class="fa-solid fa-copyright text-cyan-500 mr-2"></i>Configure Watermark</h3>
       <div class="space-y-3">
-        <div><label class="block text-[11px] text-neutral-400 mb-1">Text</label><input type="text" id="wm-text" value="DRAFT" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-3 py-2 text-sm text-white focus:border-rose-500 outline-none"></div>
+        <div><label class="block text-[11px] text-neutral-400 mb-1">Text</label><input type="text" id="wm-text" value="DRAFT" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-3 py-2 text-sm text-white focus:border-cyan-500 outline-none"></div>
         <div class="grid grid-cols-2 gap-3">
           <div><label class="block text-[11px] text-neutral-400 mb-1">Color</label><input type="color" id="wm-color" value="#888888" class="w-full h-9 rounded bg-neutral-900 border border-neutral-800 cursor-pointer p-0.5"></div>
-          <div><label class="block text-[11px] text-neutral-400 mb-1">Opacity</label><input type="range" id="wm-opacity" min="0.1" max="1" step="0.1" value="0.3" class="w-full mt-2 accent-rose-600"></div>
+          <div><label class="block text-[11px] text-neutral-400 mb-1">Opacity</label><input type="range" id="wm-opacity" min="0.1" max="1" step="0.1" value="0.3" class="w-full mt-2 accent-cyan-600"></div>
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div><label class="block text-[11px] text-neutral-400 mb-1">Size</label><input type="number" id="wm-size" value="60" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-3 py-1.5 text-sm text-white outline-none"></div>
           <div><label class="block text-[11px] text-neutral-400 mb-1">Rotation</label><select id="wm-angle" class="w-full bg-neutral-900 border border-neutral-800 rounded-xl px-2 py-1.5 text-sm text-white outline-none"><option value="-45">Diagonal (-45°)</option><option value="0">Horizontal (0°)</option><option value="45">Diagonal (45°)</option></select></div>
         </div>
-        <div class="pt-2"><label class="flex items-center space-x-2 text-sm text-neutral-200 cursor-pointer"><input type="checkbox" id="wm-all-pages" checked class="w-4 h-4 rounded bg-neutral-900 border-neutral-800 text-rose-600 focus:ring-rose-600 focus:ring-offset-neutral-950"><span>Apply to All Pages</span></label></div>
+        <div class="pt-2"><label class="flex items-center space-x-2 text-sm text-neutral-200 cursor-pointer"><input type="checkbox" id="wm-all-pages" checked class="w-4 h-4 rounded bg-neutral-900 border-neutral-800 text-cyan-600 focus:ring-cyan-600 focus:ring-offset-neutral-950"><span>Apply to All Pages</span></label></div>
       </div>
       <div class="mt-6 flex gap-3">
         <button id="btn-cancel-wm" class="flex-1 py-2 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-neutral-300 text-sm font-medium transition">Cancel</button>
-        <button id="btn-apply-wm" class="flex-1 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-bold shadow-lg shadow-rose-900/50 transition">Apply</button>
+        <button id="btn-apply-wm" class="flex-1 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-sm font-bold shadow-lg shadow-cyan-900/50 transition">Apply</button>
       </div>
     </div>
   </div>
 
   <!-- ================= IMAGE EDITOR OVERLAY ================= -->
   <div id="image-editor-overlay" class="fixed inset-0 z-[80] hidden bg-black flex flex-col opacity-0 transition-opacity duration-300">
-    <header class="h-14 glass-panel border-b border-rose-950/60 shrink-0 px-4 flex items-center justify-between">
+    <header class="h-14 glass-panel border-b border-cyan-950/60 shrink-0 px-4 flex items-center justify-between">
       <div class="flex items-center space-x-2">
-        <i class="fa-solid fa-wand-magic-sparkles text-rose-500"></i>
+        <i class="fa-solid fa-wand-magic-sparkles text-cyan-500"></i>
         <h2 class="text-sm font-bold text-white">Image Editor Suite</h2>
       </div>
       <div class="flex space-x-2 items-center">
         <button id="btn-ie-freehand-mode" type="button" class="ie-header-freehand" aria-pressed="false" title="Move, resize or rotate the image directly on the canvas"><i class="fa-solid fa-hand"></i><span>Freehand</span></button>
         <button id="btn-ie-toggle-tools" type="button" class="px-3 py-1.5 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-200 text-xs font-semibold transition" aria-controls="ie-tools-panel" aria-expanded="true" title="Hide image tools"><i class="fa-solid fa-sliders mr-1"></i><span>Tools</span></button>
-        <button id="btn-ie-download" type="button" class="px-4 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition shadow-lg shadow-rose-900/30">Download image</button>
+        <button id="btn-ie-download" type="button" class="px-4 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold transition shadow-lg shadow-cyan-900/30">Download image</button>
         <button id="btn-close-ie" class="px-4 py-1.5 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-200 text-xs font-medium transition">Close</button>
       </div>
     </header>
     <div class="flex-1 min-h-0 flex flex-col md:flex-row overflow-hidden relative">
       <!-- Image Editor Tools -->
-      <aside id="ie-tools-panel" class="w-full md:w-80 bg-neutral-950 border-r border-rose-950/60 p-3 sm:p-4 overflow-y-auto shrink-0 flex flex-col gap-3 max-h-[45vh] md:max-h-full">
-        <label class="w-full flex justify-center items-center py-3 rounded-xl bg-gradient-to-r from-rose-900/50 to-neutral-800 border border-rose-700/50 hover:border-rose-500 text-rose-200 cursor-pointer transition text-xs font-bold shadow-md shadow-rose-950/40">
+      <aside id="ie-tools-panel" class="w-full md:w-80 bg-neutral-950 border-r border-cyan-950/60 p-3 sm:p-4 overflow-y-auto shrink-0 flex flex-col gap-3 max-h-[45vh] md:max-h-full">
+        <label class="w-full flex justify-center items-center py-3 rounded-xl bg-gradient-to-r from-cyan-900/50 to-neutral-800 border border-cyan-700/50 hover:border-cyan-500 text-cyan-200 cursor-pointer transition text-xs font-bold shadow-md shadow-cyan-950/40">
           <i class="fa-solid fa-folder-open mr-2"></i> Import Image
           <input type="file" id="ie-upload" accept="image/*" class="hidden">
         </label>
@@ -2140,7 +2217,7 @@
           <div class="ie-section-heading" id="ie-export-heading"><i class="fa-solid fa-download"></i><span>Export image</span></div>
           <label class="ie-field"><span>File format</span><select id="ie-export-format" class="w-full bg-neutral-900 border border-neutral-800 rounded-lg px-3 py-2 text-sm text-white"><option value="png">PNG · transparency</option><option value="jpeg">JPEG · smaller file</option><option value="webp">WebP · compressed</option></select></label>
           <label class="ie-field"><span>Filename</span><input id="ie-export-filename" type="text" value="Docu_Blend_Studio_Image" maxlength="100" autocomplete="off" class="w-full bg-neutral-900 border border-neutral-800 rounded-lg px-3 py-2 text-sm text-white"></label>
-          <label class="ie-field" id="ie-export-quality-wrap"><span>Quality <output id="ie-export-quality-value">92%</output></span><input id="ie-export-quality" type="range" min="60" max="100" value="92" step="1" class="w-full accent-rose-500"></label>
+          <label class="ie-field" id="ie-export-quality-wrap"><span>Quality <output id="ie-export-quality-value">92%</output></span><input id="ie-export-quality" type="range" min="60" max="100" value="92" step="1" class="w-full accent-cyan-500"></label>
           <p id="ie-export-status" class="text-xs text-neutral-400" role="status" aria-live="polite">Your download includes the current edits.</p>
         </section>
         <section class="ie-panel-section">
@@ -2172,7 +2249,7 @@
               <label for="ie-brush-size" class="ie-field-title">Brush size</label>
               <output id="ie-brush-size-value" class="ie-value-readout">20 px</output>
             </div>
-            <input type="range" id="ie-brush-size" min="5" max="100" value="20" step="1" class="w-full accent-rose-600">
+            <input type="range" id="ie-brush-size" min="5" max="100" value="20" step="1" class="w-full accent-cyan-600">
             <div class="ie-brush-preview-wrap">
               <div id="ie-brush-preview-dot" aria-hidden="true"></div>
             </div>
@@ -2219,7 +2296,7 @@
           <div class="ie-section-heading"><i class="fa-regular fa-square"></i><span>Frame & Shadow</span></div>
           <div class="ie-inline-fields">
             <label class="ie-field"><span>Frame width</span><input id="ie-frame-width" type="range" min="0" max="32" value="0" step="1"></label>
-            <label class="ie-field"><span>Frame colour</span><input id="ie-frame-color" type="color" value="#fda4af"></label>
+            <label class="ie-field"><span>Frame colour</span><input id="ie-frame-color" type="color" value="#bae6fd"></label>
           </div>
           <div class="ie-button-grid">
             <button id="btn-ie-frame-apply" type="button" class="ie-editor-action"><i class="fa-solid fa-border-all"></i>Apply frame</button>
@@ -2248,14 +2325,14 @@
   <!-- ================= MAIN VIEWPORT ================= -->
   <main id="viewport-container" class="flex-1 relative overflow-auto bg-black p-3 sm:p-6 flex flex-col view-mode-active" style="padding-bottom: calc(9rem + var(--safe-bottom));">
     
-    <div id="drop-zone" class="my-auto mx-auto flex flex-col items-center justify-center p-6 sm:p-10 border-2 border-dashed border-rose-950/80 hover:border-rose-600/60 rounded-3xl bg-neutral-950/80 transition-all cursor-pointer w-full max-w-sm sm:max-w-md text-center shadow-2xl">
-      <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-rose-950/40 border border-rose-600/30 text-rose-500 flex items-center justify-center mb-4 text-2xl sm:text-3xl shadow-inner"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+    <div id="drop-zone" class="my-auto mx-auto flex flex-col items-center justify-center p-6 sm:p-10 border-2 border-dashed border-cyan-950/80 hover:border-cyan-600/60 rounded-3xl bg-neutral-950/80 transition-all cursor-pointer w-full max-w-sm sm:max-w-md text-center shadow-2xl">
+      <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-cyan-950/40 border border-cyan-600/30 text-cyan-500 flex items-center justify-center mb-4 text-2xl sm:text-3xl shadow-inner"><i class="fa-solid fa-cloud-arrow-up"></i></div>
       <h3 class="text-base sm:text-lg font-bold text-white mb-2">Your workspace starts here</h3>
       <p class="text-xs sm:text-sm text-neutral-400 mb-6 leading-relaxed">Open or drop a supported document. Edit locally and export in its native format. Your files stay on this device.</p>
       <div class="flex flex-col gap-3 w-full">
-        <button class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-rose-700 to-red-600 text-white font-semibold text-xs sm:text-sm shadow-lg shadow-rose-950/50 transition-all pointer-events-none">Browse Files</button>
-        <button id="empty-new-document" class="px-5 py-2.5 rounded-xl bg-neutral-900 border border-rose-900/50 text-rose-200 font-semibold text-xs sm:text-sm hover:bg-rose-950/40 transition">Create a new document</button>
-        <button id="btn-restore-session" class="hidden px-5 py-2.5 rounded-xl bg-neutral-800 border border-rose-950 hover:bg-neutral-700 text-rose-300 font-semibold text-xs sm:text-sm transition-all shadow-md">Restore Last Session</button>
+        <button class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-700 to-cyan-600 text-white font-semibold text-xs sm:text-sm shadow-lg shadow-cyan-950/50 transition-all pointer-events-none">Browse Files</button>
+        <button id="empty-new-document" class="px-5 py-2.5 rounded-xl bg-neutral-900 border border-cyan-900/50 text-cyan-200 font-semibold text-xs sm:text-sm hover:bg-cyan-950/40 transition">Create a new document</button>
+        <button id="btn-restore-session" class="hidden px-5 py-2.5 rounded-xl bg-neutral-800 border border-cyan-950 hover:bg-neutral-700 text-cyan-300 font-semibold text-xs sm:text-sm transition-all shadow-md">Restore Last Session</button>
       </div>
     </div>
 
@@ -2263,9 +2340,9 @@
 
     <!-- Adaptive editor surface for non-PDF formats -->
     <section id="universal-editor" class="hidden w-full max-w-7xl mx-auto min-h-full flex-col gap-3 pb-10">
-      <div class="uf-document-bar rounded-2xl border border-rose-950/70 bg-neutral-950/95 px-3 sm:px-5 py-3 flex items-center justify-between gap-3">
+      <div class="uf-document-bar rounded-2xl border border-cyan-950/70 bg-neutral-950/95 px-3 sm:px-5 py-3 flex items-center justify-between gap-3">
         <div class="min-w-0">
-          <div class="flex items-center gap-2 min-w-0"><span id="uf-format-badge" class="text-[10px] font-bold uppercase tracking-wider rounded-md bg-rose-950/70 text-rose-300 px-2 py-1">DOC</span><h2 id="uf-file-name" class="text-sm sm:text-base font-bold text-white truncate">Untitled document</h2></div>
+          <div class="flex items-center gap-2 min-w-0"><span id="uf-format-badge" class="text-[10px] font-bold uppercase tracking-wider rounded-md bg-cyan-950/70 text-cyan-300 px-2 py-1">DOC</span><h2 id="uf-file-name" class="text-sm sm:text-base font-bold text-white truncate">Untitled document</h2></div>
           <p id="uf-file-meta" class="text-[10px] text-neutral-500 mt-1">Local document • Unsaved changes</p>
         </div>
         <div class="flex items-center gap-2 shrink-0">
@@ -2305,10 +2382,10 @@
   </main>
 
   <!-- ================= BOTTOM NAVIGATION ================= -->
-  <div id="bottom-nav" class="fixed bottom-0 left-0 right-0 z-40 bg-black/80 backdrop-blur-md border-t border-rose-950/60 p-2 flex items-center justify-center pointer-events-none" style="padding-bottom: calc(0.5rem + var(--safe-bottom));">
+  <div id="bottom-nav" class="fixed bottom-0 left-0 right-0 z-40 bg-black/80 backdrop-blur-md border-t border-cyan-950/60 p-2 flex items-center justify-center pointer-events-none" style="padding-bottom: calc(0.5rem + var(--safe-bottom));">
     <div class="glass-panel px-3 py-1.5 rounded-full flex items-center space-x-3 pointer-events-auto">
       <button id="btn-bottom-prev" class="w-8 h-8 rounded-full hover:bg-neutral-800 text-neutral-300 flex items-center justify-center disabled:opacity-30"><i class="fa-solid fa-chevron-left text-xs"></i></button>
-      <span class="font-mono text-xs font-bold text-rose-300 w-16 text-center"><span id="bottom-page-num">1</span> / <span id="bottom-page-count">0</span></span>
+      <span class="font-mono text-xs font-bold text-cyan-300 w-16 text-center"><span id="bottom-page-num">1</span> / <span id="bottom-page-count">0</span></span>
       <button id="btn-bottom-next" class="w-8 h-8 rounded-full hover:bg-neutral-800 text-neutral-300 flex items-center justify-center disabled:opacity-30"><i class="fa-solid fa-chevron-right text-xs"></i></button>
     </div>
   </div>
@@ -2316,14 +2393,14 @@
 
   <!-- New document dialog -->
   <div id="new-document-modal" class="fixed inset-0 z-[90] hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
-    <div class="w-full max-w-xl max-h-[92dvh] overflow-y-auto rounded-2xl border border-rose-900/60 bg-neutral-950 shadow-2xl">
-      <div class="p-5 border-b border-neutral-800 flex items-start justify-between"><div><p class="text-[10px] uppercase tracking-[.2em] text-rose-400 font-bold">Docu Blend Studio</p><h3 class="text-xl font-bold text-white mt-1">Create a new document</h3><p class="text-xs text-neutral-400 mt-1">Choose the native format and its starting structure.</p></div><button id="new-doc-close" class="w-9 h-9 rounded-lg bg-neutral-900 text-neutral-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button></div>
+    <div class="w-full max-w-xl max-h-[92dvh] overflow-y-auto rounded-2xl border border-cyan-900/60 bg-neutral-950 shadow-2xl">
+      <div class="p-5 border-b border-neutral-800 flex items-start justify-between"><div><p class="text-[10px] uppercase tracking-[.2em] text-cyan-400 font-bold">Docu Blend Studio</p><h3 class="text-xl font-bold text-white mt-1">Create a new document</h3><p class="text-xs text-neutral-400 mt-1">Choose the native format and its starting structure.</p></div><button id="new-doc-close" class="w-9 h-9 rounded-lg bg-neutral-900 text-neutral-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button></div>
       <div class="p-5 space-y-4">
         <div><label class="block text-xs text-neutral-300 mb-1.5" for="new-format">File format</label><select id="new-format" class="w-full bg-neutral-900 border border-neutral-700 rounded-xl p-3 text-sm text-white"><option value="" selected disabled>Choose an extension…</option><optgroup label="Documents"><option value="docx">Word document (.docx)</option><option value="odt">OpenDocument text (.odt)</option><option value="rtf">Rich Text Format (.rtf)</option><option value="txt">Plain text (.txt)</option><option value="md">Markdown (.md)</option><option value="pdf">PDF document (.pdf)</option></optgroup><optgroup label="Spreadsheets"><option value="xlsx">Excel workbook (.xlsx)</option><option value="xlsm">Excel macro-enabled workbook (.xlsm)</option><option value="ods">OpenDocument spreadsheet (.ods)</option><option value="csv">CSV dataset (.csv)</option><option value="tsv">TSV dataset (.tsv)</option></optgroup><optgroup label="Presentations"><option value="pptx">PowerPoint presentation (.pptx)</option><option value="odp">OpenDocument presentation (.odp)</option></optgroup><optgroup label="Web & data"><option value="html">HTML document (.html)</option><option value="xml">XML document (.xml)</option><option value="json">JSON document (.json)</option></optgroup><optgroup label="Images & graphics"><option value="png">PNG image (.png)</option><option value="jpg">JPEG image (.jpg)</option><option value="jpeg">JPEG image (.jpeg)</option><option value="webp">WebP image (.webp)</option><option value="svg">SVG graphic (.svg)</option></optgroup></select></div>
         <div id="new-quantity-wrap"><label id="new-quantity-label" class="block text-xs text-neutral-300 mb-1.5" for="new-quantity">Starting pages / slides / worksheets</label><input id="new-quantity" type="number" min="1" max="100" value="10" class="w-full bg-neutral-900 border border-neutral-700 rounded-xl p-3 text-sm text-white"></div>
         <div id="new-image-settings" class="hidden grid grid-cols-2 gap-3"><div><label class="block text-xs text-neutral-300 mb-1.5" for="new-image-width">Width (px)</label><input id="new-image-width" type="number" min="64" max="6000" value="1600" class="w-full bg-neutral-900 border border-neutral-700 rounded-xl p-3 text-sm text-white"></div><div><label class="block text-xs text-neutral-300 mb-1.5" for="new-image-height">Height (px)</label><input id="new-image-height" type="number" min="64" max="6000" value="1200" class="w-full bg-neutral-900 border border-neutral-700 rounded-xl p-3 text-sm text-white"></div><div class="col-span-2"><label class="block text-xs text-neutral-300 mb-1.5" for="new-image-background">Background</label><select id="new-image-background" class="w-full bg-neutral-900 border border-neutral-700 rounded-xl p-3 text-sm text-white"><option value="transparent">Transparent</option><option value="#ffffff">White</option><option value="#111111">Black</option></select></div></div>
         <p id="new-format-help" class="text-[11px] text-neutral-500 leading-relaxed">Choose a format to see its native starting structure.</p>
-        <div class="flex gap-2 pt-2"><button id="new-doc-cancel" class="flex-1 rounded-xl border border-neutral-700 bg-neutral-900 py-3 text-sm text-neutral-300">Cancel</button><button id="new-doc-create" class="flex-1 rounded-xl bg-gradient-to-r from-rose-700 to-red-600 py-3 text-sm font-bold text-white"><i class="fa-solid fa-plus mr-1"></i>Create document</button></div>
+        <div class="flex gap-2 pt-2"><button id="new-doc-cancel" class="flex-1 rounded-xl border border-neutral-700 bg-neutral-900 py-3 text-sm text-neutral-300">Cancel</button><button id="new-doc-create" class="flex-1 rounded-xl bg-gradient-to-r from-cyan-700 to-cyan-600 py-3 text-sm font-bold text-white"><i class="fa-solid fa-plus mr-1"></i>Create document</button></div>
       </div>
     </div>
   </div>
@@ -2333,7 +2410,7 @@
   <div id="uf-table-modal" class="uf-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="uf-table-title">
     <div class="uf-modal">
       <div class="p-4 sm:p-5 border-b border-neutral-800 flex items-start justify-between gap-3">
-        <div><p class="text-[10px] uppercase tracking-[.2em] text-rose-400 font-bold">Document elements</p><h3 id="uf-table-title" class="text-lg sm:text-xl font-bold mt-1">Table designer</h3><p class="text-xs text-neutral-400 mt-1">Configure the structure, dimensions and visual style before applying it.</p></div>
+        <div><p class="text-[10px] uppercase tracking-[.2em] text-cyan-400 font-bold">Document elements</p><h3 id="uf-table-title" class="text-lg sm:text-xl font-bold mt-1">Table designer</h3><p class="text-xs text-neutral-400 mt-1">Configure the structure, dimensions and visual style before applying it.</p></div>
         <button id="uf-table-close" class="uf-small-btn" aria-label="Close table designer"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div class="p-4 sm:p-5 space-y-4">
@@ -2351,7 +2428,7 @@
           <label class="uf-modal-field">Border thickness (px) <input id="uf-table-border-size" type="number" min="0" max="12" value="1"></label>
           <label class="uf-modal-field">Border style <select id="uf-table-border-style"><option>solid</option><option>dashed</option><option>dotted</option><option>double</option><option>none</option></select></label>
           <label class="uf-modal-field">Border colour <input id="uf-table-border-color" type="color" value="#a1a1aa"></label>
-          <label class="uf-modal-field">Header background <input id="uf-table-header-bg" type="color" value="#881337"></label>
+          <label class="uf-modal-field">Header background <input id="uf-table-header-bg" type="color" value="#164e63"></label>
           <label class="uf-modal-field">Header text <input id="uf-table-header-color" type="color" value="#ffffff"></label>
           <label class="uf-modal-field">Body background <input id="uf-table-body-bg" type="color" value="#ffffff"></label>
           <label class="uf-modal-field">Body text <input id="uf-table-body-color" type="color" value="#202020"></label>
@@ -2365,13 +2442,13 @@
           <label class="uf-modal-field">Preset style <select id="uf-table-preset"><option value="custom">Custom</option><option value="minimal">Minimal / Clean</option><option value="corporate">Corporate</option><option value="modern">Modern</option><option value="academic">Academic</option><option value="striped">Striped rows</option><option value="dark">Dark</option><option value="borderless">Borderless</option></select></label>
         </div>
         <div class="grid grid-cols-2 gap-3 text-xs">
-          <label class="flex items-center gap-2 text-neutral-300"><input id="uf-table-header" type="checkbox" checked class="accent-rose-600"> Header row</label>
-          <label class="flex items-center gap-2 text-neutral-300"><input id="uf-table-footer" type="checkbox" class="accent-rose-600"> Footer row</label>
-          <label class="flex items-center gap-2 text-neutral-300"><input id="uf-table-first-col" type="checkbox" class="accent-rose-600"> First column as header</label>
-          <label class="flex items-center gap-2 text-neutral-300"><input id="uf-table-stripes" type="checkbox" class="accent-rose-600"> Alternating row colours</label>
-          <label class="flex items-center gap-2 text-neutral-300"><input id="uf-table-repeat-header" type="checkbox" class="accent-rose-600" checked> Repeat header when printing</label>
+          <label class="flex items-center gap-2 text-neutral-300"><input id="uf-table-header" type="checkbox" checked class="accent-cyan-600"> Header row</label>
+          <label class="flex items-center gap-2 text-neutral-300"><input id="uf-table-footer" type="checkbox" class="accent-cyan-600"> Footer row</label>
+          <label class="flex items-center gap-2 text-neutral-300"><input id="uf-table-first-col" type="checkbox" class="accent-cyan-600"> First column as header</label>
+          <label class="flex items-center gap-2 text-neutral-300"><input id="uf-table-stripes" type="checkbox" class="accent-cyan-600"> Alternating row colours</label>
+          <label class="flex items-center gap-2 text-neutral-300"><input id="uf-table-repeat-header" type="checkbox" class="accent-cyan-600" checked> Repeat header when printing</label>
         </div>
-        <div><div class="flex items-center justify-between mb-2"><span class="text-[10px] uppercase tracking-wider text-rose-300 font-bold">Live preview</span><span id="uf-table-preview-meta" class="text-[10px] text-neutral-500">3 × 3</span></div><div id="uf-table-preview" class="uf-table-preview"></div></div>
+        <div><div class="flex items-center justify-between mb-2"><span class="text-[10px] uppercase tracking-wider text-cyan-300 font-bold">Live preview</span><span id="uf-table-preview-meta" class="text-[10px] text-neutral-500">3 × 3</span></div><div id="uf-table-preview" class="uf-table-preview"></div></div>
         <div class="flex flex-wrap gap-2 justify-between border-t border-neutral-800 pt-4">
           <button id="uf-table-save-preset" class="uf-menu-action"><i class="fa-solid fa-bookmark"></i>Save as preset</button>
           <div class="flex gap-2 ml-auto"><button id="uf-table-cancel" class="uf-menu-action">Cancel</button><button id="uf-table-apply" class="uf-primary-btn">Apply table</button></div>
@@ -2382,7 +2459,7 @@
   <input id="uf-rich-image-file" type="file" accept="image/*" class="hidden">
 
   <div id="loading-indicator" class="fixed inset-0 z-[100] bg-black/85 backdrop-blur-md flex flex-col items-center justify-center opacity-0 pointer-events-none transition-opacity">
-    <i class="fa-solid fa-circle-notch fa-spin text-4xl text-rose-600 mb-4"></i>
+    <i class="fa-solid fa-circle-notch fa-spin text-4xl text-cyan-600 mb-4"></i>
     <p id="loading-text" class="text-neutral-300 font-medium tracking-wide text-sm">Processing...</p>
   </div>
 
@@ -2694,9 +2771,9 @@
         }
         const drawerBtn = document.getElementById('btn-drawer-pan');
         if (drawerBtn) {
-          drawerBtn.classList.toggle('bg-rose-950/50', active);
-          drawerBtn.classList.toggle('border-rose-500', active);
-          drawerBtn.classList.toggle('text-rose-200', active);
+          drawerBtn.classList.toggle('bg-cyan-950/50', active);
+          drawerBtn.classList.toggle('border-cyan-500', active);
+          drawerBtn.classList.toggle('text-cyan-200', active);
         }
         window.dispatchEvent(new CustomEvent('pagecraft:modechange', { detail: { mode: state.panMode ? 'swipe' : 'write', temporary: !!state.tempSpacePan } }));
       }
@@ -3233,13 +3310,13 @@
         panel.setAttribute('role','status');
         panel.setAttribute('aria-live','polite');
         panel.hidden=true;
-        panel.style.cssText='position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);left:12px;right:12px;margin-left:auto;width:min(440px,calc(100vw - 24px));z-index:2147483646;padding:13px 15px;border:1px solid rgba(251,113,133,.72);border-radius:14px;background:rgba(20,14,19,.98);color:#fff;box-shadow:0 12px 42px rgba(0,0,0,.58);font:600 13px/1.45 Inter,system-ui,sans-serif;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);';
+        panel.style.cssText='position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);left:12px;right:12px;margin-left:auto;width:min(440px,calc(100vw - 24px));z-index:2147483646;padding:13px 15px;border:1px solid rgba(56,189,248,.72);border-radius:14px;background:rgba(20,14,19,.98);color:#fff;box-shadow:0 12px 42px rgba(0,0,0,.58);font:600 13px/1.45 Inter,system-ui,sans-serif;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);';
         const top=document.createElement('div');
         top.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:7px;';
         heading=document.createElement('strong');heading.textContent='Docu Blend Studio';
         heading.style.cssText='font-size:13px;color:#fff;';
         percent=document.createElement('span');percent.textContent='0%';
-        percent.style.cssText='font-size:12px;font-variant-numeric:tabular-nums;color:#fda4af;white-space:nowrap;';
+        percent.style.cssText='font-size:12px;font-variant-numeric:tabular-nums;color:#bae6fd;white-space:nowrap;';
         top.append(heading,percent);
         track=document.createElement('div');
         track.setAttribute('role','progressbar');
@@ -3249,7 +3326,7 @@
         track.setAttribute('aria-valuenow','0');
         track.style.cssText='height:8px;width:100%;overflow:hidden;border-radius:999px;background:#3f2934;';
         fill=document.createElement('div');
-        fill.style.cssText='height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#be123c,#fb7185);transition:width .16s ease;';
+        fill.style.cssText='height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#0284c7,#7dd3fc);transition:width .16s ease;';
         track.appendChild(fill);
         detail=document.createElement('div');
         detail.style.cssText='margin-top:7px;font-size:11px;font-weight:500;color:#d4d4d8;overflow-wrap:anywhere;';
@@ -3773,14 +3850,14 @@
       insertRuler() {
         const fCanvas = this.getActiveCanvas(); if (!fCanvas) return;
         const w = 360, h = 54;
-        const objs = [new fabric.Rect({ left: 0, top: 0, width: w, height: h, fill: 'rgba(225, 29, 72, 0.15)', stroke: '#e11d48', strokeWidth: 1.5, rx: 4, ry: 4, selectable: false }), new fabric.Rect({ left: 0, top: 0, width: w, height: 6, fill: 'rgba(225, 29, 72, 0.65)', selectable: false })];
+        const objs = [new fabric.Rect({ left: 0, top: 0, width: w, height: h, fill: 'rgba(56, 189, 248, 0.15)', stroke: '#38bdf8', strokeWidth: 1.5, rx: 4, ry: 4, selectable: false }), new fabric.Rect({ left: 0, top: 0, width: w, height: 6, fill: 'rgba(56, 189, 248, 0.65)', selectable: false })];
         for (let x = 10; x <= w - 10; x += 10) {
           const isMaj = x % 50 === 0, isMid = x % 25 === 0; const th = isMaj ? 14 : (isMid ? 10 : 6);
-          objs.push(new fabric.Line([x, 0, x, th], { stroke: '#fb7185', strokeWidth: isMaj ? 1.5 : 1, selectable: false }));
-          if (isMaj) objs.push(new fabric.Text((x / 50).toString(), { left: x, top: th + 2, originX: 'center', originY: 'top', fontSize: 9, fill: '#fda4af', fontFamily: 'monospace', fontWeight: 'bold', selectable: false }));
+          objs.push(new fabric.Line([x, 0, x, th], { stroke: '#7dd3fc', strokeWidth: isMaj ? 1.5 : 1, selectable: false }));
+          if (isMaj) objs.push(new fabric.Text((x / 50).toString(), { left: x, top: th + 2, originX: 'center', originY: 'top', fontSize: 9, fill: '#bae6fd', fontFamily: 'monospace', fontWeight: 'bold', selectable: false }));
         }
         const dim = AppState.pageDimensions[AppState.currentPage] || { width: 600, height: 800 };
-        const grp = new fabric.Group(objs, { left: Math.max(20, (dim.width-w)/2), top: Math.max(40, (dim.height-h)/3), originX: 'center', originY: 'center', selectable: true, hasRotatingPoint: true, transparentCorners: false, cornerColor: '#e11d48', cornerStrokeColor: '#ffffff', borderColor: '#e11d48', cornerSize: 22, padding: 0, lockScalingX: true, lockScalingY: true, lockSkewingX: true, lockSkewingY: true, subTargetCheck: false });
+        const grp = new fabric.Group(objs, { left: Math.max(20, (dim.width-w)/2), top: Math.max(40, (dim.height-h)/3), originX: 'center', originY: 'center', selectable: true, hasRotatingPoint: true, transparentCorners: false, cornerColor: '#38bdf8', cornerStrokeColor: '#ffffff', borderColor: '#38bdf8', cornerSize: 22, padding: 0, lockScalingX: true, lockScalingY: true, lockSkewingX: true, lockSkewingY: true, subTargetCheck: false });
         grp.setControlsVisibility({ mt: false, mb: false, ml: false, mr: false, bl: false, br: false, tl: false, tr: false, mtr: true });
         grp.isRuler = true; grp.customType = 'ruler'; fCanvas.add(grp); fCanvas.setActiveObject(grp);
         HistoryManager.saveState(); ToolController.setActiveTool('select');
@@ -3789,13 +3866,13 @@
         const fCanvas = this.getActiveCanvas(); if (!fCanvas) return;
         rows = Math.min(Math.max(rows,4),60); cols = Math.min(Math.max(cols,4),60); sp = Math.min(Math.max(sp,10),150);
         const w = cols*sp, h = rows*sp;
-        const objs = [new fabric.Rect({ left:0, top:0, width:w, height:h, fill:'rgba(10,6,8,0.88)', stroke:'#e11d48', strokeWidth:2, selectable:false })];
+        const objs = [new fabric.Rect({ left:0, top:0, width:w, height:h, fill:'rgba(10,6,8,0.88)', stroke:'#38bdf8', strokeWidth:2, selectable:false })];
         const mR = Math.floor(rows/2), mC = Math.floor(cols/2), oX = mC*sp, oY = mR*sp;
-        for (let r=1; r<rows; r++) if (r!==mR) objs.push(new fabric.Line([0,r*sp,w,r*sp], { stroke:'rgba(225,29,72,0.28)', strokeWidth:1, selectable:false }));
-        for (let c=1; c<cols; c++) if (c!==mC) objs.push(new fabric.Line([c*sp,0,c*sp,h], { stroke:'rgba(225,29,72,0.28)', strokeWidth:1, selectable:false }));
-        objs.push(new fabric.Line([0,oY,w,oY], { stroke:'#fb7185', strokeWidth:2, selectable:false }), new fabric.Line([oX,0,oX,h], { stroke:'#fb7185', strokeWidth:2, selectable:false }));
+        for (let r=1; r<rows; r++) if (r!==mR) objs.push(new fabric.Line([0,r*sp,w,r*sp], { stroke:'rgba(56,189,248,0.28)', strokeWidth:1, selectable:false }));
+        for (let c=1; c<cols; c++) if (c!==mC) objs.push(new fabric.Line([c*sp,0,c*sp,h], { stroke:'rgba(56,189,248,0.28)', strokeWidth:1, selectable:false }));
+        objs.push(new fabric.Line([0,oY,w,oY], { stroke:'#7dd3fc', strokeWidth:2, selectable:false }), new fabric.Line([oX,0,oX,h], { stroke:'#7dd3fc', strokeWidth:2, selectable:false }));
         const dim = AppState.pageDimensions[AppState.currentPage] || { width: 600, height: 800 };
-        const grp = new fabric.Group(objs, { left: Math.max(20, (dim.width-w)/2), top: Math.max(40, (dim.height-h)/3), originX:'left', originY:'top', selectable:true, hasRotatingPoint:true, transparentCorners:false, cornerColor:'#e11d48', cornerStrokeColor:'#ffffff' });
+        const grp = new fabric.Group(objs, { left: Math.max(20, (dim.width-w)/2), top: Math.max(40, (dim.height-h)/3), originX:'left', originY:'top', selectable:true, hasRotatingPoint:true, transparentCorners:false, cornerColor:'#38bdf8', cornerStrokeColor:'#ffffff' });
         grp.isGraph = true; grp.customType = 'graph'; fCanvas.add(grp); fCanvas.setActiveObject(grp);
         HistoryManager.saveState(); ToolController.setActiveTool('select');
       }
@@ -4124,13 +4201,13 @@
         if (button) {
           button.setAttribute('aria-pressed', String(enabled));
           button.textContent = enabled ? 'Turn off' : 'Enable';
-          button.classList.toggle('border-rose-500', enabled);
-          button.classList.toggle('text-rose-300', enabled);
+          button.classList.toggle('border-cyan-500', enabled);
+          button.classList.toggle('text-cyan-300', enabled);
         }
         if (badge) {
           badge.textContent = enabled ? (processing ? '…' : 'ON') : 'OFF';
-          badge.classList.toggle('bg-rose-950', enabled);
-          badge.classList.toggle('text-rose-300', enabled);
+          badge.classList.toggle('bg-cyan-950', enabled);
+          badge.classList.toggle('text-cyan-300', enabled);
           badge.classList.toggle('bg-neutral-800', !enabled);
           badge.classList.toggle('text-neutral-400', !enabled);
         }
@@ -4397,7 +4474,7 @@
         const baseSize = Math.max(13, Math.min(72, bounds.height * 0.88 * (settings.size / 100) * preset.sizeMul));
         const spacing = (settings.letterSpacing + preset.letterSpacingBase) * intensity;
         const slant = (settings.slant + preset.slant) * intensity;
-        const color = document.getElementById('prop-color')?.value || '#e11d48';
+        const color = document.getElementById('prop-color')?.value || '#38bdf8';
         const fontSize = Math.round(baseSize * jitter);
         const charSpacing = Math.round(spacing * 20);
         const wordSpacing = Math.round((Math.max(0, settings.wordSpacing) / Math.max(12, fontSize)) * 1000);
@@ -4550,9 +4627,9 @@
           evented: true,
           hasRotatingPoint: true,
           transparentCorners: false,
-          cornerColor: '#e11d48',
+          cornerColor: '#38bdf8',
           cornerStrokeColor: '#ffffff',
-          borderColor: '#e11d48',
+          borderColor: '#38bdf8',
           cornerSize: 14,
           padding: 4,
           customType: 'beautifiedHandwriting',
@@ -4957,7 +5034,7 @@
         fc.isDrawingMode = (tool === 'pen' || tool === 'highlight'); fc.selection = (tool === 'select');
         if (fc.isDrawingMode) {
           fc.freeDrawingBrush = new fabric.PencilBrush(fc);
-          const hex = String(color || '#e11d48').replace('#', '');
+          const hex = String(color || '#38bdf8').replace('#', '');
           const rgb = /^[0-9a-f]{6}$/i.test(hex)
             ? [parseInt(hex.slice(0,2),16), parseInt(hex.slice(2,4),16), parseInt(hex.slice(4,6),16)].join(',')
             : '225,29,72';
@@ -4981,7 +5058,7 @@
           else { obj.selectable = (tool === 'select'); obj.evented = (tool === 'select' || tool === 'eraser'); }
           
           if (obj.isRuler) {
-            obj.set({ lockScalingX: true, lockScalingY: true, lockSkewingX: true, lockSkewingY: true, cornerSize: 22, padding: 0, borderColor: '#e11d48', cornerColor: '#e11d48', cornerStrokeColor: '#ffffff', transparentCorners: false });
+            obj.set({ lockScalingX: true, lockScalingY: true, lockSkewingX: true, lockSkewingY: true, cornerSize: 22, padding: 0, borderColor: '#38bdf8', cornerColor: '#38bdf8', cornerStrokeColor: '#ffffff', transparentCorners: false });
             obj.setControlsVisibility({ mt: false, mb: false, ml: false, mr: false, bl: false, br: false, tl: false, tr: false, mtr: true });
           }
         });
@@ -5136,7 +5213,7 @@
           const fc = ShapeInsertEngine.getActiveCanvas(); if (!fc) return;
           const dim = AppState.pageDimensions[AppState.currentPage] || { width: 600, height: 800 };
           const scale = Math.min(1, (dim.width * 0.8) / img.width, (dim.height * 0.8) / img.height);
-          img.set({ scaleX: scale, scaleY: scale, left: (dim.width - img.width * scale)/2, top: (dim.height - img.height * scale)/2, transparentCorners: false, cornerColor: '#e11d48', cornerStrokeColor: '#ffffff' });
+          img.set({ scaleX: scale, scaleY: scale, left: (dim.width - img.width * scale)/2, top: (dim.height - img.height * scale)/2, transparentCorners: false, cornerColor: '#38bdf8', cornerStrokeColor: '#ffffff' });
           fc.add(img); fc.setActiveObject(img); fc.requestRenderAll(); HistoryManager.saveState(); ToolController.setActiveTool('select');
           DrawerController.closeRight();
         });
@@ -5586,8 +5663,8 @@
             cornerSize: 24,
             touchCornerSize: 40,
             cornerStyle: 'circle',
-            cornerColor: '#fb7185',
-            borderColor: '#fda4af',
+            cornerColor: '#7dd3fc',
+            borderColor: '#bae6fd',
             transparentCorners: false,
             rotatingPointOffset: 44,
             hoverCursor: freehandMode ? 'grab' : 'default',
@@ -5917,7 +5994,7 @@
         });
         this.shapeOutline = new fabric.Path(localOutlinePath, {
           left: model.x, top: model.y, originX: 'left', originY: 'top',
-          fill: 'rgba(251,113,133,0.025)', stroke: '#fb7185',
+          fill: 'rgba(56,189,248,0.025)', stroke: '#7dd3fc',
           strokeWidth: 1.5, strokeDashArray: [6, 4], selectable: false, evented: false, objectCaching: false
         });
         this.fCanvas.add(this.maskRect);
@@ -5995,7 +6072,7 @@
           context.clearRect(0, 0, this.drawOverlay.width, this.drawOverlay.height);
           context.beginPath();
           context.moveTo(this.drawingPoints[0].x, this.drawingPoints[0].y);
-          context.strokeStyle = '#fb7185';
+          context.strokeStyle = '#7dd3fc';
           context.lineWidth = 2.5;
           context.lineCap = 'round';
           context.lineJoin = 'round';
@@ -6228,7 +6305,7 @@
         const width = Math.max(0, Number(document.getElementById('ie-frame-width').value) || 0);
         if (width < 1) return;
         const bounds = this.editingImage.getBoundingRect(true, true);
-        const colour = document.getElementById('ie-frame-color').value || '#fda4af';
+        const colour = document.getElementById('ie-frame-color').value || '#bae6fd';
         this.frameObject = new fabric.Rect({
           left: bounds.left + width / 2,
           top: bounds.top + width / 2,
@@ -6494,12 +6571,12 @@
             document.body.classList.toggle('accuwrite-active', this.isActive);
             if (this.isActive) {
               badge.textContent = 'ON';
-              badge.className = 'text-[10px] font-bold text-rose-200 bg-rose-700 px-2 py-0.5 rounded transition-colors';
-              btn.classList.add('border-rose-500', 'bg-rose-950/20');
+              badge.className = 'text-[10px] font-bold text-cyan-200 bg-cyan-700 px-2 py-0.5 rounded transition-colors';
+              btn.classList.add('border-cyan-500', 'bg-cyan-950/20');
             } else {
               badge.textContent = 'OFF';
               badge.className = 'text-[10px] font-bold text-neutral-500 bg-neutral-800 px-2 py-0.5 rounded transition-colors';
-              btn.classList.remove('border-rose-500', 'bg-rose-950/20');
+              btn.classList.remove('border-cyan-500', 'bg-cyan-950/20');
             }
           });
         }
@@ -6860,7 +6937,7 @@
         // Keep PDF.js affine transform intact. Width is constrained to the remaining page
         // width so longer replacement text wraps from the original line's starting point.
         span.style.width='auto';span.style.minWidth=width+'px';span.style.maxWidth=Math.max(width,pageWidth-localLeft-2)+'px';
-        span.style.whiteSpace='pre-wrap';span.style.overflowWrap='break-word';span.style.wordBreak='normal';span.style.padding='0';span.style.outline='2px solid rgba(225,29,72,.72)';
+        span.style.whiteSpace='pre-wrap';span.style.overflowWrap='break-word';span.style.wordBreak='normal';span.style.padding='0';span.style.outline='2px solid rgba(56,189,248,.72)';
         span.focus();
         try{
           let range=null;
@@ -7610,7 +7687,7 @@
         section.classList.toggle('hidden',!c);
         if(!c){host.innerHTML='';summary.textContent='';return;}
         const fileName=escapeHTML(c.name||'Untitled document');
-        summary.innerHTML='<div class="font-semibold text-white break-words">'+fileName+'</div><div class="text-[10px] text-rose-300 mt-1">'+escapeHTML((c.ext||'').toUpperCase())+' • '+escapeHTML(LABEL[c.ext]||'Document')+'</div>';
+        summary.innerHTML='<div class="font-semibold text-white break-words">'+fileName+'</div><div class="text-[10px] text-cyan-300 mt-1">'+escapeHTML((c.ext||'').toUpperCase())+' • '+escapeHTML(LABEL[c.ext]||'Document')+'</div>';
         const card=(title,body)=>'<div class="uf-menu-card"><div class="uf-menu-label">'+title+'</div>'+body+'</div>';
         const action=(name,label,icon='')=>'<button type="button" class="uf-menu-action" data-uf-action="'+name+'">'+(icon?'<i class="fa-solid '+icon+'"></i>':'')+label+'</button>';
         const field=(label,id,control)=>'<label class="uf-menu-field"><span>'+label+'</span>'+control+'</label>';
@@ -7620,7 +7697,7 @@
           html+=card('Text formatting','<div class="uf-menu-row">'+action('bold','Bold','fa-bold')+action('italic','Italic','fa-italic')+action('underline','Underline','fa-underline')+action('heading','Heading','fa-heading')+action('bullet','Bullets','fa-list-ul')+action('table','Insert table','fa-table')+action('page-break','Page break','fa-file-lines')+'</div><div class="uf-menu-row">'+action('align-left','Left','fa-align-left')+action('align-center','Center','fa-align-center')+action('align-right','Right','fa-align-right')+action('align-justify','Justify','fa-align-justify')+'</div><div class="uf-menu-row">'+field('Font', 'uf-menu-font-family','<select id="uf-menu-font-family" class="uf-menu-select"><option>Arial</option><option>Georgia</option><option>Verdana</option><option>Times New Roman</option><option>Inter</option></select>')+field('Text size','uf-menu-font-size','<select id="uf-menu-font-size" class="uf-menu-select"><option value="12">12 px</option><option value="14" selected>14 px</option><option value="16">16 px</option><option value="18">18 px</option><option value="22">22 px</option><option value="28">28 px</option><option value="32">32 px</option></select>')+field('Text colour','uf-menu-font-color','<input id="uf-menu-font-color" class="uf-menu-input" type="color" value="#202020" style="height:39px;padding:4px">')+'</div>');
           html+=card('Page layout','<div class="uf-menu-row">'+field('Paper size','uf-menu-paper','<select id="uf-menu-paper" class="uf-menu-select"><option value="794">A4</option><option value="816">US Letter</option><option value="816">Legal width</option><option value="100%">Fit screen</option></select>')+field('Margins','uf-menu-margins','<select id="uf-menu-margins" class="uf-menu-select"><option value="18px">Narrow</option><option value="38px" selected>Normal</option><option value="64px">Wide</option></select>')+field('Line spacing','uf-menu-line-height','<select id="uf-menu-line-height" class="uf-menu-select"><option value="1.35">Compact</option><option value="1.65" selected>Comfortable</option><option value="1.9">Relaxed</option></select>')+'</div><p class="uf-menu-hint">Page size and margins adjust the editor layout. Review native-format compatibility before replacing an original file.</p>');
           html+=card('Tables & inserted elements','<div class="uf-context-badge" id="uf-table-selection-status">No table selected</div><div class="uf-menu-row">'+action('table-create','Insert custom table','fa-table')+action('table-edit','Table properties','fa-sliders')+'</div><div class="uf-menu-row">'+action('table-add-row','Add row','fa-arrow-down')+action('table-add-column','Add column','fa-arrow-right')+action('table-delete-row','Delete row','fa-trash')+action('table-delete-column','Delete column','fa-minus')+'</div><div class="uf-menu-row">'+action('table-merge','Merge selected cells','fa-object-group')+action('table-split','Split cell','fa-object-ungroup')+action('table-header','Toggle header row','fa-heading')+action('table-select-row','Select row','fa-bars')+action('table-select-column','Select column','fa-columns')+'</div><div class="uf-menu-row">'+field('Cell fill','uf-cell-fill','<input id="uf-cell-fill" class="uf-menu-input" type="color" value="#fff2f4" style="height:39px;padding:4px">')+field('Cell text','uf-cell-text','<input id="uf-cell-text" class="uf-menu-input" type="color" value="#202020" style="height:39px;padding:4px">')+'</div><div class="uf-menu-row">'+field('Cell alignment','uf-cell-align','<select id="uf-cell-align" class="uf-menu-select"><option value="left">Left</option><option value="center">Centre</option><option value="right">Right</option><option value="justify">Justify</option></select>')+field('Vertical alignment','uf-cell-valign','<select id="uf-cell-valign" class="uf-menu-select"><option value="top">Top</option><option value="middle">Middle</option><option value="bottom">Bottom</option></select>')+field('Cell padding','uf-cell-padding','<input id="uf-cell-padding" class="uf-menu-input" type="number" min="0" max="40" value="8">')+'</div><div class="uf-menu-row">'+field('Cell border','uf-cell-border','<input id="uf-cell-border" class="uf-menu-input" type="color" value="#d4d4d8" style="height:39px;padding:4px">')+field('Cell font','uf-cell-font','<select id="uf-cell-font" class="uf-menu-select"><option>Arial</option><option>Georgia</option><option>Verdana</option><option>Times New Roman</option><option>Inter</option></select>')+field('Cell font size','uf-cell-font-size','<input id="uf-cell-font-size" class="uf-menu-input" type="number" min="8" max="48" value="14">')+'</div><div class="uf-menu-row">'+action('cell-bold','Bold cell text','fa-bold')+action('cell-italic','Italic cell text','fa-italic')+action('table-duplicate-row','Duplicate row','fa-copy')+action('table-duplicate','Duplicate table','fa-clone')+action('table-delete','Delete table','fa-trash')+'</div><div class="uf-menu-row">'+action('insert-image','Insert image','fa-image')+action('insert-shape','Insert shape','fa-shapes')+'</div><p class="uf-menu-hint">Select one or more cells to apply cell styling. Shift-click adjacent cells, or select a complete row/column before merging. Horizontal and vertical contiguous merges can be split back into their original cells. Use Table properties for dimensions, spacing, borders, presets and header/footer styles.</p>');
-          html+=card('Selected object properties','<div class="uf-menu-hint">Select an image or shape to edit its dimensions, colour, opacity and stacking order.</div><div class="uf-menu-row">'+field('Shape type','uf-shape-kind','<select id="uf-shape-kind" class="uf-menu-select"><option value="round">Rounded rectangle</option><option value="rect">Rectangle</option><option value="ellipse">Ellipse</option><option value="triangle">Triangle</option><option value="callout">Callout</option></select>')+action('insert-shape','Insert shape','fa-shapes')+'</div><div class="uf-menu-row">'+field('Width (px)','uf-object-width','<input id="uf-object-width" class="uf-menu-input" type="number" min="10" max="2000" value="320">')+field('Height (px)','uf-object-height','<input id="uf-object-height" class="uf-menu-input" type="number" min="10" max="2000" value="180">')+'</div><div class="uf-menu-row">'+field('Fill','uf-object-fill','<input id="uf-object-fill" class="uf-menu-input" type="color" value="#ffe4e6" style="height:39px;padding:4px">')+field('Outline','uf-object-outline','<input id="uf-object-outline" class="uf-menu-input" type="color" value="#be123c" style="height:39px;padding:4px">')+field('Outline width','uf-object-outline-width','<input id="uf-object-outline-width" class="uf-menu-input" type="number" min="0" max="24" value="2">')+'</div><div class="uf-menu-row">'+field('Opacity','uf-object-opacity','<input id="uf-object-opacity" class="uf-menu-input" type="range" min="0.1" max="1" step="0.05" value="1">')+field('Corner radius','uf-object-border','<input id="uf-object-border" class="uf-menu-input" type="number" min="0" max="100" value="0">')+field('Rotation (°)','uf-object-rotation','<input id="uf-object-rotation" class="uf-menu-input" type="number" min="-360" max="360" value="0">')+'</div><div class="uf-menu-row">'+action('object-apply','Apply properties','fa-check')+action('object-duplicate','Duplicate','fa-clone')+action('object-front','Bring forward','fa-arrow-up')+action('object-back','Send backward','fa-arrow-down')+action('object-delete','Delete object','fa-trash')+action('object-reset','Reset','fa-rotate-left')+'</div>');
+          html+=card('Selected object properties','<div class="uf-menu-hint">Select an image or shape to edit its dimensions, colour, opacity and stacking order.</div><div class="uf-menu-row">'+field('Shape type','uf-shape-kind','<select id="uf-shape-kind" class="uf-menu-select"><option value="round">Rounded rectangle</option><option value="rect">Rectangle</option><option value="ellipse">Ellipse</option><option value="triangle">Triangle</option><option value="callout">Callout</option></select>')+action('insert-shape','Insert shape','fa-shapes')+'</div><div class="uf-menu-row">'+field('Width (px)','uf-object-width','<input id="uf-object-width" class="uf-menu-input" type="number" min="10" max="2000" value="320">')+field('Height (px)','uf-object-height','<input id="uf-object-height" class="uf-menu-input" type="number" min="10" max="2000" value="180">')+'</div><div class="uf-menu-row">'+field('Fill','uf-object-fill','<input id="uf-object-fill" class="uf-menu-input" type="color" value="#ffe4e6" style="height:39px;padding:4px">')+field('Outline','uf-object-outline','<input id="uf-object-outline" class="uf-menu-input" type="color" value="#0284c7" style="height:39px;padding:4px">')+field('Outline width','uf-object-outline-width','<input id="uf-object-outline-width" class="uf-menu-input" type="number" min="0" max="24" value="2">')+'</div><div class="uf-menu-row">'+field('Opacity','uf-object-opacity','<input id="uf-object-opacity" class="uf-menu-input" type="range" min="0.1" max="1" step="0.05" value="1">')+field('Corner radius','uf-object-border','<input id="uf-object-border" class="uf-menu-input" type="number" min="0" max="100" value="0">')+field('Rotation (°)','uf-object-rotation','<input id="uf-object-rotation" class="uf-menu-input" type="number" min="-360" max="360" value="0">')+'</div><div class="uf-menu-row">'+action('object-apply','Apply properties','fa-check')+action('object-duplicate','Duplicate','fa-clone')+action('object-front','Bring forward','fa-arrow-up')+action('object-back','Send backward','fa-arrow-down')+action('object-delete','Delete object','fa-trash')+action('object-reset','Reset','fa-rotate-left')+'</div>');
           html+=card('Advanced text','<div class="uf-menu-row">'+action('strike','Strikethrough','fa-strikethrough')+action('highlight','Highlight','fa-highlighter')+action('superscript','Superscript','fa-superscript')+action('subscript','Subscript','fa-subscript')+action('clear-format','Clear formatting','fa-eraser')+'</div><div class="uf-menu-row">'+field('Character spacing (px)','uf-char-spacing','<input id="uf-char-spacing" class="uf-menu-input" type="number" min="-2" max="20" step="0.1" value="0">')+field('Paragraph spacing (px)','uf-para-spacing','<input id="uf-para-spacing" class="uf-menu-input" type="number" min="0" max="80" value="8">')+'</div>');
         }else if(kind==='sheet'){
           html+=card('Workbook','<div class="uf-menu-row">'+action('sheet-add','Add worksheet','fa-plus')+action('sheet-rename','Rename sheet','fa-pen')+action('sheet-delete','Delete sheet','fa-trash')+'</div><div class="uf-menu-row">'+action('row-add','Add row','fa-arrow-down')+action('column-add','Add column','fa-arrow-right')+'</div>');
@@ -9891,9 +9968,9 @@
       }
       function renderPreviewIfNeeded(){const c=S.current;if(!c)return;const frame=$('uf-preview-frame');if(frame){const source=$('uf-code').value;let clean=safeHtml(source);const doc='<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data: blob:; style-src \'unsafe-inline\'; font-src data:;">'+(c.ext==='svg'?'':`<style>body{font:16px system-ui;padding:16px;color:#222}img{max-width:100%}
 /* K2-X module card: distinct, compact and responsive above Image Editor. */
-.k2x-module-shell{display:grid;gap:8px;width:100%;min-width:0;padding:11px;border:1px solid rgba(225,29,72,.34);border-radius:15px;background:linear-gradient(145deg,rgba(31,15,23,.92),rgba(10,10,14,.96));box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 7px 20px rgba(0,0,0,.13)}
-.k2x-module-heading{display:flex;align-items:center;gap:7px;min-width:0;color:#fda4af;font-size:10px;font-weight:850;letter-spacing:.09em;text-transform:uppercase}
-.k2x-module-heading-icon{display:grid;place-items:center;width:21px;height:21px;flex:0 0 21px;border-radius:7px;background:rgba(225,29,72,.17);color:#fb7185}
+.k2x-module-shell{display:grid;gap:8px;width:100%;min-width:0;padding:11px;border:1px solid rgba(56,189,248,.34);border-radius:15px;background:linear-gradient(145deg,rgba(31,15,23,.92),rgba(10,10,14,.96));box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 7px 20px rgba(0,0,0,.13)}
+.k2x-module-heading{display:flex;align-items:center;gap:7px;min-width:0;color:#bae6fd;font-size:10px;font-weight:850;letter-spacing:.09em;text-transform:uppercase}
+.k2x-module-heading-icon{display:grid;place-items:center;width:21px;height:21px;flex:0 0 21px;border-radius:7px;background:rgba(56,189,248,.17);color:#7dd3fc}
 .k2x-module-tag{margin-left:auto;color:#a1a1aa;font-size:8px;letter-spacing:.1em}
 .k2x-launch-card{min-height:66px}
 .k2x-close{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:36px;min-height:36px;padding:0 9px}
@@ -9994,7 +10071,7 @@
           panel.setAttribute('aria-label','Completed document download');
           panel.setAttribute('aria-live','polite');
           panel.tabIndex=-1;
-          panel.style.cssText='position:fixed!important;left:max(10px,env(safe-area-inset-left,0px))!important;right:max(10px,env(safe-area-inset-right,0px))!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;top:auto!important;z-index:2147483647!important;display:flex!important;visibility:visible!important;opacity:1!important;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;max-height:55vh;max-height:55dvh;overflow:auto;padding:14px;border:2px solid #fb7185;border-radius:14px;background:#171217;color:#fff;box-shadow:0 12px 40px rgba(0,0,0,.65);font:600 14px/1.45 Inter,system-ui,sans-serif;pointer-events:auto!important;isolation:isolate';
+          panel.style.cssText='position:fixed!important;left:max(10px,env(safe-area-inset-left,0px))!important;right:max(10px,env(safe-area-inset-right,0px))!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;top:auto!important;z-index:2147483647!important;display:flex!important;visibility:visible!important;opacity:1!important;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;max-height:55vh;max-height:55dvh;overflow:auto;padding:14px;border:2px solid #7dd3fc;border-radius:14px;background:#171217;color:#fff;box-shadow:0 12px 40px rgba(0,0,0,.65);font:600 14px/1.45 Inter,system-ui,sans-serif;pointer-events:auto!important;isolation:isolate';
           const managerHeading=document.createElement('strong');
           managerHeading.textContent='Download Manager';
           managerHeading.style.cssText='display:block;flex:1 1 100%;text-align:center;color:#fff;font-size:14px;';
@@ -10003,7 +10080,7 @@
           managerTrack.setAttribute('aria-valuemin','0');managerTrack.setAttribute('aria-valuemax','100');managerTrack.setAttribute('aria-valuenow','100');
           managerTrack.style.cssText='height:8px;flex:1 1 100%;width:100%;overflow:hidden;border-radius:999px;background:#3f2934;';
           const managerFill=document.createElement('div');
-          managerFill.style.cssText='height:100%;width:100%;border-radius:999px;background:linear-gradient(90deg,#be123c,#fb7185);';
+          managerFill.style.cssText='height:100%;width:100%;border-radius:999px;background:linear-gradient(90deg,#0284c7,#7dd3fc);';
           managerTrack.appendChild(managerFill);
           const message=document.createElement('strong');
           message.textContent='File prepared and verified · '+blob.size.toLocaleString()+' bytes. Tap Download to save the edited file.';
@@ -10015,7 +10092,7 @@
           link.textContent='Download '+safeName;
           link.setAttribute('aria-label','Download '+safeName);
           link.setAttribute('type',downloadPayload.type||'application/octet-stream');
-          link.style.cssText='display:inline-flex!important;visibility:visible!important;opacity:1!important;align-items:center;justify-content:center;min-height:52px;min-width:180px;max-width:100%;padding:12px 20px;border-radius:10px;background:#be123c;color:#fff;font-size:15px;font-weight:800;text-align:center;text-decoration:none;overflow-wrap:anywhere;touch-action:manipulation;cursor:pointer;position:relative;z-index:1';
+          link.style.cssText='display:inline-flex!important;visibility:visible!important;opacity:1!important;align-items:center;justify-content:center;min-height:52px;min-width:180px;max-width:100%;padding:12px 20px;border-radius:10px;background:#0284c7;color:#fff;font-size:15px;font-weight:800;text-align:center;text-decoration:none;overflow-wrap:anywhere;touch-action:manipulation;cursor:pointer;position:relative;z-index:1';
           link.addEventListener('click',(event)=>{
             if(pageCraftActiveDownloadUrl!==url||downloadPayload.size!==blob.size){
               event.preventDefault();
@@ -11569,10 +11646,10 @@
         return {surface,cleanMarkup,sanitizeMarkup:html=>safeHtml(html),applyCharacter,applyCharacterGroup,applyParagraph,toggleCharacter,toggleDecoration,clearCharacterFormatting,rememberRichRange,captureBeforeToolbar,attachSurface,bindToolbar,onInput,syncTypingFromCaret,updateToolbar};
       })();
       function colorToHex(color,fallback='#a1a1aa'){if(!color)return fallback;if(/^#[0-9a-f]{6}$/i.test(color))return color;const m=String(color).match(/\d+/g);return m&&m.length>=3?'#'+m.slice(0,3).map(v=>(+v).toString(16).padStart(2,'0')).join(''):fallback;}
-      function getTableConfig(table){const c=table||null,cell=c?.rows?.[0]?.cells?.[0],cs=cell?getComputedStyle(cell):null;return {rows:c?.rows?.length||3,cols:c?.rows?.[0]?.cells?.length||3,width:c?.style?.width||'100%',align:c?.dataset?.ufAlign||'center',cellAlign:c?.dataset?.ufCellAlign||'left',cellVAlign:c?.dataset?.ufCellVAlign||'middle',spacing:parseInt(c?.style?.borderSpacing)||0,borderCollapse:c?.style?.borderCollapse||'collapse',padding:parseInt(cs?.padding)||8,borderSize:parseInt(cs?.borderWidth)||1,borderStyle:cs?.borderStyle||'solid',borderColor:colorToHex(cs?.borderColor),headerBg:colorToHex(c?.dataset?.headerBg,'#881337'),headerColor:colorToHex(c?.dataset?.headerColor,'#ffffff'),bodyBg:colorToHex(c?.dataset?.bodyBg,'#ffffff'),bodyColor:colorToHex(c?.dataset?.bodyColor,'#202020'),font:c?.style?.fontFamily?.replace(/['"]/g,'')||'Arial',fontSize:parseInt(c?.style?.fontSize)||14,layout:c?.style?.tableLayout||'fixed',preset:c?.dataset?.ufStyle||'custom',header:!!c?.querySelector('thead'),footer:!!c?.querySelector('tfoot'),firstCol:c?.dataset?.firstCol==='true',stripes:c?.dataset?.stripes==='true',columnWidths:c?.dataset?.columnWidths||[...(c?.querySelectorAll('colgroup col')||[])].map(col=>parseInt(col.style.width)||'').join(', '),rowHeights:c?.dataset?.rowHeights||[...(c?.rows||[])].map(row=>parseInt(row.style.height)||'').join(', '),caption:c?.caption?.textContent||'',description:c?.getAttribute('aria-label')||'',repeatHeader:c?.dataset?.repeatHeader!=='false'};}
-      function tableFormValues(){const val=id=>$(id)?.value;return {rows:Math.max(1,Math.min(100,parseInt(val('uf-table-rows'))||3)),cols:Math.max(1,Math.min(30,parseInt(val('uf-table-cols'))||3)),width:val('uf-table-width-mode')==='custom'?Math.max(120,Math.min(3000,+val('uf-table-custom-width')||640))+'px':val('uf-table-width-mode'),align:val('uf-table-align')||'center',cellAlign:val('uf-table-cell-align')||'left',cellVAlign:val('uf-table-cell-valign')||'middle',spacing:Math.max(0,Math.min(30,+val('uf-table-spacing')||0)),borderCollapse:val('uf-table-border-collapse')||'collapse',padding:Math.max(0,Math.min(40,+val('uf-table-padding')||0)),borderSize:Math.max(0,Math.min(12,+val('uf-table-border-size')||0)),borderStyle:val('uf-table-border-style')||'solid',borderColor:val('uf-table-border-color')||'#a1a1aa',headerBg:val('uf-table-header-bg')||'#881337',headerColor:val('uf-table-header-color')||'#fff',bodyBg:val('uf-table-body-bg')||'#fff',bodyColor:val('uf-table-body-color')||'#202020',font:val('uf-table-font')||'Arial',fontSize:Math.max(8,Math.min(48,+val('uf-table-font-size')||14)),layout:val('uf-table-layout')||'fixed',preset:val('uf-table-preset')||'custom',header:$('uf-table-header').checked,footer:$('uf-table-footer').checked,firstCol:$('uf-table-first-col').checked,stripes:$('uf-table-stripes').checked,columnWidths:val('uf-table-column-widths')||'',rowHeights:val('uf-table-row-heights')||'',caption:val('uf-table-caption')||'',description:val('uf-table-description')||'',repeatHeader:$('uf-table-repeat-header').checked};}
+      function getTableConfig(table){const c=table||null,cell=c?.rows?.[0]?.cells?.[0],cs=cell?getComputedStyle(cell):null;return {rows:c?.rows?.length||3,cols:c?.rows?.[0]?.cells?.length||3,width:c?.style?.width||'100%',align:c?.dataset?.ufAlign||'center',cellAlign:c?.dataset?.ufCellAlign||'left',cellVAlign:c?.dataset?.ufCellVAlign||'middle',spacing:parseInt(c?.style?.borderSpacing)||0,borderCollapse:c?.style?.borderCollapse||'collapse',padding:parseInt(cs?.padding)||8,borderSize:parseInt(cs?.borderWidth)||1,borderStyle:cs?.borderStyle||'solid',borderColor:colorToHex(cs?.borderColor),headerBg:colorToHex(c?.dataset?.headerBg,'#164e63'),headerColor:colorToHex(c?.dataset?.headerColor,'#ffffff'),bodyBg:colorToHex(c?.dataset?.bodyBg,'#ffffff'),bodyColor:colorToHex(c?.dataset?.bodyColor,'#202020'),font:c?.style?.fontFamily?.replace(/['"]/g,'')||'Arial',fontSize:parseInt(c?.style?.fontSize)||14,layout:c?.style?.tableLayout||'fixed',preset:c?.dataset?.ufStyle||'custom',header:!!c?.querySelector('thead'),footer:!!c?.querySelector('tfoot'),firstCol:c?.dataset?.firstCol==='true',stripes:c?.dataset?.stripes==='true',columnWidths:c?.dataset?.columnWidths||[...(c?.querySelectorAll('colgroup col')||[])].map(col=>parseInt(col.style.width)||'').join(', '),rowHeights:c?.dataset?.rowHeights||[...(c?.rows||[])].map(row=>parseInt(row.style.height)||'').join(', '),caption:c?.caption?.textContent||'',description:c?.getAttribute('aria-label')||'',repeatHeader:c?.dataset?.repeatHeader!=='false'};}
+      function tableFormValues(){const val=id=>$(id)?.value;return {rows:Math.max(1,Math.min(100,parseInt(val('uf-table-rows'))||3)),cols:Math.max(1,Math.min(30,parseInt(val('uf-table-cols'))||3)),width:val('uf-table-width-mode')==='custom'?Math.max(120,Math.min(3000,+val('uf-table-custom-width')||640))+'px':val('uf-table-width-mode'),align:val('uf-table-align')||'center',cellAlign:val('uf-table-cell-align')||'left',cellVAlign:val('uf-table-cell-valign')||'middle',spacing:Math.max(0,Math.min(30,+val('uf-table-spacing')||0)),borderCollapse:val('uf-table-border-collapse')||'collapse',padding:Math.max(0,Math.min(40,+val('uf-table-padding')||0)),borderSize:Math.max(0,Math.min(12,+val('uf-table-border-size')||0)),borderStyle:val('uf-table-border-style')||'solid',borderColor:val('uf-table-border-color')||'#a1a1aa',headerBg:val('uf-table-header-bg')||'#164e63',headerColor:val('uf-table-header-color')||'#fff',bodyBg:val('uf-table-body-bg')||'#fff',bodyColor:val('uf-table-body-color')||'#202020',font:val('uf-table-font')||'Arial',fontSize:Math.max(8,Math.min(48,+val('uf-table-font-size')||14)),layout:val('uf-table-layout')||'fixed',preset:val('uf-table-preset')||'custom',header:$('uf-table-header').checked,footer:$('uf-table-footer').checked,firstCol:$('uf-table-first-col').checked,stripes:$('uf-table-stripes').checked,columnWidths:val('uf-table-column-widths')||'',rowHeights:val('uf-table-row-heights')||'',caption:val('uf-table-caption')||'',description:val('uf-table-description')||'',repeatHeader:$('uf-table-repeat-header').checked};}
       function fillTableForm(cfg){const map={rows:'uf-table-rows',cols:'uf-table-cols',align:'uf-table-align',cellAlign:'uf-table-cell-align',cellVAlign:'uf-table-cell-valign',spacing:'uf-table-spacing',borderCollapse:'uf-table-border-collapse',padding:'uf-table-padding',borderSize:'uf-table-border-size',borderStyle:'uf-table-border-style',borderColor:'uf-table-border-color',headerBg:'uf-table-header-bg',headerColor:'uf-table-header-color',bodyBg:'uf-table-body-bg',bodyColor:'uf-table-body-color',font:'uf-table-font',fontSize:'uf-table-font-size',layout:'uf-table-layout',preset:'uf-table-preset',columnWidths:'uf-table-column-widths',rowHeights:'uf-table-row-heights',caption:'uf-table-caption',description:'uf-table-description'};Object.entries(map).forEach(([k,id])=>{if($(id))$(id).value=cfg[k]??'';});const width=cfg.width||'100%';$('uf-table-width-mode').value=/^\d+px$/.test(width)?'custom':width;$('uf-table-custom-width').value=parseInt(width)||640;$('uf-table-repeat-header').checked=cfg.repeatHeader!==false;['header','footer','firstCol','stripes'].forEach(k=>{const id={firstCol:'uf-table-first-col',stripes:'uf-table-stripes'}[k]||'uf-table-'+k;if($(id))$(id).checked=!!cfg[k];});}
-      function applyPresetToConfig(cfg,preset){if(preset&&preset.startsWith('user:')&&S.userTablePresets?.[preset])return {...cfg,...S.userTablePresets[preset],preset};const presets={minimal:{borderSize:0,borderStyle:'solid',headerBg:'#f4f4f5',headerColor:'#18181b',bodyBg:'#ffffff',bodyColor:'#27272a',padding:9},corporate:{borderSize:1,borderColor:'#94a3b8',headerBg:'#1e3a5f',headerColor:'#ffffff',bodyBg:'#ffffff',bodyColor:'#1e293b',padding:9},modern:{borderSize:1,borderColor:'#d1d5db',headerBg:'#e11d48',headerColor:'#ffffff',bodyBg:'#fff7f8',bodyColor:'#27272a',padding:11},academic:{borderSize:1,borderColor:'#52525b',headerBg:'#e4e4e7',headerColor:'#18181b',bodyBg:'#ffffff',bodyColor:'#18181b',padding:6,font:'Georgia'},striped:{borderSize:1,borderColor:'#cbd5e1',headerBg:'#334155',headerColor:'#ffffff',bodyBg:'#ffffff',bodyColor:'#1e293b',padding:8,stripes:true},dark:{borderSize:1,borderColor:'#64748b',headerBg:'#18181b',headerColor:'#fafafa',bodyBg:'#27272a',bodyColor:'#f4f4f5',padding:8},borderless:{borderSize:0,borderStyle:'none',headerBg:'#f4f4f5',headerColor:'#18181b',bodyBg:'#ffffff',bodyColor:'#27272a',padding:8}};return {...cfg,...(presets[preset]||{}),preset};}
+      function applyPresetToConfig(cfg,preset){if(preset&&preset.startsWith('user:')&&S.userTablePresets?.[preset])return {...cfg,...S.userTablePresets[preset],preset};const presets={minimal:{borderSize:0,borderStyle:'solid',headerBg:'#f4f4f5',headerColor:'#18181b',bodyBg:'#ffffff',bodyColor:'#27272a',padding:9},corporate:{borderSize:1,borderColor:'#94a3b8',headerBg:'#1e3a5f',headerColor:'#ffffff',bodyBg:'#ffffff',bodyColor:'#1e293b',padding:9},modern:{borderSize:1,borderColor:'#d1d5db',headerBg:'#38bdf8',headerColor:'#ffffff',bodyBg:'#fff7f8',bodyColor:'#27272a',padding:11},academic:{borderSize:1,borderColor:'#52525b',headerBg:'#e4e4e7',headerColor:'#18181b',bodyBg:'#ffffff',bodyColor:'#18181b',padding:6,font:'Georgia'},striped:{borderSize:1,borderColor:'#cbd5e1',headerBg:'#334155',headerColor:'#ffffff',bodyBg:'#ffffff',bodyColor:'#1e293b',padding:8,stripes:true},dark:{borderSize:1,borderColor:'#64748b',headerBg:'#18181b',headerColor:'#fafafa',bodyBg:'#27272a',bodyColor:'#f4f4f5',padding:8},borderless:{borderSize:0,borderStyle:'none',headerBg:'#f4f4f5',headerColor:'#18181b',bodyBg:'#ffffff',bodyColor:'#27272a',padding:8}};return {...cfg,...(presets[preset]||{}),preset};}
       function renderTablePreview(){
         if(!$('uf-table-preview'))return;
         let cfg=tableFormValues();if(cfg.preset!=='custom')cfg=applyPresetToConfig(cfg,cfg.preset);
@@ -11694,16 +11771,16 @@
         commitRichChange();updateTableSelectionStatus();
       }
       function toggleTableHeader(){const t=S.selectedTable;if(!t)return;recordCurrentUndo();const has=!!t.tHead;if(has){const body=t.tBodies[0]||t.createTBody();while(t.tHead.rows.length)body.insertBefore(t.tHead.rows[0],body.firstChild);t.tHead.remove();}else if(t.rows.length){const head=t.createTHead();head.appendChild(t.rows[0]);[...head.rows[0].cells].forEach(c=>{if(c.tagName!=='TH'){const th=document.createElement('th');th.innerHTML=c.innerHTML;th.style.cssText=c.style.cssText;c.replaceWith(th);}});}commitRichChange();}
-      function insertRichShape(){const ed=richEditor();if(!ed)return;recordCurrentUndo();rememberRichRange();restoreRichRange();const kind=$('uf-shape-kind')?.value||'round',shape=document.createElement('div');shape.dataset.ufShape=kind;shape.contentEditable='true';shape.textContent=kind==='callout'?'Callout text':'Shape text';let radius=kind==='ellipse'?'50%':kind==='round'?'14px':'0';let clip=kind==='triangle'?'polygon(50% 0%, 0% 100%, 100% 100%)':kind==='callout'?'polygon(0 0,100% 0,100% 78%,65% 78%,50% 100%,35% 78%,0 78%)':'';shape.style.cssText='display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;box-sizing:border-box;width:180px;height:90px;border:2px solid #be123c;border-radius:'+radius+';background:#ffe4e6;color:#881337;margin:10px;padding:10px;'+(clip?'clip-path:'+clip+';':'');const sel=window.getSelection();let range=sel&&sel.rangeCount?sel.getRangeAt(0):null;if(!range||!ed.contains(range.commonAncestorContainer)){range=document.createRange();range.selectNodeContents(ed);range.collapse(false);}range.insertNode(shape);shape.after(document.createElement('p'));S.selectedRichObject=shape;shape.classList.add('uf-object-selected');if($('uf-object-width'))$('uf-object-width').value=180;if($('uf-object-height'))$('uf-object-height').value=90;commitRichChange();}
+      function insertRichShape(){const ed=richEditor();if(!ed)return;recordCurrentUndo();rememberRichRange();restoreRichRange();const kind=$('uf-shape-kind')?.value||'round',shape=document.createElement('div');shape.dataset.ufShape=kind;shape.contentEditable='true';shape.textContent=kind==='callout'?'Callout text':'Shape text';let radius=kind==='ellipse'?'50%':kind==='round'?'14px':'0';let clip=kind==='triangle'?'polygon(50% 0%, 0% 100%, 100% 100%)':kind==='callout'?'polygon(0 0,100% 0,100% 78%,65% 78%,50% 100%,35% 78%,0 78%)':'';shape.style.cssText='display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;box-sizing:border-box;width:180px;height:90px;border:2px solid #0284c7;border-radius:'+radius+';background:#ffe4e6;color:#164e63;margin:10px;padding:10px;'+(clip?'clip-path:'+clip+';':'');const sel=window.getSelection();let range=sel&&sel.rangeCount?sel.getRangeAt(0):null;if(!range||!ed.contains(range.commonAncestorContainer)){range=document.createRange();range.selectNodeContents(ed);range.collapse(false);}range.insertNode(shape);shape.after(document.createElement('p'));S.selectedRichObject=shape;shape.classList.add('uf-object-selected');if($('uf-object-width'))$('uf-object-width').value=180;if($('uf-object-height'))$('uf-object-height').value=90;commitRichChange();}
       function duplicateRichObject(){const obj=S.selectedRichObject;if(!obj)return;recordCurrentUndo();const clone=obj.cloneNode(true);obj.after(clone);S.selectedRichObject=clone;richEditor()?.querySelectorAll('.uf-object-selected').forEach(n=>n.classList.remove('uf-object-selected'));clone.classList.add('uf-object-selected');commitRichChange();}
       function moveRichObject(direction){const obj=S.selectedRichObject;if(!obj)return;recordCurrentUndo();const current=parseInt(obj.style.zIndex)||0;obj.style.position='relative';obj.style.zIndex=String(Math.max(-999,Math.min(999,current+direction)));commitRichChange();}
       function deleteRichObject(){const obj=S.selectedRichObject;if(!obj)return;recordCurrentUndo();obj.remove();S.selectedRichObject=null;commitRichChange();}
       function applyRichObjectStyle(){const obj=S.selectedRichObject;if(!obj)return;recordCurrentUndo();const width=$('uf-object-width')?.value,height=$('uf-object-height')?.value,opacity=$('uf-object-opacity')?.value,border=$('uf-object-border')?.value,fill=$('uf-object-fill')?.value,outline=$('uf-object-outline')?.value,outlineWidth=$('uf-object-outline-width')?.value,rotation=$('uf-object-rotation')?.value;if(width)obj.style.width=Math.max(10,Math.min(2000,+width))+'px';if(height)obj.style.height=Math.max(10,Math.min(2000,+height))+'px';if(opacity!=null)obj.style.opacity=String(Math.max(.1,Math.min(1,+opacity)));if(border!=null)obj.style.borderRadius=Math.max(0,Math.min(100,+border))+'px';if(fill)obj.style.backgroundColor=fill;if(outline)obj.style.borderColor=outline;if(outlineWidth!=null)obj.style.borderWidth=Math.max(0,Math.min(24,+outlineWidth))+'px';if(rotation!=null)obj.style.transform='rotate('+Math.max(-360,Math.min(360,+rotation))+'deg)';commitRichChange();}
       function insertRichImage(file){const ed=richEditor();if(!ed||!file||!file.type.startsWith('image/'))return;recordCurrentUndo();if(file.size>15*1024*1024){alert('Choose an image smaller than 15 MB for a responsive document.');return;}const reader=new FileReader();reader.onload=()=>{rememberRichRange();restoreRichRange();const img=document.createElement('img');img.src=reader.result;img.alt=file.name;img.className='uf-rich-image';img.style.cssText='max-width:100%;height:auto;width:min(420px,100%);';const sel=window.getSelection();let range=sel&&sel.rangeCount?sel.getRangeAt(0):null;if(!range||!ed.contains(range.commonAncestorContainer)){range=document.createRange();range.selectNodeContents(ed);range.collapse(false);}range.insertNode(img);img.after(document.createElement('p'));S.selectedRichObject=img;commitRichChange();};reader.readAsDataURL(file);}
-      function addWordSelectionListeners(){const ed=richEditor();if(!ed)return;ed.addEventListener('click',e=>{S.selectedTable=e.target.closest('table');S.selectedCell=e.target.closest('td,th');S.selectedCells=S.selectedCell?[S.selectedCell]:[];S.selectedRichObject=e.target.closest('img,[data-uf-shape]');ed.querySelectorAll('.uf-object-selected').forEach(n=>n.classList.remove('uf-object-selected'));if(S.selectedRichObject){S.selectedRichObject.classList.add('uf-object-selected');const w=$('uf-object-width'),h=$('uf-object-height'),o=$('uf-object-opacity'),r=$('uf-object-border');if(w)w.value=parseInt(S.selectedRichObject.style.width)||Math.round(S.selectedRichObject.getBoundingClientRect().width)||320;if(h)h.value=parseInt(S.selectedRichObject.style.height)||Math.round(S.selectedRichObject.getBoundingClientRect().height)||180;if(o)o.value=S.selectedRichObject.style.opacity||1;if(r)r.value=parseInt(S.selectedRichObject.style.borderRadius)||0;const set=(id,v)=>{const el=$(id);if(el&&v!=null)el.value=v;};set('uf-object-fill',S.selectedRichObject.style.backgroundColor||'#ffe4e6');set('uf-object-outline',S.selectedRichObject.style.borderColor||'#be123c');set('uf-object-outline-width',parseInt(S.selectedRichObject.style.borderWidth)||2);set('uf-object-rotation',((S.selectedRichObject.style.transform||'').match(/rotate\((-?[0-9.]+)deg\)/)||[])[1]||0);}if(e.shiftKey&&S.selectedCell&&S.selectedCells?.length){const last=S.selectedCell;const table=last.closest('table');if(table&&table===S.selectedTable){S.selectedCells=[last];}}updateTableSelectionStatus();});ed.addEventListener('click',e=>{const cell=e.target.closest('td,th');if(!cell)return;const table=cell.closest('table');if(!table)return;if(e.shiftKey&&S.rangeCell&&S.rangeCell.parentElement===cell.parentElement){ed.querySelectorAll('.uf-cell-selected').forEach(x=>x.classList.remove('uf-cell-selected'));const a=Math.min(S.rangeCell.cellIndex,cell.cellIndex),b=Math.max(S.rangeCell.cellIndex,cell.cellIndex);S.selectedCells=[...cell.parentElement.cells].slice(a,b+1);S.selectedCells.forEach(x=>x.classList.add('uf-cell-selected'));}else{ed.querySelectorAll('.uf-cell-selected').forEach(x=>x.classList.remove('uf-cell-selected'));S.selectedCells=[cell];cell.classList.add('uf-cell-selected');}S.rangeCell=cell;S.selectedCell=cell;S.selectedTable=table;updateTableSelectionStatus();});ed.addEventListener('keyup',rememberRichRange);ed.addEventListener('mouseup',rememberRichRange);ed.addEventListener('input',()=>{if(S.current){S.current.content=TextFormattingEngine.cleanMarkup(ed);}});if(!S.tableResizeBoundEditors)S.tableResizeBoundEditors=new WeakSet();if(!S.tableResizeBoundEditors.has(ed)){S.tableResizeBoundEditors.add(ed);let drag=null;ed.addEventListener('pointerdown',e=>{const cell=e.target.closest('td,th');if(!cell)return;const rect=cell.getBoundingClientRect(),edgeX=Math.abs(rect.right-e.clientX)<=8,edgeY=Math.abs(rect.bottom-e.clientY)<=8;if(!edgeX&&!edgeY)return;e.preventDefault();recordCurrentUndo();drag={cell,mode:edgeX?'col':'row',startX:e.clientX,startY:e.clientY,width:rect.width,height:rect.height,table:cell.closest('table'),column:cell.cellIndex,row:cell.parentElement};cell.setPointerCapture?.(e.pointerId);});ed.addEventListener('pointermove',e=>{if(!drag)return;if(drag.mode==='col'){const w=Math.max(42,Math.min(1000,drag.width+e.clientX-drag.startX));[...drag.table.rows].forEach(r=>{if(r.cells[drag.column]){r.cells[drag.column].style.width=w+'px';r.cells[drag.column].style.minWidth=w+'px';}});}else{const h=Math.max(24,Math.min(600,drag.height+e.clientY-drag.startY));drag.row.style.height=h+'px';}});const stop=()=>{if(drag){drag=null;commitRichChange();}};ed.addEventListener('pointerup',stop);ed.addEventListener('pointercancel',stop);}}
+      function addWordSelectionListeners(){const ed=richEditor();if(!ed)return;ed.addEventListener('click',e=>{S.selectedTable=e.target.closest('table');S.selectedCell=e.target.closest('td,th');S.selectedCells=S.selectedCell?[S.selectedCell]:[];S.selectedRichObject=e.target.closest('img,[data-uf-shape]');ed.querySelectorAll('.uf-object-selected').forEach(n=>n.classList.remove('uf-object-selected'));if(S.selectedRichObject){S.selectedRichObject.classList.add('uf-object-selected');const w=$('uf-object-width'),h=$('uf-object-height'),o=$('uf-object-opacity'),r=$('uf-object-border');if(w)w.value=parseInt(S.selectedRichObject.style.width)||Math.round(S.selectedRichObject.getBoundingClientRect().width)||320;if(h)h.value=parseInt(S.selectedRichObject.style.height)||Math.round(S.selectedRichObject.getBoundingClientRect().height)||180;if(o)o.value=S.selectedRichObject.style.opacity||1;if(r)r.value=parseInt(S.selectedRichObject.style.borderRadius)||0;const set=(id,v)=>{const el=$(id);if(el&&v!=null)el.value=v;};set('uf-object-fill',S.selectedRichObject.style.backgroundColor||'#ffe4e6');set('uf-object-outline',S.selectedRichObject.style.borderColor||'#0284c7');set('uf-object-outline-width',parseInt(S.selectedRichObject.style.borderWidth)||2);set('uf-object-rotation',((S.selectedRichObject.style.transform||'').match(/rotate\((-?[0-9.]+)deg\)/)||[])[1]||0);}if(e.shiftKey&&S.selectedCell&&S.selectedCells?.length){const last=S.selectedCell;const table=last.closest('table');if(table&&table===S.selectedTable){S.selectedCells=[last];}}updateTableSelectionStatus();});ed.addEventListener('click',e=>{const cell=e.target.closest('td,th');if(!cell)return;const table=cell.closest('table');if(!table)return;if(e.shiftKey&&S.rangeCell&&S.rangeCell.parentElement===cell.parentElement){ed.querySelectorAll('.uf-cell-selected').forEach(x=>x.classList.remove('uf-cell-selected'));const a=Math.min(S.rangeCell.cellIndex,cell.cellIndex),b=Math.max(S.rangeCell.cellIndex,cell.cellIndex);S.selectedCells=[...cell.parentElement.cells].slice(a,b+1);S.selectedCells.forEach(x=>x.classList.add('uf-cell-selected'));}else{ed.querySelectorAll('.uf-cell-selected').forEach(x=>x.classList.remove('uf-cell-selected'));S.selectedCells=[cell];cell.classList.add('uf-cell-selected');}S.rangeCell=cell;S.selectedCell=cell;S.selectedTable=table;updateTableSelectionStatus();});ed.addEventListener('keyup',rememberRichRange);ed.addEventListener('mouseup',rememberRichRange);ed.addEventListener('input',()=>{if(S.current){S.current.content=TextFormattingEngine.cleanMarkup(ed);}});if(!S.tableResizeBoundEditors)S.tableResizeBoundEditors=new WeakSet();if(!S.tableResizeBoundEditors.has(ed)){S.tableResizeBoundEditors.add(ed);let drag=null;ed.addEventListener('pointerdown',e=>{const cell=e.target.closest('td,th');if(!cell)return;const rect=cell.getBoundingClientRect(),edgeX=Math.abs(rect.right-e.clientX)<=8,edgeY=Math.abs(rect.bottom-e.clientY)<=8;if(!edgeX&&!edgeY)return;e.preventDefault();recordCurrentUndo();drag={cell,mode:edgeX?'col':'row',startX:e.clientX,startY:e.clientY,width:rect.width,height:rect.height,table:cell.closest('table'),column:cell.cellIndex,row:cell.parentElement};cell.setPointerCapture?.(e.pointerId);});ed.addEventListener('pointermove',e=>{if(!drag)return;if(drag.mode==='col'){const w=Math.max(42,Math.min(1000,drag.width+e.clientX-drag.startX));[...drag.table.rows].forEach(r=>{if(r.cells[drag.column]){r.cells[drag.column].style.width=w+'px';r.cells[drag.column].style.minWidth=w+'px';}});}else{const h=Math.max(24,Math.min(600,drag.height+e.clientY-drag.startY));drag.row.style.height=h+'px';}});const stop=()=>{if(drag){drag=null;commitRichChange();}};ed.addEventListener('pointerup',stop);ed.addEventListener('pointercancel',stop);}}
       function closeTableDialog(){$('uf-table-modal')?.classList.remove('open');}
       async function findInCurrentDocument(){
-        const c=S.current;if(!c){if(AppState.pdfDoc){const q=prompt('Find text in the PDF:');if(!q)return;let foundPage=0;for(let p=1;p<=AppState.numPages;p++){const page=await AppState.pdfDoc.getPage(p);const tc=await page.getTextContent();const full=tc.items.map(item=>item.str||'').join(' ');if(full.toLowerCase().includes(q.toLowerCase())){foundPage=p;break;}}if(!foundPage){alert('No matching PDF text was found. For scanned pages, run OCR first.');return;}ViewportEngine.scrollToPage(foundPage);await MemoryManager.loadPage(foundPage);await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));const layer=document.querySelector('#page-'+foundPage+' .text-layer');const span=[...(layer?.querySelectorAll('span')||[])].find(x=>(x.textContent||'').toLowerCase().includes(q.toLowerCase()));if(span){span.scrollIntoView({block:'center'});span.style.outline='2px solid #e11d48';setTimeout(()=>span.style.outline='',1600);}return;}return;}
+        const c=S.current;if(!c){if(AppState.pdfDoc){const q=prompt('Find text in the PDF:');if(!q)return;let foundPage=0;for(let p=1;p<=AppState.numPages;p++){const page=await AppState.pdfDoc.getPage(p);const tc=await page.getTextContent();const full=tc.items.map(item=>item.str||'').join(' ');if(full.toLowerCase().includes(q.toLowerCase())){foundPage=p;break;}}if(!foundPage){alert('No matching PDF text was found. For scanned pages, run OCR first.');return;}ViewportEngine.scrollToPage(foundPage);await MemoryManager.loadPage(foundPage);await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));const layer=document.querySelector('#page-'+foundPage+' .text-layer');const span=[...(layer?.querySelectorAll('span')||[])].find(x=>(x.textContent||'').toLowerCase().includes(q.toLowerCase()));if(span){span.scrollIntoView({block:'center'});span.style.outline='2px solid #38bdf8';setTimeout(()=>span.style.outline='',1600);}return;}return;}
         const q=prompt('Find text:');if(!q)return;
         if(c.kind==='word'){const ed=$('uf-rich');ed?.focus();if(!window.find(q,false,false,true,false,false,false))alert('No match found.');return;}
         if(['code','web','markdown','svg'].includes(c.kind)){const ed=$('uf-code')||$('uf-markdown');const start=ed.selectionEnd||0;let i=ed.value.toLowerCase().indexOf(q.toLowerCase(),start);if(i<0)i=ed.value.toLowerCase().indexOf(q.toLowerCase());if(i<0){alert('No match found.');return;}ed.focus();ed.setSelectionRange(i,i+q.length);return;}
@@ -12212,11 +12289,11 @@
         const rect=canvas.getBoundingClientRect(),sx=rect.width/Math.max(1,canvas.width),sy=rect.height/Math.max(1,canvas.height);
         (c.imageOcrRegions||[]).forEach((region,index)=>{
           const el=document.createElement('div');el.className='pc-image-ocr-region'+(region.needsReview?' needs-review':'');el.contentEditable='true';el.spellcheck=true;el.dataset.index=String(index);el.textContent=region.text;
-          Object.assign(el.style,{left:(region.left/Math.max(1,canvas.width)*100)+'%',top:(region.top/Math.max(1,canvas.height)*100)+'%',width:(Math.max(8,region.width)/Math.max(1,canvas.width)*100)+'%',minHeight:(Math.max(8,region.height)/Math.max(1,canvas.height)*100)+'%',fontSize:Math.max(7,region.fontSize*sy)+'px',fontFamily:region.fontFamily||'Arial',color:region.edited?(region.color||'#202020'):'transparent',background:region.edited?(region.background||'#ffffff'):'rgba(245,158,11,.07)',border:region.edited?'1px solid rgba(225,29,72,.6)':(region.needsReview?'1px dashed rgba(217,119,6,.8)':'1px solid rgba(225,29,72,.18)')});
+          Object.assign(el.style,{left:(region.left/Math.max(1,canvas.width)*100)+'%',top:(region.top/Math.max(1,canvas.height)*100)+'%',width:(Math.max(8,region.width)/Math.max(1,canvas.width)*100)+'%',minHeight:(Math.max(8,region.height)/Math.max(1,canvas.height)*100)+'%',fontSize:Math.max(7,region.fontSize*sy)+'px',fontFamily:region.fontFamily||'Arial',color:region.edited?(region.color||'#202020'):'transparent',background:region.edited?(region.background||'#ffffff'):'rgba(245,158,11,.07)',border:region.edited?'1px solid rgba(56,189,248,.6)':(region.needsReview?'1px dashed rgba(217,119,6,.8)':'1px solid rgba(56,189,248,.18)')});
           el.title='OCR '+Math.round(region.confidence||0)+'% confidence'+(region.needsReview?' — review recommended':'')+'; tap/click to correct';
-          el.addEventListener('focus',()=>{if(!region._undoCaptured){recordCurrentUndo();region._undoCaptured=true;}el.style.color=region.color||'#202020';el.style.background=region.background||'#ffffff';el.style.border='1px solid rgba(225,29,72,.7)';});
+          el.addEventListener('focus',()=>{if(!region._undoCaptured){recordCurrentUndo();region._undoCaptured=true;}el.style.color=region.color||'#202020';el.style.background=region.background||'#ffffff';el.style.border='1px solid rgba(56,189,248,.7)';});
           el.addEventListener('input',()=>{region.text=el.innerText.replace(/\r/g,'').replace(/ /g,' ');region.edited=true;scheduleSave();});
-          el.addEventListener('blur',()=>{region.text=el.innerText.replace(/\r/g,'').replace(/ /g,' ');region.edited=true;region._undoCaptured=false;el.style.color=region.color||'#202020';el.style.background=region.background||'#ffffff';el.style.border='1px solid rgba(225,29,72,.45)';scheduleSave();});
+          el.addEventListener('blur',()=>{region.text=el.innerText.replace(/\r/g,'').replace(/ /g,' ');region.edited=true;region._undoCaptured=false;el.style.color=region.color||'#202020';el.style.background=region.background||'#ffffff';el.style.border='1px solid rgba(56,189,248,.45)';scheduleSave();});
           overlay.appendChild(el);
         });
       }
@@ -12719,7 +12796,7 @@ $('uf-undo').addEventListener('click',undoMultiFormat);$('uf-redo').addEventList
         <button type="button" id="btn-scanner-theme-toggle" aria-label="Toggle light/dark theme" title="Toggle theme">
           <i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i>
         </button>
-        <button type="button" id="btn-close-document-scanner" class="shrink-0 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-200 text-xs font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500" aria-label="Close Document Scanner">
+        <button type="button" id="btn-close-document-scanner" class="shrink-0 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-neutral-200 text-xs font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500" aria-label="Close Document Scanner">
           <i class="fa-solid fa-xmark mr-1" aria-hidden="true"></i>Close
         </button>
       </div>
