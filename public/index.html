@@ -1661,6 +1661,34 @@
         }
       }
     </style>
+<style>
+.k2x-launch-card{display:flex;align-items:center;gap:12px;width:100%;min-width:0;padding:12px;border:1px solid rgba(225,29,72,.48);border-radius:14px;color:#f8fafc;text-align:left;cursor:pointer;touch-action:manipulation;background:radial-gradient(ellipse at 0 0,rgba(190,24,93,.22),transparent 65%),linear-gradient(135deg,#171116,#09090d 78%);box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 8px 22px rgba(0,0,0,.16);transition:border-color .18s,transform .18s}
+.k2x-launch-card:hover{border-color:rgba(251,113,133,.85);background:radial-gradient(ellipse at 0 0,rgba(190,24,93,.3),transparent 68%),#111014}
+.k2x-launch-card:active{transform:scale(.99)}
+.k2x-launch-card:focus-visible,.k2x-close:focus-visible,.k2x-open-new:focus-visible{outline:2px solid #fb7185;outline-offset:3px}
+.k2x-launch-mark{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#e11d48,#881337);color:#fff;font-size:16px}
+.k2x-launch-copy{display:flex;flex:1 1 auto;min-width:0;flex-direction:column;gap:3px}
+.k2x-launch-kicker{color:#fb7185;font-size:8px;font-weight:850;letter-spacing:.13em;line-height:1.3}
+.k2x-launch-title{color:#fff;font-size:14px;font-weight:850;line-height:1.2}
+.k2x-launch-description{color:#a1a1aa;font-size:10px;line-height:1.4;overflow-wrap:anywhere}
+.k2x-launch-action{display:flex;align-items:center;gap:6px;flex:0 0 auto;color:#fda4af;font-size:10px;font-weight:750}
+.k2x-overlay{position:fixed;inset:0;z-index:110;display:flex;flex-direction:column;min-width:0;width:100%;height:100vh;height:100dvh;overflow:hidden;background:#08080c;color:#f8fafc}
+.k2x-overlay.hidden{display:none!important}
+.k2x-shell-header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:0 0 auto;min-height:64px;padding:8px 14px;padding-top:max(8px,env(safe-area-inset-top));border-bottom:1px solid rgba(225,29,72,.25);background:#0b0b10}
+.k2x-shell-brand{display:flex;align-items:center;gap:10px;min-width:0}
+.k2x-shell-mark{display:grid;place-items:center;width:38px;height:38px;flex:0 0 38px;border-radius:11px;background:linear-gradient(145deg,#e11d48,#9f1239);color:#fff;font-size:15px}
+.k2x-shell-heading{display:flex;flex-direction:column;gap:2px;min-width:0}
+.k2x-shell-kicker{color:#fb7185;font-size:8px;font-weight:850;letter-spacing:.13em}
+.k2x-shell-title{color:#fff;font-size:14px;font-weight:850;line-height:1.2}
+.k2x-shell-subtitle{color:#9ca3af;font-size:9px;line-height:1.3;overflow-wrap:anywhere}
+.k2x-shell-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.k2x-open-new{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:0 11px;border:1px solid #3f2730;border-radius:9px;background:#191116;color:#fda4af;text-decoration:none;font-size:11px;font-weight:700}
+.k2x-close{display:grid;place-items:center;width:36px;height:36px;flex:0 0 36px;border:1px solid #3f3f46;border-radius:9px;background:#202027;color:#e5e7eb;font-size:15px;cursor:pointer;touch-action:manipulation}
+.k2x-close:hover{border-color:#be123c;background:#2b1720;color:#fff}
+.k2x-frame{display:block;width:100%;height:100%;min-width:0;min-height:0;flex:1 1 auto;border:0;background:#08080c}
+@media(max-width:420px){.k2x-launch-card{gap:9px;padding:10px}.k2x-launch-mark{width:36px;height:36px;flex-basis:36px}.k2x-launch-action span{display:none}.k2x-shell-header{min-height:58px;padding-left:9px;padding-right:9px;gap:6px}.k2x-shell-mark{width:34px;height:34px;flex-basis:34px}.k2x-shell-subtitle{font-size:8px}.k2x-open-new{width:34px;min-height:34px;padding:0;font-size:12px}.k2x-open-new span{display:none}.k2x-close{width:34px;height:34px;flex-basis:34px}}
+@media(prefers-reduced-motion:reduce){.k2x-launch-card{transition:none}}
+</style>
 </head>
 
 <body class="h-full flex flex-col font-sans overflow-hidden select-none bg-black text-neutral-100">
@@ -1801,6 +1829,19 @@
           <span class="text-[10px] font-bold tracking-wider text-rose-400/80 uppercase">Current workspace</span>
           <div id="uf-menu-summary" class="rounded-xl bg-rose-950/20 border border-rose-900/40 px-3 py-2 text-xs text-neutral-300"></div>
           <div id="uf-menu-content"></div>
+        </div>
+
+        <!-- K2-X AI launcher -->
+        <div class="space-y-2" id="k2x-module">
+          <button type="button" id="btn-open-k2x" class="k2x-launch-card" aria-label="Open K2-X AI document workspace" aria-haspopup="dialog" aria-controls="k2x-overlay">
+            <span class="k2x-launch-mark" aria-hidden="true"><i class="fa-solid fa-brain"></i></span>
+            <span class="k2x-launch-copy">
+              <span class="k2x-launch-kicker">AI DOCUMENT INTELLIGENCE</span>
+              <span class="k2x-launch-title">K2-X</span>
+              <span class="k2x-launch-description">Create, edit and refine documents with AI</span>
+            </span>
+            <span class="k2x-launch-action"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i><span>Open</span></span>
+          </button>
         </div>
 
         <!-- Image Editor -->
@@ -12528,6 +12569,56 @@ $('uf-undo').addEventListener('click',undoMultiFormat);$('uf-redo').addEventList
         window.visualViewport.addEventListener('resize', updatePageCraftViewportHeight, { passive:true });
         window.visualViewport.addEventListener('scroll', updatePageCraftViewportHeight, { passive:true });
       }
+    })();
+  </script>
+  <!-- ================= K2-X AI WORKSPACE ================= -->
+  <section id="k2x-overlay" class="k2x-overlay hidden" role="dialog" aria-modal="true" aria-label="K2-X AI document workspace" aria-hidden="true">
+    <header class="k2x-shell-header">
+      <div class="k2x-shell-brand">
+        <span class="k2x-shell-mark" aria-hidden="true"><i class="fa-solid fa-brain"></i></span>
+        <span class="k2x-shell-heading">
+          <span class="k2x-shell-kicker">K210209 STUDIOS</span>
+          <span class="k2x-shell-title">K2-X AI</span>
+          <span class="k2x-shell-subtitle">Knowledge · Learning · Document creation</span>
+        </span>
+      </div>
+      <div class="k2x-shell-actions">
+        <a class="k2x-open-new" href="https://k2-x.onrender.com/" target="_blank" rel="noopener noreferrer" aria-label="Open K2-X in a new tab"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i><span>New tab</span></a>
+        <button type="button" id="btn-close-k2x" class="k2x-close" aria-label="Close K2-X" title="Close K2-X"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      </div>
+    </header>
+    <iframe id="k2x-frame" class="k2x-frame" src="about:blank" title="K2-X AI — document creation and editing" loading="lazy" allow="clipboard-read; clipboard-write; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </section>
+  <script>
+    (function () {
+      const openButton = document.getElementById('btn-open-k2x');
+      const overlay = document.getElementById('k2x-overlay');
+      const frame = document.getElementById('k2x-frame');
+      const closeButton = document.getElementById('btn-close-k2x');
+      if (!openButton || !overlay || !frame || !closeButton) return;
+      const K2X_URL = 'https://k2-x.onrender.com/';
+      let isOpen = false;
+      function openK2X() {
+        if (window.DrawerController && typeof window.DrawerController.closeLeft === 'function') window.DrawerController.closeLeft();
+        if (!isOpen) { frame.src = K2X_URL; isOpen = true; }
+        overlay.classList.remove('hidden');
+        overlay.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        closeButton.focus({ preventScroll: true });
+      }
+      function closeK2X() {
+        overlay.classList.add('hidden');
+        overlay.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        if (isOpen) { frame.src = 'about:blank'; isOpen = false; }
+        openButton.focus({ preventScroll: true });
+      }
+      openButton.addEventListener('click', openK2X);
+      closeButton.addEventListener('click', closeK2X);
+      overlay.addEventListener('click', event => { if (event.target === overlay) closeK2X(); });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && !overlay.classList.contains('hidden')) { event.preventDefault(); closeK2X(); }
+      });
     })();
   </script>
   <!-- ================= DOCUMENT SCANNER INTERNAL VIEW ================= -->
