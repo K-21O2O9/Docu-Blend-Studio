@@ -1529,6 +1529,138 @@
     }
 
 </style>
+<style>
+      #document-scanner-overlay .scanner-shell-header {
+        min-height: 78px;
+        padding: 8px 14px;
+        gap: 10px;
+        background: #0b0b0f;
+        border-bottom: 1px solid rgba(225,29,72,.22);
+      }
+      #document-scanner-overlay .scanner-shell-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+        flex: 1 1 auto;
+      }
+      #document-scanner-overlay .scanner-shell-mark {
+        width: 40px;
+        height: 40px;
+        flex: 0 0 40px;
+        display: grid;
+        place-items: center;
+        border-radius: 12px;
+        background: linear-gradient(145deg,#e11d48,#9f1239);
+        color: #fff;
+        font-size: 14px;
+        font-weight: 900;
+        box-shadow: 0 5px 16px rgba(225,29,72,.22), inset 0 0 0 1px rgba(255,255,255,.14);
+      }
+      #document-scanner-overlay .scanner-shell-kicker {
+        margin: 0 0 2px;
+        color: #fb7185;
+        font-size: 8px;
+        line-height: 1.2;
+        font-weight: 800;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+      }
+      #document-scanner-overlay .scanner-shell-title {
+        margin: 0;
+        color: #f8fafc;
+        font-size: 14px;
+        line-height: 1.2;
+        font-weight: 850;
+        letter-spacing: -.02em;
+        white-space: nowrap;
+      }
+      #document-scanner-overlay .scanner-shell-subtitle {
+        margin: 3px 0 0;
+        color: #9ca3af;
+        font-size: 8px;
+        line-height: 1.2;
+        font-weight: 650;
+        letter-spacing: .10em;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+      #document-scanner-overlay .scanner-shell-actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 7px;
+        flex: 0 0 auto;
+      }
+      #document-scanner-overlay #btn-scanner-theme-toggle {
+        width: 42px;
+        height: 42px;
+        flex: 0 0 42px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid #363640;
+        border-radius: 11px;
+        background: #17171e;
+        color: #e5e7eb;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+      }
+      #document-scanner-overlay #btn-scanner-theme-toggle:hover {
+        border-color: #be123c;
+        background: #24202a;
+        color: #fda4af;
+      }
+      #document-scanner-overlay #btn-scanner-theme-toggle:focus-visible,
+      #document-scanner-overlay #btn-close-document-scanner:focus-visible {
+        outline: 2px solid #fb7185;
+        outline-offset: 2px;
+      }
+      #document-scanner-overlay #btn-close-document-scanner {
+        min-height: 42px;
+        padding: 0 13px;
+        white-space: nowrap;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+      }
+      @media (max-width: 380px) {
+        #document-scanner-overlay .scanner-shell-header {
+          min-height: 70px;
+          padding: 7px 9px;
+          gap: 6px;
+        }
+        #document-scanner-overlay .scanner-shell-brand {
+          gap: 7px;
+        }
+        #document-scanner-overlay .scanner-shell-mark {
+          width: 35px;
+          height: 35px;
+          flex-basis: 35px;
+          border-radius: 10px;
+          font-size: 12px;
+        }
+        #document-scanner-overlay .scanner-shell-title {
+          font-size: 12px;
+        }
+        #document-scanner-overlay .scanner-shell-subtitle {
+          font-size: 7px;
+          letter-spacing: .07em;
+        }
+        #document-scanner-overlay .scanner-shell-actions {
+          gap: 5px;
+        }
+        #document-scanner-overlay #btn-scanner-theme-toggle {
+          width: 38px;
+          height: 38px;
+          flex-basis: 38px;
+        }
+        #document-scanner-overlay #btn-close-document-scanner {
+          min-height: 38px;
+          padding: 0 9px;
+          font-size: 11px;
+        }
+      }
+    </style>
 </head>
 
 <body class="h-full flex flex-col font-sans overflow-hidden select-none bg-black text-neutral-100">
@@ -12400,138 +12532,7 @@ $('uf-undo').addEventListener('click',undoMultiFormat);$('uf-redo').addEventList
   </script>
   <!-- ================= DOCUMENT SCANNER INTERNAL VIEW ================= -->
   <section id="document-scanner-overlay" class="fixed inset-0 z-[100] hidden bg-neutral-950 flex flex-col" role="dialog" aria-modal="true" aria-label="Document Scanner">
-    <style>
-      #document-scanner-overlay .scanner-shell-header {
-        min-height: 78px;
-        padding: 8px 14px;
-        gap: 10px;
-        background: #0b0b0f;
-        border-bottom: 1px solid rgba(225,29,72,.22);
-      }
-      #document-scanner-overlay .scanner-shell-brand {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        min-width: 0;
-        flex: 1 1 auto;
-      }
-      #document-scanner-overlay .scanner-shell-mark {
-        width: 40px;
-        height: 40px;
-        flex: 0 0 40px;
-        display: grid;
-        place-items: center;
-        border-radius: 12px;
-        background: linear-gradient(145deg,#e11d48,#9f1239);
-        color: #fff;
-        font-size: 14px;
-        font-weight: 900;
-        box-shadow: 0 5px 16px rgba(225,29,72,.22), inset 0 0 0 1px rgba(255,255,255,.14);
-      }
-      #document-scanner-overlay .scanner-shell-kicker {
-        margin: 0 0 2px;
-        color: #fb7185;
-        font-size: 8px;
-        line-height: 1.2;
-        font-weight: 800;
-        letter-spacing: .14em;
-        text-transform: uppercase;
-      }
-      #document-scanner-overlay .scanner-shell-title {
-        margin: 0;
-        color: #f8fafc;
-        font-size: 14px;
-        line-height: 1.2;
-        font-weight: 850;
-        letter-spacing: -.02em;
-        white-space: nowrap;
-      }
-      #document-scanner-overlay .scanner-shell-subtitle {
-        margin: 3px 0 0;
-        color: #9ca3af;
-        font-size: 8px;
-        line-height: 1.2;
-        font-weight: 650;
-        letter-spacing: .10em;
-        text-transform: uppercase;
-        white-space: nowrap;
-      }
-      #document-scanner-overlay .scanner-shell-actions {
-        display: flex;
-        align-items: center;
-        justify-content: flex-end;
-        gap: 7px;
-        flex: 0 0 auto;
-      }
-      #document-scanner-overlay #btn-scanner-theme-toggle {
-        width: 42px;
-        height: 42px;
-        flex: 0 0 42px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        border: 1px solid #363640;
-        border-radius: 11px;
-        background: #17171e;
-        color: #e5e7eb;
-        -webkit-tap-highlight-color: transparent;
-        touch-action: manipulation;
-      }
-      #document-scanner-overlay #btn-scanner-theme-toggle:hover {
-        border-color: #be123c;
-        background: #24202a;
-        color: #fda4af;
-      }
-      #document-scanner-overlay #btn-scanner-theme-toggle:focus-visible,
-      #document-scanner-overlay #btn-close-document-scanner:focus-visible {
-        outline: 2px solid #fb7185;
-        outline-offset: 2px;
-      }
-      #document-scanner-overlay #btn-close-document-scanner {
-        min-height: 42px;
-        padding: 0 13px;
-        white-space: nowrap;
-        -webkit-tap-highlight-color: transparent;
-        touch-action: manipulation;
-      }
-      @media (max-width: 380px) {
-        #document-scanner-overlay .scanner-shell-header {
-          min-height: 70px;
-          padding: 7px 9px;
-          gap: 6px;
-        }
-        #document-scanner-overlay .scanner-shell-brand {
-          gap: 7px;
-        }
-        #document-scanner-overlay .scanner-shell-mark {
-          width: 35px;
-          height: 35px;
-          flex-basis: 35px;
-          border-radius: 10px;
-          font-size: 12px;
-        }
-        #document-scanner-overlay .scanner-shell-title {
-          font-size: 12px;
-        }
-        #document-scanner-overlay .scanner-shell-subtitle {
-          font-size: 7px;
-          letter-spacing: .07em;
-        }
-        #document-scanner-overlay .scanner-shell-actions {
-          gap: 5px;
-        }
-        #document-scanner-overlay #btn-scanner-theme-toggle {
-          width: 38px;
-          height: 38px;
-          flex-basis: 38px;
-        }
-        #document-scanner-overlay #btn-close-document-scanner {
-          min-height: 38px;
-          padding: 0 9px;
-          font-size: 11px;
-        }
-      }
-    </style>
+    
     <header class="scanner-shell-header shrink-0 flex items-center justify-between border-b">
       <div class="scanner-shell-brand">
         <div class="scanner-shell-mark" aria-hidden="true">K♤</div>
@@ -12561,17 +12562,34 @@ $('uf-undo').addEventListener('click',undoMultiFormat);$('uf-redo').addEventList
       const closeButton = document.getElementById('btn-close-document-scanner');
       const themeButton = document.getElementById('btn-scanner-theme-toggle');
       if (!openButton || !overlay || !frame || !closeButton) return;
+      let scannerFrameReady = false;
+      let pendingThemeToggles = 0;
+      function sendScannerThemeToggle() {
+        if (!frame.contentWindow) return;
+        frame.contentWindow.postMessage(
+          { type: 'DOCU_BLEND_SCANNER_TOGGLE_THEME' },
+          window.location.origin
+        );
+      }
+      frame.addEventListener('load', function () {
+        if (frame.getAttribute('src') === 'about:blank') {
+          scannerFrameReady = false;
+          return;
+        }
+        scannerFrameReady = true;
+        if (pendingThemeToggles % 2 === 1) sendScannerThemeToggle();
+        pendingThemeToggles = 0;
+      });
       if (themeButton) {
         themeButton.addEventListener('click', function () {
-          if (!frame.contentWindow) return;
-          frame.contentWindow.postMessage(
-            { type: 'DOCU_BLEND_SCANNER_TOGGLE_THEME' },
-            window.location.origin
-          );
+          if (scannerFrameReady) sendScannerThemeToggle();
+          else pendingThemeToggles += 1;
         });
       }
       function closeScanner() {
         overlay.classList.add('hidden');
+        scannerFrameReady = false;
+        pendingThemeToggles = 0;
         frame.src = 'about:blank';
         document.body.style.overflow = '';
         openButton.focus({ preventScroll: true });
@@ -12580,6 +12598,7 @@ $('uf-undo').addEventListener('click',undoMultiFormat);$('uf-redo').addEventList
         if (window.DrawerController && typeof window.DrawerController.closeLeft === 'function') {
           window.DrawerController.closeLeft();
         }
+        scannerFrameReady = false;
         frame.src = 'editor.html';
         overlay.classList.remove('hidden');
         document.body.style.overflow = 'hidden';
