@@ -3683,6 +3683,8 @@
         });
       });
 
+      setActive(sections[0] && sections[0].id);
+
       if ('IntersectionObserver' in window) {
         const observer = new IntersectionObserver(entries => {
           const visible = entries
