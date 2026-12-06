@@ -1091,6 +1091,273 @@
  .pc-pptx-workspace.pc-pptx-tools-collapsed .pc-pptx-toolbar{min-height:40px;padding:3px 6px}
 }
 
+
+    /* DOCU BLEND STUDIO — responsive photo-editor controls */
+    #image-editor-overlay #ie-tools-panel {
+      width: min(100%, 340px);
+      min-width: 0;
+      max-height: 100%;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+    }
+    #image-editor-overlay .ie-panel-section {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding: 12px;
+      border: 1px solid rgba(120, 35, 58, .42);
+      border-radius: 13px;
+      background: linear-gradient(145deg, rgba(24, 18, 23, .96), rgba(12, 12, 15, .96));
+    }
+    #image-editor-overlay .ie-section-heading {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #fda4af;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+    #image-editor-overlay .ie-panel-hint {
+      color: #a1a1aa;
+      font-size: 10px;
+      line-height: 1.5;
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+    #image-editor-overlay .ie-field {
+      display: flex;
+      flex: 1 1 100px;
+      min-width: 0;
+      flex-direction: column;
+      gap: 5px;
+      color: #c4c4cc;
+      font-size: 10px;
+    }
+    #image-editor-overlay .ie-field input:not([type="color"]) {
+      width: 100%;
+      min-width: 0;
+      min-height: 38px;
+      border: 1px solid #40343b;
+      border-radius: 9px;
+      background: #09090b;
+      color: #fff;
+      padding: 7px 9px;
+    }
+    #image-editor-overlay .ie-field input[type="color"] {
+      width: 100%;
+      min-width: 0;
+      min-height: 38px;
+      border: 1px solid #40343b;
+      border-radius: 9px;
+      background: #09090b;
+      padding: 4px;
+    }
+    #image-editor-overlay .ie-field-title {
+      color: #d4d4d8;
+      font-size: 10px;
+      font-weight: 700;
+    }
+    #image-editor-overlay .ie-value-readout,
+    #image-editor-overlay .ie-adjustment-control output {
+      color: #fda4af;
+      font-size: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+    #image-editor-overlay .ie-side-length-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+      max-height: 260px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    #image-editor-overlay .ie-side-field {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      gap: 4px;
+      color: #a1a1aa;
+      font-size: 9px;
+    }
+    #image-editor-overlay .ie-side-field>div {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+    #image-editor-overlay .ie-side-field input {
+      width: 100%;
+      min-width: 0;
+      height: 34px;
+      border: 1px solid #40343b;
+      border-radius: 8px;
+      background: #09090b;
+      color: white;
+      padding: 5px 7px;
+      font-size: 12px;
+    }
+    #image-editor-overlay .ie-side-field small {
+      color: #71717a;
+      font-size: 9px;
+    }
+    #image-editor-overlay .ie-inline-fields,
+    #image-editor-overlay .ie-button-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+      min-width: 0;
+    }
+    #image-editor-overlay .ie-editor-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-width: 0;
+      min-height: 40px;
+      padding: 8px 9px;
+      border: 1px solid #40343b;
+      border-radius: 9px;
+      background: #19151a;
+      color: #e4e4e7;
+      font-size: 10px;
+      font-weight: 650;
+      line-height: 1.25;
+      text-align: center;
+      overflow-wrap: anywhere;
+      touch-action: manipulation;
+    }
+    #image-editor-overlay .ie-editor-action:hover {
+      border-color: #be123c;
+      background: rgba(136, 19, 55, .24);
+      color: #fff;
+    }
+    #image-editor-overlay .ie-editor-action-primary {
+      border-color: #9f1239;
+      background: linear-gradient(110deg, #881337, #be123c);
+      color: #fff;
+    }
+    #image-editor-overlay .ie-editor-action-danger {
+      color: #fda4af;
+      border-color: #713044;
+    }
+    #image-editor-overlay .ie-action-wide {
+      width: 100%;
+    }
+    #image-editor-overlay .ie-adjustment-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      min-width: 0;
+    }
+    #image-editor-overlay .ie-adjustment-control {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      gap: 6px;
+      color: #c4c4cc;
+      font-size: 10px;
+    }
+    #image-editor-overlay .ie-adjustment-control>span {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+      min-width: 0;
+    }
+    #image-editor-overlay .ie-adjustment-control input[type="range"] {
+      width: 100%;
+      min-width: 0;
+      accent-color: #e11d48;
+    }
+    #image-editor-overlay .ie-brush-settings {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding: 10px;
+      border: 1px solid #3f2932;
+      border-radius: 10px;
+      background: #0b0a0d;
+    }
+    #image-editor-overlay .ie-brush-preview-wrap {
+      display: flex;
+      width: 108px;
+      height: 108px;
+      align-items: center;
+      justify-content: center;
+      align-self: center;
+      border: 1px solid #333;
+      border-radius: 10px;
+      background-color: #181818;
+      background-image: linear-gradient(45deg, #242424 25%, transparent 25%), linear-gradient(-45deg, #242424 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #242424 75%), linear-gradient(-45deg, transparent 75%, #242424 75%);
+      background-size: 12px 12px;
+      background-position: 0 0, 0 6px, 6px -6px, -6px 0;
+      overflow: hidden;
+    }
+    #image-editor-overlay #ie-brush-preview-dot {
+      width: 20px;
+      height: 20px;
+      flex: 0 0 auto;
+      border: 1px solid #fda4af;
+      border-radius: 50%;
+      background: rgba(244, 63, 94, .3);
+      box-shadow: 0 0 0 1px rgba(0,0,0,.8);
+      transition: width .08s linear, height .08s linear;
+    }
+    #ie-workspace { max-width: 100%; max-height: 100%; }
+    #ie-shape-draw-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      pointer-events: none;
+      cursor: crosshair;
+    }
+    @media (max-width: 767px) {
+      #image-editor-overlay>.flex-1 {
+        flex-direction: column;
+        min-height: 0;
+      }
+      #image-editor-overlay #ie-tools-panel {
+        width: 100%;
+        max-width: 100%;
+        max-height: 42dvh;
+        flex: 0 0 auto;
+        border-right: 0;
+        border-bottom: 1px solid rgba(120,35,58,.55);
+        padding-bottom: max(12px, env(safe-area-inset-bottom));
+      }
+      #image-editor-overlay main {
+        min-height: 0;
+        flex: 1 1 auto;
+        padding: 10px;
+      }
+      #image-editor-overlay .ie-side-length-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-height: 150px;
+      }
+      #image-editor-overlay .ie-adjustment-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 380px) {
+      #image-editor-overlay header { padding-left: 8px; padding-right: 8px; }
+      #image-editor-overlay header h2 { font-size: 11px; }
+      #image-editor-overlay #btn-ie-download,
+      #image-editor-overlay #btn-close-ie,
+      #image-editor-overlay #btn-ie-toggle-tools { padding-left: 8px; padding-right: 8px; font-size: 10px; }
+      #image-editor-overlay .ie-adjustment-grid { grid-template-columns: minmax(0,1fr); }
+      #image-editor-overlay .ie-side-length-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #image-editor-overlay #ie-brush-preview-dot { transition: none; }
+    }
+
 </style>
 </head>
 
@@ -1498,48 +1765,97 @@
     </header>
     <div class="flex-1 min-h-0 flex flex-col md:flex-row overflow-hidden relative">
       <!-- Image Editor Tools -->
-      <aside id="ie-tools-panel" class="w-full md:w-64 bg-neutral-950 border-r border-rose-950/60 p-4 overflow-y-auto shrink-0 flex flex-col gap-4 max-h-[45vh] md:max-h-full">
-        <label class="w-full flex justify-center items-center py-2.5 rounded-xl bg-gradient-to-r from-rose-900/50 to-neutral-800 border border-rose-700/50 hover:border-rose-500 text-rose-200 cursor-pointer transition text-xs font-bold shadow-md shadow-rose-950/40">
+      <aside id="ie-tools-panel" class="w-full md:w-80 bg-neutral-950 border-r border-rose-950/60 p-3 sm:p-4 overflow-y-auto shrink-0 flex flex-col gap-3 max-h-[45vh] md:max-h-full">
+        <label class="w-full flex justify-center items-center py-3 rounded-xl bg-gradient-to-r from-rose-900/50 to-neutral-800 border border-rose-700/50 hover:border-rose-500 text-rose-200 cursor-pointer transition text-xs font-bold shadow-md shadow-rose-950/40">
           <i class="fa-solid fa-folder-open mr-2"></i> Import Image
           <input type="file" id="ie-upload" accept="image/*" class="hidden">
         </label>
-        
-        <div class="space-y-2">
-          <span class="text-[10px] font-bold tracking-wider text-neutral-400 uppercase">Crop / Layout Shape</span>
-          <div class="grid grid-cols-2 gap-2">
-            <button data-ie-shape="none" class="ie-shape-btn active py-2 rounded-lg bg-neutral-900 border border-neutral-800 text-xs text-neutral-300 hover:bg-rose-950/30 hover:text-white transition">Original</button>
-            <button data-ie-shape="circle" class="ie-shape-btn py-2 rounded-lg bg-neutral-900 border border-neutral-800 text-xs text-neutral-300 hover:bg-rose-950/30 hover:text-white transition"><i class="fa-solid fa-circle mr-1 text-[10px]"></i>Circle</button>
-            <button data-ie-shape="triangle" class="ie-shape-btn py-2 rounded-lg bg-neutral-900 border border-neutral-800 text-xs text-neutral-300 hover:bg-rose-950/30 hover:text-white transition"><i class="fa-solid fa-play -rotate-90 mr-1 text-[10px]"></i>Triangle</button>
-            <button data-ie-shape="square" class="ie-shape-btn py-2 rounded-lg bg-neutral-900 border border-neutral-800 text-xs text-neutral-300 hover:bg-rose-950/30 hover:text-white transition"><i class="fa-solid fa-square mr-1 text-[10px]"></i>Square</button>
-          </div>
-          <p class="text-[9px] text-neutral-500 mt-1 leading-tight">Drag and scale the image to fit inside the chosen shape mask.</p>
-        </div>
 
-        <div class="space-y-2 pt-2 border-t border-rose-950/40">
-          <span class="text-[10px] font-bold tracking-wider text-neutral-400 uppercase">Removers</span>
-          <button id="btn-ie-bgremove" class="w-full py-2 rounded-lg bg-neutral-900 hover:bg-rose-950/40 border border-neutral-800 hover:border-rose-600/40 text-xs text-neutral-300 hover:text-white transition flex items-center justify-center gap-2">
-            <i class="fa-solid fa-wand-magic"></i> Auto BG Remove
-          </button>
-          <div class="grid grid-cols-2 gap-2">
-            <button id="btn-ie-freehand" class="ie-tool-btn py-2 rounded-lg bg-neutral-900 border border-neutral-800 text-xs text-neutral-300 hover:text-white transition"><i class="fa-solid fa-eraser mr-1"></i>Freehand</button>
-            <button id="btn-ie-restore" class="ie-tool-btn py-2 rounded-lg bg-neutral-900 border border-neutral-800 text-xs text-neutral-300 hover:text-white transition"><i class="fa-solid fa-brush mr-1"></i>Restore</button>
+        <section class="ie-panel-section">
+          <div class="ie-section-heading"><i class="fa-solid fa-draw-polygon"></i><span>Shape Maker</span></div>
+          <p class="ie-panel-hint">Create a custom cut-out with 3–24 sides. Set each edge length, or draw the outline directly on the image. Drag the outline to reposition it.</p>
+          <label class="ie-field">
+            <span>Number of sides</span>
+            <input type="number" id="ie-shape-sides" min="3" max="24" step="1" value="5" inputmode="numeric">
+          </label>
+          <div id="ie-shape-side-lengths" class="ie-side-length-grid"></div>
+          <div class="ie-button-grid">
+            <button id="btn-ie-shape-apply" type="button" class="ie-editor-action ie-editor-action-primary"><i class="fa-solid fa-check"></i>Create / Update</button>
+            <button id="btn-ie-shape-freehand" type="button" class="ie-editor-action"><i class="fa-solid fa-pen-nib"></i>Freehand draw</button>
+            <button id="btn-ie-shape-remove" type="button" class="ie-editor-action ie-editor-action-danger"><i class="fa-solid fa-trash"></i>Remove shape</button>
           </div>
-          <div id="ie-brush-settings" class="hidden mt-2">
-            <label class="block text-[10px] text-neutral-400 mb-1">Brush Size</label>
-            <input type="range" id="ie-brush-size" min="5" max="100" value="20" class="w-full accent-rose-600">
-          </div>
-        </div>
+          <p id="ie-shape-hint" class="ie-panel-hint" aria-live="polite">No shape selected. Enter side lengths or choose Freehand draw.</p>
+        </section>
 
-        <div class="space-y-2 pt-2 border-t border-rose-950/40">
-          <span class="text-[10px] font-bold tracking-wider text-neutral-400 uppercase">Transform</span>
-          <div class="grid grid-cols-2 gap-2">
-            <button id="btn-ie-rot-left" class="py-2 rounded-lg bg-neutral-900 border border-neutral-800 text-xs text-neutral-300 hover:bg-neutral-800 transition"><i class="fa-solid fa-rotate-left"></i></button>
-            <button id="btn-ie-rot-right" class="py-2 rounded-lg bg-neutral-900 border border-neutral-800 text-xs text-neutral-300 hover:bg-neutral-800 transition"><i class="fa-solid fa-rotate-right"></i></button>
-            <button id="btn-ie-flip-h" class="py-2 rounded-lg bg-neutral-900 border border-neutral-800 text-xs text-neutral-300 hover:bg-neutral-800 transition"><i class="fa-solid fa-arrows-left-right"></i></button>
-            <button id="btn-ie-flip-v" class="py-2 rounded-lg bg-neutral-900 border border-neutral-800 text-xs text-neutral-300 hover:bg-neutral-800 transition"><i class="fa-solid fa-arrows-up-down"></i></button>
+        <section class="ie-panel-section">
+          <div class="ie-section-heading"><i class="fa-solid fa-eraser"></i><span>Background Removal</span></div>
+          <button id="btn-ie-bgremove" type="button" class="ie-editor-action ie-editor-action-primary ie-action-wide"><i class="fa-solid fa-wand-magic-sparkles"></i>Auto remove background</button>
+          <button id="btn-ie-trace-remove" type="button" class="ie-editor-action ie-action-wide"><i class="fa-solid fa-vector-square"></i>Trace area to remove</button>
+          <div class="ie-button-grid">
+            <button id="btn-ie-freehand" type="button" class="ie-editor-action"><i class="fa-solid fa-eraser"></i>Erase brush</button>
+            <button id="btn-ie-restore" type="button" class="ie-editor-action"><i class="fa-solid fa-brush"></i>Restore brush</button>
           </div>
-        </div>
-      </aside>
+          <div id="ie-brush-settings" class="hidden ie-brush-settings">
+            <div class="flex items-center justify-between gap-2">
+              <label for="ie-brush-size" class="ie-field-title">Brush size</label>
+              <output id="ie-brush-size-value" class="ie-value-readout">20 px</output>
+            </div>
+            <input type="range" id="ie-brush-size" min="5" max="100" value="20" step="1" class="w-full accent-rose-600">
+            <div class="ie-brush-preview-wrap">
+              <div id="ie-brush-preview-dot" aria-hidden="true"></div>
+            </div>
+            <p class="ie-panel-hint">The preview updates as you change the brush size.</p>
+          </div>
+        </section>
+
+        <section class="ie-panel-section">
+          <div class="ie-section-heading"><i class="fa-solid fa-arrows-rotate"></i><span>Transform</span></div>
+          <div class="ie-button-grid">
+            <button id="btn-ie-rot-left" type="button" class="ie-editor-action" title="Rotate left"><i class="fa-solid fa-rotate-left"></i>Rotate left</button>
+            <button id="btn-ie-rot-right" type="button" class="ie-editor-action" title="Rotate right"><i class="fa-solid fa-rotate-right"></i>Rotate right</button>
+            <button id="btn-ie-flip-h" type="button" class="ie-editor-action"><i class="fa-solid fa-arrows-left-right"></i>Flip horizontal</button>
+            <button id="btn-ie-flip-v" type="button" class="ie-editor-action"><i class="fa-solid fa-arrows-up-down"></i>Flip vertical</button>
+          </div>
+        </section>
+
+        <section class="ie-panel-section">
+          <div class="ie-section-heading"><i class="fa-solid fa-sliders"></i><span>Image Enhancements</span></div>
+          <div class="ie-adjustment-grid">
+            <label class="ie-adjustment-control"><span>Brightness <output id="ie-brightness-value">0%</output></span><input type="range" id="ie-brightness" min="-100" max="100" value="0" step="1"></label>
+            <label class="ie-adjustment-control"><span>Contrast <output id="ie-contrast-value">0%</output></span><input type="range" id="ie-contrast" min="-100" max="100" value="0" step="1"></label>
+            <label class="ie-adjustment-control"><span>Saturation <output id="ie-saturation-value">0%</output></span><input type="range" id="ie-saturation" min="-100" max="100" value="0" step="1"></label>
+            <label class="ie-adjustment-control"><span>Warmth <output id="ie-warmth-value">0%</output></span><input type="range" id="ie-warmth" min="-100" max="100" value="0" step="1"></label>
+            <label class="ie-adjustment-control"><span>Blur <output id="ie-blur-value">0 px</output></span><input type="range" id="ie-blur" min="0" max="12" value="0" step="0.5"></label>
+            <label class="ie-adjustment-control"><span>Pixelate <output id="ie-pixelate-value">0</output></span><input type="range" id="ie-pixelate" min="0" max="30" value="0" step="1"></label>
+            <label class="ie-adjustment-control ie-adjustment-full"><span>Vignette <output id="ie-vignette-value">0%</output></span><input type="range" id="ie-vignette" min="0" max="100" value="0" step="1"></label>
+          </div>
+          <button id="btn-ie-reset-effects" type="button" class="ie-editor-action ie-action-wide"><i class="fa-solid fa-rotate-left"></i>Reset enhancements</button>
+        </section>
+
+        <section class="ie-panel-section">
+          <div class="ie-section-heading"><i class="fa-solid fa-font"></i><span>Text Overlay</span></div>
+          <label class="ie-field"><span>Text</span><input id="ie-text-content" type="text" maxlength="180" placeholder="Type text to add"></label>
+          <div class="ie-inline-fields">
+            <label class="ie-field"><span>Size</span><input id="ie-text-size" type="number" min="10" max="160" value="32" step="1" inputmode="numeric"></label>
+            <label class="ie-field"><span>Colour</span><input id="ie-text-color" type="color" value="#ffffff"></label>
+          </div>
+          <button id="btn-ie-add-text" type="button" class="ie-editor-action ie-action-wide"><i class="fa-solid fa-plus"></i>Add editable text</button>
+          <p class="ie-panel-hint">Select, drag, resize, or double-tap the text on the image to edit it.</p>
+        </section>
+
+        <section class="ie-panel-section">
+          <div class="ie-section-heading"><i class="fa-regular fa-square"></i><span>Frame & Shadow</span></div>
+          <div class="ie-inline-fields">
+            <label class="ie-field"><span>Frame width</span><input id="ie-frame-width" type="range" min="0" max="32" value="0" step="1"></label>
+            <label class="ie-field"><span>Frame colour</span><input id="ie-frame-color" type="color" value="#fda4af"></label>
+          </div>
+          <div class="ie-button-grid">
+            <button id="btn-ie-frame-apply" type="button" class="ie-editor-action"><i class="fa-solid fa-border-all"></i>Apply frame</button>
+            <button id="btn-ie-frame-remove" type="button" class="ie-editor-action ie-editor-action-danger"><i class="fa-solid fa-xmark"></i>Remove frame</button>
+          </div>
+          <label class="ie-adjustment-control"><span>Drop shadow <output id="ie-shadow-value">0 px</output></span><input type="range" id="ie-shadow-blur" min="0" max="40" value="0" step="1"></label>
+        </section>
+      </aside>      </aside>
       
       <!-- Editor Canvas Area -->
       <main class="flex-1 checkerboard-bg relative overflow-hidden flex items-center justify-center p-4">
@@ -1547,6 +1863,7 @@
         <div id="ie-workspace" class="relative shadow-2xl shadow-black/80 ring-1 ring-white/10 hidden">
            <!-- Fabric Canvas for Image/Masking/Drawing -->
            <canvas id="ie-fabric-canvas"></canvas>
+           <canvas id="ie-shape-draw-overlay" aria-label="Freehand shape or background removal trace"></canvas>
         </div>
         <div id="ie-empty-state" class="text-center text-neutral-500 pointer-events-none transition-opacity">
           <i class="fa-regular fa-image text-4xl mb-3 opacity-50"></i>
@@ -4488,14 +4805,29 @@
     /** Image Editor Engine (Advanced Suite) */
     const ImageEditorEngine = {
       isUp: false, fileUrl: null, fCanvas: null, originalCanvas: null, workingCanvas: null,
-      currentShapeMask: 'none', maskRect: null, editingImage: null, ro: null,
-      maxDim: 2500, // Safe limit for mobile RAM protection
+      currentShapeMask: 'none', maskRect: null, shapeOutline: null, shapeHandle: null, shapeModel: null,
+      editingImage: null, ro: null, drawOverlay: null, drawingInteraction: null, drawingPoints: [],
+      effectCanvas: null, pixelCanvas: null, frameObject: null, textObjects: [], shapeSideLengths: [],
+      effects: { brightness: 0, contrast: 0, saturation: 0, warmth: 0, blur: 0, pixelate: 0, vignette: 0 },
+      maxDim: 2500, // Preserve the existing mobile-memory safety limit.
       currentMode: 'select',
-      
+
       init() {
         const overlay = document.getElementById('image-editor-overlay');
-        document.getElementById('btn-open-image-editor').addEventListener('click', () => { DrawerController.closeLeft(); overlay.classList.remove('hidden'); requestAnimationFrame(()=>overlay.classList.remove('opacity-0')); this.isUp = true; setTimeout(() => this.setupCanvas(), 50); });
-        document.getElementById('btn-close-ie').addEventListener('click', () => { overlay.classList.add('opacity-0'); setTimeout(()=>overlay.classList.add('hidden'),300); this.isUp = false; this.resetEditor(); });
+        document.getElementById('btn-open-image-editor').addEventListener('click', () => {
+          DrawerController.closeLeft();
+          overlay.classList.remove('hidden');
+          requestAnimationFrame(() => overlay.classList.remove('opacity-0'));
+          this.isUp = true;
+          setTimeout(() => this.setupCanvas(), 50);
+        });
+        document.getElementById('btn-close-ie').addEventListener('click', () => {
+          overlay.classList.add('opacity-0');
+          setTimeout(() => overlay.classList.add('hidden'), 300);
+          this.isUp = false;
+          this.resetEditor();
+        });
+
         const ieToolsButton = document.getElementById('btn-ie-toggle-tools');
         ieToolsButton?.addEventListener('click', () => {
           const collapsed = overlay.classList.toggle('pc-ie-tools-collapsed');
@@ -4504,291 +4836,1049 @@
           const label = ieToolsButton.querySelector('span');
           if (label) label.textContent = collapsed ? 'Tools' : 'Hide tools';
         });
-        document.getElementById('ie-upload').addEventListener('change', (e) => { if (e.target.files[0]) this.loadImage(e.target.files[0]); e.target.value=''; });
-        
-        document.querySelectorAll('.ie-shape-btn').forEach(btn => btn.addEventListener('click', (e) => {
-          document.querySelectorAll('.ie-shape-btn').forEach(b => b.classList.remove('active', 'bg-rose-950/30')); btn.classList.add('active', 'bg-rose-950/30');
-          this.applyShapeMask(btn.dataset.ieShape);
-        }));
+
+        document.getElementById('ie-upload').addEventListener('change', (e) => {
+          if (e.target.files[0]) this.loadImage(e.target.files[0]);
+          e.target.value = '';
+        });
+
+        const shapeSides = document.getElementById('ie-shape-sides');
+        shapeSides?.addEventListener('change', () => this.renderShapeSideInputs(true));
+        this.renderShapeSideInputs(false);
+        document.getElementById('btn-ie-shape-apply')?.addEventListener('click', () => this.applyShapeFromInputs());
+        document.getElementById('btn-ie-shape-freehand')?.addEventListener('click', () => this.beginShapeDrawing());
+        document.getElementById('btn-ie-shape-remove')?.addEventListener('click', () => this.removeShape());
 
         const brushSet = document.getElementById('ie-brush-settings');
         document.getElementById('btn-ie-freehand').addEventListener('click', () => this.setMode('erase', brushSet));
         document.getElementById('btn-ie-restore').addEventListener('click', () => this.setMode('restore', brushSet));
-        document.getElementById('ie-brush-size').addEventListener('input', (e) => { if (this.fCanvas && this.fCanvas.freeDrawingBrush) this.fCanvas.freeDrawingBrush.width = parseInt(e.target.value); });
-        
+        document.getElementById('ie-brush-size').addEventListener('input', (e) => {
+          const size = Math.max(5, Math.min(100, parseInt(e.target.value, 10) || 20));
+          if (this.fCanvas && this.fCanvas.freeDrawingBrush) this.fCanvas.freeDrawingBrush.width = size;
+          this.updateBrushPreview(size);
+        });
+        this.updateBrushPreview(20);
         document.getElementById('btn-ie-bgremove').addEventListener('click', () => this.autoBgRemove());
-        document.getElementById('btn-ie-rot-left').addEventListener('click', () => { if(this.editingImage) { this.editingImage.rotate(this.editingImage.angle - 90); this.fCanvas.requestRenderAll(); } });
-        document.getElementById('btn-ie-rot-right').addEventListener('click', () => { if(this.editingImage) { this.editingImage.rotate(this.editingImage.angle + 90); this.fCanvas.requestRenderAll(); } });
-        document.getElementById('btn-ie-flip-h').addEventListener('click', () => { if(this.editingImage) { this.editingImage.set('flipX', !this.editingImage.flipX); this.fCanvas.requestRenderAll(); } });
-        document.getElementById('btn-ie-flip-v').addEventListener('click', () => { if(this.editingImage) { this.editingImage.set('flipY', !this.editingImage.flipY); this.fCanvas.requestRenderAll(); } });
-        
+        document.getElementById('btn-ie-trace-remove')?.addEventListener('click', () => this.beginTraceRemove());
+
+        document.getElementById('btn-ie-rot-left').addEventListener('click', () => {
+          if (this.editingImage) { this.editingImage.rotate(this.editingImage.angle - 90); this.updateFrame(); this.fCanvas.requestRenderAll(); }
+        });
+        document.getElementById('btn-ie-rot-right').addEventListener('click', () => {
+          if (this.editingImage) { this.editingImage.rotate(this.editingImage.angle + 90); this.updateFrame(); this.fCanvas.requestRenderAll(); }
+        });
+        document.getElementById('btn-ie-flip-h').addEventListener('click', () => {
+          if (this.editingImage) { this.editingImage.set('flipX', !this.editingImage.flipX); this.refreshImageElement(); this.updateFrame(); }
+        });
+        document.getElementById('btn-ie-flip-v').addEventListener('click', () => {
+          if (this.editingImage) { this.editingImage.set('flipY', !this.editingImage.flipY); this.refreshImageElement(); this.updateFrame(); }
+        });
+
+        [
+          ['brightness', 'ie-brightness'],
+          ['contrast', 'ie-contrast'],
+          ['saturation', 'ie-saturation'],
+          ['warmth', 'ie-warmth'],
+          ['blur', 'ie-blur'],
+          ['pixelate', 'ie-pixelate'],
+          ['vignette', 'ie-vignette']
+        ].forEach(([key, id]) => {
+          const control = document.getElementById(id);
+          control?.addEventListener('input', () => {
+            this.effects[key] = Number(control.value) || 0;
+            this.updateEffectReadout(key);
+            if (this.editingImage) this.refreshImageElement();
+          });
+        });
+        document.getElementById('btn-ie-reset-effects')?.addEventListener('click', () => this.resetEnhancements());
+        document.getElementById('btn-ie-add-text')?.addEventListener('click', () => this.addTextOverlay());
+        document.getElementById('btn-ie-frame-apply')?.addEventListener('click', () => this.applyFrame());
+        document.getElementById('btn-ie-frame-remove')?.addEventListener('click', () => this.removeFrame());
+        document.getElementById('ie-shadow-blur')?.addEventListener('input', () => {
+          this.updateShadowReadout();
+          this.applyShadow();
+        });
         document.getElementById('btn-ie-download').addEventListener('click', () => this.exportImage());
       },
-      
+
       setupCanvas() {
         if (!this.fCanvas) {
           const wrapper = document.getElementById('ie-workspace');
-          const p = wrapper.parentElement;
-          const w = p.clientWidth - 32, h = p.clientHeight - 32;
-          wrapper.style.width = `${w}px`; wrapper.style.height = `${h}px`;
-          
-          this.fCanvas = new fabric.Canvas('ie-fabric-canvas', { width: w, height: h, preserveObjectStacking: true, selection: false });
-          
-          // True pixel editing interception
-          this.fCanvas.on('path:created', (e) => {
-             if (this.fCanvas.isDrawingMode) this.handleBrushStroke(e.path);
+          const parent = wrapper.parentElement;
+          const width = Math.max(1, parent.clientWidth - 32);
+          const height = Math.max(1, parent.clientHeight - 32);
+          wrapper.style.position = 'relative';
+          wrapper.style.width = width + 'px';
+          wrapper.style.height = height + 'px';
+
+          this.fCanvas = new fabric.Canvas('ie-fabric-canvas', {
+            width, height, preserveObjectStacking: true, selection: false, enableRetinaScaling: true
+          });
+          this.drawOverlay = document.getElementById('ie-shape-draw-overlay');
+          if (this.drawOverlay) {
+            this.drawOverlay.width = width;
+            this.drawOverlay.height = height;
+            this.drawOverlay.style.pointerEvents = 'none';
+            this.drawOverlay.addEventListener('pointerdown', (event) => this.onDrawPointerDown(event));
+            this.drawOverlay.addEventListener('pointermove', (event) => this.onDrawPointerMove(event));
+            this.drawOverlay.addEventListener('pointerup', (event) => this.onDrawPointerUp(event));
+            this.drawOverlay.addEventListener('pointercancel', () => this.cancelDrawing());
+          }
+
+          this.fCanvas.on('path:created', (event) => {
+            if (this.fCanvas.isDrawingMode) this.handleBrushStroke(event.path);
           });
 
-          // Handle responsive workspace recalculation elegantly
-          this.ro = new ResizeObserver(() => {
-             if (this.isUp && p && p.clientWidth > 0) {
-                const nw = p.clientWidth - 32, nh = p.clientHeight - 32;
-                if (nw !== this.fCanvas.width || nh !== this.fCanvas.height) {
-                    wrapper.style.width = `${nw}px`; wrapper.style.height = `${nh}px`;
-                    this.fCanvas.setWidth(nw); this.fCanvas.setHeight(nh);
-                    if (this.editingImage) {
-                        this.editingImage.set({ left: nw/2, top: nh/2 });
-                        this.editingImage.setCoords();
-                        this.applyShapeMask(this.currentShapeMask);
-                    }
-                }
-             }
-          });
-          this.ro.observe(p);
+          if (typeof ResizeObserver !== 'undefined') {
+            this.ro = new ResizeObserver(() => {
+              if (!this.isUp || !parent || parent.clientWidth <= 0) return;
+              const oldWidth = this.fCanvas.width;
+              const oldHeight = this.fCanvas.height;
+              const nextWidth = Math.max(1, parent.clientWidth - 32);
+              const nextHeight = Math.max(1, parent.clientHeight - 32);
+              if (nextWidth === oldWidth && nextHeight === oldHeight) return;
+
+              wrapper.style.width = nextWidth + 'px';
+              wrapper.style.height = nextHeight + 'px';
+              this.fCanvas.setWidth(nextWidth);
+              this.fCanvas.setHeight(nextHeight);
+              if (this.drawOverlay) {
+                this.drawOverlay.width = nextWidth;
+                this.drawOverlay.height = nextHeight;
+              }
+              if (this.shapeModel) {
+                const sx = nextWidth / Math.max(1, oldWidth);
+                const sy = nextHeight / Math.max(1, oldHeight);
+                this.shapeModel.x *= sx;
+                this.shapeModel.y *= sy;
+                this.shapeModel.width *= sx;
+                this.shapeModel.height *= sy;
+                this.shapeModel.points = this.shapeModel.points.map((point) => ({ x: point.x * sx, y: point.y * sy }));
+                this.renderShapeObjects();
+              }
+              if (this.editingImage) {
+                this.editingImage.set({ left: nextWidth / 2, top: nextHeight / 2 });
+                this.editingImage.setCoords();
+                this.updateFrame();
+                this.fCanvas.requestRenderAll();
+              }
+            });
+            this.ro.observe(parent);
+          }
         }
       },
-      
+
       resetEditor() {
-        if (this.fCanvas) { this.fCanvas.clear(); this.fCanvas.isDrawingMode = false; }
-        if (this.fileUrl) { URL.revokeObjectURL(this.fileUrl); this.fileUrl = null; }
-        this.editingImage = null; this.maskRect = null; this.originalCanvas = null; this.workingCanvas = null;
-        this.currentMode = 'select'; this.currentShapeMask = 'none';
-        
+        if (this.fCanvas) {
+          this.fCanvas.clear();
+          this.fCanvas.isDrawingMode = false;
+        }
+        if (this.fileUrl) {
+          URL.revokeObjectURL(this.fileUrl);
+          this.fileUrl = null;
+        }
+        this.editingImage = null;
+        this.maskRect = null;
+        this.shapeOutline = null;
+        this.shapeHandle = null;
+        this.shapeModel = null;
+        this.originalCanvas = null;
+        this.workingCanvas = null;
+        this.effectCanvas = null;
+        this.pixelCanvas = null;
+        this.frameObject = null;
+        this.textObjects = [];
+        this.currentMode = 'select';
+        this.currentShapeMask = 'none';
+        this.drawingInteraction = null;
+        this.drawingPoints = [];
+        if (this.drawOverlay) {
+          const ctx = this.drawOverlay.getContext('2d');
+          if (ctx) ctx.clearRect(0, 0, this.drawOverlay.width, this.drawOverlay.height);
+          this.drawOverlay.style.pointerEvents = 'none';
+        }
+
+        Object.assign(this.effects, { brightness: 0, contrast: 0, saturation: 0, warmth: 0, blur: 0, pixelate: 0, vignette: 0 });
+        this.resetEnhancementControls();
         document.getElementById('ie-workspace').classList.add('hidden');
         document.getElementById('ie-empty-state').classList.remove('hidden', 'opacity-0');
         document.getElementById('ie-brush-settings').classList.add('hidden');
-        document.querySelectorAll('.ie-shape-btn').forEach(b => {
-           b.classList.toggle('active', b.dataset.ieShape === 'none');
-           b.classList.toggle('bg-rose-950/30', b.dataset.ieShape === 'none');
-        });
+        document.getElementById('ie-shape-sides').value = '5';
+        this.shapeSideLengths = [140, 140, 140, 140, 140];
+        this.renderShapeSideInputs(false);
+        const hint = document.getElementById('ie-shape-hint');
+        if (hint) hint.textContent = 'No shape selected. Enter side lengths or choose Freehand draw.';
+        this.updateBrushPreview(document.getElementById('ie-brush-size').value);
+        const shadow = document.getElementById('ie-shadow-blur');
+        if (shadow) shadow.value = '0';
+        this.updateShadowReadout();
       },
-      
+
       loadImage(file) {
-        this.resetEditor(); // Clean memory completely
+        this.resetEditor();
         this.fileUrl = URL.createObjectURL(file);
-        
-        const imgEl = new Image();
-        imgEl.onerror = () => { alert("Failed to decode image. The file may be corrupted or unsupported."); this.resetEditor(); };
-        imgEl.onload = () => {
-           document.getElementById('ie-workspace').classList.remove('hidden');
-           document.getElementById('ie-empty-state').classList.add('opacity-0');
-           setTimeout(()=>document.getElementById('ie-empty-state').classList.add('hidden'), 300);
-
-           // Scale mathematical bounding limits
-           let w = imgEl.width, h = imgEl.height;
-           const imgScale = Math.min(1, this.maxDim / w, this.maxDim / h);
-           w = Math.round(w * imgScale); h = Math.round(h * imgScale);
-
-           this.originalCanvas = document.createElement('canvas');
-           this.originalCanvas.width = w; this.originalCanvas.height = h;
-           this.originalCanvas.getContext('2d').drawImage(imgEl, 0, 0, w, h);
-           
-           this.workingCanvas = document.createElement('canvas');
-           this.workingCanvas.width = w; this.workingCanvas.height = h;
-           this.workingCanvas.getContext('2d').drawImage(this.originalCanvas, 0, 0);
-
-           // Establish fit for active mobile UI
-           const fw = this.fCanvas.width, fh = this.fCanvas.height;
-           const fitScale = Math.min(1, (fw - 40) / w, (fh - 40) / h);
-           
-           // Initialize with canvas element directly to preserve authoritative resolution & transparency
-           const fImg = new fabric.Image(this.workingCanvas);
-           fImg.set({ left: fw/2, top: fh/2, originX: 'center', originY: 'center', scaleX: fitScale, scaleY: fitScale });
-           
-           this.editingImage = fImg; 
-           this.fCanvas.add(fImg); 
-           this.fCanvas.setActiveObject(fImg);
-           this.applyShapeMask('none');
+        const imageElement = new Image();
+        imageElement.onerror = () => {
+          alert('Failed to decode image. The file may be corrupted or unsupported.');
+          this.resetEditor();
         };
-        imgEl.src = this.fileUrl;
+        imageElement.onload = () => {
+          document.getElementById('ie-workspace').classList.remove('hidden');
+          document.getElementById('ie-empty-state').classList.add('opacity-0');
+          setTimeout(() => document.getElementById('ie-empty-state').classList.add('hidden'), 300);
+
+          let width = imageElement.width;
+          let height = imageElement.height;
+          const imageScale = Math.min(1, this.maxDim / width, this.maxDim / height);
+          width = Math.max(1, Math.round(width * imageScale));
+          height = Math.max(1, Math.round(height * imageScale));
+
+          this.originalCanvas = document.createElement('canvas');
+          this.originalCanvas.width = width;
+          this.originalCanvas.height = height;
+          this.originalCanvas.getContext('2d').drawImage(imageElement, 0, 0, width, height);
+
+          this.workingCanvas = document.createElement('canvas');
+          this.workingCanvas.width = width;
+          this.workingCanvas.height = height;
+          this.workingCanvas.getContext('2d').drawImage(this.originalCanvas, 0, 0);
+
+          this.effectCanvas = document.createElement('canvas');
+          this.effectCanvas.width = width;
+          this.effectCanvas.height = height;
+
+          const canvasWidth = this.fCanvas.width;
+          const canvasHeight = this.fCanvas.height;
+          const fitScale = Math.min(1, (canvasWidth - 40) / width, (canvasHeight - 40) / height);
+          const fabricImage = new fabric.Image(this.effectCanvas);
+          fabricImage.set({
+            left: canvasWidth / 2,
+            top: canvasHeight / 2,
+            originX: 'center',
+            originY: 'center',
+            scaleX: fitScale,
+            scaleY: fitScale,
+            objectCaching: false
+          });
+          this.editingImage = fabricImage;
+          this.fCanvas.add(fabricImage);
+          this.fCanvas.setActiveObject(fabricImage);
+          this.applyShapeMask('none');
+          this.refreshImageElement();
+        };
+        imageElement.src = this.fileUrl;
       },
-      
+
       setMode(mode, settingsUI) {
         this.currentMode = mode;
+        this.drawingInteraction = null;
+        this.drawingPoints = [];
+        this.clearDrawingOverlay();
         if (!this.fCanvas) return;
-        if (mode === 'erase' || mode === 'restore') {
-           this.fCanvas.isDrawingMode = true; settingsUI.classList.remove('hidden');
-           this.fCanvas.freeDrawingBrush = new fabric.PencilBrush(this.fCanvas);
-           this.fCanvas.freeDrawingBrush.width = parseInt(document.getElementById('ie-brush-size').value);
-           this.fCanvas.freeDrawingBrush.color = 'white'; // Stroke color doesn't matter, mask handles alpha mathematically
-        } else { this.fCanvas.isDrawingMode = false; settingsUI.classList.add('hidden'); }
+
+        const brushMode = mode === 'erase' || mode === 'restore';
+        this.fCanvas.isDrawingMode = brushMode;
+        if (brushMode) {
+          settingsUI?.classList.remove('hidden');
+          this.fCanvas.freeDrawingBrush = new fabric.PencilBrush(this.fCanvas);
+          this.fCanvas.freeDrawingBrush.width = Math.max(5, parseInt(document.getElementById('ie-brush-size').value, 10) || 20);
+          this.fCanvas.freeDrawingBrush.color = '#ffffff';
+          this.fCanvas.freeDrawingBrush.strokeLineCap = 'round';
+          this.fCanvas.freeDrawingBrush.strokeLineJoin = 'round';
+        } else {
+          settingsUI?.classList.add('hidden');
+        }
+        if (this.shapeHandle) {
+          this.shapeHandle.set({ selectable: mode === 'select', evented: mode === 'select' });
+        }
+        this.fCanvas.defaultCursor = brushMode ? 'crosshair' : 'default';
+        this.fCanvas.requestRenderAll();
       },
-      
-      handleBrushStroke(pathObj) {
-        if (!this.editingImage || !this.workingCanvas) return;
-        this.fCanvas.remove(pathObj); // Do not leave Fabric UI stroke behind
 
-        // Render purely the stroke matching screen projection accurately (retina scaling disabled to prevent offset/blowup)
-        const maskC = document.createElement('canvas');
-        maskC.width = this.fCanvas.width; maskC.height = this.fCanvas.height;
-        const tmpFab = new fabric.StaticCanvas(maskC, {width: maskC.width, height: maskC.height, enableRetinaScaling: false});
-        pathObj.set({ stroke: 'white', fill: 'transparent', strokeWidth: this.fCanvas.freeDrawingBrush.width, strokeLineCap: 'round', strokeLineJoin: 'round', opacity: 1, shadow: null });
-        tmpFab.add(pathObj); tmpFab.renderAll();
+      updateBrushPreview(size) {
+        const value = Math.max(5, Math.min(100, Number(size) || 20));
+        const dot = document.getElementById('ie-brush-preview-dot');
+        const output = document.getElementById('ie-brush-size-value');
+        if (dot) {
+          dot.style.width = value + 'px';
+          dot.style.height = value + 'px';
+        }
+        if (output) output.textContent = value + ' px';
+      },
 
-        const wCtx = this.workingCanvas.getContext('2d');
-        
-        // Formulates mathematically precise coordinate inversion connecting responsive layout CSS bounds to true image pixels
-        const applyInverseMath = (ctx) => {
-            ctx.translate(this.workingCanvas.width/2, this.workingCanvas.height/2);
-            if (this.editingImage.flipX) ctx.scale(-1, 1);
-            if (this.editingImage.flipY) ctx.scale(1, -1);
-            ctx.scale(1/this.editingImage.scaleX, 1/this.editingImage.scaleY);
-            ctx.rotate(-this.editingImage.angle * Math.PI / 180);
-            ctx.translate(-this.editingImage.left, -this.editingImage.top);
+      handleBrushStroke(pathObject) {
+        if (!this.editingImage || !this.workingCanvas || !pathObject) return;
+        this.fCanvas.remove(pathObject);
+
+        const maskCanvas = document.createElement('canvas');
+        maskCanvas.width = this.fCanvas.width;
+        maskCanvas.height = this.fCanvas.height;
+        const maskFabric = new fabric.StaticCanvas(maskCanvas, {
+          width: maskCanvas.width, height: maskCanvas.height, enableRetinaScaling: false
+        });
+        pathObject.set({
+          stroke: '#ffffff',
+          fill: 'transparent',
+          strokeWidth: this.fCanvas.freeDrawingBrush.width,
+          strokeLineCap: 'round',
+          strokeLineJoin: 'round',
+          opacity: 1,
+          shadow: null,
+          objectCaching: false
+        });
+        maskFabric.add(pathObject);
+        maskFabric.renderAll();
+        maskFabric.dispose();
+
+        const width = this.workingCanvas.width;
+        const height = this.workingCanvas.height;
+        const mappedMask = document.createElement('canvas');
+        mappedMask.width = width;
+        mappedMask.height = height;
+        const mappedContext = mappedMask.getContext('2d');
+
+        const applyInverseMath = (context) => {
+          context.translate(width / 2, height / 2);
+          if (this.editingImage.flipX) context.scale(-1, 1);
+          if (this.editingImage.flipY) context.scale(1, -1);
+          context.scale(1 / this.editingImage.scaleX, 1 / this.editingImage.scaleY);
+          context.rotate(-this.editingImage.angle * Math.PI / 180);
+          context.translate(-this.editingImage.left, -this.editingImage.top);
         };
 
+        mappedContext.save();
+        applyInverseMath(mappedContext);
+        mappedContext.drawImage(maskCanvas, 0, 0);
+        mappedContext.restore();
+
+        const workingContext = this.workingCanvas.getContext('2d');
         if (this.currentMode === 'restore') {
-            const tempL = document.createElement('canvas'); 
-            tempL.width = this.workingCanvas.width; 
-            tempL.height = this.workingCanvas.height;
-            const tCtx = tempL.getContext('2d');
-            
-            // Map stroke dynamically into original uncompressed coordinate space
-            tCtx.save(); applyInverseMath(tCtx); tCtx.drawImage(maskC, 0, 0); tCtx.restore();
-            
-            // Critical fix: Erase destination pixels actively covered by the stroke *first* to prevent opaque composite blending
-            wCtx.save();
-            wCtx.globalCompositeOperation = 'destination-out';
-            applyInverseMath(wCtx); wCtx.drawImage(maskC, 0, 0);
-            wCtx.restore();
-            
-            // Crop exact historical authoritative pixels using stroke boundary
-            tCtx.globalCompositeOperation = 'source-in'; 
-            tCtx.drawImage(this.originalCanvas, 0, 0);
-            
-            // Paste isolated native pixel recovery block precisely into the now transparent hole
-            wCtx.save();
-            wCtx.globalCompositeOperation = 'source-over'; 
-            wCtx.drawImage(tempL, 0, 0);
-            wCtx.restore();
-            
+          // Blend exact source pixels by the anti-aliased brush coverage. This avoids
+          // the partially transparent double-edge left by destination-out + source-over.
+          const maskData = mappedContext.getImageData(0, 0, width, height).data;
+          const workingData = workingContext.getImageData(0, 0, width, height);
+          const originalData = this.originalCanvas.getContext('2d').getImageData(0, 0, width, height).data;
+          const output = workingData.data;
+
+          for (let i = 0; i < output.length; i += 4) {
+            const coverage = maskData[i + 3] / 255;
+            if (coverage <= 0) continue;
+            const currentAlpha = output[i + 3] / 255;
+            const sourceAlpha = originalData[i + 3] / 255;
+            const keep = currentAlpha * (1 - coverage);
+            const restore = sourceAlpha * coverage;
+            const nextAlpha = keep + restore;
+            if (nextAlpha > 0) {
+              output[i] = (output[i] * keep + originalData[i] * restore) / nextAlpha;
+              output[i + 1] = (output[i + 1] * keep + originalData[i + 1] * restore) / nextAlpha;
+              output[i + 2] = (output[i + 2] * keep + originalData[i + 2] * restore) / nextAlpha;
+            } else {
+              output[i] = output[i + 1] = output[i + 2] = 0;
+            }
+            output[i + 3] = Math.round(nextAlpha * 255);
+          }
+          workingContext.putImageData(workingData, 0, 0);
         } else {
-            // Freehand Erase directly eliminates pixel data matching precise transform masking
-            wCtx.save();
-            wCtx.globalCompositeOperation = 'destination-out';
-            applyInverseMath(wCtx); wCtx.drawImage(maskC, 0, 0);
-            wCtx.restore();
+          workingContext.save();
+          workingContext.globalCompositeOperation = 'destination-out';
+          workingContext.drawImage(mappedMask, 0, 0);
+          workingContext.restore();
         }
 
-        // Pass modified authoritative buffer straight back to memory instantly triggering texture cache update
-        this.editingImage.setElement(this.workingCanvas);
-        this.editingImage.dirty = true;
+        this.refreshImageElement();
+        maskCanvas.width = maskCanvas.height = 0;
+        mappedMask.width = mappedMask.height = 0;
+      },
+
+      renderShapeSideInputs(preserveExisting) {
+        const countControl = document.getElementById('ie-shape-sides');
+        const container = document.getElementById('ie-shape-side-lengths');
+        if (!countControl || !container) return;
+        const count = Math.max(3, Math.min(24, parseInt(countControl.value, 10) || 5));
+        countControl.value = String(count);
+        const oldValues = preserveExisting
+          ? Array.from(container.querySelectorAll('input[data-ie-side]')).map((input) => Number(input.value))
+          : this.shapeSideLengths.slice();
+        const fallback = oldValues.length
+          ? Math.max(20, oldValues.reduce((sum, value) => sum + (Number.isFinite(value) ? value : 0), 0) / oldValues.length)
+          : 140;
+        this.shapeSideLengths = Array.from({ length: count }, (_, index) => {
+          const prior = oldValues[index];
+          return Number.isFinite(prior) && prior > 0 ? prior : fallback;
+        });
+        container.innerHTML = this.shapeSideLengths.map((length, index) =>
+          '<label class="ie-side-field"><span>Side ' + (index + 1) + '</span>' +
+          '<div><input type="number" data-ie-side="' + index + '" min="10" max="2000" step="1" value="' + Math.round(length) + '" inputmode="decimal"><small>px</small></div></label>'
+        ).join('');
+      },
+
+      buildPolygonFromLengths(lengths) {
+        const count = lengths.length;
+        const average = lengths.reduce((sum, value) => sum + value, 0) / count;
+        const radius = average / (2 * Math.sin(Math.PI / count));
+        const base = Array.from({ length: count }, (_, index) => {
+          const angle = -Math.PI / 2 + (Math.PI * 2 * index / count);
+          return { x: Math.cos(angle) * radius, y: Math.sin(angle) * radius };
+        });
+        const points = base.map((point) => ({ x: point.x, y: point.y }));
+
+        // A lightly regularised edge-constraint solver makes a closed polygon
+        // while preserving the individual requested edge lengths.
+        for (let iteration = 0; iteration < 1400; iteration++) {
+          for (let index = 0; index < count; index++) {
+            const next = (index + 1) % count;
+            const dx = points[next].x - points[index].x;
+            const dy = points[next].y - points[index].y;
+            const distance = Math.max(0.0001, Math.hypot(dx, dy));
+            const correction = (distance - lengths[index]) * 0.49;
+            const ux = dx / distance;
+            const uy = dy / distance;
+            points[index].x += ux * correction;
+            points[index].y += uy * correction;
+            points[next].x -= ux * correction;
+            points[next].y -= uy * correction;
+          }
+          for (let index = 0; index < count; index++) {
+            points[index].x += (base[index].x - points[index].x) * 0.0006;
+            points[index].y += (base[index].y - points[index].y) * 0.0006;
+          }
+        }
+        return points;
+      },
+
+      applyShapeFromInputs() {
+        if (!this.fCanvas || !this.editingImage) {
+          alert('Import an image before creating a shape.');
+          return;
+        }
+        const inputs = Array.from(document.querySelectorAll('#ie-shape-side-lengths input[data-ie-side]'));
+        const lengths = inputs.map((input) => Number(input.value));
+        if (lengths.length < 3 || lengths.some((value) => !Number.isFinite(value) || value < 10 || value > 2000)) {
+          alert('Enter a valid length of 10–2000 px for every side.');
+          return;
+        }
+        const longest = Math.max.apply(null, lengths);
+        const perimeter = lengths.reduce((sum, value) => sum + value, 0);
+        if (longest >= perimeter - longest) {
+          alert('These side lengths cannot form a closed polygon. The longest side must be shorter than the sum of all remaining sides.');
+          return;
+        }
+
+        const generated = this.buildPolygonFromLengths(lengths);
+        const minX = Math.min.apply(null, generated.map((point) => point.x));
+        const maxX = Math.max.apply(null, generated.map((point) => point.x));
+        const minY = Math.min.apply(null, generated.map((point) => point.y));
+        const maxY = Math.max.apply(null, generated.map((point) => point.y));
+        const rawWidth = Math.max(1, maxX - minX);
+        const rawHeight = Math.max(1, maxY - minY);
+        const scale = Math.min(1, this.fCanvas.width * 0.76 / rawWidth, this.fCanvas.height * 0.76 / rawHeight);
+        const width = rawWidth * scale;
+        const height = rawHeight * scale;
+        const centerX = this.shapeModel ? this.shapeModel.x + this.shapeModel.width / 2 : this.fCanvas.width / 2;
+        const centerY = this.shapeModel ? this.shapeModel.y + this.shapeModel.height / 2 : this.fCanvas.height / 2;
+        const localPoints = generated.map((point) => ({ x: (point.x - minX) * scale, y: (point.y - minY) * scale }));
+
+        this.shapeSideLengths = lengths.slice();
+        document.getElementById('ie-shape-sides').value = String(lengths.length);
+        this.renderShapeSideInputs(false);
+        this.setShapeModel({
+          x: Math.max(0, Math.min(this.fCanvas.width - width, centerX - width / 2)),
+          y: Math.max(0, Math.min(this.fCanvas.height - height, centerY - height / 2)),
+          width, height, points: localPoints
+        });
+        this.setMode('select', document.getElementById('ie-brush-settings'));
+        const hint = document.getElementById('ie-shape-hint');
+        if (hint) hint.textContent = 'Custom shape ready. Drag inside its outline to reposition it; edit the side lengths and choose Create / Update to change it.';
+      },
+
+      reduceFreehandPoints(points) {
+        const cleaned = [];
+        points.forEach((point) => {
+          const previous = cleaned[cleaned.length - 1];
+          if (!previous || Math.hypot(point.x - previous.x, point.y - previous.y) >= 5) cleaned.push(point);
+        });
+        if (cleaned.length > 2 && Math.hypot(cleaned[0].x - cleaned[cleaned.length - 1].x, cleaned[0].y - cleaned[cleaned.length - 1].y) < 8) cleaned.pop();
+        if (cleaned.length <= 24) return cleaned;
+        return Array.from({ length: 24 }, (_, index) => cleaned[Math.floor(index * cleaned.length / 24)]);
+      },
+
+      setShapeModel(model) {
+        this.shapeModel = model;
+        this.currentShapeMask = 'custom';
+        const lengths = model.points.map((point, index) => {
+          const next = model.points[(index + 1) % model.points.length];
+          return Math.max(10, Math.round(Math.hypot(next.x - point.x, next.y - point.y)));
+        });
+        this.shapeSideLengths = lengths;
+        document.getElementById('ie-shape-sides').value = String(lengths.length);
+        this.renderShapeSideInputs(false);
+        this.renderShapeObjects();
+      },
+
+      setShapeFromFreehand(points) {
+        const simplified = this.reduceFreehandPoints(points);
+        if (simplified.length < 3) {
+          alert('Draw a larger closed outline with at least three corners.');
+          return;
+        }
+        const minX = Math.min.apply(null, simplified.map((point) => point.x));
+        const maxX = Math.max.apply(null, simplified.map((point) => point.x));
+        const minY = Math.min.apply(null, simplified.map((point) => point.y));
+        const maxY = Math.max.apply(null, simplified.map((point) => point.y));
+        const width = Math.max(1, maxX - minX);
+        const height = Math.max(1, maxY - minY);
+        if (width < 12 || height < 12) {
+          alert('Draw a wider shape so it can be used as a cut-out.');
+          return;
+        }
+        const pointsLocal = simplified.map((point) => ({ x: point.x - minX, y: point.y - minY }));
+        this.setShapeModel({ x: minX, y: minY, width, height, points: pointsLocal });
+        const hint = document.getElementById('ie-shape-hint');
+        if (hint) hint.textContent = 'Freehand shape ready. Drag it to reposition, or adjust the side lengths and choose Create / Update to edit it.';
+      },
+
+      renderShapeObjects() {
+        if (!this.fCanvas || !this.shapeModel) return;
+        if (this.maskRect) this.fCanvas.remove(this.maskRect);
+        if (this.shapeOutline) this.fCanvas.remove(this.shapeOutline);
+        if (this.shapeHandle) this.fCanvas.remove(this.shapeHandle);
+        this.maskRect = null;
+        this.shapeOutline = null;
+        this.shapeHandle = new fabric.Rect({
+          left: this.shapeModel.x,
+          top: this.shapeModel.y,
+          width: this.shapeModel.width,
+          height: this.shapeModel.height,
+          fill: 'rgba(255,255,255,0.001)',
+          strokeWidth: 0,
+          selectable: this.currentMode === 'select',
+          evented: this.currentMode === 'select',
+          hasControls: false,
+          hasBorders: false,
+          lockRotation: true,
+          perPixelTargetFind: false,
+          objectCaching: false,
+          hoverCursor: 'move',
+          moveCursor: 'move'
+        });
+        this.shapeHandle.on('moving', () => {
+          const maxX = Math.max(0, this.fCanvas.width - this.shapeModel.width);
+          const maxY = Math.max(0, this.fCanvas.height - this.shapeModel.height);
+          this.shapeModel.x = Math.max(0, Math.min(maxX, this.shapeHandle.left));
+          this.shapeModel.y = Math.max(0, Math.min(maxY, this.shapeHandle.top));
+          this.shapeHandle.set({ left: this.shapeModel.x, top: this.shapeModel.y });
+          this.updateShapeMaskGeometry();
+        });
+        this.fCanvas.add(this.shapeHandle);
+        this.updateShapeMaskGeometry();
+        this.fCanvas.setActiveObject(this.shapeHandle);
         this.fCanvas.requestRenderAll();
       },
-      
-      applyShapeMask(type) {
-        if (!this.fCanvas) return;
-        this.currentShapeMask = type;
-        if (this.maskRect) { this.fCanvas.remove(this.maskRect); this.maskRect = null; }
-        if (type === 'none') { this.fCanvas.requestRenderAll(); return; }
-        
-        const w = this.fCanvas.width, h = this.fCanvas.height, size = Math.min(w, h) * 0.8;
-        const cx = w/2, cy = h/2, r = size/2;
-        let inner = '';
-        
-        if (type === 'circle') inner = `M ${cx} ${cy-r} A ${r} ${r} 0 1 0 ${cx} ${cy+r} A ${r} ${r} 0 1 0 ${cx} ${cy-r} Z`;
-        else if (type === 'square') inner = `M ${cx-r} ${cy-r} V ${cy+r} H ${cx+r} V ${cy-r} Z`;
-        else if (type === 'triangle') inner = `M ${cx} ${cy-r} L ${cx-r} ${cy+r} L ${cx+r} ${cy+r} Z`;
-        
-        // Exact Passe-partout overlay geometry matching identical export clipping
-        const pathStr = `M 0 0 H ${w} V ${h} H 0 Z ` + inner;
-        this.maskRect = new fabric.Path(pathStr, { left: 0, top: 0, fill: 'rgba(10,10,15,0.92)', selectable: false, evented: false, fillRule: 'evenodd' });
+
+      updateShapeMaskGeometry() {
+        if (!this.fCanvas || !this.shapeModel) return;
+        if (this.maskRect) this.fCanvas.remove(this.maskRect);
+        if (this.shapeOutline) this.fCanvas.remove(this.shapeOutline);
+        const model = this.shapeModel;
+        const absolute = model.points.map((point) => ({ x: model.x + point.x, y: model.y + point.y }));
+        const innerPath = 'M ' + absolute.map((point) => point.x + ' ' + point.y).join(' L ') + ' Z';
+        const outerPath = 'M 0 0 H ' + this.fCanvas.width + ' V ' + this.fCanvas.height + ' H 0 Z ' + innerPath;
+        this.maskRect = new fabric.Path(outerPath, {
+          left: 0, top: 0, fill: 'rgba(10,10,15,0.80)', selectable: false, evented: false,
+          fillRule: 'evenodd', objectCaching: false
+        });
+        this.shapeOutline = new fabric.Path(innerPath, {
+          left: 0, top: 0, fill: 'rgba(251,113,133,0.025)', stroke: '#fb7185',
+          strokeWidth: 1.5, strokeDashArray: [6, 4], selectable: false, evented: false, objectCaching: false
+        });
         this.fCanvas.add(this.maskRect);
+        this.fCanvas.add(this.shapeOutline);
+        if (this.shapeHandle) this.fCanvas.bringToFront(this.shapeHandle);
         this.fCanvas.requestRenderAll();
       },
-      
+
+      applyShapeMask(type) {
+        if (type === 'none') {
+          this.removeShape();
+          return;
+        }
+        if (type === 'custom') this.renderShapeObjects();
+      },
+
+      removeShape() {
+        if (this.fCanvas) {
+          if (this.maskRect) this.fCanvas.remove(this.maskRect);
+          if (this.shapeOutline) this.fCanvas.remove(this.shapeOutline);
+          if (this.shapeHandle) this.fCanvas.remove(this.shapeHandle);
+          this.fCanvas.discardActiveObject();
+          this.fCanvas.requestRenderAll();
+        }
+        this.maskRect = null;
+        this.shapeOutline = null;
+        this.shapeHandle = null;
+        this.shapeModel = null;
+        this.currentShapeMask = 'none';
+        const hint = document.getElementById('ie-shape-hint');
+        if (hint) hint.textContent = 'Shape removed. Create a new outline or draw one freehand.';
+      },
+
+      beginShapeDrawing() {
+        if (!this.editingImage || !this.drawOverlay) {
+          alert('Import an image before drawing a shape.');
+          return;
+        }
+        this.setMode('select', document.getElementById('ie-brush-settings'));
+        this.drawingInteraction = 'shape';
+        this.drawOverlay.style.pointerEvents = 'auto';
+        this.drawOverlay.style.cursor = 'crosshair';
+        const hint = document.getElementById('ie-shape-hint');
+        if (hint) hint.textContent = 'Draw a closed outline on the image. Release to create the shape; then drag it to position it.';
+      },
+
+      beginTraceRemove() {
+        if (!this.editingImage || !this.drawOverlay) {
+          alert('Import an image before tracing an area.');
+          return;
+        }
+        this.setMode('select', document.getElementById('ie-brush-settings'));
+        this.drawingInteraction = 'trace-remove';
+        this.drawOverlay.style.pointerEvents = 'auto';
+        this.drawOverlay.style.cursor = 'crosshair';
+        const hint = document.getElementById('ie-shape-hint');
+        if (hint) hint.textContent = 'Trace around the unwanted area on the image. Release to remove everything inside the outline.';
+      },
+
+      getDrawPoint(event) {
+        const rect = this.drawOverlay.getBoundingClientRect();
+        return {
+          x: Math.max(0, Math.min(this.drawOverlay.width, (event.clientX - rect.left) * this.drawOverlay.width / Math.max(1, rect.width))),
+          y: Math.max(0, Math.min(this.drawOverlay.height, (event.clientY - rect.top) * this.drawOverlay.height / Math.max(1, rect.height)))
+        };
+      },
+
+      onDrawPointerDown(event) {
+        if (!this.drawingInteraction || !this.drawOverlay) return;
+        event.preventDefault();
+        this.drawingPoints = [this.getDrawPoint(event)];
+        try { this.drawOverlay.setPointerCapture(event.pointerId); } catch (error) {}
+        const context = this.drawOverlay.getContext('2d');
+        if (context) {
+          context.clearRect(0, 0, this.drawOverlay.width, this.drawOverlay.height);
+          context.beginPath();
+          context.moveTo(this.drawingPoints[0].x, this.drawingPoints[0].y);
+          context.strokeStyle = '#fb7185';
+          context.lineWidth = 2.5;
+          context.lineCap = 'round';
+          context.lineJoin = 'round';
+        }
+      },
+
+      onDrawPointerMove(event) {
+        if (!this.drawingInteraction || !this.drawingPoints.length || !this.drawOverlay) return;
+        event.preventDefault();
+        const point = this.getDrawPoint(event);
+        this.drawingPoints.push(point);
+        const context = this.drawOverlay.getContext('2d');
+        if (context) {
+          context.lineTo(point.x, point.y);
+          context.stroke();
+        }
+      },
+
+      onDrawPointerUp(event) {
+        if (!this.drawingInteraction || !this.drawingPoints.length) return;
+        const interaction = this.drawingInteraction;
+        const point = this.getDrawPoint(event);
+        this.drawingPoints.push(point);
+        const points = this.drawingPoints.slice();
+        this.drawingInteraction = null;
+        this.drawingPoints = [];
+        this.clearDrawingOverlay();
+        this.setMode('select', document.getElementById('ie-brush-settings'));
+        if (interaction === 'shape') this.setShapeFromFreehand(points);
+        else if (interaction === 'trace-remove') this.eraseTracedPolygon(points);
+      },
+
+      cancelDrawing() {
+        this.drawingInteraction = null;
+        this.drawingPoints = [];
+        this.clearDrawingOverlay();
+        this.setMode('select', document.getElementById('ie-brush-settings'));
+      },
+
+      clearDrawingOverlay() {
+        if (!this.drawOverlay) return;
+        const context = this.drawOverlay.getContext('2d');
+        if (context) context.clearRect(0, 0, this.drawOverlay.width, this.drawOverlay.height);
+        this.drawOverlay.style.pointerEvents = 'none';
+        this.drawOverlay.style.cursor = 'default';
+      },
+
+      eraseTracedPolygon(points) {
+        if (!this.workingCanvas || !this.editingImage || points.length < 3) return;
+        const screenMask = document.createElement('canvas');
+        screenMask.width = this.fCanvas.width;
+        screenMask.height = this.fCanvas.height;
+        const screenContext = screenMask.getContext('2d');
+        screenContext.beginPath();
+        screenContext.moveTo(points[0].x, points[0].y);
+        points.slice(1).forEach((point) => screenContext.lineTo(point.x, point.y));
+        screenContext.closePath();
+        screenContext.fillStyle = '#ffffff';
+        screenContext.fill();
+
+        const mappedMask = document.createElement('canvas');
+        mappedMask.width = this.workingCanvas.width;
+        mappedMask.height = this.workingCanvas.height;
+        const mappedContext = mappedMask.getContext('2d');
+        mappedContext.save();
+        mappedContext.translate(this.workingCanvas.width / 2, this.workingCanvas.height / 2);
+        if (this.editingImage.flipX) mappedContext.scale(-1, 1);
+        if (this.editingImage.flipY) mappedContext.scale(1, -1);
+        mappedContext.scale(1 / this.editingImage.scaleX, 1 / this.editingImage.scaleY);
+        mappedContext.rotate(-this.editingImage.angle * Math.PI / 180);
+        mappedContext.translate(-this.editingImage.left, -this.editingImage.top);
+        mappedContext.drawImage(screenMask, 0, 0);
+        mappedContext.restore();
+
+        const workingContext = this.workingCanvas.getContext('2d');
+        workingContext.save();
+        workingContext.globalCompositeOperation = 'destination-out';
+        workingContext.drawImage(mappedMask, 0, 0);
+        workingContext.restore();
+        this.refreshImageElement();
+        screenMask.width = screenMask.height = 0;
+        mappedMask.width = mappedMask.height = 0;
+        const hint = document.getElementById('ie-shape-hint');
+        if (hint) hint.textContent = 'Traced area removed. Use Trace area to remove again, or choose Restore brush to recover source pixels.';
+      },
+
+      renderAdjustedPixels() {
+        if (!this.workingCanvas) return;
+        const width = this.workingCanvas.width;
+        const height = this.workingCanvas.height;
+        if (!this.effectCanvas) this.effectCanvas = document.createElement('canvas');
+        this.effectCanvas.width = width;
+        this.effectCanvas.height = height;
+        const context = this.effectCanvas.getContext('2d');
+        if (!context) return;
+
+        let source = this.workingCanvas;
+        const pixelate = Math.max(0, Number(this.effects.pixelate) || 0);
+        if (pixelate > 0) {
+          if (!this.pixelCanvas) this.pixelCanvas = document.createElement('canvas');
+          const block = 1 + pixelate * 1.5;
+          this.pixelCanvas.width = Math.max(1, Math.round(width / block));
+          this.pixelCanvas.height = Math.max(1, Math.round(height / block));
+          const pixelContext = this.pixelCanvas.getContext('2d');
+          pixelContext.clearRect(0, 0, this.pixelCanvas.width, this.pixelCanvas.height);
+          pixelContext.imageSmoothingEnabled = true;
+          pixelContext.drawImage(this.workingCanvas, 0, 0, this.pixelCanvas.width, this.pixelCanvas.height);
+          source = this.pixelCanvas;
+        }
+
+        context.clearRect(0, 0, width, height);
+        const brightness = Math.max(0, 1 + (Number(this.effects.brightness) || 0) / 100);
+        const contrast = Math.max(0, 1 + (Number(this.effects.contrast) || 0) / 100);
+        const saturation = Math.max(0, 1 + (Number(this.effects.saturation) || 0) / 100);
+        const blur = Math.max(0, Number(this.effects.blur) || 0);
+        if ('filter' in context) {
+          context.filter = 'brightness(' + brightness + ') contrast(' + contrast + ') saturate(' + saturation + ') blur(' + blur + 'px)';
+        }
+        context.imageSmoothingEnabled = pixelate <= 0;
+        context.drawImage(source, 0, 0, width, height);
+        context.filter = 'none';
+
+        const warmth = Number(this.effects.warmth) || 0;
+        if (warmth !== 0) {
+          context.save();
+          context.globalCompositeOperation = 'source-atop';
+          context.fillStyle = warmth > 0
+            ? 'rgba(255,145,65,' + (Math.abs(warmth) / 360) + ')'
+            : 'rgba(65,135,255,' + (Math.abs(warmth) / 360) + ')';
+          context.fillRect(0, 0, width, height);
+          context.restore();
+        }
+
+        const vignette = Math.max(0, Math.min(100, Number(this.effects.vignette) || 0));
+        if (vignette > 0) {
+          const radius = Math.sqrt(width * width + height * height) / 2;
+          const gradient = context.createRadialGradient(width / 2, height / 2, Math.min(width, height) * 0.16, width / 2, height / 2, radius);
+          gradient.addColorStop(0, 'rgba(0,0,0,0)');
+          gradient.addColorStop(0.55, 'rgba(0,0,0,0)');
+          gradient.addColorStop(1, 'rgba(0,0,0,' + (vignette / 150) + ')');
+          context.save();
+          context.globalCompositeOperation = 'source-atop';
+          context.fillStyle = gradient;
+          context.fillRect(0, 0, width, height);
+          context.restore();
+        }
+      },
+
+      refreshImageElement() {
+        if (!this.editingImage || !this.workingCanvas) return;
+        this.renderAdjustedPixels();
+        this.editingImage.setElement(this.effectCanvas || this.workingCanvas);
+        this.editingImage.dirty = true;
+        this.applyShadow();
+        this.fCanvas.requestRenderAll();
+      },
+
+      updateEffectReadout(key) {
+        const output = document.getElementById('ie-' + key + '-value');
+        if (!output) return;
+        const value = Number(this.effects[key]) || 0;
+        output.textContent = key === 'blur' ? value + ' px' : key === 'pixelate' ? String(value) : value + '%';
+      },
+
+      resetEnhancementControls() {
+        Object.keys(this.effects).forEach((key) => {
+          this.effects[key] = 0;
+          const control = document.getElementById('ie-' + key);
+          if (control) control.value = '0';
+          this.updateEffectReadout(key);
+        });
+      },
+
+      resetEnhancements() {
+        this.resetEnhancementControls();
+        if (this.editingImage) this.refreshImageElement();
+      },
+
+      updateShadowReadout() {
+        const control = document.getElementById('ie-shadow-blur');
+        const output = document.getElementById('ie-shadow-value');
+        if (control && output) output.textContent = (Number(control.value) || 0) + ' px';
+      },
+
+      applyShadow() {
+        if (!this.editingImage) return;
+        const blur = Math.max(0, Number(document.getElementById('ie-shadow-blur')?.value) || 0);
+        this.editingImage.set('shadow', blur > 0
+          ? new fabric.Shadow({ color: 'rgba(0,0,0,0.58)', blur, offsetX: Math.round(blur * 0.25), offsetY: Math.round(blur * 0.45) })
+          : null);
+        this.fCanvas.requestRenderAll();
+      },
+
+      addTextOverlay() {
+        if (!this.editingImage || !this.fCanvas) {
+          alert('Import an image before adding text.');
+          return;
+        }
+        const text = (document.getElementById('ie-text-content').value || '').trim();
+        if (!text) {
+          alert('Enter some text first.');
+          return;
+        }
+        const size = Math.max(10, Math.min(160, Number(document.getElementById('ie-text-size').value) || 32));
+        const colour = document.getElementById('ie-text-color').value || '#ffffff';
+        const textObject = new fabric.Textbox(text, {
+          left: this.fCanvas.width / 2,
+          top: this.fCanvas.height / 2,
+          originX: 'center',
+          originY: 'center',
+          width: Math.min(320, this.fCanvas.width * 0.72),
+          fontFamily: 'Inter, Arial, sans-serif',
+          fontSize: size,
+          fill: colour,
+          editable: true,
+          splitByGrapheme: true,
+          textAlign: 'center',
+          objectCaching: false,
+          padding: 4
+        });
+        this.textObjects.push(textObject);
+        this.fCanvas.add(textObject);
+        this.fCanvas.setActiveObject(textObject);
+        this.fCanvas.requestRenderAll();
+      },
+
+      applyFrame() {
+        if (!this.editingImage || !this.fCanvas) return;
+        this.removeFrame();
+        const width = Math.max(0, Number(document.getElementById('ie-frame-width').value) || 0);
+        if (width < 1) return;
+        const bounds = this.editingImage.getBoundingRect(true, true);
+        const colour = document.getElementById('ie-frame-color').value || '#fda4af';
+        this.frameObject = new fabric.Rect({
+          left: bounds.left + width / 2,
+          top: bounds.top + width / 2,
+          width: Math.max(1, bounds.width - width),
+          height: Math.max(1, bounds.height - width),
+          fill: 'rgba(0,0,0,0)',
+          stroke: colour,
+          strokeWidth: width,
+          strokeUniform: true,
+          selectable: false,
+          evented: false,
+          objectCaching: false
+        });
+        this.fCanvas.add(this.frameObject);
+        this.fCanvas.requestRenderAll();
+      },
+
+      updateFrame() {
+        if (!this.frameObject || !this.editingImage) return;
+        const width = Math.max(0, Number(document.getElementById('ie-frame-width').value) || 0);
+        if (width < 1) {
+          this.removeFrame();
+          return;
+        }
+        this.applyFrame();
+      },
+
+      removeFrame() {
+        if (this.fCanvas && this.frameObject) {
+          this.fCanvas.remove(this.frameObject);
+          this.fCanvas.requestRenderAll();
+        }
+        this.frameObject = null;
+      },
+
       autoBgRemove() {
         if (!this.editingImage || !this.workingCanvas) return;
-        const wCtx = this.workingCanvas.getContext('2d');
-        const imgData = wCtx.getImageData(0,0,this.workingCanvas.width,this.workingCanvas.height);
-        const data = imgData.data, w = imgData.width, h = imgData.height;
-        
-        const tol = 65; // Tolerance threshold
-        const visited = new Uint8Array(w * h);
-        const stack = new Uint32Array(w * h * 2);
-        let sp = 0;
-        
-        const pushIfValid = (px, py) => { const idx = py * w + px; if (!visited[idx]) { visited[idx] = 1; stack[sp++] = px; stack[sp++] = py; } };
-        
-        // Seed coordinates representing common background anchor roots
-        const seeds = [[0,0], [w-1,0], [0,h-1], [w-1,h-1]];
-        const bgColors = [];
-        seeds.forEach(s => { pushIfValid(s[0], s[1]); const idx = (s[1] * w + s[0]) * 4; bgColors.push([data[idx], data[idx+1], data[idx+2]]); });
-        
-        while (sp > 0) {
-            const py = stack[--sp], px = stack[--sp];
-            const pIdx = (py * w + px) * 4;
-            if (data[pIdx+3] === 0) continue;
-            
-            let isBg = false;
-            for (let i = 0; i < bgColors.length; i++) {
-                if (Math.abs(data[pIdx]-bgColors[i][0]) + Math.abs(data[pIdx+1]-bgColors[i][1]) + Math.abs(data[pIdx+2]-bgColors[i][2]) < tol) { isBg = true; break; }
+        try {
+          const workingContext = this.workingCanvas.getContext('2d');
+          const imageData = workingContext.getImageData(0, 0, this.workingCanvas.width, this.workingCanvas.height);
+          const data = imageData.data;
+          const width = imageData.width;
+          const height = imageData.height;
+          const tolerance = 65;
+          const visited = new Uint8Array(width * height);
+          const stack = new Uint32Array(width * height * 2);
+          let stackPointer = 0;
+
+          const pushIfValid = (x, y) => {
+            const index = y * width + x;
+            if (!visited[index]) {
+              visited[index] = 1;
+              stack[stackPointer++] = x;
+              stack[stackPointer++] = y;
             }
-            if (isBg) {
-                data[pIdx+3] = 0;
-                if (px > 0) pushIfValid(px-1, py);
-                if (px < w-1) pushIfValid(px+1, py);
-                if (py > 0) pushIfValid(px, py-1);
-                if (py < h-1) pushIfValid(px, py+1);
+          };
+
+          const seeds = [[0, 0], [width - 1, 0], [0, height - 1], [width - 1, height - 1]];
+          const backgroundColours = [];
+          seeds.forEach((seed) => {
+            pushIfValid(seed[0], seed[1]);
+            const index = (seed[1] * width + seed[0]) * 4;
+            backgroundColours.push([data[index], data[index + 1], data[index + 2]]);
+          });
+
+          while (stackPointer > 0) {
+            const y = stack[--stackPointer];
+            const x = stack[--stackPointer];
+            const pixel = (y * width + x) * 4;
+            if (data[pixel + 3] === 0) continue;
+            let isBackground = false;
+            for (let index = 0; index < backgroundColours.length; index++) {
+              const colour = backgroundColours[index];
+              if (Math.abs(data[pixel] - colour[0]) + Math.abs(data[pixel + 1] - colour[1]) + Math.abs(data[pixel + 2] - colour[2]) < tolerance) {
+                isBackground = true;
+                break;
+              }
             }
+            if (isBackground) {
+              data[pixel + 3] = 0;
+              if (x > 0) pushIfValid(x - 1, y);
+              if (x < width - 1) pushIfValid(x + 1, y);
+              if (y > 0) pushIfValid(x, y - 1);
+              if (y < height - 1) pushIfValid(x, y + 1);
+            }
+          }
+          workingContext.putImageData(imageData, 0, 0);
+          this.refreshImageElement();
+        } catch (error) {
+          console.error('Docu Blend Studio automatic background removal failed:', error);
+          alert('Automatic background removal could not process this image. Try a smaller image or use Trace area to remove.');
         }
-        wCtx.putImageData(imgData, 0, 0);
-        this.editingImage.setElement(this.workingCanvas);
-        this.editingImage.dirty = true;
-        this.fCanvas.requestRenderAll();
       },
-      
+
       async exportImage() {
         if (!this.fCanvas || !this.editingImage) return;
+        const priorMaskOpacity = this.maskRect ? this.maskRect.opacity : 1;
+        const priorOutlineVisible = this.shapeOutline ? this.shapeOutline.visible : true;
+        const priorHandleVisible = this.shapeHandle ? this.shapeHandle.visible : true;
         if (this.maskRect) this.maskRect.set('opacity', 0);
-        this.fCanvas.discardActiveObject(); this.fCanvas.requestRenderAll();
+        if (this.shapeOutline) this.shapeOutline.set('visible', false);
+        if (this.shapeHandle) this.shapeHandle.set('visible', false);
+        this.fCanvas.discardActiveObject();
+        this.fCanvas.requestRenderAll();
+
         try {
-          let cx,cy,cw,ch;
-          if(this.currentShapeMask==='none'){
-            const bounds=this.editingImage.getBoundingRect();cx=bounds.left;cy=bounds.top;cw=bounds.width;ch=bounds.height;
-          }else{
-            const size=Math.min(this.fCanvas.width,this.fCanvas.height)*.8;cw=size;ch=size;cx=this.fCanvas.width/2-size/2;cy=this.fCanvas.height/2-size/2;
+          let cropX, cropY, cropWidth, cropHeight;
+          if (this.shapeModel) {
+            cropX = this.shapeModel.x;
+            cropY = this.shapeModel.y;
+            cropWidth = this.shapeModel.width;
+            cropHeight = this.shapeModel.height;
+          } else {
+            const bounds = this.editingImage.getBoundingRect(true, true);
+            const shadowPadding = Math.ceil((Number(document.getElementById('ie-shadow-blur')?.value) || 0) * 2);
+            cropX = Math.max(0, bounds.left - shadowPadding);
+            cropY = Math.max(0, bounds.top - shadowPadding);
+            cropWidth = Math.min(this.fCanvas.width - cropX, bounds.width + shadowPadding * 2);
+            cropHeight = Math.min(this.fCanvas.height - cropY, bounds.height + shadowPadding * 2);
           }
-          const sourceScale=Math.max(.1,Math.max(Math.abs(this.editingImage.scaleX),Math.abs(this.editingImage.scaleY)));
-          let outputMult=Math.min(2048/Math.max(1,cw),2048/Math.max(1,ch),1/sourceScale);outputMult=Math.max(1,outputMult);
-          let outputDataUrl=this.fCanvas.toDataURL({format:'png',left:cx,top:cy,width:cw,height:ch,multiplier:outputMult});
-          if(this.currentShapeMask!=='none'){
-            const eW=Math.max(1,Math.round(cw*outputMult)),eH=Math.max(1,Math.round(ch*outputMult));
-            const canvas=document.createElement('canvas');canvas.width=eW;canvas.height=eH;
-            const context=canvas.getContext('2d');if(!context)throw new Error('The image mask canvas could not be created.');
+          cropWidth = Math.max(1, Math.min(cropWidth, this.fCanvas.width - cropX));
+          cropHeight = Math.max(1, Math.min(cropHeight, this.fCanvas.height - cropY));
+          const sourceScale = Math.max(0.1, Math.max(Math.abs(this.editingImage.scaleX), Math.abs(this.editingImage.scaleY)));
+          let outputMultiplier = Math.min(2048 / Math.max(1, cropWidth), 2048 / Math.max(1, cropHeight), 1 / sourceScale);
+          outputMultiplier = Math.max(1, outputMultiplier);
+          let outputDataUrl = this.fCanvas.toDataURL({
+            format: 'png', left: cropX, top: cropY, width: cropWidth, height: cropHeight, multiplier: outputMultiplier
+          });
+
+          if (this.shapeModel) {
+            const outputWidth = Math.max(1, Math.round(cropWidth * outputMultiplier));
+            const outputHeight = Math.max(1, Math.round(cropHeight * outputMultiplier));
+            const clippedCanvas = document.createElement('canvas');
+            clippedCanvas.width = outputWidth;
+            clippedCanvas.height = outputHeight;
+            const context = clippedCanvas.getContext('2d');
+            if (!context) throw new Error('The custom shape mask could not be created.');
             context.beginPath();
-            if(this.currentShapeMask==='circle')context.arc(eW/2,eH/2,eW/2,0,Math.PI*2);
-            else if(this.currentShapeMask==='triangle'){context.moveTo(eW/2,0);context.lineTo(eW,eH);context.lineTo(0,eH);}
-            else if(this.currentShapeMask==='square')context.rect(0,0,eW,eH);
-            context.closePath();context.clip();
-            const image=new Image();image.decoding='async';image.src=outputDataUrl;
-            await new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=()=>reject(new Error('The cropped image could not be decoded for masking.'));});
-            context.drawImage(image,0,0,eW,eH);
-            outputDataUrl=canvas.toDataURL('image/png');canvas.width=0;canvas.height=0;
+            this.shapeModel.points.forEach((point, index) => {
+              const x = point.x * outputMultiplier;
+              const y = point.y * outputMultiplier;
+              if (index === 0) context.moveTo(x, y);
+              else context.lineTo(x, y);
+            });
+            context.closePath();
+            context.clip();
+            const image = new Image();
+            image.decoding = 'async';
+            image.src = outputDataUrl;
+            await new Promise((resolve, reject) => {
+              image.onload = resolve;
+              image.onerror = () => reject(new Error('The clipped image could not be decoded.'));
+            });
+            context.drawImage(image, 0, 0, outputWidth, outputHeight);
+            outputDataUrl = clippedCanvas.toDataURL('image/png');
+            clippedCanvas.width = clippedCanvas.height = 0;
           }
-          const finalBlob=await (await fetch(outputDataUrl)).blob();
-          if(window.PageCraftExportReliabilityEngine)await window.PageCraftExportReliabilityEngine.validateArtifact(finalBlob,'png');
-          await downloadBlob(finalBlob,'PageCraft_Image.png');
-        }catch(error){
-          const tainted=error?.name==='SecurityError'||/tainted canvas|origin-clean/i.test(String(error?.message||''));
-          const message=tainted?'Image export was blocked because an inserted image is restricted by browser cross-origin rules. Reinsert that asset from a local file, then retry.':(error?.message||'The image could not be exported.');
-          console.error('PageCraft image export failed:',error);alert('Image export failed: '+message+'\n\nYour current editing session remains open.');
-        }finally{
-          if(this.maskRect)this.maskRect.set('opacity',1);
+
+          const finalBlob = await (await fetch(outputDataUrl)).blob();
+          if (window.PageCraftExportReliabilityEngine) {
+            await window.PageCraftExportReliabilityEngine.validateArtifact(finalBlob, 'png');
+          }
+          await downloadBlob(finalBlob, 'Docu_Blend_Studio_Image.png');
+        } catch (error) {
+          const tainted = error?.name === 'SecurityError' || /tainted canvas|origin-clean/i.test(String(error?.message || ''));
+          const message = tainted
+            ? 'Image export was blocked because an inserted image is restricted by browser cross-origin rules. Reinsert that asset from a local file, then retry.'
+            : (error?.message || 'The image could not be exported.');
+          console.error('Docu Blend Studio image export failed:', error);
+          alert('Image export failed: ' + message + '\n\nYour current editing session remains open.');
+        } finally {
+          if (this.maskRect) this.maskRect.set('opacity', priorMaskOpacity);
+          if (this.shapeOutline) this.shapeOutline.set('visible', priorOutlineVisible);
+          if (this.shapeHandle) this.shapeHandle.set('visible', priorHandleVisible);
           this.fCanvas.requestRenderAll();
         }
       }
     };
+
 
     /** AccuWrite Engine */
     const AccuWriteEngine = {
