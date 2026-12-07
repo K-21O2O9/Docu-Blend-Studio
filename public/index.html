@@ -12916,8 +12916,28 @@ $('uf-undo').addEventListener('click',undoMultiFormat);$('uf-redo').addEventList
       if (!openButton || !overlay || !frame || !closeButton) return;
       const K2X_URL = 'https://k2-x.onrender.com/';
       let isOpen = false;
+      function closeAllDrawersForK2X() {
+        try {
+          if (typeof DrawerController !== 'undefined') {
+            DrawerController.closeLeft?.();
+            DrawerController.closeRight?.();
+          }
+        } catch (error) {
+          console.warn('Could not close the navigation drawers before opening K2-X:', error);
+        }
+        // Also force both drawers visually closed while their close animations finish.
+        for (const side of ['left', 'right']) {
+          const container = document.getElementById(side + '-drawer-container');
+          const panel = document.getElementById(side + '-drawer-panel');
+          const backdrop = document.getElementById(side + '-drawer-backdrop');
+          container?.classList.add('pointer-events-none');
+          panel?.classList.add(side === 'left' ? 'translate-x-[-100%]' : 'translate-x-[100%]');
+          backdrop?.classList.remove('opacity-100');
+          backdrop?.classList.add('opacity-0');
+        }
+      }
       function openK2X() {
-        if (window.DrawerController && typeof window.DrawerController.closeLeft === 'function') window.DrawerController.closeLeft();
+        closeAllDrawersForK2X();
         if (!isOpen) { frame.src = K2X_URL; isOpen = true; }
         overlay.classList.remove('hidden');
         overlay.setAttribute('aria-hidden', 'false');
