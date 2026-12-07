@@ -245,7 +245,7 @@
     .uf-rich-editor .uf-object-selected{outline:2px solid #38bdf8!important;outline-offset:3px}
     .uf-modal-backdrop{position:fixed;inset:0;z-index:95;background:#000c;backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:12px}
     .uf-modal-backdrop.open{display:flex}
-    .uf-modal{width:min(760px,100%);max-height:min(92dvh,900px);overflow:auto;background:#09090b;border:1px solid #164e63;border-radius:20px;box-shadow:0 28px 90px #000b;color:#f4f4f5}
+    .uf-modal{width:min(760px,100%);max-height:min(92dvh,900px);overflow:auto;background:#09090b;border:1px solid #7f1d3a;border-radius:20px;box-shadow:0 28px 90px #000b;color:#f4f4f5}
     .uf-modal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
     .uf-modal-field{display:flex;flex-direction:column;gap:5px;min-width:0;font-size:11px;color:#a1a1aa}
     .uf-modal-field input,.uf-modal-field select{width:100%;min-width:0;background:#18181b;border:1px solid #3f3f46;border-radius:9px;padding:9px;color:#fff;font-size:13px}
@@ -253,7 +253,7 @@
     .uf-table-preview{overflow:auto;background:#1c1c20;border:1px solid #3f3f46;border-radius:12px;padding:12px;min-height:90px}
     .uf-table-preview table{border-collapse:collapse;width:100%;background:#fff;color:#171717;font-size:11px}
     .uf-table-preview td,.uf-table-preview th{border:1px solid #a1a1aa;padding:6px;text-align:left}
-    .uf-table-context{border:1px solid #0e749055;background:linear-gradient(140deg,#102638,#101013);border-radius:13px;padding:11px;display:flex;flex-direction:column;gap:9px}
+    .uf-table-context{border:1px solid #0e749055;background:linear-gradient(140deg,#29111b,#101013);border-radius:13px;padding:11px;display:flex;flex-direction:column;gap:9px}
     .uf-context-badge{font-size:10px;color:#bae6fd;background:#164e6344;border:1px solid #0e749055;border-radius:999px;padding:4px 8px;display:inline-flex;align-self:flex-start}
     .uf-mini-input{min-width:0;width:100%;background:#09090b;border:1px solid #404040;color:#f5f5f5;border-radius:8px;padding:8px;font-size:12px}
     .uf-rich-toolbar{display:flex;flex-wrap:wrap;gap:6px}
@@ -446,7 +446,7 @@
       #document-wrapper { padding:6px 0 40px; }
       .pdf-page-container { margin-bottom:26px; }
       #bottom-nav { bottom:12px; left:auto; right:22px; width:auto; border:0; background:transparent; }
-      #bottom-nav .glass-panel { background:#101014ed; border-color:#123047; }
+      #bottom-nav .glass-panel { background:#101014ed; border-color:#4c1325; }
     }
     @media (max-width:900px) {
       #pc-desktop-bar { min-height:42px; padding:4px 8px; }
@@ -606,7 +606,7 @@
     .pc-pptx-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px;background:#111015;border-bottom:1px solid #39202b;flex:0 0 auto}
     .pc-pptx-toolbar-group{display:flex;align-items:center;gap:5px;min-width:0;flex-wrap:wrap}
     .pc-pptx-toolbar button,.pc-pptx-toolbar select,.pc-pptx-present-controls button{min-height:34px;border:1px solid #40343b;background:#1b171c;color:#e7e1e5;border-radius:8px;padding:6px 9px;font-size:10px;font-weight:650;display:inline-flex;align-items:center;justify-content:center;gap:6px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-    .pc-pptx-toolbar button:hover{border-color:#0284c7;color:#bae6fd;background:#142536}
+    .pc-pptx-toolbar button:hover{border-color:#0284c7;color:#bae6fd;background:#29141d}
     .pc-pptx-toolbar button.danger{color:#bae6fd}
     .pc-pptx-toolbar button:disabled{opacity:.35;pointer-events:none}
     .pc-pptx-toolbar select{max-width:125px;padding:6px 7px}
@@ -621,17 +621,17 @@
     .pc-pptx-panel-title span{font-size:9px;color:#8e858b}
     .pc-pptx-thumbnails{padding:9px;display:flex;flex-direction:column;gap:10px;overflow:auto;min-height:0;flex:1 1 auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin}
     .pc-pptx-thumb{display:flex;flex-direction:column;gap:5px;align-items:stretch;flex:0 0 auto;background:transparent;color:#c9c2c8;border:1px solid transparent;border-radius:9px;padding:5px;text-align:left;min-width:0;content-visibility:auto;contain-intrinsic-size:150px 126px}
-    .pc-pptx-thumb:hover{background:#21171e;border-color:#1e526d}
-    .pc-pptx-thumb.active{background:#102638;border-color:#38bdf8;box-shadow:0 0 0 1px #38bdf840}
+    .pc-pptx-thumb:hover{background:#21171e;border-color:#6b263e}
+    .pc-pptx-thumb.active{background:#28131d;border-color:#38bdf8;box-shadow:0 0 0 1px #38bdf840}
     .pc-pptx-thumb-number{font-size:9px;color:#aaa0a7;font-variant-numeric:tabular-nums}
     .pc-pptx-thumb-frame{position:relative;display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/9;overflow:hidden;background:#fff;border-radius:4px;box-shadow:0 4px 12px #0007}
     .pc-pptx-thumb-scene{position:relative;left:auto;top:auto;display:block;flex:0 0 auto}
     .pc-pptx-thumb-caption{font-size:9px;color:#aaa0a7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .pc-pptx-stage{display:flex;flex-direction:column;min-width:0;min-height:0;flex:1 1 auto;background:#161419;position:relative;overflow:hidden}
     .pc-pptx-stage-label{height:34px;flex:0 0 auto;padding:0 12px;display:flex;align-items:center;justify-content:space-between;color:#88818a;font-size:9px;border-bottom:1px solid #27232a}
-    .pc-pptx-stage-view{display:flex;align-items:center;justify-content:center;min-height:0;flex:1 1 auto;overflow:auto;padding:10px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:#1e526d transparent}
+    .pc-pptx-stage-view{display:flex;align-items:center;justify-content:center;min-height:0;flex:1 1 auto;overflow:auto;padding:10px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:#6b263e transparent}
     .pc-pptx-stage-view::-webkit-scrollbar{width:10px;height:10px}
-    .pc-pptx-stage-view::-webkit-scrollbar-thumb{background:#1e526d;border-radius:999px;border:2px solid transparent;background-clip:padding-box}
+    .pc-pptx-stage-view::-webkit-scrollbar-thumb{background:#6b263e;border-radius:999px;border:2px solid transparent;background-clip:padding-box}
     .pc-pptx-stage-view::-webkit-scrollbar-track{background:transparent}
     /* Coarse pointers (phones/tablets): prioritize finger panning inside the stage */
     @media(pointer:coarse){
@@ -671,7 +671,7 @@
     .pc-pptx-render-audit{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:7px 11px;background:#100e12;border-top:1px solid #30242b;color:#aaa1a9;font-size:10px;line-height:1.4}
     .pc-pptx-render-audit strong{color:#f4eaf0;font-weight:700}
     .pc-pptx-render-audit .has-errors{color:#bae6fd}
-    .pc-pptx-render-audit button{border:1px solid #164e63;background:#102638;color:#bae6fd;border-radius:7px;padding:5px 8px;font-size:10px;font-weight:700}
+    .pc-pptx-render-audit button{border:1px solid #7f1d3a;background:#28131d;color:#bae6fd;border-radius:7px;padding:5px 8px;font-size:10px;font-weight:700}
     .pc-pptx-text:focus{outline:none}
     .pc-pptx-image{display:block;width:100%;height:100%;max-width:none;object-fit:fill;pointer-events:none;visibility:visible;opacity:1}
     .pc-pptx-object.is-unsupported{border:1px dashed #c2410c!important;background:#fff7ed!important;color:#9a3412!important}
@@ -693,9 +693,9 @@
     .pc-pptx-field input[type=color]{padding:3px}
     .pc-pptx-prop-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
     .pc-pptx-prop-actions button{min-height:34px;border:1px solid #45323c;background:#211920;color:#e8e0e6;border-radius:7px;padding:6px;font-size:9px}
-    .pc-pptx-prop-actions button.danger{border-color:#854d0e;color:#bae6fd}
+    .pc-pptx-prop-actions button.danger{border-color:#7f1d1d;color:#bae6fd}
     .pc-pptx-property-note{font-size:9px;line-height:1.5;color:#918790;margin:0}
-    .pc-pptx-render-error{max-width:680px;margin:clamp(18px,5vw,56px) auto;padding:clamp(18px,4vw,34px);border:1px solid #164e63;border-radius:14px;background:linear-gradient(145deg,#171017,#0c0b0e);color:#f4eaf0;box-shadow:0 18px 60px #0008}
+    .pc-pptx-render-error{max-width:680px;margin:clamp(18px,5vw,56px) auto;padding:clamp(18px,4vw,34px);border:1px solid #7f1d3a;border-radius:14px;background:linear-gradient(145deg,#171017,#0c0b0e);color:#f4eaf0;box-shadow:0 18px 60px #0008}
     .pc-pptx-render-error strong{display:block;font-size:16px;margin-bottom:8px}
     .pc-pptx-render-error p{font-size:12px;line-height:1.55;color:#bae6fd;overflow-wrap:anywhere}
     .pc-pptx-render-error button{margin-top:8px;padding:10px 14px;border-radius:9px;background:#0e7490;color:white;font-size:12px;font-weight:700}
@@ -712,7 +712,7 @@
     .pc-pptx-presenting .pc-pptx-stage{height:100%!important;min-height:0!important;border:0!important;border-radius:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;background:#050508!important}
     .pc-pptx-presenting .pc-pptx-stage-view{flex:1 1 auto!important;width:100%!important;height:100%!important;padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(56px,calc(env(safe-area-inset-bottom) + 48px)) max(8px,env(safe-area-inset-left))!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important;touch-action:none!important;user-select:none!important;-webkit-user-select:none!important}
     .pc-pptx-presenting .pc-pptx-slide-shell{box-shadow:0 18px 60px #000a,0 0 0 1px #ffffff14!important;margin:0 auto!important}
-    .pc-pptx-presenting .pc-pptx-present-controls{position:fixed;display:flex;align-items:center;justify-content:center;gap:12px;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2147483000;background:#111116f2;border:1px solid #1e526d;border-radius:14px;padding:8px 12px;box-shadow:0 8px 28px #0009;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+    .pc-pptx-presenting .pc-pptx-present-controls{position:fixed;display:flex;align-items:center;justify-content:center;gap:12px;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2147483000;background:#111116f2;border:1px solid #6b263e;border-radius:14px;padding:8px 12px;box-shadow:0 8px 28px #0009;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
     .pc-pptx-presenting .pc-pptx-present-controls button{min-width:42px;min-height:40px}
     .pc-pptx-presenting .pc-pptx-present-controls span{font-size:11px;color:#f4eaf0;white-space:nowrap;font-variant-numeric:tabular-nums}
     .pc-pptx-presenting .pc-pptx-object{pointer-events:none!important}
@@ -786,7 +786,7 @@
     .pc-pptx-object.is-text{display:flex;flex-direction:column}
     .pc-pptx-object.is-image{overflow:hidden}
     .pc-pptx-image{max-width:none}
-    @media(max-width:1050px){.pc-pptx-properties-panel{display:none}.pc-pptx-workspace.properties-open .pc-pptx-properties-panel{display:flex;position:absolute;right:10px;top:54px;bottom:50px;width:min(320px,calc(100% - 20px));max-height:calc(100% - 104px);border:1px solid #1e526d;border-radius:12px;box-shadow:0 18px 55px #000c;z-index:25}}
+    @media(max-width:1050px){.pc-pptx-properties-panel{display:none}.pc-pptx-workspace.properties-open .pc-pptx-properties-panel{display:flex;position:absolute;right:10px;top:54px;bottom:50px;width:min(320px,calc(100% - 20px));max-height:calc(100% - 104px);border:1px solid #6b263e;border-radius:12px;box-shadow:0 18px 55px #000c;z-index:25}}
     @media(max-width:720px){.pc-pptx-workspace.properties-open .pc-pptx-properties-panel{left:8px;right:8px;top:auto;bottom:44px;width:auto;max-height:52%;border-radius:12px;background:#100e12}.pc-pptx-properties{max-height:none;min-height:0}.pc-pptx-toolbar #pc-pptx-properties-toggle{margin-left:auto}}
     #pc-pptx-toggle-thumbnails{display:none}
     @media(max-width:720px){#pc-pptx-toggle-thumbnails{display:inline-flex;align-items:center;gap:5px}.pc-pptx-workspace.thumbs-collapsed .pc-pptx-slide-panel{display:none!important}.pc-pptx-workspace.thumbs-open .pc-pptx-slide-panel{display:flex!important;max-height:156px}.pc-pptx-workspace.thumbs-open .pc-pptx-thumbnails{max-height:112px}.pc-pptx-workspace.thumbs-open .pc-pptx-panel-title{height:30px}}
@@ -1092,8 +1092,8 @@
 
 
 /* Single control for collapsing and restoring the complete PPTX tools panel. */
-.pc-pptx-tools-toggle{flex:0 0 auto;min-height:34px;padding:6px 10px;border:1px solid #1e526d;border-radius:8px;background:#0d1723;color:#bae6fd;font-size:10px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;touch-action:manipulation}
-.pc-pptx-tools-toggle:hover{background:#142536;border-color:#0284c7}
+.pc-pptx-tools-toggle{flex:0 0 auto;min-height:34px;padding:6px 10px;border:1px solid #6b263e;border-radius:8px;background:#25121b;color:#bae6fd;font-size:10px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;touch-action:manipulation}
+.pc-pptx-tools-toggle:hover{background:#351522;border-color:#0284c7}
 .pc-pptx-tools-toggle i{color:#bae6fd}
 .pc-pptx-workspace.pc-pptx-tools-collapsed .pc-pptx-toolbar{justify-content:flex-end;min-height:42px;padding:4px 7px;border-bottom:1px solid #39202b}
 .pc-pptx-workspace.pc-pptx-tools-collapsed .pc-pptx-toolbar-group{display:none!important}
@@ -1255,7 +1255,7 @@
     }
     #image-editor-overlay .ie-editor-action-danger {
       color: #bae6fd;
-      border-color: #1e526d;
+      border-color: #713044;
     }
     #image-editor-overlay .ie-action-wide {
       width: 100%;
@@ -1496,7 +1496,7 @@
     #image-editor-overlay .ie-header-freehand {
       min-height:36px; min-width:40px; display:inline-flex; align-items:center; justify-content:center; gap:6px;
       padding:7px 10px; border:1px solid rgba(190,24,93,.55); border-radius:9px;
-      background:#0d1723; color:#bae6fd; font-size:11px; font-weight:750; touch-action:manipulation;
+      background:#25121b; color:#bae6fd; font-size:11px; font-weight:750; touch-action:manipulation;
     }
     #image-editor-overlay .ie-header-freehand[aria-pressed="true"] {
       background:linear-gradient(110deg,#0e7490,#38bdf8); border-color:#7dd3fc;
@@ -1697,7 +1697,7 @@
 .k2x-shell-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
 .k2x-open-new{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:0 11px;border:1px solid #3f2730;border-radius:9px;background:#191116;color:#bae6fd;text-decoration:none;font-size:11px;font-weight:700}
 .k2x-close{display:grid;place-items:center;width:36px;height:36px;flex:0 0 36px;border:1px solid #3f3f46;border-radius:9px;background:#202027;color:#e5e7eb;font-size:15px;cursor:pointer;touch-action:manipulation}
-.k2x-close:hover{border-color:#0284c7;background:#142536;color:#fff}
+.k2x-close:hover{border-color:#0284c7;background:#2b1720;color:#fff}
 .k2x-frame{display:block;width:100%;height:100%;min-width:0;min-height:0;flex:1 1 auto;border:0;background:#08080c}
 @media(max-width:420px){.k2x-launch-card{gap:9px;padding:10px}.k2x-launch-mark{width:36px;height:36px;flex-basis:36px}.k2x-launch-action span{display:none}.k2x-shell-header{min-height:58px;padding-left:9px;padding-right:9px;gap:6px}.k2x-shell-mark{width:34px;height:34px;flex-basis:34px}.k2x-shell-subtitle{font-size:8px}.k2x-open-new{width:34px;min-height:34px;padding:0;font-size:12px}.k2x-open-new span{display:none}.k2x-close{width:34px;height:34px;flex-basis:34px}}
 @media(prefers-reduced-motion:reduce){.k2x-launch-card{transition:none}}
@@ -9249,7 +9249,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
         const id='object-'+Date.now()+'-'+Math.random().toString(36).slice(2,6);
         let obj;
         if(type==='text')obj={id,type:'text',name:'Text box',x:30,y:30,w:40,h:22,rotation:0,fill:'transparent',fontFace:'Arial',fontSize:22,fontColor:'#202020',text:'Edit this text',textHtml:'<div>Edit this text</div>',inset:{l:8,r:8,t:6,b:6},verticalAlign:'middle'};
-        else {const allowed=['rect','roundRect','ellipse','triangle','line','diamond','parallelogram','hexagon','pentagon','chevron','star5'];const shapeType=allowed.includes(type)?type:'rect';obj={id,type:'shape',name:shapeType==='roundRect'?'Rounded rectangle':shapeType.charAt(0).toUpperCase()+shapeType.slice(1),shapeType,x:35,y:32,w:25,h:22,rotation:0,fill:shapeType==='line'?'transparent':'#FCE7F3',fillCss:shapeType==='line'?'transparent':'#FCE7F3',stroke:'#0284c7',strokeWidth:1.5,opacity:1};}
+        else {const allowed=['rect','roundRect','ellipse','triangle','line','diamond','parallelogram','hexagon','pentagon','chevron','star5'];const shapeType=allowed.includes(type)?type:'rect';obj={id,type:'shape',name:shapeType==='roundRect'?'Rounded rectangle':shapeType.charAt(0).toUpperCase()+shapeType.slice(1),shapeType,x:35,y:32,w:25,h:22,rotation:0,fill:shapeType==='line'?'transparent':'#FCE7F3',fillCss:shapeType==='line'?'transparent':'#FCE7F3',stroke:'#BE123C',strokeWidth:1.5,opacity:1};}
         slide.objects.push(obj);S.selectedSlideObjectId=id;pptxMarkChanged();renderSlides();scheduleSave();
       }
       function insertPptxImage(file) {
