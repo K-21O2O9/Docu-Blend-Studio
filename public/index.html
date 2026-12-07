@@ -12919,9 +12919,9 @@ $('uf-undo').addEventListener('click',undoMultiFormat);$('uf-redo').addEventList
       let isOpen = false;
       function closeAllDrawersForK2X() {
         try {
-          if (typeof DrawerController !== 'undefined') {
-            DrawerController.closeLeft?.();
-            DrawerController.closeRight?.();
+          if (window.DrawerController) {
+            window.DrawerController.closeLeft?.();
+            window.DrawerController.closeRight?.();
           }
         } catch (error) {
           console.warn('Could not close the navigation drawers before opening K2-X:', error);
