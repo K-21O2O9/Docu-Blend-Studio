@@ -10158,7 +10158,58 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   .k2x-shell-subtitle{max-width:150px}
   .k2x-module-tag{font-size:7px}
 }
-</style>`)+'</head><body>'+clean+'</body></html>';frame.srcdoc=doc;}const preview=$('uf-preview');if(preview&&!frame){preview.innerHTML=simpleMarkdown($('uf-markdown').value);preview.querySelectorAll('a').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer';});}}
+</style>`)+'</head><body>'+clean+'
+<style id="docu-empty-workspace-cleanup">
+/* Keep the landing workspace calm; reveal editing chrome only after a file opens. */
+body:not(.docu-has-open-document) #pc-desktop-bar,
+body:not(.docu-has-open-document) #uf-toolbar,
+body:not(.docu-has-open-document) .uf-document-bar,
+body:not(.docu-has-open-document) #bottom-nav,
+body:not(.docu-has-open-document) #pdf-zoom-controls,
+body:not(.docu-has-open-document) #write-history-controls,
+body:not(.docu-has-open-document) .pc-view-controls,
+body:not(.docu-has-open-document) #uf-toolbar-toggle { display:none!important; }
+body.docu-has-open-document #pc-desktop-bar,
+body.docu-has-open-document #bottom-nav { display:flex; }
+#bottom-nav .font-mono { color:#ff7892!important; }
+#bottom-page-num,#bottom-page-count { font-variant-numeric:tabular-nums; }
+#bottom-nav[aria-hidden="true"] { display:none!important; }
+@media(max-width:720px){
+ body:not(.docu-has-open-document) > header > div:last-child #btn-undo,
+ body:not(.docu-has-open-document) > header > div:last-child #btn-redo,
+ body:not(.docu-has-open-document) > header > div:last-child #pdf-zoom-controls,
+ body:not(.docu-has-open-document) > header > div:last-child #write-history-controls { display:none!important; }
+}
+</style>
+<script id="docu-empty-workspace-state">
+(function(){
+ const body=document.body;
+ const drop=document.getElementById('drop-zone');
+ const wrapper=document.getElementById('document-wrapper');
+ const state=document.getElementById('pc-desktop-file-state');
+ const count=document.getElementById('bottom-page-count');
+ const number=document.getElementById('bottom-page-num');
+ const nav=document.getElementById('bottom-nav');
+ function sync(){
+   const total=Number(count?.textContent||0);
+   const stateText=(state?.textContent||'').trim().toLowerCase();
+   const opened=Boolean((drop&&drop.classList.contains('hidden')) || (stateText && stateText!=='no document open' && stateText!=='ready'));
+   body.classList.toggle('docu-has-open-document',opened);
+   if(nav){nav.setAttribute('aria-hidden',String(!opened));}
+   if(!opened){if(count)count.textContent='0';if(number)number.textContent='0';}
+   else if(count&&Number(count.textContent)<1&&wrapper?.children.length){count.textContent=String(wrapper.querySelectorAll('.pdf-page-container').length||1);}
+ }
+ if(drop&&'MutationObserver'in window)new MutationObserver(sync).observe(drop,{attributes:true,attributeFilter:['class']});
+ if(wrapper&&'MutationObserver'in window)new MutationObserver(sync).observe(wrapper,{childList:true,subtree:true});
+ if(state&&'MutationObserver'in window)new MutationObserver(sync).observe(state,{childList:true,characterData:true,subtree:true});
+ if(count&&'MutationObserver'in window)new MutationObserver(sync).observe(count,{childList:true,characterData:true,subtree:true});
+ document.addEventListener('DOMContentLoaded',sync,{once:true});
+ window.addEventListener('load',sync,{once:true});
+ sync();
+})();
+</script>
+
+</body></html>';frame.srcdoc=doc;}const preview=$('uf-preview');if(preview&&!frame){preview.innerHTML=simpleMarkdown($('uf-markdown').value);preview.querySelectorAll('a').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer';});}}
       function spreadsheetCellCss(cell){const st=cell?.s||{},rgb=v=>{if(!v)return '';const str=String(v.rgb||v);return '#'+str.slice(-6);};const bits=[];if(st.fill?.fgColor?.rgb)bits.push('background:'+rgb(st.fill.fgColor.rgb));if(st.font?.color?.rgb)bits.push('color:'+rgb(st.font.color.rgb));if(st.font?.sz)bits.push('font-size:'+st.font.sz+'px');if(st.font?.bold)bits.push('font-weight:700');if(st.font?.italic)bits.push('font-style:italic');if(st.alignment?.horizontal)bits.push('text-align:'+st.alignment.horizontal);if(st.alignment?.wrapText)bits.push('white-space:normal');return bits.length?' style="'+bits.join(';')+'"':'';}
       function renderSheet(){
         const c=S.current,XLSX=window.XLSX;if(!XLSX)return;
