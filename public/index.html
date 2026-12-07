@@ -12906,7 +12906,7 @@ $('uf-undo').addEventListener('click',undoMultiFormat);$('uf-redo').addEventList
         <button type="button" id="btn-close-k2x" class="k2x-close" aria-label="Close K2-X workspace" title="Close K2-X"><i class="fa-solid fa-xmark" aria-hidden="true"></i><span class="k2x-close-label">Close</span></button>
       </div>
     </header>
-    <iframe id="k2x-frame" class="k2x-frame" src="about:blank" title="K2-X AI — document creation and editing" loading="lazy" allow="webgpu; clipboard-read; clipboard-write; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <iframe id="k2x-frame" class="k2x-frame" src="about:blank" title="K2-X AI — document creation and editing" loading="eager" allow="webgpu; clipboard-read; clipboard-write; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
   </section>
   <script>
     (function () {
@@ -12917,6 +12917,38 @@ $('uf-undo').addEventListener('click',undoMultiFormat);$('uf-redo').addEventList
       if (!openButton || !overlay || !frame || !closeButton) return;
       const K2X_URL = 'https://k2-x.onrender.com/';
       let isOpen = false;
+      let loadTimer = null;
+      let frameLoaded = false;
+
+      // Keep the embedded workspace usable on browsers that block cross-site
+      // WebGPU or fail to load third-party resources. The direct link is always
+      // available in the header; this panel appears when the iframe is slow.
+      const frameFallback = document.createElement('div');
+      frameFallback.hidden = true;
+      frameFallback.setAttribute('role', 'status');
+      frameFallback.setAttribute('aria-live', 'polite');
+      frameFallback.style.cssText = 'flex:0 0 auto;padding:10px 14px;background:#211018;border-top:1px solid #5A1428;color:#f5dce5;font:12px/1.45 system-ui,sans-serif;';
+      const fallbackCopy = document.createElement('span');
+      fallbackCopy.textContent = 'K2-X is taking longer than expected in this embedded browser view. ';
+      const fallbackLink = document.createElement('a');
+      fallbackLink.href = K2X_URL;
+      fallbackLink.target = '_blank';
+      fallbackLink.rel = 'noopener noreferrer';
+      fallbackLink.textContent = 'Open K2-X in a new tab';
+      fallbackLink.style.cssText = 'color:#FF9CB0;font-weight:700;text-decoration:underline;';
+      frameFallback.append(fallbackCopy, fallbackLink);
+      overlay.appendChild(frameFallback);
+
+      frame.addEventListener('load', () => {
+        if (!isOpen || frame.getAttribute('src') === 'about:blank') return;
+        frameLoaded = true;
+        if (loadTimer) clearTimeout(loadTimer);
+        loadTimer = null;
+        frameFallback.hidden = true;
+      });
+      frame.addEventListener('error', () => {
+        if (isOpen) frameFallback.hidden = false;
+      });
       function closeAllDrawersForK2X() {
         try {
           if (window.DrawerController) {
@@ -12939,7 +12971,16 @@ $('uf-undo').addEventListener('click',undoMultiFormat);$('uf-redo').addEventList
       }
       function openK2X() {
         closeAllDrawersForK2X();
-        if (!isOpen) { frame.src = K2X_URL; isOpen = true; }
+        if (!isOpen) {
+          frameLoaded = false;
+          frameFallback.hidden = true;
+          frame.src = K2X_URL;
+          isOpen = true;
+          if (loadTimer) clearTimeout(loadTimer);
+          loadTimer = setTimeout(() => {
+            if (isOpen && !frameLoaded) frameFallback.hidden = false;
+          }, 12000);
+        }
         overlay.classList.remove('hidden');
         overlay.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
@@ -12949,6 +12990,9 @@ $('uf-undo').addEventListener('click',undoMultiFormat);$('uf-redo').addEventList
         overlay.classList.add('hidden');
         overlay.setAttribute('aria-hidden', 'true');
         document.body.style.overflow = '';
+        if (loadTimer) clearTimeout(loadTimer);
+        loadTimer = null;
+        frameFallback.hidden = true;
         if (isOpen) { frame.src = 'about:blank'; isOpen = false; }
         openButton.focus({ preventScroll: true });
       }
