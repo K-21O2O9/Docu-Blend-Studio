@@ -10159,8 +10159,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   .k2x-shell-subtitle{max-width:150px}
   .k2x-module-tag{font-size:7px}
 }
-</style>`)+'</head><body>'+clean+'
-</body></html>';frame.srcdoc=doc;}const preview=$('uf-preview');if(preview&&!frame){preview.innerHTML=simpleMarkdown($('uf-markdown').value);preview.querySelectorAll('a').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer';});}}
+</style>`)+'</head><body>'+clean+'</body></html>';frame.srcdoc=doc;}const preview=$('uf-preview');if(preview&&!frame){preview.innerHTML=simpleMarkdown($('uf-markdown').value);preview.querySelectorAll('a').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer';});}}
       function spreadsheetCellCss(cell){const st=cell?.s||{},rgb=v=>{if(!v)return '';const str=String(v.rgb||v);return '#'+str.slice(-6);};const bits=[];if(st.fill?.fgColor?.rgb)bits.push('background:'+rgb(st.fill.fgColor.rgb));if(st.font?.color?.rgb)bits.push('color:'+rgb(st.font.color.rgb));if(st.font?.sz)bits.push('font-size:'+st.font.sz+'px');if(st.font?.bold)bits.push('font-weight:700');if(st.font?.italic)bits.push('font-style:italic');if(st.alignment?.horizontal)bits.push('text-align:'+st.alignment.horizontal);if(st.alignment?.wrapText)bits.push('white-space:normal');return bits.length?' style="'+bits.join(';')+'"':'';}
       function renderSheet(){
         const c=S.current,XLSX=window.XLSX;if(!XLSX)return;
