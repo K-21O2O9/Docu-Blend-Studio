@@ -27,7 +27,8 @@
 
   <!-- Tailwind utilities are compiled locally during npm run build. -->
   <link rel="stylesheet" href="/vendor/tailwind.css">
-  <!-- FontAwesome -->
+  <!-- FontAwesome: copied locally during the production build -->
+  <link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css">
   
   
   <!-- Google Fonts -->
@@ -2490,7 +2491,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
       <h3 class="text-base sm:text-lg font-bold text-white mb-2">Your workspace starts here</h3>
       <p class="text-xs sm:text-sm text-neutral-400 mb-6 leading-relaxed">Open or drop a supported document. Edit locally and export in its native format. Your files stay on this device.</p>
       <div class="flex flex-col gap-3 w-full">
-        <button class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-700 to-cyan-600 text-white font-semibold text-xs sm:text-sm shadow-lg shadow-cyan-950/50 transition-all pointer-events-none">Browse Files</button>
+        <button id="empty-browse-files" type="button" class="px-5 py-3.5 rounded-xl bg-gradient-to-r from-rose-800 to-rose-600 text-white font-semibold text-sm shadow-lg shadow-rose-950/40 transition-all hover:brightness-110 active:scale-[.99] cursor-pointer">Browse Files</button>
         <button id="empty-new-document" class="px-5 py-2.5 rounded-xl bg-neutral-900 border border-cyan-900/50 text-cyan-200 font-semibold text-xs sm:text-sm hover:bg-cyan-950/40 transition">Create a new document</button>
         <button id="btn-restore-session" class="hidden px-5 py-2.5 rounded-xl bg-neutral-800 border border-cyan-950 hover:bg-neutral-700 text-cyan-300 font-semibold text-xs sm:text-sm transition-all shadow-md">Restore Last Session</button>
       </div>
@@ -13164,12 +13165,6 @@ body[data-workspace-state="document"] #bottom-nav:not(.hidden){display:flex!impo
 })();
 </script>
 
-<style id="docu-icon-fallback">
-/* The old Font Awesome URL pointed to a file that is not in this repository.
-   Keep controls legible offline and on mobile browsers without external icon CDNs. */
-.fa-solid,.fa-regular,.fa-brands{font-family:Arial,sans-serif!important;font-style:normal!important;font-weight:700!important;line-height:1;display:inline-flex;align-items:center;justify-content:center}
-.fa-solid::before,.fa-regular::before,.fa-brands::before{font-size:1em}
-.fa-bars::before{content:"☰"}.fa-file-signature::before{content:"▤"}.fa-cloud-arrow-up::before{content:"↑"}.fa-folder-open::before{content:"▱"}.fa-file-export::before{content:"⇧"}.fa-expand::before{content:"⛶"}.fa-rotate-left::before{content:"↶"}.fa-rotate-right::before{content:"↷"}.fa-minus::before{content:"−"}.fa-plus::before{content:"＋"}.fa-pen::before{content:"✎"}.fa-bars-staggered::before{content:"☷"}.fa-arrows-left-right::before{content:"↔"}.fa-arrows-up-down::before{content:"↕"}.fa-crosshairs::before{content:"⊕"}.fa-bullseye::before{content:"◎"}.fa-chevron-left::before{content:"‹"}.fa-chevron-right::before{content:"›"}.fa-bold::before{content:"B"}.fa-italic::before{content:"I"}.fa-underline::before{content:"U"}.fa-strikethrough::before{content:"S̶"}.fa-download::before{content:"↓"}.fa-upload::before{content:"↑"}.fa-trash::before{content:"⌫"}.fa-copy::before{content:"▣"}.fa-image::before{content:"▧"}.fa-file::before{content:"▤"}.fa-file-pdf::before{content:"PDF"}.fa-file-word::before{content:"W"}.fa-file-excel::before{content:"X"}.fa-file-powerpoint::before{content:"P"}.fa-search::before{content:"⌕"}.fa-xmark::before{content:"×"}.fa-check::before{content:"✓"}.fa-gear::before{content:"⚙"}.fa-wand-magic-sparkles::before{content:"✧"}.fa-rotate::before{content:"↻"}.fa-undo::before{content:"↶"}.fa-redo::before{content:"↷"}.fa-hand::before{content:"☞"}.fa-highlighter::before{content:"▰"}.fa-eraser::before{content:"▱"}.fa-palette::before{content:"◒"}.fa-shapes::before{content:"◇"}.fa-table::before{content:"▦"}.fa-list::before{content:"☷"}.fa-align-left::before{content:"≡"}.fa-align-center::before{content:"≋"}.fa-align-right::before{content:"≡"}.fa-print::before{content:"▤"}.fa-share::before{content:"↗"}.fa-link::before{content:"↗"}.fa-circle-info::before{content:"ⓘ"}.fa-circle-question::before{content:"?"}.fa-cloud::before{content:"☁"}.fa-spinner::before{content:"◌"}.fa-arrow-left::before{content:"←"}.fa-arrow-right::before{content:"→"}.fa-arrow-up::before{content:"↑"}.fa-arrow-down::before{content:"↓"}
-</style>
+
 </body>
 </html>
