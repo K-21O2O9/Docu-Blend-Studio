@@ -1777,6 +1777,15 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 @media(prefers-reduced-motion:reduce){
  .k2x-launch-card,.tool-btn,.drawer-overlay,.drawer-content{transition:none!important}
 }
+
+/* Remove leftover cool-toned accents from legacy modules and tool controls */
+[class*="from-cyan-"],[class*="to-cyan-"],[class*="from-sky-"],[class*="to-sky-"],[class*="from-blue-"],[class*="to-blue-"]{--tw-gradient-from:#DC143C!important;--tw-gradient-to:#A30F2D!important}
+.k2x-module-shell,.k2x-launch-card,.k2x-overlay,.uf-menu-card,.uf-modal,.uf-context-panel{background:#0B0B0F!important;border-color:#451323!important}
+.k2x-module-heading-icon,.k2x-launch-mark,.section-icon,.tool-btn.active{background:#241018!important;color:#FF718A!important;border-color:#5A1428!important}
+.k2x-module-tag,.k2x-launch-kicker,.k2x-launch-action,.k2x-shell-kicker{color:#FF718A!important}
+.k2x-open-new,.k2x-close{background:#171116!important;border-color:#5A1428!important;color:#FF718A!important}
+.uf-rich-toolbar button,.uf-menu-action,.pc-view-btn,.tool-btn{background:#111116!important;border-color:#451323!important;color:#F5F5F5!important}
+.uf-rich-toolbar button:hover,.uf-menu-action:hover,.pc-view-btn:hover,.tool-btn:hover{background:#241018!important;border-color:#DC143C!important;color:#fff!important}
 </style>
 
 <style id="k210209-mobile-finish">
