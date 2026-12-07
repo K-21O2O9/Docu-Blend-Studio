@@ -10,11 +10,11 @@ import { onRequest as tessdataHandler } from "./functions/api/tessdata/[lang].js
 const root = path.dirname(fileURLToPath(import.meta.url));
 const publicDir = path.join(root, "public");
 const indexSource = readFileSync(path.join(publicDir, "index.html"), "utf8");
-const inlineScripts = [...indexSource.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)];
+const inlineScripts = [...indexSource.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
 for (let i = 0; i < inlineScripts.length; i++) {
   const attrs = inlineScripts[i][1] || "";
   const source = inlineScripts[i][2] || "";
-  if (!source.trim() || /\\bsrc\\s*=/.test(attrs)) continue;
+  if (!source.trim() || /\bsrc\s*=/.test(attrs)) continue;
   try { new vm.Script(source, { filename: "public/index.html:inline-script-" + i }); }
   catch (error) { console.error("[Docu Blend] Inline JavaScript syntax error:", error.stack || error); }
 }
