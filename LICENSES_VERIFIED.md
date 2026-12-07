@@ -264,3 +264,21 @@ node scripts/verify-licenses.mjs          # registry + hash check
 node scripts/verify-licenses.mjs --fetch-missing  # refresh upstream texts
 npm run build                              # regenerate licence texts pages
 ```
+
+
+## K2-X integration (added 2026-12-07)
+
+K2-X has been added to the shared licensing archive. Its exact dependency/version inventory and outstanding-notice tracker are maintained in [licenses/K2-X/](https://github.com/K-21O2O9/Docu-Blend-Studio/tree/main/licenses/K2-X).
+
+- K2-X lockfile package instances audited: **141**
+- Exact package/version notice records already present in this archive: **34**
+- Declared licence but exact notice text still required: **106**
+- Missing/unknown licence declaration requiring investigation: **1** (`png-js@1.1.0`)
+
+This is an additive project-specific audit. The original Docu Blend Studio verification results above remain unchanged and continue to describe the Docu Blend Studio lockfile only. Do not interpret the K2-X count as a complete legal clearance.
+
+Read:
+- [K2-X AI User Guide](licenses/K2-X/AI-USER-GUIDE.md)
+- [K2-X License Coverage Status](licenses/K2-X/K2-X-LICENSE-STATUS.md)
+- [K2-X exact dependency inventory](licenses/K2-X/K2-X-LICENSE-INVENTORY.json)
+- [K2-X model/runtime terms](licenses/K2-X/MODEL-LICENSES.md)
