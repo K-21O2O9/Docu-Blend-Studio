@@ -13094,37 +13094,70 @@ $('uf-undo').addEventListener('click',undoMultiFormat);$('uf-redo').addEventList
   
   <script src="/account-client.js" data-supabase-url="https://qfkbvwtpbjqodaqlhixu.supabase.co" data-supabase-key="sb_publishable_vkfzBl6G_SCY62baatQ1ig_qb1IDnXF" data-app="docu-blend" defer></script>
 
-<style id="docu-empty-state-fix">
-body:not(.docu-has-open-document)>header>div:last-child,
-body:not(.docu-has-open-document) #pc-desktop-bar,
-body:not(.docu-has-open-document) #bottom-nav,
-body:not(.docu-has-open-document) #uf-toolbar,
-body:not(.docu-has-open-document) .uf-document-bar{display:none!important}
-#bottom-nav[hidden]{display:none!important}
+
+<style id="docu-workspace-entry-polish">
+/* Empty state: keep only the brand/menu header and a calm, centered entry surface. */
+body[data-workspace-state="empty"]>header{height:68px!important;min-height:68px!important;max-height:68px!important;flex-wrap:nowrap!important;padding:8px 14px!important;gap:8px!important}
+body[data-workspace-state="empty"]>header>div:first-child{flex:1 1 auto!important;min-width:0!important}
+body[data-workspace-state="empty"]>header>div:last-child{display:none!important}
+body[data-workspace-state="empty"] #pc-desktop-bar,
+body[data-workspace-state="empty"] #bottom-nav,
+body[data-workspace-state="empty"] #write-history-controls,
+body[data-workspace-state="empty"] #pdf-zoom-controls,
+body[data-workspace-state="empty"] #btn-open-right-drawer,
+body[data-workspace-state="empty"] #uf-toolbar,
+body[data-workspace-state="empty"] .uf-document-bar{display:none!important}
+body[data-workspace-state="empty"] #viewport-container{min-height:calc(100dvh - 68px - var(--safe-bottom,0px));padding:clamp(18px,5vh,48px) 18px!important;justify-content:center!important;align-items:center!important;gap:0!important}
+body[data-workspace-state="empty"] #drop-zone{width:min(100%,620px)!important;max-width:620px!important;min-height:0!important;margin:auto!important;padding:clamp(26px,6vw,48px)!important;border:1px solid rgba(220,45,91,.42)!important;border-radius:26px!important;background:radial-gradient(ellipse at 50% 0%,rgba(146,20,55,.14),transparent 58%),linear-gradient(160deg,#111116,#09090c 70%)!important;box-shadow:0 24px 70px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.035)!important}
+body[data-workspace-state="empty"] #drop-zone>div:first-child{width:68px!important;height:68px!important;margin:0 auto 22px!important;border-radius:20px!important;background:rgba(196,24,66,.13)!important;border:1px solid rgba(236,75,112,.35)!important;color:#ff7895!important}
+body[data-workspace-state="empty"] #drop-zone h3{font-size:clamp(21px,4vw,27px)!important;line-height:1.2!important;letter-spacing:-.025em!important;margin-bottom:10px!important}
+body[data-workspace-state="empty"] #drop-zone p{max-width:440px!important;font-size:14px!important;line-height:1.7!important;margin:0 auto 25px!important;color:#aaa3aa!important}
+body[data-workspace-state="empty"] #drop-zone>div:last-child{width:100%!important;max-width:420px!important;gap:10px!important;margin:0 auto!important}
+body[data-workspace-state="empty"] #drop-zone>div:last-child button{min-height:50px!important;border-radius:14px!important;font-size:14px!important}
+body[data-workspace-state="empty"] #drop-zone>div:last-child button:first-child{background:linear-gradient(100deg,#a50e3d,#e31c50)!important;box-shadow:0 8px 24px rgba(177,16,63,.22)!important}
+body[data-workspace-state="empty"] #drop-zone>div:last-child button:nth-child(2){background:#171217!important;border:1px solid #542233!important;color:#ff91a8!important}
+body[data-workspace-state="empty"] #drop-zone>div:last-child button:nth-child(3){background:#17171b!important;border:1px solid #38343a!important;color:#ddd!important}
+body[data-workspace-state="empty"] #document-wrapper,
+body[data-workspace-state="empty"] #universal-editor{display:none!important}
+body[data-workspace-state="document"]>header{flex-wrap:nowrap!important}
+body[data-workspace-state="document"] #bottom-nav:not(.hidden){display:flex!important}
+@media(max-width:520px){
+ body[data-workspace-state="empty"]>header{padding-left:12px!important;padding-right:12px!important}
+ body[data-workspace-state="empty"] #viewport-container{padding:20px 14px calc(28px + var(--safe-bottom,0px))!important}
+ body[data-workspace-state="empty"] #drop-zone{padding:30px 20px!important;border-radius:22px!important}
+ body[data-workspace-state="empty"] #drop-zone p{font-size:13px!important}
+}
 </style>
-<script id="docu-document-ui-state">
+<script id="docu-workspace-entry-state">
 (function(){
- const body=document.body,drop=document.getElementById('drop-zone'),
- wrapper=document.getElementById('document-wrapper'),editor=document.getElementById('universal-editor'),
- count=document.getElementById('bottom-page-count'),number=document.getElementById('bottom-page-num'),
- nav=document.getElementById('bottom-nav'),state=document.getElementById('pc-desktop-file-state');
- function opened(){
-  return !!((drop&&drop.classList.contains('hidden'))||
-   (wrapper&&!wrapper.classList.contains('hidden')&&wrapper.children.length>0)||
-   (editor&&!editor.classList.contains('hidden')));
- }
+ const body=document.body;
+ const drop=document.getElementById('drop-zone');
+ const wrap=document.getElementById('document-wrapper');
+ const editor=document.getElementById('universal-editor');
+ const nav=document.getElementById('bottom-nav');
+ const header=document.querySelector('body>header');
+ const topControls=header&&header.children.length>1?header.children[1]:null;
  function sync(){
-  const active=opened(),pages=Math.max(0,parseInt(count&&count.textContent,10)||0);
-  body.classList.toggle('docu-has-open-document',active);
-  if(nav){nav.hidden=!active||pages<1;nav.setAttribute('aria-hidden',String(nav.hidden));}
-  if(!active){if(count)count.textContent='0';if(number)number.textContent='0';}
+   const dropVisible=!!drop&&!drop.classList.contains('hidden');
+   const pdfVisible=!!wrap&&!wrap.classList.contains('hidden');
+   const editorVisible=!!editor&&!editor.classList.contains('hidden');
+   const hasDocument=!dropVisible&&(pdfVisible||editorVisible);
+   body.dataset.workspaceState=hasDocument?'document':'empty';
+   if(topControls)topControls.style.setProperty('display',hasDocument?'flex':'none','important');
+   const pc=document.getElementById('pc-desktop-bar');
+   if(pc)pc.style.setProperty('display',hasDocument?'flex':'none','important');
+   if(nav){
+     const pages=Number(document.getElementById('bottom-page-count')?.textContent||0);
+     const show=hasDocument&&pages>0;
+     nav.classList.toggle('hidden',!show);
+     nav.style.setProperty('display',show?'flex':'none','important');
+   }
  }
- const observe=(node,options)=>{if(node&&window.MutationObserver)new MutationObserver(sync).observe(node,options);};
- observe(drop,{attributes:true,attributeFilter:['class']});
- observe(wrapper,{attributes:true,attributeFilter:['class'],childList:true,subtree:true});
- observe(editor,{attributes:true,attributeFilter:['class']});
- observe(count,{childList:true,characterData:true,subtree:true});
- observe(state,{childList:true,characterData:true,subtree:true});
+ const watch=(node,opts)=>{if(node&&window.MutationObserver)new MutationObserver(sync).observe(node,opts);};
+ watch(drop,{attributes:true,attributeFilter:['class']});
+ watch(wrap,{attributes:true,attributeFilter:['class'],childList:true});
+ watch(editor,{attributes:true,attributeFilter:['class']});
+ watch(document.getElementById('bottom-page-count'),{childList:true,characterData:true,subtree:true});
  document.addEventListener('DOMContentLoaded',sync,{once:true});
  window.addEventListener('load',sync,{once:true});
  sync();
