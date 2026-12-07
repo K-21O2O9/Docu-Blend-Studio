@@ -36,7 +36,7 @@
     if (!response.ok) throw new Error(data.error || "Request failed ("+response.status+").");
     return {response,data};
   };
-  const launcher = make("button",{id:"k2id-launcher",type:"button","aria-haspopup":"dialog","aria-expanded":"false"});
+  const launcher = make("button",{id:"k2id-launcher",type:"button","aria-haspopup":"dialog","aria-expanded":"false",class:"w-full flex items-center gap-3 px-3.5 py-3 rounded-xl bg-neutral-900/90 border border-neutral-800 text-neutral-200 text-xs font-semibold text-left"});
   launcher.innerHTML = "<span class='k2id-launch-icon' aria-hidden='true'>♤</span><span>Account &amp; storage</span>";
   const overlay = make("div",{id:"k2id-overlay",class:"k2id-overlay",hidden:"",role:"presentation"});
   overlay.innerHTML = [
@@ -57,7 +57,13 @@
     "<div class='k2id-file-list' data-files><div class='k2id-empty'>Loading your files…</div></div><div class='k2id-account-foot'>Your library is private to your account. Both Studio apps share the same allowance.</div></section></div>",
     "<footer class='k2id-footer'><span>Secure account services</span><span>K210209♤ Studios</span></footer></section>"
   ].join("");
-  document.body.append(launcher,overlay);
+  const menuContent = document.querySelector("#left-drawer-panel > .flex-1");
+  if (menuContent) {
+    const accountSection = make("section",{id:"k2id-menu-section",class:"space-y-2 mt-5"});
+    accountSection.append(make("div",{class:"text-[10px] font-bold tracking-wider text-red-400/80 uppercase",text:"Account"}),launcher);
+    menuContent.append(accountSection);
+  }
+  document.body.append(overlay);
   const notice=overlay.querySelector(".k2id-notice"), auth=overlay.querySelector("[data-view=auth]"), account=overlay.querySelector("[data-view=account]");
   let busy=false;
   function say(msg,kind){notice.textContent=msg;notice.dataset.kind=kind||"info";notice.hidden=!msg;}
@@ -161,11 +167,12 @@
     }
   }
   function open(){
+    if(window.DrawerController?.closeLeft)window.DrawerController.closeLeft();
     overlay.hidden=false;document.body.classList.add("k2id-lock-scroll");launcher.setAttribute("aria-expanded","true");
     if(getToken())refresh().catch(()=>{clearToken();showAuth("login");});else showAuth("login");
     overlay.querySelector(".k2id-close").focus({preventScroll:true});
   }
-  function close(){overlay.hidden=true;document.body.classList.remove("k2id-lock-scroll");launcher.setAttribute("aria-expanded","false");launcher.focus({preventScroll:true});}
+  function close(){overlay.hidden=true;document.body.classList.remove("k2id-lock-scroll");launcher.setAttribute("aria-expanded","false");if(launcher.isConnected)launcher.focus({preventScroll:true});}
   launcher.addEventListener("click",open);
   overlay.querySelector(".k2id-close").addEventListener("click",close);
   overlay.addEventListener("click",e=>{if(e.target===overlay)close();});
