@@ -28,7 +28,7 @@
   <!-- Tailwind utilities are compiled locally during npm run build. -->
   <link rel="stylesheet" href="/vendor/tailwind.css">
   <!-- FontAwesome -->
-  <link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css">
+  
   
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13163,5 +13163,13 @@ body[data-workspace-state="document"] #bottom-nav:not(.hidden){display:flex!impo
  sync();
 })();
 </script>
+
+<style id="docu-icon-fallback">
+/* The old Font Awesome URL pointed to a file that is not in this repository.
+   Keep controls legible offline and on mobile browsers without external icon CDNs. */
+.fa-solid,.fa-regular,.fa-brands{font-family:Arial,sans-serif!important;font-style:normal!important;font-weight:700!important;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+.fa-solid::before,.fa-regular::before,.fa-brands::before{font-size:1em}
+.fa-bars::before{content:"☰"}.fa-file-signature::before{content:"▤"}.fa-cloud-arrow-up::before{content:"↑"}.fa-folder-open::before{content:"▱"}.fa-file-export::before{content:"⇧"}.fa-expand::before{content:"⛶"}.fa-rotate-left::before{content:"↶"}.fa-rotate-right::before{content:"↷"}.fa-minus::before{content:"−"}.fa-plus::before{content:"＋"}.fa-pen::before{content:"✎"}.fa-bars-staggered::before{content:"☷"}.fa-arrows-left-right::before{content:"↔"}.fa-arrows-up-down::before{content:"↕"}.fa-crosshairs::before{content:"⊕"}.fa-bullseye::before{content:"◎"}.fa-chevron-left::before{content:"‹"}.fa-chevron-right::before{content:"›"}.fa-bold::before{content:"B"}.fa-italic::before{content:"I"}.fa-underline::before{content:"U"}.fa-strikethrough::before{content:"S̶"}.fa-download::before{content:"↓"}.fa-upload::before{content:"↑"}.fa-trash::before{content:"⌫"}.fa-copy::before{content:"▣"}.fa-image::before{content:"▧"}.fa-file::before{content:"▤"}.fa-file-pdf::before{content:"PDF"}.fa-file-word::before{content:"W"}.fa-file-excel::before{content:"X"}.fa-file-powerpoint::before{content:"P"}.fa-search::before{content:"⌕"}.fa-xmark::before{content:"×"}.fa-check::before{content:"✓"}.fa-gear::before{content:"⚙"}.fa-wand-magic-sparkles::before{content:"✧"}.fa-rotate::before{content:"↻"}.fa-undo::before{content:"↶"}.fa-redo::before{content:"↷"}.fa-hand::before{content:"☞"}.fa-highlighter::before{content:"▰"}.fa-eraser::before{content:"▱"}.fa-palette::before{content:"◒"}.fa-shapes::before{content:"◇"}.fa-table::before{content:"▦"}.fa-list::before{content:"☷"}.fa-align-left::before{content:"≡"}.fa-align-center::before{content:"≋"}.fa-align-right::before{content:"≡"}.fa-print::before{content:"▤"}.fa-share::before{content:"↗"}.fa-link::before{content:"↗"}.fa-circle-info::before{content:"ⓘ"}.fa-circle-question::before{content:"?"}.fa-cloud::before{content:"☁"}.fa-spinner::before{content:"◌"}.fa-arrow-left::before{content:"←"}.fa-arrow-right::before{content:"→"}.fa-arrow-up::before{content:"↑"}.fa-arrow-down::before{content:"↓"}
+</style>
 </body>
 </html>
