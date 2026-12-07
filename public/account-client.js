@@ -167,7 +167,7 @@
     }
   }
   function open(){
-    if(window.DrawerController?.closeLeft)window.DrawerController.closeLeft();
+    document.getElementById("btn-close-left-drawer")?.click();
     overlay.hidden=false;document.body.classList.add("k2id-lock-scroll");launcher.setAttribute("aria-expanded","true");
     if(getToken())refresh().catch(()=>{clearToken();showAuth("login");});else showAuth("login");
     overlay.querySelector(".k2id-close").focus({preventScroll:true});
