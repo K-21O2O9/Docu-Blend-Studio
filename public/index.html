@@ -1778,6 +1778,23 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  .k2x-launch-card,.tool-btn,.drawer-overlay,.drawer-content{transition:none!important}
 }
 </style>
+
+<style id="k210209-mobile-finish">
+/* K210209♤ Studios — compact module chrome; preserve Docu Blend's dark red identity */
+.k2x-close{width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;flex:0 0 34px!important;padding:0!important;border-radius:10px!important;background:#24151b!important;border:1px solid #633044!important;color:#f5dce5!important}
+.k2x-close:hover{border-color:#b34b70!important;background:#351923!important;color:#fff!important}
+.k2x-close-label{display:none!important}
+@media(max-width:640px){
+ .k2x-shell-header{min-height:52px!important;padding-left:max(8px,env(safe-area-inset-left))!important;padding-right:max(8px,env(safe-area-inset-right))!important;gap:6px!important}
+ .k2x-shell-brand{gap:7px!important;min-width:0}
+ .k2x-shell-subtitle{max-width:clamp(110px,42vw,210px)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .k2x-shell-actions{gap:5px!important}
+ .k2x-close,.k2x-open-new{width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;flex-basis:32px!important}
+ #btn-close-k2x i{font-size:14px}
+}
+@media(max-width:360px){.k2x-shell-subtitle{max-width:105px!important}.k2x-shell-kicker{font-size:7px!important}}
+@media(prefers-reduced-motion:reduce){.k2x-launch-card{transition:none!important}}
+</style>
 </head>
 
 <body class="h-full flex flex-col font-sans overflow-hidden select-none bg-black text-neutral-100">
@@ -1928,7 +1945,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
             <span id="k2x-module-heading">K2-X</span>
             <span class="k2x-module-tag">AI WORKSPACE</span>
           </div>
-          <button type="button" id="btn-open-k2x" class="k2x-launch-card" aria-label="Open K2-X AI document workspace" aria-haspopup="dialog" aria-controls="k2x-overlay" aria-describedby="k2x-launch-help">
+          <button type="button" id="btn-open-k2x" class="k2x-launch-card" aria-label="Open K2-X workspace" aria-haspopup="dialog" aria-controls="k2x-overlay" aria-describedby="k2x-launch-help">
             <span class="k2x-launch-mark" aria-hidden="true"><i class="fa-solid fa-brain"></i></span>
             <span class="k2x-launch-copy">
               <span class="k2x-launch-title">K2-X AI</span>
@@ -12736,7 +12753,7 @@ $('uf-undo').addEventListener('click',undoMultiFormat);$('uf-redo').addEventList
       <div class="k2x-shell-brand">
         <span class="k2x-shell-mark" aria-hidden="true"><i class="fa-solid fa-brain"></i></span>
         <span class="k2x-shell-heading">
-          <span class="k2x-shell-kicker">K210209 STUDIOS</span>
+          <span class="k2x-shell-kicker">K210209♤ STUDIOS</span>
           <span class="k2x-shell-title">K2-X AI</span>
           <span class="k2x-shell-subtitle">Knowledge · Learning · Document creation</span>
         </span>
