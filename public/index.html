@@ -1836,6 +1836,27 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
     }
   </style>
 
+
+<style id="k210209-final-mobile-theme">
+/* Unified K210209 Studios palette: crimson red + obsidian black */
+:root{color-scheme:dark;--studio-bg:#0B0B0F;--studio-panel:#111116;--studio-card:#15151B;--studio-line:#3B101D;--studio-accent:#DC143C;--studio-accent-strong:#A30F2D}
+html,body{background:#0B0B0F!important;color:#F5F5F5!important}
+body{background-color:#0B0B0F!important}
+#left-drawer-panel,#right-drawer-panel,.drawer-content,.k2x-overlay,.k2x-shell-header{background:#0B0B0F!important;border-color:#3B101D!important}
+.k2x-shell-brand{display:none!important}
+.k2x-shell-actions{margin-left:auto}
+button,[role=button],.tool-btn,.tab,.pc-view-btn{accent-color:#DC143C}
+button.primary,.tab.active,.tool-btn.active,.pc-view-btn.active{background:#DC143C!important;border-color:#DC143C!important;color:#fff!important}
+a,[class*="text-cyan-"],[class*="text-sky-"],[class*="text-blue-"],[class*="text-teal-"],[class*="text-emerald-"],[class*="text-green-"],[class*="text-amber-"]{color:#FF718A!important}
+[class*="border-cyan-"],[class*="border-sky-"],[class*="border-blue-"],[class*="border-teal-"],[class*="border-emerald-"],[class*="border-amber-"]{border-color:#5A1428!important}
+[class*="bg-cyan-"],[class*="bg-sky-"],[class*="bg-blue-"],[class*="bg-teal-"],[class*="bg-emerald-"],[class*="bg-green-"],[class*="bg-amber-"]{background-color:#171116!important}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #DC143C!important;outline-offset:2px}
+@media(max-width:640px){
+ #left-drawer-panel,#right-drawer-panel{width:100vw!important;max-width:100vw!important;left:0!important;right:0!important;border-radius:0!important}
+ #left-drawer-container,#right-drawer-container{width:100vw!important}
+ #left-drawer-panel>div:nth-child(2),#right-drawer-panel>div:nth-child(2){min-height:0;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+}
+</style>
 </head>
 
 <body class="h-full flex flex-col font-sans overflow-hidden select-none bg-black text-neutral-100">
@@ -12791,7 +12812,7 @@ $('uf-undo').addEventListener('click',undoMultiFormat);$('uf-redo').addEventList
   <!-- ================= K2-X AI WORKSPACE ================= -->
   <section id="k2x-overlay" class="k2x-overlay hidden" role="dialog" aria-modal="true" aria-label="K2-X AI document workspace" aria-hidden="true">
     <header class="k2x-shell-header">
-      <div class="k2x-shell-brand">
+      <div class="k2x-shell-brand" aria-hidden="true" hidden>
         <span class="k2x-shell-mark" aria-hidden="true"><i class="fa-solid fa-brain"></i></span>
         <span class="k2x-shell-heading">
           <span class="k2x-shell-kicker">K210209♤ STUDIOS</span>
