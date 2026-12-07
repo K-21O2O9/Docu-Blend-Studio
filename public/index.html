@@ -6,6 +6,7 @@
   <title>Docu Blend Studio — Unified Document Workspace</title>
   <meta name="description" content="Docu Blend Studio is an adaptive, local-first workspace for editing documents, spreadsheets, presentations, PDFs, code, and images across phones, tablets, laptops, and desktop PCs.">
   <meta name="theme-color" content="#0B0B0F">
+  <link rel="stylesheet" href="/account-client.css">
   <!-- Critical visibility guard: overlays must never cover the workspace when closed,
        even if the generated utility stylesheet fails to load or omits .hidden. -->
   <style id="docu-critical-visibility">
@@ -13089,5 +13090,7 @@ $('uf-undo').addEventListener('click',undoMultiFormat);$('uf-redo').addEventList
       });
     })();
   </script>
-  </body>
+  
+  <script src="/account-client.js" data-api="https://k2x-identity.k210209identity.workers.dev" data-app="docu-blend" defer></script>
+</body>
 </html>
