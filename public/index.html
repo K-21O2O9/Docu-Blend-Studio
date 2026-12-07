@@ -12524,6 +12524,7 @@ $('uf-undo').addEventListener('click',undoMultiFormat);$('uf-redo').addEventList
       };
       safeInit('Device adaptation', DeviceAdaptationEngine);
       safeInit('Navigation drawers', DrawerController);
+      window.DrawerController = DrawerController;
       safeInit('Tool controller', ToolController);
       safeInit('Handwriting', SmartHandwritingEngine);
       safeInit('Session memory', MemoryManager);
