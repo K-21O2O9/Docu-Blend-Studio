@@ -19,8 +19,12 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm install --no-audit --no-fund
+      - run: npm ci --no-audit --no-fund
+      - name: Generate exact dependency licence and integrity register
+        run: npm run licenses:verify
       - name: Run project checks and regression tests
         run: npm run check
       - name: Build production assets and third-party notices
         run: npm run build
+      - name: Enforce licence and runtime asset release gate
+        run: npm run licenses:release-check
