@@ -155,9 +155,17 @@
       });
       const remove=make("button",{type:"button",class:"k2id-quiet danger",text:"Delete"});
       remove.addEventListener("click",async()=>{
-        if(!confirm("Permanently delete "+(user.email||"this account")+" and its stored files? This cannot be undone."))return;
+        if(!confirm("Permanently delete "+(user.email||"this account")+" and its Docu Blend Studio and K2-X stored data? This cannot be undone."))return;
         remove.disabled=true;
-        try{const cleanup=await cloudApi("/api/cloud/admin-user?user_id="+encodeURIComponent(user.id),{method:"DELETE"});const cleanupResult=await cleanup.json();await adminRequest("/users/"+encodeURIComponent(user.id),{method:"DELETE"});say("Account deleted. "+Number(cleanupResult.removed||0)+" Backblaze files removed.","success");await loadAdmin();}
+        try{
+          const cleanup=await cloudApi("/api/cloud/admin-user?user_id="+encodeURIComponent(user.id),{method:"DELETE"});
+          const cleanupResult=await cleanup.json();
+          let deletion;
+          try{deletion=await adminRequest("/users/"+encodeURIComponent(user.id),{method:"DELETE"});}
+          catch(error){throw new Error(error.message+" Backblaze files were already removed; the Studio account remains active. Retry after K2-X is available.");}
+          say("Account deleted. "+Number(cleanupResult.removed||0)+" Backblaze files, "+Number(deletion.removed_k2x_documents||0)+" K2-X documents and "+Number(deletion.removed_k2x_revisions||0)+" revisions removed.","success");
+          await loadAdmin();
+        }
         catch(e){say(e.message,"error");remove.disabled=false;}
       });
       actions.append(quota,ban,remove);card.append(info,actions);target.append(card);
