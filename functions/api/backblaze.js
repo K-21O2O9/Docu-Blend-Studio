@@ -10,7 +10,7 @@ const errorMessage = data => data?.message || data?.error_description || data?.c
 
 async function authenticate(request, env) {
   const url = new URL(request.url);
-  if (url.pathname === "/api/cloud/internal-object" && request.method === "DELETE") {
+  if ((url.pathname === "/api/cloud/internal-object" && request.method === "DELETE") || (url.pathname === "/api/cloud/internal-health" && request.method === "GET")) {
     const expected = String(env.B2_CLEANUP_SECRET || "");
     const supplied = String(request.headers.get("X-Cleanup-Secret") || "");
     if (expected && supplied.length === expected.length && Buffer.from(supplied).equals(Buffer.from(expected))) {
@@ -64,7 +64,7 @@ async function authorize(env) {
   if (missing.length) {
     throw Object.assign(new Error("Backblaze application key is missing required capabilities: " + missing.join(", ") + ". Create a bucket-restricted key with listFiles, readFiles, writeFiles and deleteFiles."), { status: 403 });
   }
-  authCache = { apiUrl: data.apiUrl, downloadUrl: data.downloadUrl, authorizationToken: data.authorizationToken, expiresAt: Date.now() + 20 * 60 * 60 * 1000, config: c };
+  authCache = { apiUrl: data.apiUrl, downloadUrl: data.downloadUrl, authorizationToken: data.authorizationToken, capabilities: data.allowed?.capabilities || [], expiresAt: Date.now() + 20 * 60 * 60 * 1000, config: c };
   return authCache;
 }
 
@@ -216,6 +216,16 @@ export async function onRequest({ request, env }) {
         if (files.length < 1000) break;
       } while (startFileName);
       return json({ ok: true, removed });
+    }
+    if (url.pathname === "/api/cloud/internal-health" && request.method === "GET") {
+      const probe = await b2Post(auth, "b2_list_file_names", { bucketId: auth.config.bucketId, maxFileCount: 1 });
+      return json({
+        ok: true,
+        bucket_name: auth.config.bucketName,
+        capabilities: auth.capabilities || [],
+        api_reachable: true,
+        list_permission: Array.isArray(probe.files)
+      });
     }
     if (url.pathname === "/api/cloud/internal-object" && request.method === "DELETE") {
       const rawPath = String(url.searchParams.get("path") || "");
