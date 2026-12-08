@@ -1,79 +1,94 @@
-# PageCraft — Source Edition
+# Docu Blend Studio
 
-PageCraft is a browser-based, adaptive document workspace for editing and working with documents, PDFs, spreadsheets, presentations, code and images. The repository includes a local Node.js runtime and API handlers for asset retrieval and OCR language data.
+Docu Blend Studio is a browser-based document workspace for working with documents, PDFs, spreadsheets, presentations, code and images. The project is published under the K210209 Studios name.
 
-> **Project status:** Source Edition. Review the legal, privacy, security and third-party licensing documents before deploying or distributing a production build. These draft documents do not certify legal compliance.
+> **Release status:** This repository is not a legal or security certification. See [LEGAL_RELEASE_CHECKLIST.md](./LEGAL_RELEASE_CHECKLIST.md) and [RELEASE_BLOCKERS.md](./RELEASE_BLOCKERS.md). Do not treat the existence of policies, licence files or tests as proof that the live service is compliant.
 
-## Requirements
+## Requirements and local development
 - Node.js 20 or newer
 - npm 10 or newer
 
-## Run locally
+```bash
+npm ci
+npm run build
+npm run check
+npm start
+```
 
-    npm install
-    npm run dev
+Open http://localhost:3000. The development command builds browser vendor assets and Tailwind CSS before starting the included Node.js server.
 
-Open http://localhost:3000. The development command builds browser vendor assets and the Tailwind stylesheet, then starts the included Node.js server.
+## Build, tests and licence records
+- `npm run build` builds the public assets and collects npm licence texts.
+- `npm run check` runs the repository's syntax, integration and document-export checks.
+- `npm run licenses` regenerates the third-party package licence collection.
+- `npm run licenses:verify` refreshes the licence evidence register.
 
-For an already-built project:
-
-    npm start
-
-Set a different port with the PORT environment variable if needed.
-
-## Build and checks
-
-    npm run build
-    npm run licenses
-    npm run check
-
-Use the committed package-lock.json and npm ci for reproducible release builds. Keep the lockfile in sync with package.json and regenerate the third-party licence report whenever dependencies change.
+Use the committed `package-lock.json` and `npm ci` for reproducible installs. Rerun the licence review whenever dependencies, bundled vendor files, fonts, models, OCR data or CDN fallbacks change.
 
 ## Project layout
-- public/index.html — main PageCraft application.
-- public/editor.html — document scanning interface.
-- public/vendor/ — generated browser libraries.
-- src/tailwind.css and tailwind.config.cjs — Tailwind source and configuration.
-- src/utils/assetProxy.js — browser-side asset proxy helper.
-- functions/api/proxy.js — external asset proxy handler.
-- functions/api/proxy-image.js — image-only proxy wrapper.
-- functions/api/tessdata/[lang].js — OCR language-pack handler.
-- server.mjs — local Node.js HTTP server.
-- scripts/ — build preparation, dependency copying and project checks.
+- `public/index.html` — main Docu Blend Studio application.
+- `public/editor.html` — document scanning interface.
+- `public/vendor/` — generated browser libraries.
+- `src/tailwind.css` and `tailwind.config.cjs` — Tailwind source and configuration.
+- `src/utils/assetProxy.js` — browser-side asset proxy helper.
+- `functions/api/proxy.js` — external asset proxy handler.
+- `functions/api/proxy-image.js` — image-only proxy wrapper.
+- `functions/api/tessdata/[lang].js` — OCR language-pack handler.
+- `functions/api/backblaze.js` — shared Backblaze B2 object-storage API.
+- `server.mjs` — local Node.js HTTP server.
+- `scripts/` — build preparation, dependency copying, licence collection and checks.
 
-## Network and privacy notes
+## Network, privacy and data-flow summary
 
-Editing and document processing are designed to run in the browser. This does not mean the entire application is offline or that no information is sent over the network. The reviewed source includes same-origin API routes for external asset/image retrieval; an OCR endpoint fetching language packs from tessdata.projectnaptha.com; Google Fonts routed through the asset proxy; and CDN fallback URLs for some browser libraries.
+“Browser-based” does not mean “offline”, “no data leaves the device” or “all processing is local”. Depending on the feature and deployment, the application can contact:
 
-The asset proxy receives a target URL and makes an upstream request. Hosting providers may also process request metadata and security logs. Review PRIVACY.md and the actual production network trace before making privacy claims.
+- **Supabase** for Studio authentication, account metadata, storage metadata, folders, quotas, terms acceptance and administrative API functions.
+- **Backblaze B2** for the actual shared cloud-file objects.
+- **Render** for application hosting and its associated request/operational logs.
+- **External asset providers** such as Google Fonts and configured CDN hosts for fonts and browser libraries.
+- **Tesseract language-data hosting** when an OCR language pack is requested.
+- **K2-X services** when the user opens or uses the separate K2-X application; K2-X has its own Neon database and selected AI/research providers.
 
-## Proxy configuration
+The cloud library currently displays a seven-day file-expiry period. Deletion depends on the deployed cleanup job and provider behaviour; users should download important work and keep independent backups. The expiry claim must be verified against the live cleanup configuration and object-version retention settings.
 
-The asset proxy supports ASSET_PROXY_ALLOWED_HOSTS (comma-separated). Configure a strict allowlist in production. Hostname validation alone is not a substitute for DNS-level private-address protection, rate limiting and abuse controls.
+Review [PRIVACY.md](./PRIVACY.md) and the actual production network trace before making privacy claims. Do not submit sensitive or confidential documents to optional cloud AI providers unless you have authority and understand their terms.
 
-## Project contact and publisher identity
+## Asset-proxy deployment configuration
 
-Public project attribution: **K210209** (individual creator using a project handle; not a registered company or business). Public contact: **k210209.studios@gmail.com**. The handle is not necessarily the creator's full legal name and must not be presented as a registered legal entity. Confirm any mandatory identity/address disclosure and legal capacity requirements with an adult/guardian and qualified Mauritius counsel before public launch.
+The asset proxy now fails closed unless `ASSET_PROXY_ALLOWED_HOSTS` is configured. Use a comma-separated list of exact hostnames that have been reviewed for the deployed application. Start with only the hosts that are actually required, for example:
 
-## Legal and compliance documents
-- Proprietary software notice: LICENSE
-- Terms and Conditions: TERMS.md and [public Terms page](/terms.html)
-- Privacy Policy: PRIVACY.md and [public Privacy page](/privacy.html)
-- Third-party notices: THIRD_PARTY_NOTICES.md and [public notices page](/third-party-notices.html)
-- Generated installed dependency licence texts: THIRD_PARTY_LICENSES.md and [public licence page](/third-party-licenses.html), generated during `npm run build`
-- Licence verification register: LICENSES_VERIFIED.md, `licenses/proof-manifest.json` and [public verification page](/license-proof.html), generated by `node scripts/verify-licenses.mjs`
-- Verified upstream and SPDX licence texts: `licenses/fallback/`, `licenses/assets/`, `licenses/texts/` (with `licenses/fallback/provenance.json` recording the URL and hash of every recovered text)
-- Non-npm asset register (fonts, OCR data, models): `licenses/non-npm-assets.json`
-- Shared responsive stylesheet for the legal pages: `public/legal.css`
-- Copyright and ownership: COPYRIGHT.md
-- Acceptable Use Policy: ACCEPTABLE_USE.md
-- Security Policy: SECURITY.md
-- Legal release checklist: LEGAL_RELEASE_CHECKLIST.md
+```text
+fonts.googleapis.com,fonts.gstatic.com,cdn.jsdelivr.net,cdnjs.cloudflare.com,unpkg.com
+```
 
-**Legal warning:** Legal documents contain placeholders that must be completed by the actual rights holder/operator. They are drafts, not a legal opinion. The proprietary notice covers only original PageCraft materials and does not replace third-party licences. The build now runs `scripts/collect-third-party-licenses.mjs` to collect package-provided licence and notice texts from all installed npm package instances, including nested dependencies. It writes `THIRD_PARTY_LICENSES.md`, `public/third-party-licenses.html` and individual notice files under `public/third-party-licenses/`. Packages with no detected root-level notice are flagged for manual review. External fonts, icons, OCR data, model files, CDN assets and embedded subcomponents still require separate review. Complete the SBOM and licence audit before distributing generated vendor assets.
+This is an example, not a claim that every listed hostname is required or that the production setting is already configured. Add other exact hosts only after tracing and reviewing their use. Redirects are rejected. The proxy does not replace platform-level egress restrictions, DNS/IP controls, request rate limits or abuse monitoring. The deployment must not be considered ready until these controls are configured and tested.
 
-## Hosting
-This repository includes a local Node.js server and API handlers. Hosting-provider deployment configuration is separate and must be reviewed for provider logging, retention, region, security and data-processing terms.
+## Free access
 
-## Compatibility and limitations
-Large documents, OCR and exports depend on browser support, device memory, available storage and network conditions. Preserve an original copy of important files and verify exports before relying on them.
+The current Docu Blend Studio and K2-X offering is provided without user fees. There are no subscriptions, paid features or advertisements in the current offering. Hosting capacity, file-size limits and feature availability are finite; no unlimited storage, uninterrupted service or permanent cloud retention is promised.
+
+## Publisher identity and contact
+
+Public project attribution: **K210209 Studios**. Public contact: **k210209.studios@gmail.com**.
+
+The project name and email address are public contact details, not proof of an incorporated business or a substitute for any natural-person identity disclosure required by law. The operator must confirm the correct legal identity, legal capacity, registration status and required public disclosures with a parent/guardian and qualified Mauritius adviser before accepting public users.
+
+## Legal and licence documents
+- Proprietary notice for original materials: [LICENSE](./LICENSE)
+- Copyright and ownership record: [COPYRIGHT.md](./COPYRIGHT.md)
+- Terms and Conditions: [TERMS.md](./TERMS.md) and [public Terms page](/terms.html)
+- Privacy Policy: [PRIVACY.md](./PRIVACY.md) and [public Privacy page](/privacy.html)
+- Acceptable Use Policy: [ACCEPTABLE_USE.md](./ACCEPTABLE_USE.md)
+- Security Policy: [SECURITY.md](./SECURITY.md)
+- Third-party package and asset notices: [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) and [public notices page](/third-party-notices.html)
+- Generated package licence texts: `THIRD_PARTY_LICENSES.md` and [public licence page](/third-party-licenses.html)
+- Licence evidence register: `LICENSES_VERIFIED.md`, `licenses/proof-manifest.json` and [public verification page](/license-proof.html)
+- Non-npm assets: `licenses/non-npm-assets.json`
+- Legal release checklist: [LEGAL_RELEASE_CHECKLIST.md](./LEGAL_RELEASE_CHECKLIST.md)
+- Outstanding external approvals and production controls: [RELEASE_BLOCKERS.md](./RELEASE_BLOCKERS.md)
+
+**Important:** The proprietary notice applies only to original material that the actual rights holder owns. Third-party components remain subject to their own licences. A dependency inventory is not a grant of permission, a legal opinion, or proof that all conditions are met.
+
+## Hosting and limitations
+
+Review the production provider configuration separately. Hosting-provider logs, regions, retention, backups, access controls, secrets, object-version retention, AI provider settings and the live database policies are not validated by a source-code build. Large documents, OCR and exports depend on browser support, device memory, available storage and network conditions. Keep an original copy of important work and verify exports before relying on them.

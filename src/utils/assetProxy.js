@@ -1,6 +1,6 @@
 /*
- * PageCraft same-origin external asset helper.
- * This is plain browser JavaScript because the uploaded PageCraft app is a single
+ * Docu Blend Studio same-origin external asset helper.
+ * This is plain browser JavaScript because the uploaded Docu Blend Studio app is a single
  * HTML application (not a React/Vite project). Keep this file framework-neutral.
  */
 (function (global) {
@@ -94,13 +94,13 @@
         const dataUrl = await urlToBase64(item.absolute, options);
         cssText = cssText.split(item.raw).join(dataUrl);
       } catch (error) {
-        console.warn('PageCraft could not inline a stylesheet asset:', item.absolute, error);
+        console.warn('Docu Blend Studio could not inline a stylesheet asset:', item.absolute, error);
       }
     }
     return cssText;
   }
 
-  global.PageCraftAssetProxy = Object.freeze({
+  global.Docu Blend StudioAssetProxy = Object.freeze({
     toProxiedUrl,
     urlToBase64,
     inlineCssFonts,

@@ -1,4 +1,6 @@
-# PageCraft — Third-Party Software and Asset Notices
+# Docu Blend Studio — Third-Party Software and Asset Notices
+
+**Important status clarification:** This is an inventory and notice collection, not legal clearance or permission from rights holders. Package metadata and copied licence text do not prove provenance, satisfy every condition, or authorise uses outside the licence. Review each distributed asset, model, font, CDN fallback and exact release build. See LEGAL_RELEASE_CHECKLIST.md and RELEASE_BLOCKERS.md.
 
 **Status: verified inventory.** Every installed npm package instance (219, including nested transitive dependencies) has a licence text. Where a publisher shipped no licence file, the text was recovered from the publisher's own repository or, when none exists, composed from the declared licence plus the canonical SPDX text, with the source URL and hash recorded. Per-package hashes, versions and npm integrity matches are in `LICENSES_VERIFIED.md` and on the **Licence Verification** page (`/license-proof.html`).
 
@@ -52,7 +54,7 @@ Current result: **219 package instances, 219 integrity-matched, 219 with a licen
 
 - **Font Awesome Free** — icons by Fonticons, Inc., licensed under CC BY 4.0; font software under SIL OFL 1.1; code under MIT. Icons are used unmodified.
 - **Apache-2.0 components** — the full licence text is reproduced with the installed package notices.
-- **OFL-1.1 fonts** — not sold separately; no Reserved Font Name is claimed by PageCraft.
+- **OFL-1.1 fonts** — not sold separately; no Reserved Font Name is claimed by Docu Blend Studio.
 
 ## Obligations that still apply to a distributor
 

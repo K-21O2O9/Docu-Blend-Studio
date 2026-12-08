@@ -19,6 +19,7 @@ try {
     status: 200,
     headers: { "Content-Type": "font/woff2", "Content-Length": "3" }
   });
+  globalThis.fetch = async () => new Response(Uint8Array.from([0, 1, 2]), { status: 200, headers: { "Content-Type": "font/woff2", "Content-Length": "3" } });
   const fontResponse = await onRequest({
     request: new Request("https://pagecraft.test/api/proxy-image?url=" + encodeURIComponent("https://cdn.example.com/font.woff2")),
     env: {}

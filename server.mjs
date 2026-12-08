@@ -113,7 +113,7 @@ const server = createServer(async (req, res) => {
         "Cache-Control": "no-store",
         "X-Content-Type-Options": "nosniff"
       });
-      return res.end(JSON.stringify({ status: ready ? "ok" : "degraded", service: "pagecraft", staticAssets: ready }));
+      return res.end(JSON.stringify({ status: ready ? "ok" : "degraded", service: "docu-blend-studio", staticAssets: ready }));
     }
 
     if (url.pathname.startsWith("/api/")) {
@@ -142,7 +142,7 @@ const server = createServer(async (req, res) => {
     if (req.method === "HEAD") return res.end();
     createReadStream(filePath).pipe(res);
   } catch (error) {
-    console.error("PageCraft request failed:", error);
+    console.error("Docu Blend Studio request failed:", error);
     if (!res.headersSent) res.writeHead(500, { "Content-Type": "text/plain; charset=utf-8" });
     res.end("Internal server error");
   }
@@ -151,5 +151,5 @@ const server = createServer(async (req, res) => {
 server.listen(port, host, () => {
   const address = server.address();
   const activePort = typeof address === "object" && address ? address.port : port;
-  console.log(`PageCraft is running at http://${host}:${activePort}`);
+  console.log(`Docu Blend Studio is running at http://${host}:${activePort}`);
 });
