@@ -143,10 +143,8 @@ Deno.serve(async (request: Request) => {
       const { data: rows, error: listError } = await admin.from("studio_files").select("id,object_path").eq("user_id", targetId);
       if (listError) throw listError;
       const paths = (rows || []).map(row => row.object_path);
-      for (let offset = 0; offset < paths.length; offset += 100) {
-        const { error } = await admin.storage.from("studio-shared").remove(paths.slice(offset, offset + 100));
-        if (error) throw new Error("Storage cleanup failed; account was not deleted: " + error.message);
-      }
+      // Binary objects are removed from private Backblaze B2 by the authenticated
+      // Docu Blend server before this account-deletion endpoint is called.
       const ids = (rows || []).map(row => row.id);
       for (let offset = 0; offset < ids.length; offset += 100) {
         const { error } = await admin.from("studio_files").delete().in("id", ids.slice(offset, offset + 100));
