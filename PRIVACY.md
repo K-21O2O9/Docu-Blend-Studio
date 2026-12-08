@@ -1,105 +1,85 @@
-# PageCraft — Privacy Policy
+# Docu Blend Studio & K2-X — Privacy Policy
 
-**Draft for legal review. Proposed publication date: 5 December 2026.**  
-**Data controller / operator:** K210209 (individual creator operating under a public project handle; not a registered business)  
-**Privacy contact:** k210209.studios@gmail.com  
-**Service:** PageCraft web application and related tools.
+**Effective date:** 8 December 2026  
+**Operator:** K210209 Studios (an independently operated project; not a registered company as of this date)  
+**Privacy contact:** k210209.studios@gmail.com
 
-> This draft is based on the repository files reviewed, not on a live production traffic audit. Do not publish until the legal operator, hosting/CDN providers, retention periods, cookies, logs, deployment configuration and all external services have been verified. This is not legal advice.
+This Policy describes the information used by Docu Blend Studio, K2-X, and the shared Studio account and cloud-file services.
 
-## 1. Who is responsible
+## 1. Who operates the Service
 
-The controller responsible for personal data processed through the Service is K210209 (individual creator using a public project handle; not a registered company), of Not supplied for this public draft; disclose an address if required by applicable law., email k210209.studios@gmail.com ("we", "us" or "our").
+The Service is operated under the project name K210209 Studios by an individual creator. K210209 Studios is not a registered company as of the effective date of this Policy. For privacy questions or requests, contact **k210209.studios@gmail.com**.
 
-K210209 is the public project handle, not a registered legal entity or necessarily the creator's full legal name. Where the law requires the controller's legal identity, this public alias alone may not be sufficient. The creator is an individual and has stated that no business is registered. Before collecting personal data from the public, obtain adult/guardian support and confirm registration and officer requirements directly with the Mauritius Data Protection Office.
+## 2. Information processed
 
-## 2. What PageCraft does
+Depending on the features you use, the Service may process:
 
-The repository describes PageCraft as a browser-based, local-first document editor. It includes a local Node.js server and API handlers for external assets and OCR language data. The reviewed source does not document a user-account system or a cloud document-storage feature. This description must be rechecked against the production deployment before publication.
+- **Account information:** your email address, internal account ID, password credentials managed by Supabase Auth, authentication/session tokens, and account status.
+- **Terms acceptance:** your account ID, accepted Terms version, acceptance time, and whether acceptance was recorded during registration or later sign-in.
+- **Cloud file metadata:** file name, file type, file size, application identifier, upload time, expiry time, and the folder assigned to the file.
+- **Cloud file contents:** the actual documents, images, scans, spreadsheets, presentations, or other files you choose to upload to your private cloud library.
+- **Folder information:** folder name, account ID, and creation time. Folders are separate from files and do not automatically expire.
+- **Storage and administration records:** storage allocation/usage and limited administrator audit records used to manage quotas, account security, and service operation.
+- **Technical information:** ordinary hosting, network, browser, and security logs may include IP address, request time, requested path, browser or device information, response status, and diagnostic or security events.
 
-## 3. Information that may be processed
+The Service does not need your account password in readable form. Supabase Auth manages authentication credentials.
 
-Depending on how you use the Service and how it is hosted, the following information may be processed:
+## 3. How files and folders are stored
 
-### A. Documents and files you select
+The cloud library is private to the signed-in account and shared by Docu Blend Studio and K2-X. Cloud file contents are stored in a private Supabase Storage bucket; related metadata and folder records are stored in the Supabase database. Row-level access controls are used to restrict users to their own account records and files.
 
-Document text, images, PDFs, spreadsheets, presentations, scans and other file contents are generally processed by browser-side code for the editing, OCR or export function you choose. The reviewed API routes are for external asset retrieval and OCR language-data retrieval; they do not themselves implement a document-upload or document-storage API.
+**Cloud files expire seven days after upload.** Expired files are scheduled for removal, and deleted or expired files may not be recoverable. Download important documents before their expiry and keep your own backups. The cloud library is not an archival service.
 
-Do not upload or process confidential, sensitive or regulated information unless you have assessed the actual data flow and are satisfied it is appropriate.
+**Folders do not expire automatically.** A folder can remain after the files inside it expire. Deleting a folder leaves its files in the library as unfiled items; deleting a file does not delete the folder.
 
-### B. Technical and request information
+The current default shared allocation is 50 MiB per account and the maximum individual file size is 50 MiB. The account panel displays the active allowance and usage. Limits may change for operational, security, or capacity reasons.
 
-When your browser requests the website or API, the hosting provider and infrastructure may process technical data such as IP address, date and time, requested path, query string, browser/user-agent information, response status, security events and diagnostic logs. The exact fields and retention periods depend on the hosting provider and configuration and must be confirmed before publication.
+## 4. Local browser storage
 
-The asset proxy receives a target URL in a query parameter and requests that external resource. This may expose the target URL and ordinary request metadata to the PageCraft host and upstream asset host.
+The application may store session information in browser local storage so you remain signed in, and may use browser storage such as IndexedDB for local editing sessions and recovery. Anyone with access to your unlocked device or browser profile may be able to access information available in that profile. Sign out on shared devices and avoid saving sensitive files on devices you do not control.
 
-### C. OCR language data
+## 5. Why information is used
 
-The repository's OCR endpoint retrieves compressed language data from tessdata.projectnaptha.com. The endpoint uses a language identifier to request the language pack. The language identifier is not the content of the document being OCR-processed.
+Information may be used to authenticate you; provide account and cloud-library features; upload, retrieve, organise, open, download, and delete files; enforce quotas and expiry; record acceptance of the Terms; maintain security; investigate abuse; diagnose errors; keep the Service available; and respond to support or legal requests.
 
-### D. Fonts and fallback libraries
+When you choose an AI-assisted feature, the content you submit may be transmitted to the model provider selected in that feature so it can produce the result you requested. Review that provider's terms and privacy information before submitting confidential or sensitive content.
 
-The main application references Google Fonts through the asset proxy and includes fallback CDN URLs for certain browser libraries. If those requests are used, the relevant infrastructure providers may receive request metadata. Check the production network trace to establish which requests actually occur.
+## 6. Service providers and transfers
 
-### E. Support messages
+The Service uses Render for application hosting and Supabase for authentication, database, and private file storage. These providers may process account information, User Content, and technical request information as necessary to operate their services. The application may also contact third-party model providers, software/CDN resources, and other providers when you choose the related feature.
 
-If you contact the operator, the operator will receive the information you choose to include in your message, such as your email address, name, issue description, attachments and correspondence.
+These providers may process information in countries outside Mauritius. The exact location of processing may depend on the provider, your selected model, and the infrastructure used. Provider privacy notices and contractual terms may also apply.
 
-## 4. Purposes and legal bases
+## 7. Sharing and access
 
-Subject to the actual facts and applicable law, personal data may be processed to deliver the website and requested editing, scanning, OCR and export features; retrieve application assets and OCR language data; maintain security, prevent abuse and diagnose failures; respond to support, legal and privacy requests; and comply with legal obligations or establish or defend legal claims.
+Your private cloud files are intended to be accessible only through your authenticated account and the Studio applications. We do not publish your library as a public file listing. Limited administrator functions may process account identifiers, account status, storage quotas, and audit events to maintain the service. The Service may disclose information where required by law or reasonably necessary to protect users, the Service, or legal rights.
 
-The operator must document the applicable lawful basis for each processing purpose under the Mauritius Data Protection Act 2017 and, where applicable, other laws such as the GDPR. Do not publish a generic lawful-basis statement without mapping it to actual processing.
+## 8. Retention and deletion
 
-## 5. Whether information is shared
+Cloud files are scheduled to expire seven days after upload unless they are deleted earlier. Folder records remain until you delete them or the associated account is removed. Account information and terms-acceptance records are retained while needed to operate the account and demonstrate which Terms version was accepted, subject to deletion requests and legal or security retention needs.
 
-The reviewed source identifies or references the hosting provider that serves the PageCraft application and API routes; upstream asset hosts requested through the asset proxy, including Google Fonts and CDN resources; tessdata.projectnaptha.com for OCR language packs; and any browser, device or network provider involved in the user's own environment.
+Hosting, infrastructure, security, and diagnostic logs are controlled in part by service providers. Their exact retention periods depend on provider settings and policies and are not represented here as a fixed number of days.
 
-The production operator must add the actual hosting company, CDN, monitoring, email, analytics, payment or other provider names if they are used. Do not list a provider as a processor unless its role and contract have been verified.
-
-We do not sell document contents as a product. Do not make broader claims about advertising, analytics or data sale until all production services and provider contracts have been checked.
-
-## 6. International transfers
-
-External font, CDN, OCR and hosting services may process request information in countries outside Mauritius. Before launch, the operator must identify the relevant countries and providers and implement any transfer safeguards required by applicable law.
-
-## 7. Storage and retention
-
-The reviewed application source does not document a server-side document library or account-based cloud storage feature. This does not establish that no personal data is retained by the hosting provider, CDN, security systems or upstream services.
-
-The operator must publish verified retention periods for web server and edge/CDN logs; security and abuse-prevention logs; support correspondence; backups or diagnostic records; and any future account or cloud-storage data.
-
-Do not promise immediate or automatic deletion unless the deployed infrastructure actually supports it. Users should save their own documents and clear local browser data using their browser's controls where appropriate.
-
-## 8. Cookies and local browser storage
-
-The repository review did not establish a complete inventory of cookies, local storage, IndexedDB, browser caches or service-worker data. Before publication, test the live application in a clean browser profile and document every storage mechanism, its purpose and lifetime. Obtain consent where required by applicable law.
+You can delete individual files and folders from the account library. For account closure or privacy requests, contact **k210209.studios@gmail.com**. Deleting an account may permanently remove its cloud files and related records. Some limited information may need to be retained where law requires or permits it.
 
 ## 9. Security
 
-The repository includes URL validation, redirect checks, content-type restrictions and size limits in its asset proxy, and a size-limited OCR language-data endpoint. These are technical controls, not a guarantee of security. The operator should maintain patching, access control, rate limiting, monitoring, incident response and secure hosting practices.
+The Service uses private storage, authenticated access, ownership checks, and database row-level security intended to protect account information and cloud files. No website or storage service can guarantee complete security. Use a strong, unique password, keep your device secure, and maintain independent backups.
 
-No internet service can be guaranteed completely secure. If a personal-data breach occurs, the operator will assess and make notifications required by applicable law.
+## 10. Your choices and rights
 
-## 10. Your rights
+Depending on the laws that apply to you, you may have rights to request access to, correction of, or deletion of personal information, object to or restrict certain processing, withdraw consent where consent is the applicable legal basis, and complain to a data-protection authority. To make a request, email **k210209.studios@gmail.com**. We may need to verify that the request relates to your account.
 
-Depending on applicable law, individuals may have rights to be informed, access personal data, correct inaccurate data, request erasure, object to or restrict processing, withdraw consent where consent is the legal basis, and complain to the relevant supervisory authority.
+## 11. Children and young users
 
-To exercise a right, contact k210209.studios@gmail.com. We may need to verify your identity and may be legally permitted or required to retain certain information. The Mauritius Data Protection Office is the relevant local authority for Mauritius data-protection matters.
+The Service is not intended to override age or consent rules that apply in your country. If you are under 18, use the Service only with permission from a parent or legal guardian and follow any additional local requirements.
 
-## 11. Children
+## 12. Changes and contact
 
-The operator must determine the intended audience and apply age-related notices, consent and safeguards required by applicable law. Do not collect children's personal data without the required legal basis and safeguards.
+We may update this Policy when the Service, its providers, or applicable requirements change. The latest effective date will be shown above.
 
-## 12. Changes
+**Privacy contact:** k210209.studios@gmail.com  
+**Operator:** K210209 Studios (independently operated project; not a registered company as of this date)  
+**Effective date:** 8 December 2026
 
-We will update this Policy when data practices or applicable law change. The latest revision date will appear at the top. Where required, users will be notified or asked for consent.
-
-## 13. Contact
-
-Controller: **K210209 (individual creator using a public project handle; not a registered company)**  
-Address: **Not supplied in this public draft; disclose an address if required by applicable law.**  
-Privacy email: **k210209.studios@gmail.com**  
-Website: **Not yet supplied; insert the actual production URL before launch.**
-
-Before publication, confirm controller/processor registration obligations with the Mauritius Data Protection Office and obtain legal review.
+This Policy is a description of the current service design, not legal advice. The operator should obtain appropriate legal and data-protection review and update this notice when providers, data flows, or retention practices change.
