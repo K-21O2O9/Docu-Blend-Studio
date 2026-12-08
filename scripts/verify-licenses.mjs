@@ -287,6 +287,16 @@ async function registryMeta(name, version, cache) {
   }
 }
 
+async function verifyResolvedTarballIntegrity(lockEntry) {
+  if (!lockEntry?.resolved || !lockEntry?.integrity) return { integrity: null, error: 'lockfile resolved URL or integrity is missing' };
+  try {
+    const response = await fetch(lockEntry.resolved, { redirect: 'follow', signal: AbortSignal.timeout(60000), headers: { 'user-agent': 'Docu Blend Studio-licence-verifier' } });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const bytes = new Uint8Array(await response.arrayBuffer());
+    const actual = 'sha512-' + createHash('sha512').update(bytes).digest('base64');
+    return { integrity: actual, error: null };
+  } catch (error) { return { integrity: null, error: error.message }; }
+}
 /* ------------------------------------------------------------------ main */
 
 const packages = [];
@@ -347,7 +357,10 @@ const records = await runPool(packages, CONCURRENCY, async (item) => {
   const version = String(manifest.version);
   const lockKey = path.relative(root, dir).split(path.sep).join('/');
   const lockEntry = lock.packages && lock.packages[lockKey];
-  const meta = await registryMeta(name, version, cache);
+  const customTarball = Boolean(lockEntry?.resolved && !lockEntry.resolved.startsWith('https://registry.npmjs.org/'));
+  const meta = customTarball ? { error: null, registryUrl: null, integrity: null, tarball: lockEntry.resolved } : await registryMeta(name, version, cache);
+  const resolvedIntegrity = customTarball ? await verifyResolvedTarballIntegrity(lockEntry) : { integrity: null, error: null };
+  const publishedIntegrity = meta.integrity || resolvedIntegrity.integrity;
 
   const localNotices = await noticeFilesIn(dir);
   let noticeSource = 'package';
@@ -391,8 +404,10 @@ const records = await runPool(packages, CONCURRENCY, async (item) => {
     registryUrl: meta.registryUrl || null,
     tarball: meta.tarball || null,
     lockIntegrity: (lockEntry && lockEntry.integrity) || null,
-    publishedIntegrity: meta.integrity || null,
-    integrityMatch: Boolean(lockEntry && lockEntry.integrity && meta.integrity && lockEntry.integrity === meta.integrity),
+    publishedIntegrity: publishedIntegrity || null,
+    integrityMatch: Boolean(lockEntry && lockEntry.integrity && publishedIntegrity && lockEntry.integrity === publishedIntegrity),
+    integritySource: meta.integrity ? 'npm registry metadata' : resolvedIntegrity.integrity ? 'resolved lockfile tarball' : null,
+    integrityError: resolvedIntegrity.error || null,
     registryError: meta.error || null,
     noticeSource,
     notices: noticeHashes,
@@ -409,7 +424,9 @@ const totals = {
   noticeFromPackage: records.filter((entry) => entry.noticeSource === 'package').length,
   noticeFromUpstream: records.filter((entry) => entry.noticeSource === 'upstream').length,
   noticeMissing: records.filter((entry) => entry.noticeSource === 'none').length,
-  registryUnavailable: records.filter((entry) => entry.registryError).length
+  registryUnavailable: records.filter((entry) => entry.registryError).length,
+  customTarballVerified: records.filter((entry) => entry.integritySource === 'resolved lockfile tarball' && entry.integrityMatch).length,
+  integrityUnverified: records.filter((entry) => !entry.integrityMatch).length
 };
 
 /* --------------------------------------------------- non-npm asset register */
@@ -467,6 +484,8 @@ md.push(`- Licence text from the installed package: ${totals.noticeFromPackage}`
 md.push(`- Licence text recovered from the publisher upstream: ${totals.noticeFromUpstream}`);
 md.push(`- **Still without any licence text: ${totals.noticeMissing}**`);
 md.push(`- Registry lookups that failed: ${totals.registryUnavailable}`);
+md.push(`- Custom lockfile tarballs verified directly: ${totals.customTarballVerified}`);
+md.push(`- Package integrity not verified: ${totals.integrityUnverified}`);
 md.push('');
 md.push('## Installed npm packages', '');
 md.push('| Package | Version | Declared licence | Notice | SHA-256 (first 16) | Integrity match | Proof |');
@@ -565,6 +584,8 @@ const page = `<!doctype html>
 <tr><td data-label="Measure">Licence text from upstream publisher</td><td data-label="Count">${totals.noticeFromUpstream}</td></tr>
 <tr><td data-label="Measure">Still without any licence text</td><td data-label="Count">${totals.noticeMissing}</td></tr>
 <tr><td data-label="Measure">Registry lookups failed</td><td data-label="Count">${totals.registryUnavailable}</td></tr>
+<tr><td data-label="Measure">Custom tarballs verified from lockfile URL</td><td data-label="Count">${totals.customTarballVerified}</td></tr>
+<tr><td data-label="Measure">Package integrity not verified</td><td data-label="Count">${totals.integrityUnverified}</td></tr>
 </tbody>
 </table>
 </div>
