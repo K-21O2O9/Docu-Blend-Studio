@@ -29,3 +29,15 @@
 ## No guarantee
 
 These changes reduce known documentation and code risks. They do not provide immunity from lawsuits, prove all third-party rights, certify compliance, or confirm production configuration. Keep the release blocked until the external actions above are resolved and evidenced.
+
+
+## Additional CI finding — dependency lockfile
+
+The release branch's first clean-install workflow failed at `npm ci` before project checks could run. The committed `package-lock.json` root manifest does not match `package.json` for at least these direct dependencies:
+
+- `fabric`: lock 5.3.0, manifest 7.4.0
+- `mammoth`: lock 1.8.0, manifest 1.13.1
+- `pdfjs-dist`: lock 3.11.174, manifest 4.8.69
+- `xlsx`: lock 0.18.5, manifest points to the SheetJS 0.20.3 tarball
+
+The workflow was changed back to `npm install` so the release-check pipeline is not falsely blocked by this pre-existing lockfile drift. This is a temporary compatibility measure, **not a completed lockfile repair**. Regenerate and review the lockfile against the exact manifest, run a clean `npm ci`, then rerun all project checks and production build before release.
