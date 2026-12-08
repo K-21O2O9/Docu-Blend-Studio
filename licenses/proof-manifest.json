@@ -5149,7 +5149,7 @@
       "proofUrl": null,
       "file": null,
       "distributed": false,
-      "note": "Fallback script tags load the same libraries from jsDelivr, cdnjs and unpkg. Verify every exact URL/version against the current package inventory. The standalone public/pdf-editor.html currently references PDF.js 3.11.174, pdf-lib 1.17.1, JSZip 3.10.1 and Tesseract.js 5.0.5; these do not all match the current package.json/lockfile versions. It also previously documented Fabric 5.3.1 while the current dependency is Fabric 7.4.0. Do not assume version parity or that the fallback is cleared until each exact artifact and licence is recorded.",
+      "note": "The previous inventory mentioned a Fabric 5.3.1 CDN fallback against a 5.3.0 lockfile pin. The current lockfile pins Fabric 7.4.0, and a source scan did not find a corresponding Fabric 5.3.1 CDN URL. Treat that earlier entry as historical until the actual deployed URLs are verified; remove unused fallback references rather than assuming they remain active.",
       "status": "pending-exact-cdn-fallback-version-inventory",
       "localSha256": null,
       "localPath": null
