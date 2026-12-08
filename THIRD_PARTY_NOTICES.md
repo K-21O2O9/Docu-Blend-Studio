@@ -40,7 +40,7 @@ The authoritative asset inventory is `licenses/non-npm-assets.json`; its local l
 | Tesseract OCR language data | Apache-2.0 as recorded | Downloaded at runtime from a mirror. Pin each language-data artifact and verify its hash/source before treating it as fully cleared. |
 | AccuScan handwriting model | MIT claimed by upstream project | Runtime URL is pinned to commit `5d554ed5837308c5d5bf3cae22284be3a2b3738a`; Git blob SHA-1 and size are recorded. Exact model SHA-256 remains pending. |
 | PaddleOCR.js 0.4.2 | Apache-2.0 | Package manifest and licence are pinned to PaddleOCR commit `5cf92330404ea5860077b488557bdce2268e980e`; jsDelivr `+esm` transitive dependency resolution and content hashes remain pending. |
-| PaddleOCR PP-OCRv6 models | Apache-2.0 as recorded by upstream project | Tiny/small detection and recognition archives use the versioned `paddle3.0.0` host path. Per-archive SHA-256 and exact model metadata remain pending. Mutable Hugging Face fallback removed. |
+| PaddleOCR PP-OCRv6 models | Apache-2.0 as recorded by upstream project | Tiny/small detection and recognition archives use the versioned `paddle3.0.0` host path. All four archive SHA-256 values and internal per-file manifests are recorded; exact model metadata, training provenance and applicable terms still require review. Mutable Hugging Face fallback removed. |
 | Embedded PDF Editor libraries | Apache-2.0 / MIT / MIT OR GPL-3.0-or-later as declared by exact lockfile packages | PDF.js, pdf-lib, JSZip and Tesseract.js now load from local `/vendor` files copied from package-lock versions; no CDN fallback is used by this embedded editor. |
 
 The application may contact Google Fonts, jsDelivr for the pinned PaddleOCR.js 0.4.2 ESM package, GitHub raw content for the pinned AccuScan model, Paddle model hosting and Hugging Face for K2-X models. The embedded PDF Editor and main app's ordinary library loaders use local package-lock-pinned vendor files rather than CDN fallback scripts. A runtime URL is not itself proof of permission to redistribute or rehost the response.
@@ -50,7 +50,7 @@ The application may contact Google Fonts, jsDelivr for the pinned PaddleOCR.js 0
 1. Retain applicable copyright and licence texts with every distributed build.
 2. Preserve Font Awesome attribution for CC BY icons and OFL notices for redistributed fonts.
 3. Preserve Apache-2.0 licence and NOTICE files, and mark modified files where required.
-4. Preserve MIT/BSD notice requirements and honour the exact selected option for dual-licensed packages.
+4. Preserve MIT/BSD and Boost Software License 1.0 notice requirements and honour the exact selected option for dual-licensed packages.
 5. Respect model-specific use, attribution, access, redistribution and downstream terms.
 6. Do not describe third-party assets as owned by K210209 Studios.
 7. Obtain written permission from the rights holder when no applicable licence permits the intended use.
