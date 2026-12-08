@@ -1,123 +1,111 @@
-# PageCraft — Terms and Conditions
+# Docu Blend Studio & K2-X — Terms and Conditions
 
-**Draft for legal review. Proposed publication date: 5 December 2026.**  
-**Operator:** K210209 (individual project creator/publisher using a public project handle; not a registered business)  
-**Contact:** k210209.studios@gmail.com  
-**Service:** PageCraft web application and related document-editing/scanning tools.
+**Effective date:** 8 December 2026  
+**Version:** 2026-12-08-v1  
+**Operator:** K210209 Studios (an independently operated project; not a registered company as of the effective date)  
+**Contact:** k210209.studios@gmail.com
 
-> Do not publish these terms as final until every square-bracket placeholder is completed, the operator's identity and contact details are verified, the actual production deployment is checked, and a Mauritius-qualified lawyer reviews the document. These terms are a drafting aid, not a legal opinion.
+These Terms apply to Docu Blend Studio, K2-X, and the shared account and cloud-file services used by those applications (together, the **Service**). Please read them before creating an account or signing in.
 
-## 1. Agreement and acceptance
+## 1. Agreement and scope
 
-These Terms and Conditions ("Terms") govern access to and use of PageCraft, including its document editor, PDF tools, spreadsheet and presentation features, image tools, document scanner, OCR functions, import/export functions, website and related services (together, the "Service").
+By selecting “I agree” during registration or sign-in, you confirm that you have read and accepted these Terms. Acceptance is recorded against your Studio account ID and applies across Docu Blend Studio and K2-X for this version. You will be asked again if a materially revised version requires renewed acceptance.
 
-By accessing or using the Service, you agree to these Terms. If you do not agree, do not use the Service. If you use the Service on behalf of an organisation, you confirm that you are authorised to bind that organisation.
+You may browse public pages without an account. An account is required for private cloud storage and other account-only features. You must not use account features unless you accept these Terms.
 
-The project is published under the public handle K210209 by an individual creator who has stated that no company or business is registered. K210209 is a project handle, not a registered legal entity or necessarily the creator's full legal name. Where applicable law requires the operator's legal identity or address, this public alias and email alone may not be sufficient; obtain appropriate adult and legal assistance before offering the Service to the public.
+## 2. Eligibility and permission
 
-## 2. What PageCraft does
+You must be legally able to enter into these Terms where you live. If you are under 18, you may use the Service only with permission from a parent or legal guardian, and you must follow any additional age requirements that apply in your country. Do not create an account on behalf of another person without authority.
 
-The repository describes PageCraft as a browser-based, local-first document workspace. Depending on the version and browser, features may include editing or viewing documents, PDFs, spreadsheets, presentations, code and images; scanning pages; OCR; and exporting files.
+## 3. Your account
 
-Features, supported formats, fidelity and availability may change. Some functions depend on browser capabilities, device memory, network access, third-party libraries or external asset services. PageCraft is not represented as a complete replacement for Microsoft Office, Adobe products, or any other third-party application.
+You are responsible for providing an email address you control, keeping your password confidential, protecting access to your device, and notifying us promptly if you believe your account has been accessed without permission. You are responsible for activity carried out through your account, except to the extent applicable law provides otherwise.
 
-## 3. Eligibility and responsible use
+Do not share your password or attempt to access another user's account. We may require verification or temporarily restrict account access to protect users, files, or the Service.
 
-You must have legal capacity to agree to these Terms or use the Service with any consent required by applicable law. You are responsible for ensuring that your use complies with laws that apply to you.
+## 4. Cloud files, folders and expiry
 
-You must not:
-- use the Service to violate copyright, privacy, confidentiality, data-protection or other rights;
-- upload, process, create or distribute unlawful, fraudulent, deceptive or malicious material;
-- use the Service to create malware, phishing material, forged records or documents intended to deceive;
-- attempt unauthorised access, disrupt the Service, bypass security controls or interfere with other users;
-- abuse the asset proxy, OCR endpoints or hosting resources, including automated high-volume requests;
-- reverse engineer or redistribute PageCraft Materials except where applicable law or an express licence permits it;
-- remove or conceal required third-party copyright or licence notices.
+The account library is private to the signed-in account and is shared between Docu Blend Studio and K2-X. The Service currently provides a default allocation of 50 MiB per account and a maximum individual file size of 50 MiB. Allocations and limits may change for operational, security, or capacity reasons; the limits displayed in the account panel apply.
 
-We may restrict access where reasonably necessary to protect the Service, users, rights holders or infrastructure, subject to applicable law.
+**Files expire seven days after upload.** A file may also be deleted earlier by its owner or where removal is reasonably required for security, legal compliance, or service operation. Expired or deleted files may be permanently removed and may not be recoverable. The cloud library is not an archival or backup service. Download important work before the expiry date and keep your own backup.
 
-## 4. Your documents and content
+Folders are organisational labels stored separately from files and do not expire automatically. Files placed inside a folder still expire seven days after upload. Deleting a folder does not delete its files; those files remain in the library as unfiled items. Deleting a file does not delete its folder.
 
-You retain whatever rights you already hold in documents, images, text, scans and other materials that you select, import, create or edit ("User Content").
+You authorise the Service and its infrastructure providers to store, retrieve, transmit, and make available your selected files between your own signed-in Studio sessions and applications solely to provide the cloud-library features you request.
 
-You are responsible for ensuring that you have the rights and permissions needed to use User Content, that it does not violate another person's rights or the law, maintaining independent backups of important originals and exported files, and checking exported files before relying on them.
+## 5. Your content and responsibilities
 
-The reviewed repository is designed around browser-side document processing and does not document an account-based cloud document-storage feature. The Service may nevertheless make network requests for application assets, fonts, OCR language data and resources requested through its asset-proxy functions. Actual data flows depend on the deployed version and hosting configuration. Consult the Privacy Policy.
+You retain the rights you already hold in files, text, images, scans, and other material that you upload, create, or edit (**User Content**). You are responsible for ensuring that you have the legal rights and permissions needed to use and upload User Content.
 
-We do not claim ownership of User Content. To the extent technically necessary to provide a feature you request, you authorise the Service to process the selected content in your browser and make the network requests expressly initiated by that feature. This limited permission does not transfer ownership to us.
+You must not upload information that you are not authorised to store or process, including another person's confidential or personal information without a valid legal basis or permission. You are responsible for checking documents before sharing, publishing, submitting, or relying on them.
 
-## 5. Local processing, network requests and third parties
+We do not claim ownership of your User Content. The limited permission in section 4 allows the Service to process and store it only as needed to operate the features you choose.
 
-Many editing and export operations are intended to run in your browser. This does not mean that the entire Service is offline or that the application makes no network requests.
+## 6. Acceptable use
 
-The repository includes same-origin asset-proxy endpoints and an OCR language-data endpoint. The main application also references external font resources and fallback CDN resources. Your browser, hosting provider, CDN and the relevant upstream providers may therefore receive technical request information. Third-party components are subject to their own licences and terms.
+You must not use the Service to:
+- break the law or infringe another person's copyright, privacy, confidentiality, or other rights;
+- create or distribute malware, phishing material, fraudulent records, forged documents, or deceptive content;
+- upload unlawful, abusive, harmful, or malicious files;
+- bypass authentication, account quotas, file ownership checks, expiry controls, or other security measures;
+- probe, disrupt, overload, reverse engineer, or interfere with the Service or its infrastructure;
+- use automated or high-volume activity that harms availability or creates unreasonable infrastructure costs.
 
-You are responsible for deciding whether a particular document or workflow is appropriate for your device, browser, network and confidentiality requirements.
+We may investigate suspected misuse and take proportionate action to protect users, rights holders, the Service, or infrastructure.
 
-## 6. Exports, OCR and accuracy
+## 7. Editing, OCR, AI and exports
 
-Conversions, OCR, scanning, rendering and exports can produce errors, omissions, layout changes, missing fonts, altered formulas, lost features or other differences. OCR may misread characters, numbers, handwriting, tables or page structure.
+The Service may provide document editing, scanning, OCR, conversion, AI-assisted processing, and export features. These features can produce errors, omissions, altered formatting, missing fonts, inaccurate recognition, or incomplete output. Some formats and advanced features may not round-trip perfectly.
 
-You must independently verify important outputs before filing, publishing, signing, submitting, relying on or distributing them. Do not use PageCraft as the sole means of validating legal, financial, medical, safety-critical or official records.
+You must review important results before signing, filing, publishing, submitting, or relying on them. Do not treat generated or converted output as legal, financial, medical, academic, or other professional advice. Where you use an AI feature, the content you submit may be processed by the model provider selected in that feature; the relevant provider's terms and privacy practices may also apply.
 
-Keep an untouched backup of important source files. We do not guarantee perfect conversion, compatibility with every file, or recovery of damaged or corrupted files.
+## 8. Third-party services and availability
 
-## 7. Intellectual property and software licence
+The Service relies on third-party hosting, authentication, database, file-storage, network, and software providers, including Render and Supabase. Those providers may process technical information and User Content as needed to operate the Service. Their infrastructure, outages, policies, or limits may affect availability.
 
-The original PageCraft Materials are reserved to their lawful rights holders. The repository's LICENSE file describes the proposed proprietary rights position. Unless a separate written permission says otherwise, use of the Service does not grant a right to copy, modify, redistribute or commercially exploit PageCraft's original source code, branding or original assets.
+We may update, maintain, restrict, suspend, or discontinue parts of the Service. We do not promise uninterrupted availability, permanent storage, or compatibility with every device, browser, or file.
 
-Third-party libraries, fonts, icons and other components are not owned by the PageCraft operator merely because they are included in the application. Their individual licences and notices control. See THIRD_PARTY_NOTICES.md.
+## 9. Intellectual property
 
-Microsoft, Office, Word, Excel, PowerPoint, PDF and other third-party names are used only to describe compatibility or file formats where relevant. PageCraft is not affiliated with or endorsed by Microsoft or other third-party vendors unless an express written statement says otherwise.
+The Service's branding, original interface, and original materials remain with their respective rights holders. Open-source libraries, fonts, icons, and other third-party components remain subject to their own licences and notices. These Terms do not transfer ownership of those materials or grant rights beyond ordinary use of the Service.
 
-## 8. Availability, updates and suspension
+Third-party product and file-format names are used to describe compatibility. Unless expressly stated otherwise, the Service is not affiliated with or endorsed by those third parties.
 
-We may update, change, suspend or discontinue features, subject to applicable law. We do not guarantee uninterrupted, error-free or permanent availability. Hosting providers, browsers, operating systems, upstream services and network conditions may affect availability.
+## 10. Security and account actions
 
-We may deploy security or compatibility updates. You should use a current supported browser and keep independent copies of important documents.
+We use access controls intended to keep cloud files private to their owners. No online service can guarantee complete security. You should use a strong, unique password and keep backups of important files.
 
-## 9. No professional advice
+We may suspend or limit an account where reasonably necessary to investigate suspected unauthorised access, prevent abuse, respond to a security incident, comply with law, or protect the Service. Where appropriate and lawful, we will provide an explanation or a way to contact support.
 
-PageCraft is a productivity tool, not a law firm, accounting service, medical provider, records custodian or professional verification service. Output is not professional advice and should not be treated as a verified or authoritative record without independent review.
+## 11. Privacy
 
-## 10. Disclaimers
+The Privacy Policy explains the categories of account information, file metadata, cloud-stored content, and technical information that may be processed, together with the purposes and relevant service providers. It is available at **[Privacy Policy](https://docu-blend-studio.onrender.com/privacy.html)**. The Privacy Policy forms part of the information provided about the Service and should be read with these Terms.
 
-To the maximum extent permitted by applicable law, the Service is provided "as is" and "as available". We disclaim implied warranties only to the extent those warranties may lawfully be excluded.
+## 12. No professional advice; disclaimers
 
-Nothing in these Terms excludes or limits liability, consumer rights, statutory guarantees or remedies that cannot legally be excluded or limited.
+The Service is a productivity tool. It is not a document-custody service, legal adviser, accountant, medical provider, or professional verification service. You are responsible for independently verifying important documents and retaining your own copies.
 
-## 11. Limitation of liability
+To the maximum extent permitted by applicable law, the Service is provided on an “as available” basis and without warranties that may lawfully be excluded. Nothing in these Terms excludes a consumer right, statutory guarantee, or remedy that cannot legally be excluded.
 
-To the maximum extent permitted by applicable law, the operator is not liable for indirect or consequential loss, loss of profit, loss of opportunity, loss of goodwill, or loss of data arising from use of or inability to use the Service.
+## 13. Liability
 
-Nothing in these Terms excludes liability for fraud, wilful misconduct, death or personal injury where exclusion is unlawful, or any other liability that applicable law does not permit to be excluded. Any limitation must be interpreted subject to mandatory consumer and data-protection rights.
+To the maximum extent permitted by applicable law, we are not responsible for indirect or consequential losses, loss of opportunity, or loss of data resulting from use of the Service, an outage, an expired file, or an export or conversion error. This does not exclude or limit liability where applicable law prohibits that exclusion or limitation, including liability for fraud or for death or personal injury caused by negligence where such limitation is unlawful.
 
-## 12. Indemnity
+## 14. Changes to the Service or these Terms
 
-Where permitted by applicable law, you are responsible for losses directly caused by your unlawful use of the Service or your infringement of another person's rights. This clause does not require you to indemnify the operator for the operator's own unlawful conduct, negligence where liability cannot be excluded, or obligations that cannot lawfully be transferred to you.
+We may change the Service or these Terms to reflect new features, security requirements, operational changes, or legal requirements. The current version and effective date will be shown on this page. Where renewed agreement is required, the Service will ask you to accept the revised version before account access continues. You may decline; in that case you must stop using account features and may sign out.
 
-## 13. Privacy
+## 15. Suspension and termination
 
-Our handling of personal data is described in the Privacy Policy. The Privacy Policy must accurately reflect the live deployment, hosting provider, logs, external services, cookies and any future analytics or account features. If the Privacy Policy conflicts with mandatory data-protection law, that law prevails.
+You may stop using the Service and sign out at any time. Account closure or deletion requests can be sent to the contact email below. Deleting an account may permanently delete its cloud files and related records. We may retain limited information where required by law or reasonably necessary for security, dispute resolution, or compliance.
 
-## 14. Changes to these Terms
+## 16. Governing law and contact
 
-We may revise these Terms to reflect changes in the Service, law or business operations. The updated version will show its revision date. Where required by law, we will obtain renewed consent or provide advance notice. Continued use after an effective update constitutes acceptance only where that is legally sufficient.
+These Terms are intended to be interpreted consistently with the laws of Mauritius, subject to mandatory consumer, privacy, and other protections that apply in your country. Nothing here removes a right you cannot legally waive.
 
-## 15. Governing law and disputes
+**Service operator:** K210209 Studios (independently operated project; not a registered company as of the effective date)  
+**Email:** k210209.studios@gmail.com  
+**Effective date:** 8 December 2026  
+**Version:** 2026-12-08-v1
 
-The operator proposes that these Terms be governed by the laws of Mauritius, subject always to mandatory consumer-protection, privacy and other laws that apply to a user in their country. Any exclusive court-jurisdiction clause must be confirmed by a qualified lawyer and must not remove a mandatory right to bring proceedings elsewhere.
-
-Before publication, the operator must confirm that Mauritius is the correct governing-law choice for the actual legal entity and business arrangement.
-
-## 16. Severability and entire agreement
-
-If a provision is unlawful or unenforceable, it will be limited or severed only to the extent necessary, and the remaining provisions will continue where legally possible. These Terms and the linked Privacy Policy are the proposed agreement for use of the Service, subject to any additional written terms clearly presented to you.
-
-## 17. Contact and notices
-
-Legal operator: **K210209 (individual creator using a public project handle; not a registered business)**  
-Business address: **Not supplied in this public draft; disclose an address if required by applicable law.**  
-Legal and privacy email: **k210209.studios@gmail.com**
-
-Do not treat this draft as final. The public project handle is not a substitute for the creator's legal identity where required by law. Confirm contact/address disclosure requirements with an adult/guardian and qualified Mauritius counsel.
+These Terms describe the Service as currently configured. They are not legal advice and should be reviewed by a qualified legal adviser before being relied upon as a complete statement of the operator's legal obligations.
