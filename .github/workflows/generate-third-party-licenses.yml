@@ -3,6 +3,7 @@ name: Generate and verify third-party licences
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - 'package.json'
       - 'scripts/collect-third-party-licenses.mjs'
