@@ -1,31 +1,41 @@
-# PageCraft — Copyright and Ownership
+# Copyright and ownership record
 
-**Status: ownership record to be completed by the actual rights holder.**
+**Status: provisional record. This file is not proof of ownership.**
 
-PageCraft is the project name used by the repository at https://github.com/K-21O2O9/Page-Craft-Pro.
+- Project: Docu Blend Studio
+- Public attribution: K210209 Studios
+- Public correspondence route: k210209.studios@gmail.com
+- Legal form disclosed by the project: independently operated project; not represented as a registered company
+- Record date: 8 December 2026
 
-## Rights holder
+## Actual rights holder
 
-- Public project attribution: **K210209** (individual creator's project handle; not a registered business)
-- Legal form: **Individual creator; no registered company or business entity**
-- Public correspondence route: **k210209.studios@gmail.com**
-- Copyright/licensing contact: **k210209.studios@gmail.com**
-- Effective date: **5 December 2026 (subject to creator confirmation)**
+The person or entity who lawfully owns each original item must be identified before relying on the proprietary notice. The public handle **K210209 Studios** is a project attribution, not a verified natural-person legal name or company registration number.
 
-K210209 is the creator's supplied public project attribution, not a registered company or verified legal name. Where law requires disclosure of the natural person's legal identity, this public alias alone may be insufficient.
+Before public release, the responsible adult/guardian and a Mauritius-qualified adviser should confirm:
+- who has legal capacity and authority to operate the service and enter required agreements;
+- whose name and address must appear in public notices or registration forms;
+- who owns the original code, interface, graphics, text, brand assets and domain-related materials;
+- whether any work was created with help from another person, under an employment/commission arrangement, or using materials subject to outside terms.
 
-## Scope
+Do not invent a legal name, company number, address, registration status or date of ownership. Do not publish identity documents or private contracts in this repository.
 
-The rights holder should identify which original code, text, interface designs, graphics, logos, documentation and other materials it owns. Third-party software, fonts, icons, sample files, OCR data and other externally sourced materials are excluded and remain under their respective licences.
+## Scope and excluded materials
 
-## Ownership evidence to retain privately
+Original code, original design, copy, graphics and marks must be assessed item by item. Third-party libraries, open-source dependencies, fonts, icons, model files, OCR data, external assets, sample files and user-uploaded material are excluded from any claim of exclusive ownership and remain under their respective rights.
 
-Keep dated source files, commit history, design/source originals, contributor agreements, employment or contractor agreements, asset licences, purchase receipts and written assignments. Do not place personal identity documents or private contracts in this public repository.
+## Evidence to keep privately
+
+Keep dated source files, commit history, design originals, sketches, asset receipts, upstream licence copies, written permissions, assignments and contributor agreements. Record the exact repository commit and distributed build to which each approval applies.
 
 ## Contributions
 
-Before accepting outside contributions, adopt a written contribution process that clarifies whether contributors retain copyright and grant a licence to the project, or assign rights. Do not assume that a GitHub pull request transfers copyright.
+Do not merge external contributions without a written contribution process. A pull request does not automatically transfer copyright. Decide whether contributors retain ownership and grant a project licence, or assign rights, and obtain a properly signed agreement where required.
 
-## Name and trademark
+## Trademark
 
-Copyright in source code is distinct from trademark rights in the PageCraft name and logo. Conduct a proper trademark clearance search in each intended market before relying on the name or applying for registration. A public GitHub repository or this notice does not establish trademark ownership.
+Copyright in code is distinct from trademark rights in product names and logos. Search Mauritius and every intended territory, including similar spellings and classes, before relying on a name or applying for registration. A GitHub repository, website domain or social handle does not establish trademark clearance.
+
+## Public identity
+
+Contact: **k210209.studios@gmail.com**. Determine with qualified advice whether the natural person's name, a registered business name, postal address or other operator details must also be published.
