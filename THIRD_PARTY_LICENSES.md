@@ -2,7 +2,7 @@
 
 > Generated from the exact installed node_modules tree during the build. Records installed packages, declared licence metadata and copies of the package-provided licence/notice text. Where a publisher shipped no licence file, the text recovered from the publisher repository by `scripts/verify-licenses.mjs` is used and labelled as an upstream copy.
 
-Generated: 2026-12-08T19:21:57.238Z
+Generated: 2026-12-08T19:23:25.914Z
 Installed package instances scanned: 212
 
 ## @alloc/quick-lru@5.3.0
