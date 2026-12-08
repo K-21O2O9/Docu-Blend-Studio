@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-08T18:44:10.790Z",
+  "generatedAt": "2026-12-08T18:45:53.005Z",
   "method": "SHA-256 computed from complete HTTP response bytes, following redirects; requested and final URLs are retained.",
   "assets": [
     {
@@ -10,13 +10,20 @@
       "contentType": "application/gzip",
       "bytes": 10923060,
       "sha256": "ed350f3752f81ee8f38769edc14d92d997dababe23b565c59879372cc46a2468",
+      "sourceUrl": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/eng.traineddata",
+      "sourceResolvedUrl": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/eng.traineddata",
+      "sourceBytes": 4113088,
+      "sourceSha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+      "decompressedSha256": "daa0c97d651c19fba3b25e81317cd697e9908c8208090c94c3905381c23fc047",
+      "sourceMatchesMirror": false,
+      "decompressionError": null,
       "licenceEvidence": {
         "licence": "Apache-2.0",
         "upstreamRepository": "https://github.com/tesseract-ocr/tessdata_fast",
         "upstreamRevision": "87416418657359cb625c412a48b6e1d6d41c29bd",
-        "note": "Hash is of the live projectnaptha 4.0.0 mirror response; it does not independently prove that the mirror bytes equal the pinned GitHub revision."
+        "note": "The mirror's gzip payload is decompressed and compared byte-for-byte by SHA-256 with the exact traineddata file at the pinned upstream Git revision."
       },
-      "capturedAt": "2026-12-08T18:43:51.492Z"
+      "capturedAt": "2026-12-08T18:45:10.653Z"
     },
     {
       "id": "tessdata-fra",
@@ -25,13 +32,20 @@
       "contentType": "application/gzip",
       "bytes": 6279601,
       "sha256": "1c0916fac2dbd6f121ca8a57a92f08e4a119227602c7c984da986222eab6cd3b",
+      "sourceUrl": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/fra.traineddata",
+      "sourceResolvedUrl": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/fra.traineddata",
+      "sourceBytes": 1130365,
+      "sourceSha256": "ced037562e8c80c13122dece28dd477d399af80911a28791a66a63ac1e3445ca",
+      "decompressedSha256": "eac01c1d72540d6090facb7b2f42dd0a2ee8fc57c5be1b20548ae668e2761913",
+      "sourceMatchesMirror": false,
+      "decompressionError": null,
       "licenceEvidence": {
         "licence": "Apache-2.0",
         "upstreamRepository": "https://github.com/tesseract-ocr/tessdata_fast",
         "upstreamRevision": "87416418657359cb625c412a48b6e1d6d41c29bd",
-        "note": "Hash is of the live projectnaptha 4.0.0 mirror response; it does not independently prove that the mirror bytes equal the pinned GitHub revision."
+        "note": "The mirror's gzip payload is decompressed and compared byte-for-byte by SHA-256 with the exact traineddata file at the pinned upstream Git revision."
       },
-      "capturedAt": "2026-12-08T18:43:51.440Z"
+      "capturedAt": "2026-12-08T18:45:10.777Z"
     },
     {
       "id": "tessdata-hin",
@@ -40,13 +54,20 @@
       "contentType": "application/gzip",
       "bytes": 1401691,
       "sha256": "1efb54e2f03bf8bebb695f4ce7d83d1b746f5c20d900792625da291472d14b22",
+      "sourceUrl": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/hin.traineddata",
+      "sourceResolvedUrl": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/hin.traineddata",
+      "sourceBytes": 1122751,
+      "sourceSha256": "4c73ffc59d497c186b19d1e90f5d721d678ea6b2e277b719bee4e2af12271825",
+      "decompressedSha256": "cc76d09fa4fed1c7a4674046e25e63760d0c9bfdce390a52113462c34a556ee6",
+      "sourceMatchesMirror": false,
+      "decompressionError": null,
       "licenceEvidence": {
         "licence": "Apache-2.0",
         "upstreamRepository": "https://github.com/tesseract-ocr/tessdata_fast",
         "upstreamRevision": "87416418657359cb625c412a48b6e1d6d41c29bd",
-        "note": "Hash is of the live projectnaptha 4.0.0 mirror response; it does not independently prove that the mirror bytes equal the pinned GitHub revision."
+        "note": "The mirror's gzip payload is decompressed and compared byte-for-byte by SHA-256 with the exact traineddata file at the pinned upstream Git revision."
       },
-      "capturedAt": "2026-12-08T18:43:51.402Z"
+      "capturedAt": "2026-12-08T18:45:10.894Z"
     },
     {
       "id": "tessdata-ara",
@@ -55,13 +76,20 @@
       "contentType": "application/gzip",
       "bytes": 1673749,
       "sha256": "400ab30fe4f4c4a03feeabe0779a7122cee6aa4fffb1629bb5b1671942859c9e",
+      "sourceUrl": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/ara.traineddata",
+      "sourceResolvedUrl": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/ara.traineddata",
+      "sourceBytes": 1432056,
+      "sourceSha256": "e3206d3dc87fd50c24a0fb9f01838615911d25168f4e64415244b67d2bb3e729",
+      "decompressedSha256": "2005976778bbc14fc56a4ea8d43c6080847aeee72fcc2201488f240daca15c5b",
+      "sourceMatchesMirror": false,
+      "decompressionError": null,
       "licenceEvidence": {
         "licence": "Apache-2.0",
         "upstreamRepository": "https://github.com/tesseract-ocr/tessdata_fast",
         "upstreamRevision": "87416418657359cb625c412a48b6e1d6d41c29bd",
-        "note": "Hash is of the live projectnaptha 4.0.0 mirror response; it does not independently prove that the mirror bytes equal the pinned GitHub revision."
+        "note": "The mirror's gzip payload is decompressed and compared byte-for-byte by SHA-256 with the exact traineddata file at the pinned upstream Git revision."
       },
-      "capturedAt": "2026-12-08T18:43:51.407Z"
+      "capturedAt": "2026-12-08T18:45:10.675Z"
     },
     {
       "id": "tessdata-deu",
@@ -70,13 +98,20 @@
       "contentType": "application/gzip",
       "bytes": 7101284,
       "sha256": "f5618a8b8d07f6c7a633ce243bf075bb90f4145bb15c9264734c7cc63aa33205",
+      "sourceUrl": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/deu.traineddata",
+      "sourceResolvedUrl": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/deu.traineddata",
+      "sourceBytes": 1525436,
+      "sourceSha256": "19d219bbb6672c869d20a9636c6816a81eb9a71796cb93ebe0cb1530e2cdb22d",
+      "decompressedSha256": "896b3b4956503ab9daa10285db330881b2d74b70d889b79262cc534b9ec699a4",
+      "sourceMatchesMirror": false,
+      "decompressionError": null,
       "licenceEvidence": {
         "licence": "Apache-2.0",
         "upstreamRepository": "https://github.com/tesseract-ocr/tessdata_fast",
         "upstreamRevision": "87416418657359cb625c412a48b6e1d6d41c29bd",
-        "note": "Hash is of the live projectnaptha 4.0.0 mirror response; it does not independently prove that the mirror bytes equal the pinned GitHub revision."
+        "note": "The mirror's gzip payload is decompressed and compared byte-for-byte by SHA-256 with the exact traineddata file at the pinned upstream Git revision."
       },
-      "capturedAt": "2026-12-08T18:43:51.477Z"
+      "capturedAt": "2026-12-08T18:45:10.853Z"
     },
     {
       "id": "tessdata-spa",
@@ -85,13 +120,20 @@
       "contentType": "application/gzip",
       "bytes": 8362819,
       "sha256": "6cd52c545bceeacb2e43fad64fc0703a711c482ba20d1ca4b6915c09de9973e6",
+      "sourceUrl": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/spa.traineddata",
+      "sourceResolvedUrl": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/spa.traineddata",
+      "sourceBytes": 2294433,
+      "sourceSha256": "6f2e04d02774a18f01bed44b1111f2cd7f3ba7ac9dc4373cd3f898a40ea6b464",
+      "decompressedSha256": "0b0fcbb4665189e01ab8019e591f014dd7260460de072543edd4b2cb4ede7c96",
+      "sourceMatchesMirror": false,
+      "decompressionError": null,
       "licenceEvidence": {
         "licence": "Apache-2.0",
         "upstreamRepository": "https://github.com/tesseract-ocr/tessdata_fast",
         "upstreamRevision": "87416418657359cb625c412a48b6e1d6d41c29bd",
-        "note": "Hash is of the live projectnaptha 4.0.0 mirror response; it does not independently prove that the mirror bytes equal the pinned GitHub revision."
+        "note": "The mirror's gzip payload is decompressed and compared byte-for-byte by SHA-256 with the exact traineddata file at the pinned upstream Git revision."
       },
-      "capturedAt": "2026-12-08T18:43:51.555Z"
+      "capturedAt": "2026-12-08T18:45:10.978Z"
     },
     {
       "id": "accuscan-model",
@@ -105,7 +147,7 @@
         "upstreamRepository": "https://github.com/shashank11yadav/AccuScan",
         "upstreamRevision": "5d554ed5837308c5d5bf3cae22284be3a2b3738a"
       },
-      "capturedAt": "2026-12-08T18:43:51.635Z"
+      "capturedAt": "2026-12-08T18:45:11.137Z"
     },
     {
       "id": "paddle-PP-OCRv6_tiny_det",
@@ -120,7 +162,7 @@
         "releasePath": "paddle3.0.0",
         "note": "Archive hash establishes the exact bytes fetched from this versioned endpoint, not the archive's internal per-file inventory or training provenance."
       },
-      "capturedAt": "2026-12-08T18:44:06.622Z"
+      "capturedAt": "2026-12-08T18:45:28.233Z"
     },
     {
       "id": "paddle-PP-OCRv6_tiny_rec",
@@ -135,7 +177,7 @@
         "releasePath": "paddle3.0.0",
         "note": "Archive hash establishes the exact bytes fetched from this versioned endpoint, not the archive's internal per-file inventory or training provenance."
       },
-      "capturedAt": "2026-12-08T18:44:01.480Z"
+      "capturedAt": "2026-12-08T18:45:52.975Z"
     },
     {
       "id": "paddle-PP-OCRv6_small_det",
@@ -150,7 +192,7 @@
         "releasePath": "paddle3.0.0",
         "note": "Archive hash establishes the exact bytes fetched from this versioned endpoint, not the archive's internal per-file inventory or training provenance."
       },
-      "capturedAt": "2026-12-08T18:44:09.711Z"
+      "capturedAt": "2026-12-08T18:45:43.736Z"
     },
     {
       "id": "paddle-PP-OCRv6_small_rec",
@@ -165,7 +207,7 @@
         "releasePath": "paddle3.0.0",
         "note": "Archive hash establishes the exact bytes fetched from this versioned endpoint, not the archive's internal per-file inventory or training provenance."
       },
-      "capturedAt": "2026-12-08T18:44:10.748Z"
+      "capturedAt": "2026-12-08T18:45:33.139Z"
     },
     {
       "id": "paddleocr-js-esm-entry",
@@ -180,12 +222,12 @@
         "sourceRevision": "5cf92330404ea5860077b488557bdce2268e980e",
         "note": "Entry response only. Transitive import graph and every dependency response are not covered by this hash."
       },
-      "capturedAt": "2026-12-08T18:44:10.790Z"
+      "capturedAt": "2026-12-08T18:45:53.005Z"
     }
   ],
   "limitations": [
     "Hashes prove the captured bytes only. They do not establish legal permission, authorship, model training provenance, or all applicable licence conditions.",
-    "Tesseract mirror hashes are not proof of equivalence to the separately pinned GitHub source revision until compared against the source files.",
+    "Tesseract mirror payloads are decompressed and compared against the exact traineddata files at the pinned GitHub revision; a mismatch or decompression failure remains a release blocker.",
     "PaddleOCR.js transitive ESM dependencies are not included in the entry-response hash.",
     "Paddle model archive internal file manifests and metadata still require extraction and review."
   ]
