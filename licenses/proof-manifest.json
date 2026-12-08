@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T17:55:57.012Z",
+  "generatedAt": "2026-12-08T16:42:13.127Z",
   "totals": {
     "packages": 212,
     "distributed": 13,
@@ -5170,5 +5170,6 @@
       "localSha256": null,
       "localPath": null
     }
-  ]
+  ],
+  "assetRegisterUpdatedAt": "2026-12-08"
 }
