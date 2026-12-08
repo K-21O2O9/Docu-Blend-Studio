@@ -58,10 +58,21 @@ The active `studio-expire-files` cron job runs hourly and reads its bearer secre
 
 A migration was applied and committed as `supabase/migrations/20261208163930_extend_studio_expiry_http_timeout.sql`. It preserves the existing job and schedule, but sets `timeout_milliseconds := 120000`. The live `cron.job` row was verified to contain the new 120-second timeout and remain active. Verify the next scheduled response returns HTTP 200; this has not yet been observed after the timeout change.
 
+## Backblaze key scope finding
+
+The successful live B2 health response reported capabilities beyond the minimum needed for file operations, including account/bucket/key management and governance-bypass capabilities (`deleteBuckets`, `writeKeys`, `bypassGovernance`). This indicates the configured application key is over-privileged for the service. Replace it in Render with a bucket-restricted key scoped to `Docu-Blend-Studio-Database` and only `listFiles`, `readFiles`, `writeFiles`, `deleteFiles`; verify health and the upload/private-download/version-delete self-test with the new key, then revoke the old key. The actual key value is not included here.
+
+## Verified after timeout change
+
+- The active hourly cron job remains enabled and now uses a 120-second `net.http_post` timeout.
+- A manual normal cleanup invocation returned HTTP 200 with `ok=true`, `deleted=0`, `metadata_deleted=0`, `failed=0`; there were zero expired file records at the time of the test.
+- The explicit Backblaze self-test returned HTTP 200 with upload, private download, version deletion and test-object removal all true.
+- The next scheduled hourly run still needs verification; prior runs had repeatedly timed out at 5 seconds.
+
 ## Not verified
 
-- Render service environment variable values, Backblaze key scope, bucket privacy and region.
-- Whether the scheduled expiry job runs reliably and deletes all B2 file versions.
+- Render service environment variable values, Backblaze bucket privacy and region, and successful operation after rotating to the restricted key.
+- Long-term scheduled expiry reliability and cleanup of every B2 file version across multiple batches.
 - Supabase Auth password settings beyond the advisor finding, MFA configuration and email/SMTP delivery.
 - Provider retention, backup deletion and international-transfer safeguards.
 - End-to-end two-account tests against production.
