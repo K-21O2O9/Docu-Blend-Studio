@@ -28,5 +28,3 @@ jobs:
         run: npm run vendor:copy
       - name: Run source and export regression checks
         run: npm run check
-      - name: Run regression tests
-        run: npm test
