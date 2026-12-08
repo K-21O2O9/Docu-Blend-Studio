@@ -16,8 +16,9 @@ This is a starting list derived from external hosts referenced in the current ap
 
 - Add edge/provider WAF and rate limits for asset proxy and OCR routes; serverless in-memory counters are not a reliable global limit.
 - Use an egress gateway that resolves DNS and blocks private, loopback, link-local, multicast and reserved address ranges if unrestricted user-supplied URL fetching is required. The current hostname allowlist reduces exposure but does not pin DNS answers to the socket.
-- Confirm the Backblaze bucket is private, the B2 application key is restricted to that bucket, and the key has only the required capabilities.
-- Verify Supabase Auth and every metadata table's RLS policies; verify the scheduled expiry cleanup and test object deletion.
+- Confirm the Backblaze bucket is private. The latest live B2 health response showed the configured application key has broad account-level capabilities beyond file CRUD, including bucket/key management and governance bypass. **Replace it with a bucket-restricted key** scoped only to `Docu-Blend-Studio-Database` and only `listFiles`, `readFiles`, `writeFiles`, `deleteFiles`; update Render `B2_APPLICATION_KEY_ID` and `B2_APPLICATION_KEY`, run the health/self-test again, then revoke the old key.
+- Supabase's hourly expiry job previously timed out at the 5-second pg_net default. Its timeout is now 120 seconds; a manual normal cleanup test returned HTTP 200 with zero failures, and the B2 upload/private-download/version-delete self-test succeeded. Verify the next scheduled run also returns HTTP 200.
+- Verify Supabase Auth and every metadata table's RLS policies; verify scheduled expiry cleanup and test object deletion.
 - Keep all secrets in private deployment environment variables; never add them to source control.
 - Check that production legal pages match the repository and that external provider/data-flow statements remain accurate.
 
