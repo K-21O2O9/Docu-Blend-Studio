@@ -278,7 +278,7 @@ if (!html.includes("generatePptxBlobFromZip") || !html.includes("outputType:'uin
 if (!html.includes("ZIP end-of-central-directory record is missing") || !html.includes("PowerPoint export byte mismatch")) {
   throw new Error("PowerPoint ZIP byte-integrity verification is missing.");
 }
-for (const required of ["/api/proxy?url=", "/vendor/pdfjs/pdf.worker.min.js", "/api/tessdata/", "PageCraftAssetProxy", "/src/utils/documentIntegrity.js", "renderMissingPdfTextEdits", "modifiedPageNumbers", "recognitionQueue", "saveTargetHandle"]) {
+for (const required of ["/api/proxy?url=", "/vendor/pdfjs/pdf.min.mjs", "/vendor/pdfjs/pdf.worker.min.mjs", "/api/tessdata/", "PageCraftAssetProxy", "/src/utils/documentIntegrity.js", "renderMissingPdfTextEdits", "modifiedPageNumbers", "recognitionQueue", "saveTargetHandle"]) {
   if (!html.includes(required)) throw new Error(`The HTML integration is missing ${required}`);
 }
 
