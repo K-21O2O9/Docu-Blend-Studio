@@ -214,7 +214,7 @@ export async function onRequest({ request, env }) {
       // Read only expired metadata; never delete a database row before B2 confirms
       // that every version of its private object has been removed.
       for (let page = 0; page < 100; page++) {
-        const query = "/rest/v1/studio_files?select=id,object_path&expires_at=lt." +
+        const query = "/rest/v1/studio_files?select=id,user_id,object_path&expires_at=lt." +
           encodeURIComponent(now) + "&order=expires_at.asc&limit=100";
         const listed = await fetch(SUPABASE_URL + query, {
           headers: { apikey: serviceKey, Authorization: "Bearer " + serviceKey },
@@ -227,7 +227,7 @@ export async function onRequest({ request, env }) {
         if (!rows.length) break;
         for (const row of rows) {
           try {
-            const objectPath = safePath(row.object_path, String(row.object_path || "").split("/")[0]);
+            const objectPath = safePath(row.object_path, String(row.user_id || ""));
             await removeFile(auth, objectPath);
             const deleted = await fetch(SUPABASE_URL + "/rest/v1/studio_files?id=eq." + encodeURIComponent(row.id), {
               method: "DELETE",
