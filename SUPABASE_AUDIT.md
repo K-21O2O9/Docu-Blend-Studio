@@ -52,9 +52,9 @@ The deployed source was inspected and synchronized into this branch:
 - `studio-expire-files` is live at version 6. Its complete deployed source is now committed as `supabase/functions/studio-expire-files/index.ts`.
 - `supabase/config.toml` records `verify_jwt = false` for these functions. This is intentional because each function performs its own authentication: verified Supabase bearer identity for admin/stats and a Vault-backed hashed cleanup token for expiry. Do not remove the in-function checks.
 
-## Cross-app account deletion — code staged, deployment pending
+## Cross-app account deletion — deployed, end-to-end test pending
 
-The live studio-admin version 10 previously removed Backblaze/legacy Storage objects, file metadata and the Supabase Auth identity, but did not remove K2-X Neon documents, revisions or jobs, nor the user's folder/quota/Terms metadata. This could leave account-linked data after an administrator deletes a Studio account.
+The previously live studio-admin v10 removed Backblaze/legacy Storage objects, file metadata and the Supabase Auth identity, but did not remove K2-X Neon documents, revisions or jobs, nor the user's folder/quota/Terms metadata. This could leave account-linked data after an administrator deletes a Studio account. On 8 December 2026, K2-X's cleanup route was deployed to Render, Supabase studio-admin was deployed as ACTIVE v11 with the cross-app cleanup call, and the updated account UI was deployed to Render.
 
 The release branch now stages a coordinated flow:
 
@@ -63,7 +63,7 @@ The release branch now stages a coordinated flow:
 - Supabase cleanup also removes the target's folders, quota row, Terms acceptance and admin allow-list row. The primary administrator account is protected.
 - The account UI reports removed K2-X documents/revisions and warns if B2 cleanup succeeded but the later cross-service deletion failed.
 
-**Deployment order is mandatory:** deploy K2-X first, then the matching Supabase Edge Function, then the Docu Blend account UI. The live Edge Function has not yet been replaced with this new source, and the current production account-delete button must not be treated as complete cross-app deletion until this sequence is deployed and tested with a disposable account. See ACCOUNT_DELETION_RUNBOOK.md.
+**Deployment order was followed:** K2-X first, then Supabase studio-admin v11, then the Docu Blend account UI. The code is deployed, but no disposable-account end-to-end test has yet been completed. The production account-delete button must not be treated as proven complete until that test succeeds and the live Render DATABASE_URL is confirmed to use the restricted Neon role. See ACCOUNT_DELETION_RUNBOOK.md.
 
 ## Scheduled expiry cleanup — timeout corrected
 
