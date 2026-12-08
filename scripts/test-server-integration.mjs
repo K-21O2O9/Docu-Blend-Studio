@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const child = spawn(process.execPath, [path.join(root, "server.mjs")], {
   cwd: root,
-  env: { ...process.env, PORT: "0", HOST: "127.0.0.1", ASSET_PROXY_ALLOWED_HOSTS: "cdn.jsdelivr.net" },
+  env: { ...process.env, PORT: "0", HOST: "127.0.0.1", ASSET_PROXY_ALLOWED_HOSTS: "cdn.jsdelivr.net,fonts.googleapis.com,fonts.gstatic.com" },
   stdio: ["ignore", "pipe", "pipe"]
 });
 
@@ -36,7 +36,7 @@ try {
 
   const app = await fetch(base + "/");
   assert.equal(app.status, 200, "the app entry point must be served");
-  assert.match(await app.text(), /Docu Blend Studio/i);
+  assert.match(await app.text(), /PageCraft/i);
 
   const helper = await fetch(base + "/src/utils/assetProxy.js");
   assert.equal(helper.status, 200, "the browser asset helper must be served from the same origin");
