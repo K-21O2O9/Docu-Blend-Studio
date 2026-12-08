@@ -2,6 +2,13 @@ name: Collect runtime OCR and model asset hashes
 
 on:
   workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'licenses/model-provenance.json'
+      - 'licenses/non-npm-assets.json'
+      - 'scripts/collect-runtime-asset-hashes.mjs'
+      - '.github/workflows/collect-runtime-asset-hashes.yml'
   push:
     branches: [main]
     paths:
