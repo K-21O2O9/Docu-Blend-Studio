@@ -20,10 +20,12 @@ This is a release control list, not a legal opinion or certification. It applies
 - [ ] Run `npm ci --no-audit --no-fund`, `npm run licenses:verify`, `npm run build` and `npm run licenses:release-check` on the exact release commit.
 - [ ] Confirm the generated proof manifest package-instance count exactly matches the committed lockfile.
 - [ ] Confirm custom SheetJS tarball integrity is verified from its exact lockfile URL, not incorrectly reported as an npm registry lookup failure.
-- [ ] Pin and hash exact Tesseract language packs, AccuScan ONNX model, PaddleOCR.js package, PaddleOCR checkpoints and each CDN fallback version.
-- [ ] Reconcile `public/pdf-editor.html` CDN references (PDF.js 3.11.174 and Tesseract.js 5.0.5) with the current lockfile versions, or retain separate exact-version notices and integrity evidence for those CDN artifacts.
+- [ ] Record exact SHA-256 hashes for each Tesseract language pack and the pinned AccuScan ONNX model.
+- [ ] Capture the resolved jsDelivr +esm dependency graph and content hashes for PaddleOCR.js 0.4.2 and all transitive dependencies.
+- [ ] Record exact SHA-256 hashes and model metadata for PP-OCRv6 tiny/small detection and recognition archives.
+- [x] Replace embedded PDF Editor CDN library tags with local vendor files matching the current package-lock versions.
 - [ ] Review generated licence texts, package versions, registry integrity, SPDX expressions and all bundled/transitive packages.
-- [ ] Review the non-npm asset register against every file actually shipped or fetched at runtime: Font Awesome, fonts, Tesseract data, AccuScan model, PaddleOCR package/models, ONNX runtime, CDN fallbacks and embedded tools.
+- [ ] Review the non-npm asset register against every file actually shipped or fetched at runtime: Font Awesome, fonts, Tesseract data, AccuScan model, PaddleOCR package/models, ONNX runtime and embedded tools.
 - [ ] Verify Font Awesome icon attribution appears where required; preserve font OFL notices and Apache notices for any included Apache-licensed code.
 - [ ] Do not infer a model or asset licence from the licence of the JavaScript loader.
 - [ ] Obtain written permission from the actual rights holder for any asset that is not covered by an adequate licence.
