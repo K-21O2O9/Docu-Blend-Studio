@@ -256,7 +256,7 @@ if (paddleJs && paddleEntryEvidence) {
   paddleJs.moduleGraphFileCount = paddleGraph?.moduleCount || 0;
   paddleJs.runtimeEvidencePath = "licenses/runtime-asset-hashes.json";
   paddleJs.status = paddleGraph?.complete === true
-    ? "entry-and-module-graph-hashes-recorded; transitive-licence-evidence-recorded; operator-review-pending"
+    ? "entry-and-module-graph-hashes-recorded; transitive-licence-evidence-recorded"
     : "entry-response-hash-recorded; transitive-integrity-pending";
 }
 const paddleDependencyIds = ["paddleocr-opencv-js", "paddleocr-clipper-lib", "paddleocr-js-yaml", "paddleocr-onnxruntime-web"];
