@@ -109,13 +109,14 @@ language plpgsql
 security definer
 set search_path = ''
 as $function$
+declare
+  accepted_version text;
 begin
-  -- User metadata records the signup attestation only; it is never used for
-  -- authorization to files, folders, administrator tools, or other resources.
+  accepted_version := new.raw_user_meta_data ->> 'studio_terms_version';
   if new.raw_user_meta_data ->> 'studio_terms_accepted' = 'true'
-     and new.raw_user_meta_data ->> 'studio_terms_version' = '2026-12-08-v1' then
+     and accepted_version in ('2026-12-08-v1', '2026-12-08-v2') then
     insert into public.studio_terms_acceptances (user_id, terms_version, accepted_at, source)
-    values (new.id, '2026-12-08-v1', pg_catalog.now(), 'signup')
+    values (new.id, accepted_version, pg_catalog.now(), 'signup')
     on conflict (user_id, terms_version) do nothing;
   end if;
   return new;
