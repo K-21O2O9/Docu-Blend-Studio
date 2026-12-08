@@ -23,14 +23,13 @@ async function collect(id, url, licenceEvidence, maxBytes = 100 * 1024 * 1024) {
 
 const assets = [];
 const tesseractRevision = "87416418657359cb625c412a48b6e1d6d41c29bd";
-for (const lang of ["eng", "fra", "hin", "ara", "deu", "spa"]) {
-  assets.push(await collect(
-    `tessdata-${lang}`,
-    `https://tessdata.projectnaptha.com/4.0.0/${lang}.traineddata.gz`,
-    { licence: "Apache-2.0", upstreamRepository: "https://github.com/tesseract-ocr/tessdata_fast", upstreamRevision: tesseractRevision, note: "Hash is of the live projectnaptha 4.0.0 mirror response; it does not independently prove that the mirror bytes equal the pinned GitHub revision." },
-    45 * 1024 * 1024
-  ));
-}
+const tessdataAssets = await Promise.all(["eng", "fra", "hin", "ara", "deu", "spa"].map((lang) => collect(
+  `tessdata-${lang}`,
+  `https://tessdata.projectnaptha.com/4.0.0/${lang}.traineddata.gz`,
+  { licence: "Apache-2.0", upstreamRepository: "https://github.com/tesseract-ocr/tessdata_fast", upstreamRevision: tesseractRevision, note: "Hash is of the live projectnaptha 4.0.0 mirror response; it does not independently prove that the mirror bytes equal the pinned GitHub revision." },
+  45 * 1024 * 1024
+)));
+assets.push(...tessdataAssets);
 
 const accuscanRevision = "5d554ed5837308c5d5bf3cae22284be3a2b3738a";
 assets.push(await collect(
@@ -40,14 +39,13 @@ assets.push(await collect(
 ));
 
 const paddleBase = "https://paddle-model-ecology.bj.bcebos.com/paddlex/official_inference_model/paddle3.0.0/";
-for (const model of ["PP-OCRv6_tiny_det", "PP-OCRv6_tiny_rec", "PP-OCRv6_small_det", "PP-OCRv6_small_rec"]) {
-  assets.push(await collect(
-    `paddle-${model}`,
-    `${paddleBase}${model}_onnx_infer.tar`,
-    { licence: "Apache-2.0", upstreamProject: "PaddleOCR", releasePath: "paddle3.0.0", note: "Archive hash establishes the exact bytes fetched from this versioned endpoint, not the archive's internal per-file inventory or training provenance." },
-    45 * 1024 * 1024
-  ));
-}
+const paddleAssets = await Promise.all(["PP-OCRv6_tiny_det", "PP-OCRv6_tiny_rec", "PP-OCRv6_small_det", "PP-OCRv6_small_rec"].map((model) => collect(
+  `paddle-${model}`,
+  `${paddleBase}${model}_onnx_infer.tar`,
+  { licence: "Apache-2.0", upstreamProject: "PaddleOCR", releasePath: "paddle3.0.0", note: "Archive hash establishes the exact bytes fetched from this versioned endpoint, not the archive's internal per-file inventory or training provenance." },
+  45 * 1024 * 1024
+)));
+assets.push(...paddleAssets);
 
 assets.push(await collect(
   "paddleocr-js-esm-entry",
