@@ -40,7 +40,7 @@ This is a release control list, not a legal opinion or certification. It applies
 
 ## D. User-facing terms and free-service claims — outstanding
 
-- [ ] Confirm the deployed public Terms and Privacy pages exactly match the documents in this repository.
+- [ ] Apply `supabase/migrations/20261208190000_update_studio_signup_terms_v2.sql` to the correct production Supabase project, then verify that fresh signups record v2 acceptance and existing v1 accounts are not incorrectly marked as v2.\n- [ ] Confirm the deployed public Terms and Privacy pages exactly match the documents in this repository.
 - [ ] Keep the no-fee/no-ad/no-subscription statement accurate. Do not promise permanent operation or unlimited storage.
 - [ ] Confirm cloud file expiry, quotas, account access, AI provider choices, account closure and deletion behaviours in production.
 - [ ] Ensure terms acceptance is saved against a verified account and material policy changes trigger the intended re-acceptance process.
