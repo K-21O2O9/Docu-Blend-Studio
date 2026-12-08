@@ -10,7 +10,7 @@ fonts.googleapis.com,fonts.gstatic.com,cdn.jsdelivr.net,unpkg.com,cdnjs.cloudfla
 
 This is a starting list derived from external hosts referenced in the current application source, not an instruction to allow every host blindly. Remove unused entries, verify each host and add another only when a feature requires it. Matching is exact; wildcard subdomains are intentionally rejected. External images from a user-supplied domain will not be proxied unless that exact domain has been reviewed and allowlisted.
 
-`ASSET_PROXY_ALLOWED_ORIGINS` is optional and must contain exact origins (including scheme and port) only if a separate trusted web origin truly needs to call the proxy. Normal application requests are same-origin and do not need CORS. Do not set this to `*`.
+`ASSET_PROXY_ALLOWED_ORIGINS` and `TESSDATA_ALLOWED_ORIGINS` are optional and must contain exact origins (including scheme and port) only if a separate trusted web origin truly needs to call the proxy or OCR endpoint. Normal application requests are same-origin and do not need CORS. Do not set either to `*`. The local Node server passes these environment values through to the handlers.
 
 ## Additional production tasks
 
