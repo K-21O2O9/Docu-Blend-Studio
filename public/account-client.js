@@ -629,7 +629,12 @@
   overlay.querySelector("[data-folder-create]")?.addEventListener("click",e=>createFolder(e.currentTarget));
   overlay.querySelector("[data-folder-delete]")?.addEventListener("click",e=>deleteFolder(e.currentTarget));
   overlay.querySelector("[data-file-search]")?.addEventListener("input",()=>fileList(storedFiles));
-  overlay.querySelector("[data-folder-filter]")?.addEventListener("change",()=>fileList(storedFiles));
+  overlay.querySelector("[data-folder-filter]")?.addEventListener("change",e=>{
+    const selected=e.currentTarget.value;
+    const deleteButton=overlay.querySelector("[data-folder-delete]");
+    if(deleteButton)deleteButton.disabled=!folderItems.some(folder=>folder.id===selected);
+    fileList(storedFiles);
+  });
   overlay.querySelector("[data-admin-refresh]")?.addEventListener("click",e=>{
     e.currentTarget.disabled=true;
     refresh().then(()=>say("Account and file data refreshed.","success")).catch(error=>say(error.message,"error")).finally(()=>{e.currentTarget.disabled=false;});
