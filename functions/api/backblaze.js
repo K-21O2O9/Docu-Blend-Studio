@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 const SUPABASE_URL = (process.env.SUPABASE_URL || "https://qfkbvwtpbjqodaqlhixu.supabase.co").replace(/\/+$/, "");
 const SUPABASE_KEY = process.env.SUPABASE_ANON_KEY || "sb_publishable_vkfzBl6G_SCY62baatQ1ig_qb1IDnXF";
 const MAX_FILE_BYTES = 50 * 1024 * 1024;
+const TOTAL_STORAGE_BYTES = 9 * 1024 * 1024 * 1024; // 9 GiB Studio shared-storage allowance
 let authCache = null;
 let usageCache = null;
 
@@ -364,7 +365,7 @@ export async function onRequest({ request, env }) {
     }
     if (url.pathname === "/api/cloud/stats" && request.method === "GET") {
       const usage = await listBucketUsage(auth);
-      return json({ ...usage, total_storage_bytes: env.B2_TOTAL_CAPACITY_BYTES ? Number(env.B2_TOTAL_CAPACITY_BYTES) : null });
+      return json({ ...usage, total_storage_bytes: TOTAL_STORAGE_BYTES });
     }
     return json({ error: "Not found" }, 404);
   } catch (error) {
