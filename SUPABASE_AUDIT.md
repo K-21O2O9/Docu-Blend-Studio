@@ -37,7 +37,7 @@ The matching SQL is committed as supabase/migrations/20261208155514_harden_studi
 
 ## Outstanding issue
 
-Supabase's security advisor reports **Leaked Password Protection Disabled**. The available project connector can inspect the finding but cannot change this Auth setting. Enable it in Supabase Dashboard under Authentication → Settings → Password Security (wording may vary), then re-run the security advisor. This feature checks new passwords against known compromised-password lists.
+Supabase's security advisor reports **Leaked Password Protection Disabled**. Current Supabase documentation says this feature is available on the Pro plan and above. If this project is on the Free plan, the setting may not be available without upgrading; do not upgrade without deciding whether the recurring cost is justified. If the project is eligible, enable it in Supabase Dashboard under Authentication → Settings → Password Security, then re-run the security advisor. This feature checks new passwords against known compromised-password lists. The available project connector can inspect the finding but cannot change this Auth setting. In the meantime, require long unique passwords, protect the administrator account with MFA where available, and never reuse passwords.
 
 ## Migration-history drift
 
