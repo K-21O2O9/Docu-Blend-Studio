@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { gunzipSync } from "node:zlib";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -7,15 +8,20 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex");
 const headers = { "user-agent": "Docu-Blend-Studio-asset-evidence/1.0 (+https://github.com/K-21O2O9/Docu-Blend-Studio)" };
 
-async function collect(id, url, licenceEvidence, maxBytes = 100 * 1024 * 1024) {
+async function fetchBytes(url, maxBytes = 100 * 1024 * 1024) {
   const response = await fetch(url, { headers, redirect: "follow", signal: AbortSignal.timeout(180000) });
-  if (!response.ok) throw new Error(`${id}: HTTP ${response.status} from ${url}`);
+  if (!response.ok) throw new Error(`HTTP ${response.status} from ${url}`);
   const bytes = Buffer.from(await response.arrayBuffer());
-  if (!bytes.length || bytes.length > maxBytes) throw new Error(`${id}: invalid asset size ${bytes.length}`);
+  if (!bytes.length || bytes.length > maxBytes) throw new Error(`invalid asset size ${bytes.length} from ${url}`);
+  return { bytes, finalUrl: response.url, contentType: response.headers.get("content-type") || null };
+}
+
+async function collect(id, url, licenceEvidence, maxBytes = 100 * 1024 * 1024) {
+  const result = await fetchBytes(url, maxBytes);
   return {
-    id, requestedUrl: url, resolvedUrl: response.url,
-    contentType: response.headers.get("content-type") || null,
-    bytes: bytes.length, sha256: sha256(bytes),
+    id, requestedUrl: url, resolvedUrl: result.finalUrl,
+    contentType: result.contentType,
+    bytes: result.bytes.length, sha256: sha256(result.bytes),
     licenceEvidence,
     capturedAt: new Date().toISOString()
   };
@@ -23,12 +29,46 @@ async function collect(id, url, licenceEvidence, maxBytes = 100 * 1024 * 1024) {
 
 const assets = [];
 const tesseractRevision = "87416418657359cb625c412a48b6e1d6d41c29bd";
-const tessdataAssets = await Promise.all(["eng", "fra", "hin", "ara", "deu", "spa"].map((lang) => collect(
-  `tessdata-${lang}`,
-  `https://tessdata.projectnaptha.com/4.0.0/${lang}.traineddata.gz`,
-  { licence: "Apache-2.0", upstreamRepository: "https://github.com/tesseract-ocr/tessdata_fast", upstreamRevision: tesseractRevision, note: "Hash is of the live projectnaptha 4.0.0 mirror response; it does not independently prove that the mirror bytes equal the pinned GitHub revision." },
-  45 * 1024 * 1024
-)));
+const tessdataAssets = await Promise.all(["eng", "fra", "hin", "ara", "deu", "spa"].map(async (lang) => {
+  const mirrorUrl = `https://tessdata.projectnaptha.com/4.0.0/${lang}.traineddata.gz`;
+  const sourceUrl = `https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/${tesseractRevision}/${lang}.traineddata`;
+  const [mirror, source] = await Promise.all([
+    fetchBytes(mirrorUrl, 45 * 1024 * 1024),
+    fetchBytes(sourceUrl, 45 * 1024 * 1024)
+  ]);
+  let decompressedSha256 = null;
+  let sourceMatchesMirror = false;
+  let decompressionError = null;
+  try {
+    const decompressed = gunzipSync(mirror.bytes);
+    decompressedSha256 = sha256(decompressed);
+    sourceMatchesMirror = decompressedSha256 === sha256(source.bytes);
+  } catch (error) {
+    decompressionError = error.message;
+  }
+  return {
+    id: `tessdata-${lang}`,
+    requestedUrl: mirrorUrl,
+    resolvedUrl: mirror.finalUrl,
+    contentType: mirror.contentType,
+    bytes: mirror.bytes.length,
+    sha256: sha256(mirror.bytes),
+    sourceUrl,
+    sourceResolvedUrl: source.finalUrl,
+    sourceBytes: source.bytes.length,
+    sourceSha256: sha256(source.bytes),
+    decompressedSha256,
+    sourceMatchesMirror,
+    decompressionError,
+    licenceEvidence: {
+      licence: "Apache-2.0",
+      upstreamRepository: "https://github.com/tesseract-ocr/tessdata_fast",
+      upstreamRevision: tesseractRevision,
+      note: "The mirror's gzip payload is decompressed and compared byte-for-byte by SHA-256 with the exact traineddata file at the pinned upstream Git revision."
+    },
+    capturedAt: new Date().toISOString()
+  };
+}));
 assets.push(...tessdataAssets);
 
 const accuscanRevision = "5d554ed5837308c5d5bf3cae22284be3a2b3738a";
@@ -61,7 +101,7 @@ const output = {
   assets,
   limitations: [
     "Hashes prove the captured bytes only. They do not establish legal permission, authorship, model training provenance, or all applicable licence conditions.",
-    "Tesseract mirror hashes are not proof of equivalence to the separately pinned GitHub source revision until compared against the source files.",
+    "Tesseract mirror payloads are decompressed and compared against the exact traineddata files at the pinned GitHub revision; a mismatch or decompression failure remains a release blocker.",
     "PaddleOCR.js transitive ESM dependencies are not included in the entry-response hash.",
     "Paddle model archive internal file manifests and metadata still require extraction and review."
   ]
