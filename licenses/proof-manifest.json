@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T19:14:34.159Z",
+  "generatedAt": "2026-12-08T19:21:57.912Z",
   "totals": {
     "packages": 212,
     "distributed": 13,
@@ -5598,15 +5598,15 @@
       "proofUrl": "https://raw.githubusercontent.com/PaddlePaddle/PaddleOCR/5cf92330404ea5860077b488557bdce2268e980e/LICENSE",
       "file": "paddleocr-Apache-2.0.txt",
       "distributed": false,
-      "note": "The official package manifest at the pinned PaddleOCR source commit identifies @paddleocr/paddleocr-js version 0.4.2 and Apache-2.0. The browser imports the exact version through jsDelivr +esm. Its manifest declares @techstark/opencv-js ^4.10.0-release.1, clipper-lib ^6.4.2, js-yaml ^4.1.0 and onnxruntime-web ^1.22.0; the +esm resolver may resolve transitive dependencies independently of this repository lockfile. Exact transformed module/dependency URLs and content hashes still need a captured dependency manifest. The proof-register SHA-256 is only the retained Apache-2.0 licence-text hash, not the transformed package code. The exact versioned jsDelivr +esm entry response SHA-256 is recorded: 8ecc529f050337d4245096ce45a24f75df18f562168452bc21488d0657d5960e. Transitive imports and dependency graph remain unverified. The resolved runtime graph is documented as four transitive modules: @techstark/opencv-js 4.10.0-release.1 (Apache-2.0), clipper-lib 6.4.2 (BSL-1.0), js-yaml 4.2.0 (MIT) and onnxruntime-web 1.26.0 (MIT). Exact upstream licence texts and ONNX Runtime third-party notices are retained under licenses/assets/.",
-      "status": "entry-and-module-graph-hashes-recorded; transitive-licence-evidence-recorded; operator-review-pending",
+      "note": "The official package manifest at the pinned PaddleOCR source commit identifies @paddleocr/paddleocr-js version 0.4.2 and Apache-2.0. The browser imports the exact version through jsDelivr +esm. Its manifest declares @techstark/opencv-js ^4.10.0-release.1, clipper-lib ^6.4.2, js-yaml ^4.1.0 and onnxruntime-web ^1.22.0; the +esm resolver may resolve transitive dependencies independently of this repository lockfile. Exact transformed module/dependency URLs and content hashes still need a captured dependency manifest. The proof-register SHA-256 is only the retained Apache-2.0 licence-text hash, not the transformed package code. The exact versioned jsDelivr +esm entry response SHA-256 is recorded: 8ecc529f050337d4245096ce45a24f75df18f562168452bc21488d0657d5960e. Transitive imports and dependency graph remain unverified. The resolved runtime graph is documented as four transitive modules: @techstark/opencv-js 4.10.0-release.1 (Apache-2.0), clipper-lib 6.4.2 (BSL-1.0), js-yaml 4.2.0 (MIT) and onnxruntime-web 1.26.0 (MIT). Exact upstream licence texts and ONNX Runtime third-party notices are retained under licenses/assets/. The resolved runtime graph contains four transitive modules with exact upstream licence texts and ONNX Runtime third-party notices retained under licenses/assets/. The jsDelivr +esm transformed response hash varied between separate captures despite the same versioned package URL; the stored hash is a capture snapshot, not an immutable content-addressed guarantee. Local vendoring or end-to-end integrity verification is required before claiming immutable runtime delivery.",
+      "status": "entry-and-module-graph-hashes-recorded; transitive-licence-evidence-recorded; immutable-runtime-delivery-pending",
       "sourceRevision": "5cf92330404ea5860077b488557bdce2268e980e",
       "packageJsonBlobSha": "cbd416dc951a04d0a9425071bf82d828e4a8a0ea",
       "licenceBlobSha": "430edfa0cfcb59f15b7aa5457427d0faf2e40dac",
       "entryResponseSha256": "8ecc529f050337d4245096ce45a24f75df18f562168452bc21488d0657d5960e",
       "entryResponseBytes": 40902,
       "moduleGraphComplete": true,
-      "moduleGraphSha256": "62a41d4a4e53f6b1ae6d5d15f19e5245c6366c9d31ebbecf9135960f7a2b282b",
+      "moduleGraphSha256": "ee24df6ed368bbfcdfd8a2159c0f2e6b9fe715c216dae517c654cea22c73037f",
       "moduleGraphFileCount": 5,
       "runtimeEvidencePath": "licenses/runtime-asset-hashes.json",
       "transitiveDependencies": [
@@ -5615,7 +5615,7 @@
           "name": "@techstark/opencv-js",
           "version": "4.10.0-release.1",
           "licence": "Apache-2.0",
-          "runtimeSha256": "19b787834b1390fa39806e2e93ef1d47a31ca8e57ab5a1900e78dc7252ca0df3",
+          "runtimeSha256": "aaf40699fa2417af74d3b399fa78349928141f3c9a94300827e671f0b5b4eed8",
           "licenceFile": "paddleocr-opencvjs-Apache-2.0.txt"
         },
         {
@@ -5643,6 +5643,7 @@
           "licenceFile": "paddleocr-onnxruntime-web-MIT.txt"
         }
       ],
+      "runtimeDeliveryStatus": "pending-local-vendoring-or-end-to-end-integrity-verification",
       "localSha256": "3840c5c0c61c294264d2dd77b8777be6ddd90121ef4e0e64abcd22edea581d6e",
       "localPath": "licenses/assets/paddleocr-Apache-2.0.txt"
     },
@@ -5657,7 +5658,7 @@
       "proofUrl": "https://raw.githubusercontent.com/PaddlePaddle/PaddleOCR/5cf92330404ea5860077b488557bdce2268e980e/LICENSE",
       "file": "paddle-models-Apache-2.0.txt",
       "distributed": false,
-      "note": "The application downloads PP-OCRv6_tiny_det, PP-OCRv6_tiny_rec, PP-OCRv6_small_det and PP-OCRv6_small_rec archives from the versioned paddle3.0.0 official inference-model path. The unpinned Hugging Face main-branch fallback has been removed. Exact archive SHA-256 values and per-model manifest/metadata are still required before the model files can be marked verified. The proof-register SHA-256 is only the retained Apache-2.0 licence-text hash, not a model archive hash. SHA-256 and byte sizes for all four downloaded versioned PP-OCRv6 archives are recorded in runtimeArchiveHashes and licenses/runtime-asset-hashes.json. Archive-internal file manifests and metadata remain to be inspected.",
+      "note": "The official PaddleOCR project repository states that the project is released under Apache-2.0. The four exact PP-OCRv6 hosted archives contain the ONNX model and inference.yml files, but no separate LICENSE or NOTICE file; the project-level licence statement alone does not conclusively establish the licence grant for these separately hosted weights. All four archive SHA-256 values, per-file manifests and exact inference.yml metadata hashes/text are recorded in runtimeArchiveHashes and licenses/runtime-asset-hashes.json. The training/conversion provenance and explicit model-weight licence grant must be confirmed with the rights holder before release. The unpinned Hugging Face main-branch fallback has been removed. Evidence snapshot 2026-12-08: see THIRD_PARTY_NOTICES.md and LEGAL_RELEASE_CHECKLIST.md for the current release decision and remaining approvals.",
       "status": "archive-hashes-and-file-manifests-and-model-metadata-recorded; training-provenance-and-licence-review-pending",
       "runtimeArchiveHashes": {
         "PP-OCRv6_tiny_det": {
@@ -5701,6 +5702,7 @@
           "metadataSha256": "ab078671bb49f06228eadccd34f1bb501e157f7a047095ffb943ba81512c77d1"
         }
       },
+      "licenceEvidenceScope": "PaddleOCR project-level Apache-2.0 only; the four hosted model-weight archives do not contain a separate model-specific LICENSE/NOTICE, and an artifact-specific grant has not been independently confirmed.",
       "localSha256": "3840c5c0c61c294264d2dd77b8777be6ddd90121ef4e0e64abcd22edea581d6e",
       "localPath": "licenses/assets/paddle-models-Apache-2.0.txt"
     },
@@ -5736,8 +5738,8 @@
       "licenceBlobSha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
       "note": "Resolved transitive runtime module of PaddleOCR.js 0.4.2. The module is fetched from a versioned jsDelivr +esm URL; its exact transformed response hash is in licenses/runtime-asset-hashes.json.",
       "status": "runtime-module-hash-and-upstream-licence-text-recorded",
-      "runtimeSha256": "19b787834b1390fa39806e2e93ef1d47a31ca8e57ab5a1900e78dc7252ca0df3",
-      "runtimeBytes": 11805197,
+      "runtimeSha256": "aaf40699fa2417af74d3b399fa78349928141f3c9a94300827e671f0b5b4eed8",
+      "runtimeBytes": 11807882,
       "localSha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
       "localPath": "licenses/assets/paddleocr-opencvjs-Apache-2.0.txt"
     },
