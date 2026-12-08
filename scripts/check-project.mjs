@@ -266,8 +266,11 @@ if (!html.includes("const deltaImage=actualImages.find(o=>/^Docu Blend Studio Ed
 for (const token of ["await writable.write({type:'write',position:offset,data:bytes})","const expectedSize=blob.size,chunkSize=1024*1024","outputBlob.size!==outputBytes.byteLength"]) {
   if (!html.includes(token)) throw new Error("Export byte-integrity protection is missing " + token);
 }
-for (const token of ["tool!=='view'&&tool!=='text-select'","span.dataset.pcPdfOcr='true'","ToolController.setActiveTool('text-select')","buildPaddleModelTar","PADDLE_MODEL_CACHE","textDetectionModelAsset:{url:detUrl}","PaddlePaddle/"]) {
-  if (!html.includes(token)) throw new Error("Selectable PDF OCR or resilient OCR model loading is missing " + token);
+for (const token of ["tool!=='view'&&tool!=='text-select'","span.dataset.pcPdfOcr='true'","ToolController.setActiveTool('text-select')","PADDLE_MODEL_CACHE","PADDLE_MODEL_BASE='https://paddle-model-ecology.bj.bcebos.com/paddlex/official_inference_model/paddle3.0.0/'","textDetectionModelAsset:{url:detUrl}"]) {
+  if (!html.includes(token)) throw new Error("Selectable PDF OCR or version-pinned OCR model loading is missing " + token);
+}
+if (html.includes("https://huggingface.co/PaddlePaddle/") || html.includes("resolve/main/")) {
+  throw new Error("Paddle OCR model loading must not use mutable Hugging Face main-branch fallbacks.");
 }
 if (!html.includes("savedFile.size!==expectedSize")) {
   throw new Error("File System Access exports must verify the committed byte count.");
