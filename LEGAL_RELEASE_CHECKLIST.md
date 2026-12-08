@@ -1,70 +1,79 @@
-# PageCraft Legal Release Checklist
+# Public-release legal, privacy, licensing and security checklist
 
-**Release status: NOT CLEARED FOR COMMERCIAL OR PUBLIC PRODUCTION RELEASE.**  
-This checklist is a practical work plan, not a legal certification.
+**Release decision on 8 December 2026: NOT CLEARED for unrestricted public production use.**
 
-## A. Identity and ownership — must complete
+This is a release control list, not a legal opinion or certification. It applies to a free service too. A zero-price model, no advertising and no subscription reduce payment-related issues but do not remove privacy, copyright, security, consumer or regulatory obligations.
 
-- [ ] K210209 is currently only the creator's public project handle; confirm with an adult/guardian and qualified Mauritius counsel how the natural person's legal identity and responsibilities must be represented before launch.
-- [ ] Confirm who owns each original source file, design, logo, text and graphic.
-- [ ] Obtain written assignments or contributor agreements where needed.
-- [ ] Confirm all legal documents contain accurate identity/contact disclosures and no unresolved placeholders.
-- [x] Public contact email supplied: k210209.studios@gmail.com. Confirm that it is monitored and determine whether a postal/contact address must also be published.
-- [ ] Keep private evidence of authorship, assignments and asset purchases.
-- [ ] Conduct trademark clearance for PageCraft in every intended market. Similar product names exist; do not assume the name is available.
+## A. Operator identity and legal capacity — outstanding
 
-## B. Software licensing — must complete
+- [ ] With a parent/guardian and qualified Mauritius counsel, confirm who is legally responsible for operating the service and who has authority to enter provider, contributor and user agreements.
+- [ ] Confirm which natural-person identity, business identity, address and contact disclosures are required.
+- [ ] Do not describe K210209 Studios as an incorporated company unless it is registered.
+- [ ] Confirm actual ownership of every original source file, logo, visual asset, text and design.
+- [ ] Obtain written contributor assignments or licences where any work was contributed by another person.
+- [ ] Keep private evidence of authorship, permissions, asset purchases, assignments and commit history.
+- [ ] Carry out trademark clearance for Docu Blend Studio, K2-X, K210209 Studios and logos in Mauritius and intended markets.
+- [ ] Publish only contact information the operator is authorised and comfortable to disclose; confirm whether additional identity/address details are mandatory.
 
-- [ ] Decide whether the original PageCraft code is proprietary or open source. Current LICENSE is a custom proprietary all-rights-reserved draft, not an OSI-approved licence.
-- [ ] Confirm the rights holder has authority to impose that licence.
-- [x] Reconciled Fabric fallback: public/index.html now uses 5.3.0 to match package.json.
-- [ ] Commit package-lock.json; it was not present in the reviewed repository.
-- [ ] Generate a complete transitive SBOM for the exact production build.
-- [ ] Inspect exact package licence files, notices and bundled assets.
-- [ ] Verify Font Awesome icon, font and code licensing separately.
-- [ ] Verify OCR language-pack and ONNX model licences separately.
-- [ ] Include third-party licence texts and attributions in the distributed product where required.
-- [ ] Add a process to repeat the licence audit for every dependency update.
+## B. Third-party licences and permissions — outstanding
 
-## C. Privacy and Mauritius data protection — must complete
+- [ ] Run `npm ci`, `npm run licenses`, and `npm run licenses:verify` on the exact release commit.
+- [ ] Review generated licence texts, package versions, registry integrity, SPDX expressions and all bundled/transitive packages.
+- [ ] Review the non-npm asset register against every file actually shipped or fetched at runtime: Font Awesome, fonts, Tesseract data, AccuScan model, PaddleOCR package/models, ONNX runtime, CDN fallbacks and embedded tools.
+- [ ] Verify Font Awesome icon attribution appears where required; preserve font OFL notices and Apache notices for any included Apache-licensed code.
+- [ ] Do not infer a model or asset licence from the licence of the JavaScript loader.
+- [ ] Obtain written permission from the actual rights holder for any asset that is not covered by an adequate licence.
+- [ ] Confirm K2-X's separate notice set and remove or resolve `png-js@1.1.0` before distributing that dependency if an authoritative licence cannot be established.
+- [ ] Re-run the audit whenever a package, model, font, CDN URL or vendored asset changes.
 
-- [ ] Map every production request, endpoint, cookie, local-storage/IndexedDB use and browser cache.
-- [ ] Identify hosting, CDN, font, OCR, email, analytics, error-reporting and other service providers.
-- [ ] Confirm which request fields are logged and the retention period for each provider.
-- [ ] Confirm whether any documents, extracted text, thumbnails or OCR results ever leave the browser.
-- [ ] Identify all international transfers and applicable safeguards.
-- [ ] Confirm controller/processor status and registration obligations with the Mauritius Data Protection Office. Do not assume being 17 or not having a registered company creates an exemption.
-- [ ] Confirm whether a Data Protection Officer or other statutory appointment is required; arrange adult/guardian assistance before processing public users' personal data.
-- [ ] Establish processes for access, correction, deletion, objection and complaints.
-- [ ] Establish a breach response and notification procedure.
-- [ ] Have a Mauritius-qualified lawyer or data-protection professional review the Privacy Policy.
+## C. Mauritius data protection — outstanding
 
-## D. Consumer terms and product claims — must complete
+- [ ] Map every production data flow, endpoint, cookie, local-storage/IndexedDB value, log, backup and external request for both apps.
+- [ ] Confirm controller/processor status and registration obligations with the Mauritius Data Protection Office. Section 14 of the Data Protection Act 2017 is subject to section 44; do not assume a free service or small operation is exempt.
+- [ ] Confirm whether the project needs registration as a controller, processor or both, and which person/entity must apply.
+- [ ] Ask the DPO about the Data Protection (Designation, Tasks and Position of Data Protection Officers) Regulations 2026, which come into operation on 1 January 2027, and any case-specific arrangements for an individual/sole operator.
+- [ ] Identify all providers and their locations, including Render, Supabase, Backblaze B2, Neon, Cloudflare, configured AI providers, GitHub, fonts/CDNs and OCR/model hosts.
+- [ ] Confirm whether user documents, extracted text, prompts, research queries, OCR output and file metadata leave Mauritius or are accessible to providers elsewhere.
+- [ ] Confirm lawful basis, privacy notices, data-subject rights handling, retention schedule, deletion, processor contracts and safeguards for international transfers.
+- [ ] Assess whether a Data Protection Impact Assessment or prior consultation is needed for the actual processing.
+- [ ] Have a Mauritius-qualified lawyer or data-protection professional review the final data map, public notices and registration details.
 
-- [ ] Confirm the final Terms reflect the live application and business model.
-- [ ] Add clear price, renewal, cancellation and refund terms before introducing paid plans.
-- [ ] Ensure local-first, stays on your device, offline and similar claims match actual network behaviour.
-- [ ] Ensure format compatibility and export claims are accurate.
-- [ ] Provide visible links to Terms, Privacy Policy and Third-Party Notices in the deployed app.
-- [ ] Implement an appropriate acceptance/notice mechanism where legally required.
-- [ ] Provide a copyright complaint and legal-notice process.
+## D. User-facing terms and free-service claims — outstanding
 
-## E. Security and operations — must complete
+- [ ] Confirm the deployed public Terms and Privacy pages exactly match the documents in this repository.
+- [ ] Keep the no-fee/no-ad/no-subscription statement accurate. Do not promise permanent operation or unlimited storage.
+- [ ] Confirm cloud file expiry, quotas, account access, AI provider choices, account closure and deletion behaviours in production.
+- [ ] Ensure terms acceptance is saved against a verified account and material policy changes trigger the intended re-acceptance process.
+- [ ] Ensure users can contact the operator for privacy, copyright and support requests.
+- [ ] Do not imply that output is guaranteed accurate or professionally verified.
 
-- [ ] Fix DNS-rebinding/SSRF exposure in the asset proxy; hostname syntax checks alone are not enough.
-- [ ] Configure a strict asset-host allowlist.
-- [ ] Add rate limits and abuse controls.
-- [ ] Review CORS, CSP, HTTPS and security headers.
-- [ ] Review hosting logs, backups, access controls and secrets.
-- [ ] Maintain a vulnerability contact and incident response plan.
-- [ ] Test deletion and retention procedures in the real hosting environment.
+## E. Security and operations — outstanding
 
-## F. Final sign-off
+- [ ] Configure the exact-host proxy allowlist and provider-level rate limits/WAF.
+- [ ] Perform a production SSRF assessment. The current exact-host allowlist does not prove protection against DNS rebinding because DNS answers are not pinned to the socket.
+- [ ] Verify private Backblaze bucket settings, bucket-restricted application key, scheduled expiry and object deletion.
+- [x] Inspect Supabase public-table RLS, owner policies, private bucket state, storage-object policies and Edge Function authentication paths (8 Dec 2026); see SUPABASE_AUDIT.md.
+- [x] Remove excessive anon privileges from studio_files, preserve authenticated SELECT/INSERT/DELETE and folder-only UPDATE, and verify the grants.
+- [x] Update the signup Terms trigger to accept both v1 and v2; verify the deployed function definition.
+- [ ] Enable Supabase leaked-password protection; the security advisor currently reports it disabled.
+- [ ] Reconcile remote Supabase migration history with committed migrations; 20261208101500 was not present in the remote history listing.
+- [ ] Reconcile the live studio-admin Edge Function source with GitHub while preserving legacy Supabase Storage cleanup; verify the deployed version after deployment.
+- [ ] Verify Supabase Auth MFA/email settings, service-role key handling and end-to-end account deletion.
+- [ ] Verify Neon network/role permissions, backups, retention and owner-scoped document access.
+- [ ] Review Render logs, environment variables, deployment settings and transport security.
+- [ ] Verify K2-X AI-provider routing and ensure users receive a clear notice before sending document content to cloud AI.
+- [ ] Complete independent penetration/security testing and document findings/remediation.
 
-- [ ] All placeholders removed and details verified.
-- [ ] Third-party audit completed for the exact release artefacts.
-- [ ] Production privacy/data-flow review completed.
-- [ ] Legal review completed by qualified counsel in relevant markets.
-- [ ] Release version, date and approvals recorded.
+## F. Final release sign-off — outstanding
 
-**Do not mark this checklist complete merely because the documents exist in GitHub.**
+- [ ] Legal identity and capacity confirmed.
+- [ ] Ownership and contribution records confirmed.
+- [ ] Trademark search completed.
+- [ ] All third-party licences/permissions cleared for the exact build.
+- [ ] DPO classification, registration and officer requirements confirmed with the Mauritius DPO.
+- [ ] Production data map, provider contracts and international transfers reviewed.
+- [ ] Production security testing passed and remediation verified.
+- [ ] Privacy, terms, retention, deletion and notices tested in production.
+- [ ] Record release tag, commit SHA, approver and date.
+
+**Do not mark this checklist complete solely because the files exist or CI passes.**
