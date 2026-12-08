@@ -213,7 +213,7 @@
   document.body.append(termsGate);
   const notice=overlay.querySelector(".k2id-notice"), auth=overlay.querySelector("[data-view=auth]"), account=overlay.querySelector("[data-view=account]");
   let busy=false;
-  let adminLiveTimer=null;
+  let platformLiveTimer=null;
   let folderItems=[];
   let storedFiles=[];
   let currentUserId="";
@@ -392,6 +392,55 @@
       actions.append(openFile,down,del);card.append(info,move,actions);target.append(card);
     });
   }
+  let platformStatsPromise=null;
+  async function refreshPlatformStats(){
+    if(platformStatsPromise)return platformStatsPromise;
+    platformStatsPromise=(async()=>{
+      const [platformResult,b2Result]=await Promise.allSettled([
+        api("/functions/v1/studio-stats").then(r=>r.data),
+        cloudApi("/api/cloud/stats").then(r=>r.json())
+      ]);
+
+      const usersNode=overlay.querySelector("[data-platform-users]");
+      const totalNode=overlay.querySelector("[data-platform-total]");
+      const usedNode=overlay.querySelector("[data-platform-used]");
+      const remainingNode=overlay.querySelector("[data-platform-remaining]");
+      const updatedNode=overlay.querySelector("[data-platform-updated]");
+
+      if(platformResult.status==="fulfilled"){
+        usersNode.textContent=Number(platformResult.value.total_users||0).toLocaleString();
+      }else{
+        usersNode.textContent="Unavailable";
+      }
+
+      if(b2Result.status!=="fulfilled"){
+        totalNode.textContent="Unavailable";
+        usedNode.textContent="Unavailable";
+        remainingNode.textContent="Unavailable";
+        updatedNode.textContent="Backblaze unavailable";
+        updatedNode.title=b2Result.reason?.message||"Could not read live Backblaze B2 usage.";
+        return;
+      }
+
+      const stats=b2Result.value||{};
+      const used=Number(stats.storage_used_bytes);
+      if(!Number.isFinite(used)||used<0)throw new Error("Backblaze returned an invalid storage usage value.");
+      const capacity=Number(stats.total_storage_bytes);
+      const hasCapacity=Number.isFinite(capacity)&&capacity>0;
+
+      // A normal B2 bucket has no fixed capacity figure. Only show remaining
+      // space when a genuine Studio capacity target has been configured.
+      totalNode.textContent=hasCapacity?bytes(capacity):"No fixed limit";
+      usedNode.textContent=bytes(used);
+      remainingNode.textContent=hasCapacity?bytes(Math.max(0,capacity-used)):"No fixed limit";
+      updatedNode.textContent="Backblaze · updated "+date(stats.updated_at||Date.now());
+      const versions=Number(stats.stored_versions??stats.file_count??0);
+      updatedNode.title="Usage read from the configured Backblaze B2 bucket"+(Number.isFinite(versions)?"; "+versions.toLocaleString()+" uploaded file versions counted":"")+". The timestamp is the Backblaze usage snapshot.";
+    })();
+    try{return await platformStatsPromise;}
+    finally{platformStatsPromise=null;}
+  }
+
   async function refresh(){
     const me=(await api("/auth/v1/user")).data;
     currentUserId=me.id;
@@ -406,20 +455,7 @@
     updateFolderControls();
     const used=storedFiles.reduce((sum,file)=>sum+Number(file.size_bytes||0),0),quota=Number(limits[0]?.quota_bytes||52428800),percent=Math.min(100,used/quota*100);
     overlay.querySelector("[data-email]").textContent=me.email||"Signed-in account"; 
-    try {
-      // This endpoint returns aggregate platform figures only; no other user's
-      // identity, files, quota, or individual usage is exposed.
-      const [platform,b2stats]=await Promise.all([api("/functions/v1/studio-stats").then(r=>r.data),cloudApi("/api/cloud/stats").then(r=>r.json())]);
-      overlay.querySelector("[data-platform-users]").textContent=Number(platform.total_users||0).toLocaleString();
-      overlay.querySelector("[data-platform-total]").textContent=b2stats.total_storage_bytes?bytes(b2stats.total_storage_bytes):"Not set";
-      overlay.querySelector("[data-platform-used]").textContent=bytes(b2stats.storage_used_bytes||0);
-      overlay.querySelector("[data-platform-remaining]").textContent=b2stats.total_storage_bytes?bytes(Math.max(0,b2stats.total_storage_bytes-b2stats.storage_used_bytes)):"Capacity not reported";
-      overlay.querySelector("[data-platform-updated]").textContent="Live · updated "+date(platform.updated_at);
-      overlay.querySelector("[data-platform-updated]").title="Refreshes automatically while this panel is open.";
-    } catch(error) {
-      overlay.querySelector("[data-platform-updated]").textContent="Statistics unavailable";
-      overlay.querySelector("[data-platform-updated]").title=error.message;
-    }
+    await refreshPlatformStats();
     const adminPanel=overlay.querySelector("[data-admin]");
     if(adminPanel){
       adminPanel.hidden=(me.email||"").toLowerCase()!=="k210209.studios@gmail.com";
@@ -580,8 +616,8 @@
   }
   async function open(scrollToFiles=false){
     document.getElementById("btn-close-left-drawer")?.click();
-    if(adminLiveTimer)clearInterval(adminLiveTimer);
-    adminLiveTimer=setInterval(()=>{if(!overlay.hidden&&getToken())refresh().catch(()=>{});},10000);
+    if(platformLiveTimer)clearInterval(platformLiveTimer);
+    platformLiveTimer=setInterval(()=>{if(!overlay.hidden&&!document.hidden&&getToken())refreshPlatformStats().catch(()=>{});},10000);
     overlay.hidden=false;document.body.classList.add("k2id-lock-scroll");launcher.setAttribute("aria-expanded","true");
     if(getToken()){
       try{
@@ -594,7 +630,7 @@
     }else showAuth("login");
     overlay.querySelector(".k2id-close").focus({preventScroll:true});
   }
-  function close(){overlay.hidden=true;if(adminLiveTimer){clearInterval(adminLiveTimer);adminLiveTimer=null;}document.body.classList.remove("k2id-lock-scroll");launcher.setAttribute("aria-expanded","false");if(launcher.isConnected)launcher.focus({preventScroll:true});}
+  function close(){overlay.hidden=true;if(platformLiveTimer){clearInterval(platformLiveTimer);platformLiveTimer=null;}document.body.classList.remove("k2id-lock-scroll");launcher.setAttribute("aria-expanded","false");if(launcher.isConnected)launcher.focus({preventScroll:true});}
   launcher.addEventListener("click",open);
   overlay.querySelector(".k2id-close").addEventListener("click",close);
   overlay.addEventListener("click",e=>{if(e.target===overlay)close();});
