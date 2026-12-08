@@ -16,7 +16,13 @@ const records = proof.packages || [];
 const blockers = [];
 const sha256 = (file) => createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 
-if (records.length !== lockPackages.length) blockers.push('Proof register package count (' + records.length + ') does not match lockfile package instances (' + lockPackages.length + ').');
+const lockPackageKeys = new Set(lockPackages.map(([lockPath, item]) => {
+  const packageName = lockPath.split('node_modules/').pop();
+  return packageName + '@' + item.version;
+}));
+const recordsOutsideLock = records.filter((record) => !lockPackageKeys.has(record.name + '@' + record.version));
+const lockPackagesNotInstalled = [...lockPackageKeys].filter((key) => !records.some((record) => key === record.name + '@' + record.version));
+if (recordsOutsideLock.length) blockers.push('Installed package(s) are not present in package-lock.json: ' + recordsOutsideLock.map((x) => x.name + '@' + x.version).join(', '));
 if ((proof.totals?.noticeMissing || 0) > 0) blockers.push((proof.totals.noticeMissing) + ' installed package instance(s) have no collected licence text.');
 const shippedWithoutNotice = records.filter((record) => record.distributed && (!record.notices || !record.notices.length));
 if (shippedWithoutNotice.length) blockers.push('Distributed package(s) lack a collected notice: ' + shippedWithoutNotice.map((x) => x.name + '@' + x.version).join(', '));
@@ -52,8 +58,9 @@ for (const asset of assets) {
 }
 
 console.log('Docu Blend Studio licence release gate');
-console.log('Lockfile package instances:', lockPackages.length);
-console.log('Proof-register package instances:', records.length);
+console.log('Lockfile package entries:', lockPackages.length);
+console.log('Installed package instances in proof register:', records.length);
+console.log('Lockfile entries not installed on this build platform (often optional platform packages):', lockPackagesNotInstalled.length);
 console.log('Collected notice texts missing:', proof.totals?.noticeMissing ?? 'unknown');
 console.log('Integrity-verified package instances:', proof.totals?.integrityVerified ?? 'unknown');
 console.log('Custom lockfile tarballs verified:', proof.totals?.customTarballVerified ?? 'unknown');
