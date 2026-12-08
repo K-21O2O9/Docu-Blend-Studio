@@ -1500,7 +1500,7 @@
       if (!button) return;
       button.addEventListener('click', function () {
         if (window.parent && window.parent !== window) {
-          window.parent.postMessage({ type: 'PAGECRAFT_CLOSE_DOCUMENT_SCANNER' }, window.location.origin);
+          window.parent.postMessage({ type: 'DOCU_BLEND_STUDIO_CLOSE_DOCUMENT_SCANNER' }, window.location.origin);
         } else {
           window.location.href = new URL('index.html', window.location.href).href;
         }
