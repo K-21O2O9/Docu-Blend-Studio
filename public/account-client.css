@@ -89,3 +89,19 @@ body.k2id-terms-lock{overflow:hidden!important}
 .k2id-platform-grid strong{color:#fff;font-size:clamp(14px,2vw,19px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .k2id-platform-stats .k2id-files-head{align-items:center;margin:0}
 @media(max-width:620px){.k2id-platform-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px}}
+
+
+/* Docu Blend Studio drawer launch cards: match the crimson/obsidian visual language. */
+#k2id-cloud-open,#k2id-launcher{
+  box-sizing:border-box!important;background:#111114!important;
+  border:1px solid rgba(220,20,60,.42)!important;border-radius:16px!important;
+  color:#F5F5F5!important;min-height:64px!important;padding:13px 16px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.025)!important;
+}
+#k2id-cloud-open:hover,#k2id-launcher:hover{background:#171116!important;border-color:rgba(255,113,138,.72)!important}
+#k2id-cloud-open .k2id-launch-icon,#k2id-launcher .k2id-launch-icon{
+  background:#29101a!important;border:1px solid rgba(220,20,60,.34)!important;color:#FF718A!important;
+}
+#k2id-menu-section{display:grid;gap:9px;margin-top:5px!important}
+#k2id-menu-section>.text-red-400\/80{color:#FF718A!important;letter-spacing:.12em}
+@media(max-width:620px){#k2id-cloud-open,#k2id-launcher{min-height:60px!important;padding:11px 13px!important}}
