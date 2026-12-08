@@ -42,3 +42,11 @@ Before public launch, the actual rights holder and a parent/guardian or qualifie
 2. whether any employment, commission, collaboration or third-party terms affect ownership;
 3. written permission for any asset whose terms do not already allow the intended use;
 4. whether the public notices must display the operator's legal name/address.
+
+## Mauritius copyright-law context
+
+The Mauritius Copyright Act 2014, section 12, provides that assignments of economic rights and exclusive licences must be in writing and signed by the assignor and assignee, or the licensor and licensee. It also says an assignment/licence does not extend to rights not explicitly referred to. Use a properly drafted and signed agreement for any rights transfer or exclusive permission; do not assume a GitHub commit or informal message transfers copyright.
+
+Official text: [WIPO Lex — Mauritius Copyright Act 2014](https://www.wipo.int/wipolex/en/legislation/details/15447).
+
+This summary is not legal advice. Have a Mauritius lawyer review the exact rights, work type, contributors and agreement.
