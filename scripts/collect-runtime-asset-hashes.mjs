@@ -28,7 +28,7 @@ async function collect(id, url, licenceEvidence, maxBytes = 100 * 1024 * 1024) {
 }
 
 const assets = [];
-const tesseractRevision = "87416418657359cb625c412a48b6e1d6d41c29bd";
+const tesseractRevision = "b893ed3917f4eb4f3f08a79b1b58fe95097a7473";
 const tessdataAssets = await Promise.all(["eng", "fra", "hin", "ara", "deu", "spa"].map(async (lang) => {
   const mirrorUrl = `https://tessdata.projectnaptha.com/4.0.0/${lang}.traineddata.gz`;
   const sourceUrl = `https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/${tesseractRevision}/${lang}.traineddata`;
