@@ -38,12 +38,12 @@ The authoritative asset inventory is `licenses/non-npm-assets.json`; its local l
 | Font Awesome source code | MIT | Preserve copyright and permission notices. |
 | Google Fonts families | OFL 1.1 as recorded per family | Runtime-hosted; family licence texts are recorded, but exact served font bytes may vary. |
 | Tesseract OCR language data | Apache-2.0 as recorded | Downloaded at runtime from a mirror. Pin each language-data artifact and verify its hash/source before treating it as fully cleared. |
-| AccuScan handwriting model | MIT claimed by upstream project | Runtime model URL uses a mutable branch. Exact model revision and hash are not yet pinned; do not rehost until verified. |
-| PaddleOCR.js 0.4.2 | Apache-2.0 as recorded | Exact CDN package artifact and package-specific licence must be verified. |
-| PaddleOCR PP-OCR models | Apache-2.0 as recorded by upstream project | Exact model/checkpoint revisions and hashes must be recorded; project-level licence alone is not artifact provenance. |
-| CDN fallbacks | Same terms as the exact referenced component | Verify every fallback URL and version against the shipped dependency inventory. The standalone `public/pdf-editor.html` currently loads PDF.js 3.11.174, pdf-lib 1.17.1, JSZip 3.10.1 and Tesseract.js 5.0.5 from cdnjs; PDF.js and Tesseract.js do not match the current lockfile versions. This is an explicit release blocker until the exact artifacts/notices are verified or the HTML is aligned. |
+| AccuScan handwriting model | MIT claimed by upstream project | Runtime URL is pinned to commit `5d554ed5837308c5d5bf3cae22284be3a2b3738a`; Git blob SHA-1 and size are recorded. Exact model SHA-256 remains pending. |
+| PaddleOCR.js 0.4.2 | Apache-2.0 | Package manifest and licence are pinned to PaddleOCR commit `5cf92330404ea5860077b488557bdce2268e980e`; jsDelivr `+esm` transitive dependency resolution and content hashes remain pending. |
+| PaddleOCR PP-OCRv6 models | Apache-2.0 as recorded by upstream project | Tiny/small detection and recognition archives use the versioned `paddle3.0.0` host path. Per-archive SHA-256 and exact model metadata remain pending. Mutable Hugging Face fallback removed. |
+| Embedded PDF Editor libraries | Apache-2.0 / MIT / MIT OR GPL-3.0-or-later as declared by exact lockfile packages | PDF.js, pdf-lib, JSZip and Tesseract.js now load from local `/vendor` files copied from package-lock versions; no CDN fallback is used by this embedded editor. |
 
-The application may contact Google Fonts, jsDelivr, unpkg, cdnjs, GitHub raw content, Paddle model hosting and Hugging Face depending on feature selection. A runtime URL is not itself proof of permission to redistribute or rehost the response.
+The application may contact Google Fonts, jsDelivr for the pinned PaddleOCR.js 0.4.2 ESM package, GitHub raw content for the pinned AccuScan model, Paddle model hosting and Hugging Face for K2-X models. The embedded PDF Editor and main app's ordinary library loaders use local package-lock-pinned vendor files rather than CDN fallback scripts. A runtime URL is not itself proof of permission to redistribute or rehost the response.
 
 ## Required licence conditions
 
