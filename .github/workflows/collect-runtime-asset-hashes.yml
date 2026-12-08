@@ -51,6 +51,5 @@ jobs:
           else
             git commit -m "Record runtime OCR and model asset hashes"
             git pull --rebase origin main
-            git pull --rebase origin main
             git push
           fi
