@@ -180,7 +180,7 @@
     "<section class='k2id-storage-card k2id-admin' data-admin hidden><div class='k2id-files-head'><div><span class='k2id-kicker'>STUDIO ADMINISTRATION</span><h3>Account management</h3></div><button type='button' class='k2id-quiet' data-admin-refresh>Refresh</button></div><label class='k2id-admin-search-label'>Find an account<input type='search' data-admin-search placeholder='Search by email' autocomplete='off'></label><button type='button' class='k2id-quiet' data-admin-search-button>Search accounts</button><div class='k2id-file-list' data-admin-users><div class='k2id-empty'>Loading administrator tools…</div></div><div class='k2id-admin-audit'><strong>Recent administrator activity</strong><div class='k2id-file-list' data-admin-audit></div></div></section>",
     "<div class='k2id-storage-card'><div class='k2id-section-heading'><div><span class='k2id-kicker'>SHARED STORAGE</span><h3>Your 50 MiB allocation</h3></div><strong data-usage>0 MB / 50 MB</strong></div><div class='k2id-meter' role='progressbar' aria-label='Shared storage used' aria-valuemin='0' aria-valuemax='100' aria-valuenow='0'><span data-bar></span></div><div class='k2id-storage-foot'><span data-remaining>50 MB available</span><span>Shared by both apps</span></div><p class='k2id-storage-note'>Files expire seven days after upload. Folders remain in your account until you remove them.</p></div>",
     "<div class='k2id-files-head'><div><span class='k2id-kicker'>YOUR FILES</span><h3>Cloud library</h3></div><div class='k2id-library-actions'><button type='button' class='k2id-quiet' data-folder-create>New folder</button><button type='button' class='k2id-quiet' data-action='refresh'>Refresh</button></div></div>",
-    "<div class='k2id-library-tools'><label class='k2id-search-label'><span>Search files</span><input type='search' data-file-search placeholder='Find a document by name' autocomplete='off'></label><label class='k2id-folder-label'><span>Save uploads to</span><select data-upload-folder><option value=''>No folder</option></select></label><label class='k2id-folder-label'><span>Show</span><select data-folder-filter><option value='all'>All files</option><option value='unfiled'>Unfiled</option></select></label></div>",
+    "<div class='k2id-library-tools'><label class='k2id-search-label'><span>Search files</span><input type='search' data-file-search placeholder='Find a document by name' autocomplete='off'></label><label class='k2id-folder-label'><span>Save uploads to</span><select data-upload-folder><option value=''>No folder</option></select></label><div class='k2id-folder-filter-wrap'><label class='k2id-folder-label'><span>Show</span><select data-folder-filter><option value='all'>All files</option><option value='unfiled'>Unfiled</option></select></label><button type='button' class='k2id-quiet danger' data-folder-delete disabled>Delete folder</button></div></div>",
     "<label class='k2id-file-label'><span class='k2id-plus'>＋</span><span><strong>Upload a file</strong><small>PDF, Office, text, CSV, JSON, PNG, JPG, WebP or GIF · max 50 MiB</small></span><input type='file' data-upload accept='.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.md,.csv,.json,.png,.jpg,.jpeg,.webp,.gif'></label>",
     "<div class='k2id-file-list' data-files><div class='k2id-empty'>Loading your files…</div></div><div class='k2id-account-foot'>Private to your account · Folders do not expire · Files inside expire after seven days</div></section></div>",
     "<footer class='k2id-footer'><span>Secure account services</span><span>K210209♤ Studios</span></footer></section>"
@@ -306,6 +306,8 @@
     });
     upload.value=folderItems.some(folder=>folder.id===previousUpload)?previousUpload:"";
     filter.value=previousFilter==="all"||previousFilter==="unfiled"||folderItems.some(folder=>folder.id===previousFilter)?previousFilter:"all";
+    const deleteButton=overlay.querySelector("[data-folder-delete]");
+    if(deleteButton)deleteButton.disabled=!folderItems.some(folder=>folder.id===filter.value);
   }
   function fileList(files){
     const target=overlay.querySelector("[data-files]");target.replaceChildren();
@@ -371,6 +373,19 @@
     overlay.querySelector(".k2id-meter").setAttribute("aria-valuenow",String(Math.round(percent)));
     fileList(storedFiles);auth.hidden=true;account.hidden=false;launcher.dataset.signedIn="true";
   }
+  async function deleteFolder(button){
+    const id=overlay.querySelector("[data-folder-filter]").value;
+    const folder=folderItems.find(item=>item.id===id);
+    if(!folder){say("Choose a folder before deleting it.","error");return;}
+    if(!confirm("Delete the folder “"+folder.folder_name+"”? Files inside will stay in your library as unfiled items."))return;
+    button.disabled=true;
+    try{
+      await api("/rest/v1/studio_folders?id=eq."+encodeURIComponent(id),{method:"DELETE"});
+      await refresh();
+      say("Folder deleted. Its files were kept in your library and were not deleted.","success");
+    }catch(e){say(e.message,"error");}
+    finally{button.disabled=false;}
+  }
   async function moveFile(file,select){
     const nextFolder=select.value||null,previous=file.folder_id||"";
     if(previous===(nextFolder||""))return;
@@ -385,7 +400,7 @@
     const raw=prompt("Name your new folder (up to 64 characters). Folders do not expire.");
     if(raw===null)return;
     const name=raw.trim();
-    if(!name||name.length>64||/[\\u0000-\\u001f\\u007f]/.test(name)){say("Enter a folder name between 1 and 64 characters without control characters.","error");return;}
+    if(!name||name.length>64||/[\u0000-\u001f\u007f]/.test(name)){say("Enter a folder name between 1 and 64 characters without control characters.","error");return;}
     button.disabled=true;
     try{
       const me=(await api("/auth/v1/user")).data;
@@ -581,6 +596,7 @@
   }));
   overlay.querySelector("[data-upload]").addEventListener("change",e=>upload(e.target.files&&e.target.files[0]));
   overlay.querySelector("[data-folder-create]")?.addEventListener("click",e=>createFolder(e.currentTarget));
+  overlay.querySelector("[data-folder-delete]")?.addEventListener("click",e=>deleteFolder(e.currentTarget));
   overlay.querySelector("[data-file-search]")?.addEventListener("input",()=>fileList(storedFiles));
   overlay.querySelector("[data-folder-filter]")?.addEventListener("change",()=>fileList(storedFiles));
   overlay.querySelector("[data-admin-refresh]")?.addEventListener("click",e=>{
