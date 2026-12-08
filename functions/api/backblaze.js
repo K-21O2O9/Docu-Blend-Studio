@@ -41,6 +41,12 @@ async function authorize(env) {
   if (data.allowed?.bucketId && data.allowed.bucketId !== c.bucketId) {
     throw Object.assign(new Error("The Backblaze application key is restricted to a different bucket. Check B2_BUCKET_ID."), { status: 403 });
   }
+  const capabilities = new Set(data.allowed?.capabilities || []);
+  const required = ["listFiles", "readFiles", "writeFiles", "deleteFiles"];
+  const missing = required.filter(capability => !capabilities.has(capability));
+  if (missing.length) {
+    throw Object.assign(new Error("Backblaze application key is missing required capabilities: " + missing.join(", ") + ". Create a bucket-restricted key with listFiles, readFiles, writeFiles and deleteFiles."), { status: 403 });
+  }
   authCache = { apiUrl: data.apiUrl, downloadUrl: data.downloadUrl, authorizationToken: data.authorizationToken, expiresAt: Date.now() + 20 * 60 * 60 * 1000, config: c };
   return authCache;
 }
@@ -93,11 +99,37 @@ async function findFile(auth, path) {
   return (result.files || []).find(file => file.fileName === path) || null;
 }
 
+async function listFileVersions(auth, path) {
+  let startFileId;
+  const removed = [];
+  // Always read the first page after a delete; the cursor can move when versions disappear.
+  while (true) {
+    const result = await b2Post(auth, "b2_list_file_versions", {
+      bucketId: auth.config.bucketId,
+      startFileName: path,
+      ...(startFileId ? { startFileId } : {}),
+      maxFileCount: 1000
+    });
+    const matches = (result.files || []).filter(file => file.fileName === path);
+    if (!matches.length) break;
+    for (const file of matches) {
+      await b2Post(auth, "b2_delete_file_version", { fileId: file.fileId, fileName: file.fileName });
+      removed.push(file.fileId);
+    }
+    // If more versions of this name exist, query again from the beginning.
+    if (matches.length < 1000 && !(result.nextFileName === path && result.nextFileId)) break;
+    startFileId = undefined;
+  }
+  return removed;
+}
+
 async function removeFile(auth, path) {
-  let file = await findFile(auth, path);
-  while (file) {
-    await b2Post(auth, "b2_delete_file_version", { fileId: file.fileId, fileName: file.fileName });
-    file = await findFile(auth, path);
+  await listFileVersions(auth, path);
+  const remaining = await b2Post(auth, "b2_list_file_versions", {
+    bucketId: auth.config.bucketId, startFileName: path, maxFileCount: 1000
+  });
+  if ((remaining.files || []).some(file => file.fileName === path)) {
+    throw Object.assign(new Error("Backblaze still reports file versions after deletion; metadata was retained for safety."), { status: 502 });
   }
 }
 
@@ -167,6 +199,53 @@ export async function onRequest({ request, env }) {
         if (files.length < 1000) break;
       } while (startFileName);
       return json({ ok: true, removed });
+    }
+    if (url.pathname === "/api/cloud/cleanup" && request.method === "POST") {
+      const expected = String(env.B2_CLEANUP_SECRET || "");
+      const supplied = String(request.headers.get("X-Cleanup-Secret") || "");
+      if (!expected || supplied.length !== expected.length ||
+          !Buffer.from(supplied).equals(Buffer.from(expected))) {
+        throw Object.assign(new Error("Cleanup authorization failed."), { status: 403 });
+      }
+      const serviceKey = String(env.SUPABASE_SERVICE_ROLE_KEY || "");
+      if (!serviceKey) throw Object.assign(new Error("SUPABASE_SERVICE_ROLE_KEY is required for scheduled expiry cleanup."), { status: 503 });
+      const now = new Date().toISOString();
+      let removedFiles = 0, removedMetadata = 0, failedFiles = 0;
+      // Read only expired metadata; never delete a database row before B2 confirms
+      // that every version of its private object has been removed.
+      for (let page = 0; page < 100; page++) {
+        const query = "/rest/v1/studio_files?select=id,object_path&expires_at=lt." +
+          encodeURIComponent(now) + "&order=expires_at.asc&limit=100";
+        const listed = await fetch(SUPABASE_URL + query, {
+          headers: { apikey: serviceKey, Authorization: "Bearer " + serviceKey },
+          cache: "no-store"
+        });
+        const rows = await listed.json().catch(() => []);
+        if (!listed.ok || !Array.isArray(rows)) {
+          throw Object.assign(new Error("Could not read expired Studio file records from Supabase."), { status: 502 });
+        }
+        if (!rows.length) break;
+        for (const row of rows) {
+          try {
+            const objectPath = safePath(row.object_path, String(row.object_path || "").split("/")[0]);
+            await removeFile(auth, objectPath);
+            const deleted = await fetch(SUPABASE_URL + "/rest/v1/studio_files?id=eq." + encodeURIComponent(row.id), {
+              method: "DELETE",
+              headers: { apikey: serviceKey, Authorization: "Bearer " + serviceKey, Prefer: "return=representation" },
+              cache: "no-store"
+            });
+            if (!deleted.ok) throw new Error("Backblaze object was deleted, but Supabase metadata deletion failed.");
+            const deletedRows = await deleted.json().catch(() => []);
+            if (Array.isArray(deletedRows) && deletedRows.length) removedMetadata += deletedRows.length;
+            removedFiles++;
+          } catch (error) {
+            failedFiles++;
+            console.error("[B2 expiry cleanup] Retaining metadata for failed object", row.id, error);
+          }
+        }
+        if (rows.length < 100) break;
+      }
+      return json({ ok: failedFiles === 0, removed_files: removedFiles, removed_metadata: removedMetadata, failed_files: failedFiles, checked_at: now });
     }
     if (url.pathname === "/api/cloud/stats" && request.method === "GET") {
       const usage = await listBucketUsage(auth);
