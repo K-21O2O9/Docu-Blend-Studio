@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { gunzipSync } from "node:zlib";
-import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import os from "node:os";
 import { fileURLToPath } from "node:url";
@@ -216,6 +216,64 @@ const output = {
   ]
 };
 await mkdir(path.join(root, "licenses"), { recursive: true });
+const registryPath = path.join(root, "licenses/non-npm-assets.json");
+const registry = JSON.parse(await readFile(registryPath, "utf8"));
+const byId = new Map(assets.map((asset) => [asset.id, asset]));
+const tessdata = registry.find((asset) => asset.id === "tessdata-ocr");
+if (tessdata) {
+  tessdata.runtimeLanguageHashes = {};
+  for (const lang of ["eng", "fra", "hin", "ara", "deu", "spa"]) {
+    const item = byId.get("tessdata-" + lang);
+    if (item) tessdata.runtimeLanguageHashes[lang] = {
+      sha256: item.sha256, bytes: item.bytes, sourceSha256: item.sourceSha256,
+      decompressedSha256: item.decompressedSha256, sourceMatchesMirror: item.sourceMatchesMirror,
+      sourceUrl: item.sourceUrl
+    };
+  }
+  const allMatch = ["eng", "fra", "hin", "ara", "deu", "spa"].every((lang) => tessdata.runtimeLanguageHashes[lang]?.sourceMatchesMirror === true);
+  tessdata.status = allMatch ? "source-equivalence-verified" : "mirror-language-hashes-recorded; equivalence-to-pinned-source-revision-pending";
+}
+const accuscan = registry.find((asset) => asset.id === "accuscan-model");
+const accuscanEvidence = byId.get("accuscan-model");
+if (accuscan && accuscanEvidence) {
+  accuscan.runtimeSha256 = accuscanEvidence.sha256;
+  accuscan.runtimeBytes = accuscanEvidence.bytes;
+  accuscan.runtimeEvidencePath = "licenses/runtime-asset-hashes.json";
+  accuscan.status = "runtime-file-sha256-recorded";
+}
+const paddleJs = registry.find((asset) => asset.id === "paddleocr-js");
+const paddleEntry = byId.get("paddleocr-js-esm-entry");
+const paddleGraph = output.moduleGraphs?.paddleocr;
+if (paddleJs && paddleEntry) {
+  paddleJs.entryResponseSha256 = paddleEntry.sha256;
+  paddleJs.entryResponseBytes = paddleEntry.bytes;
+  paddleJs.moduleGraphComplete = paddleGraph?.complete === true;
+  paddleJs.moduleGraphSha256 = paddleGraph?.graphSha256 || null;
+  paddleJs.moduleGraphFileCount = paddleGraph?.moduleCount || 0;
+  paddleJs.runtimeEvidencePath = "licenses/runtime-asset-hashes.json";
+  paddleJs.status = paddleGraph?.complete === true
+    ? "entry-and-module-graph-hashes-recorded; transitive-licence-review-pending"
+    : "entry-response-hash-recorded; transitive-integrity-pending";
+}
+const paddleModels = registry.find((asset) => asset.id === "paddle-models");
+if (paddleModels) {
+  paddleModels.runtimeArchiveHashes = {};
+  for (const model of ["PP-OCRv6_tiny_det", "PP-OCRv6_tiny_rec", "PP-OCRv6_small_det", "PP-OCRv6_small_rec"]) {
+    const item = byId.get("paddle-" + model);
+    if (item) paddleModels.runtimeArchiveHashes[model] = {
+      sha256: item.sha256, bytes: item.bytes, url: item.requestedUrl,
+      fileManifestSha256: item.archiveFileManifestSha256,
+      fileCount: item.archiveFileCount,
+      uncompressedBytes: item.archiveUncompressedBytes
+    };
+  }
+  const complete = ["PP-OCRv6_tiny_det", "PP-OCRv6_tiny_rec", "PP-OCRv6_small_det", "PP-OCRv6_small_rec"]
+    .every((model) => /^[a-f0-9]{64}$/i.test(paddleModels.runtimeArchiveHashes[model]?.fileManifestSha256 || "") && paddleModels.runtimeArchiveHashes[model]?.fileCount > 0);
+  paddleModels.status = complete
+    ? "archive-hashes-and-file-manifests-recorded; model-metadata-and-licence-review-pending"
+    : "archive-hashes-recorded; internal-manifest-and-metadata-review-pending";
+}
 await writeFile(path.join(root, "licenses/runtime-asset-hashes.json"), JSON.stringify(output, null, 2) + "\n");
-console.log(`Wrote ${assets.length} runtime asset hashes and ${paddleModuleGraph.moduleCount} PaddleOCR module hashes (complete: ${paddleModuleGraph.complete}) to licenses/runtime-asset-hashes.json`);
-for (const asset of assets) console.log(`${asset.id}: ${asset.bytes} bytes sha256=${asset.sha256}`);
+await writeFile(registryPath, JSON.stringify(registry, null, 2) + "\n");
+console.log("Wrote runtime asset hashes and synchronized the non-npm asset register.");
+for (const asset of assets) console.log(asset.id + ": " + asset.bytes + " bytes sha256=" + asset.sha256);
