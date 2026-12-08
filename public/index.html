@@ -2116,6 +2116,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
             </span>
             <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-cyan-400 shrink-0" aria-hidden="true"></i>
           </button>
+          <button type="button" id="btn-open-pdf-editor" class="w-full flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-neutral-900/90 hover:bg-rose-950/40 border border-neutral-800 hover:border-rose-600/50 text-neutral-200 hover:text-white transition text-xs font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500" aria-label="Open PDF Editor">
+            <span class="flex min-w-0 items-center gap-3">
+              <i class="fa-solid fa-file-pdf text-rose-400 text-sm shrink-0" aria-hidden="true"></i>
+              <span class="min-w-0 text-left"><span class="block text-xs font-semibold text-white">PDF Editor</span><span class="block text-[10px] text-neutral-400">Edit, organise and export PDF files</span></span>
+            </span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-rose-400 shrink-0" aria-hidden="true"></i>
+          </button>
         </div>
 
         <!-- View & Scaling -->
@@ -13017,6 +13024,61 @@ $('uf-undo').addEventListener('click',undoMultiFormat);$('uf-redo').addEventList
       });
     })();
   </script>
+  <!-- ================= PDF EDITOR ADVANCED MODULE ================= -->
+  <section id="pdf-editor-overlay" class="fixed inset-0 z-[105] hidden flex-col bg-[#08080c] text-white" role="dialog" aria-modal="true" aria-label="PDF Editor">
+    <header class="flex min-h-[62px] shrink-0 items-center justify-between gap-3 border-b border-rose-950/70 bg-[#0d0b10] px-3 sm:px-5" style="padding-top:max(8px,env(safe-area-inset-top));">
+      <div class="flex min-w-0 items-center gap-3">
+        <div class="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-rose-500/30 bg-rose-950/40 text-rose-300"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></div>
+        <div class="min-w-0">
+          <p class="text-[9px] font-bold uppercase tracking-[.18em] text-rose-400">Advanced Module</p>
+          <h2 class="truncate text-sm font-bold sm:text-base">PDF Editor</h2>
+          <p class="hidden text-[10px] text-neutral-500 sm:block">Docu Blend Studio · K210209 Studios</p>
+        </div>
+      </div>
+      <button type="button" id="btn-close-pdf-editor" class="inline-flex min-h-[42px] shrink-0 items-center gap-2 rounded-xl border border-rose-900/60 bg-neutral-900 px-3.5 text-xs font-semibold text-rose-100 transition hover:border-rose-500 hover:bg-rose-950/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400" aria-label="Close PDF Editor and return to Docu Blend Studio">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i><span>Close</span>
+      </button>
+    </header>
+    <iframe id="pdf-editor-frame" src="about:blank" title="Docu Blend Studio PDF Editor" class="block min-h-0 w-full flex-1 border-0 bg-[#08080c]" loading="lazy" allow="clipboard-read; clipboard-write; fullscreen"></iframe>
+  </section>
+  <script>
+    /* Keep the standalone PDF editor inside the main workspace. */
+    (function () {
+      const openButton = document.getElementById('btn-open-pdf-editor');
+      const overlay = document.getElementById('pdf-editor-overlay');
+      const frame = document.getElementById('pdf-editor-frame');
+      const closeButton = document.getElementById('btn-close-pdf-editor');
+      if (!openButton || !overlay || !frame || !closeButton) return;
+      function closePdfEditor() {
+        overlay.classList.add('hidden');
+        overlay.classList.remove('flex');
+        frame.src = 'about:blank';
+        document.body.style.overflow = '';
+        openButton.focus({ preventScroll: true });
+      }
+      openButton.addEventListener('click', function () {
+        if (window.DrawerController && typeof window.DrawerController.closeLeft === 'function') {
+          window.DrawerController.closeLeft();
+        }
+        frame.src = '/pdf-editor.html';
+        overlay.classList.remove('hidden');
+        overlay.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+        closeButton.focus({ preventScroll: true });
+      });
+      closeButton.addEventListener('click', closePdfEditor);
+      overlay.addEventListener('click', function (event) {
+        if (event.target === overlay) closePdfEditor();
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && !overlay.classList.contains('hidden')) {
+          event.preventDefault();
+          closePdfEditor();
+        }
+      });
+    })();
+  </script>
+
   <!-- ================= DOCUMENT SCANNER INTERNAL VIEW ================= -->
   <section id="document-scanner-overlay" class="fixed inset-0 z-[100] hidden bg-neutral-950 flex flex-col" role="dialog" aria-modal="true" aria-label="Document Scanner">
     
