@@ -1,38 +1,42 @@
 PROPRIETARY SOFTWARE NOTICE — ALL RIGHTS RESERVED
 
-Copyright (c) 2026 K210209 (public project attribution used by the individual creator; not a registered business).
-Project: PageCraft
-Repository: https://github.com/K-21O2O9/Page-Craft-Pro
+Project: Docu Blend Studio
+Public project attribution: K210209 Studios
+Public contact: k210209.studios@gmail.com
+Effective date: 8 December 2026
 
-IMPORTANT: This is a custom proprietary rights notice, not an OSI-approved open-source licence and not a substitute for separate licences covering third-party components.
+IMPORTANT: This is an interim proprietary notice. It is not an OSI-approved open-source licence, not evidence of ownership, not a trademark registration, and not a substitute for third-party licences or written permission from the actual rights holder.
 
-1. OWNERSHIP
-Except for third-party components identified in THIRD_PARTY_NOTICES.md, the original source code, application design, original text, original graphics, branding elements and other original materials in this repository (the "PageCraft Materials") are reserved to their respective lawful rights holders.
+1. ORIGINAL MATERIALS
 
-K210209 is the public project attribution supplied by the creator. It is not a registered legal entity. This notice applies only to original PageCraft material actually authored and owned by that individual; do not use it to claim third-party or contributor-owned material. If ownership is shared, employment-related, commissioned or otherwise disputed, obtain legal advice before publishing this notice.
+Rights in original source code, interface design, text, graphics, branding and other materials belong only to the person or entity that lawfully owns each item. K210209 Studios is the public project attribution supplied for this repository; it is not, merely by appearing here, proof of a separate registered legal entity or proof that every item was created by one person.
 
-2. NO GENERAL REUSE LICENCE
-To the maximum extent permitted by applicable law, no licence is granted to copy, modify, adapt, translate, publish, distribute, sublicense, sell, commercially exploit, create derivative works from, or redistribute the PageCraft Materials, in whole or in substantial part, except where:
-(a) the relevant rights holder gives prior written permission;
-(b) applicable law grants a non-waivable right; or
-(c) a separate third-party licence expressly permits the relevant use of a third-party component.
+The notice below applies only to original material that the relevant rights holder actually owns and has authority to license. Where authorship, contribution, employment, commissioning, assignment or ownership is uncertain, do not claim exclusive ownership until the matter is resolved in writing.
 
-Viewing this public repository through GitHub and actions that GitHub's own Terms of Service permit are governed by those platform terms. This notice does not attempt to remove rights that GitHub's terms or applicable law grant.
+2. NO GENERAL REUSE LICENCE FOR OWNED ORIGINAL MATERIAL
+
+To the maximum extent permitted by applicable law, no general licence is granted to reproduce, modify, adapt, publish, distribute, sublicense, sell or create derivative works from original materials lawfully owned by the rights holder, except where the rights holder grants written permission, a non-waivable legal right applies, or a separate third-party licence expressly authorises the use.
+
+Viewing this public repository and actions permitted by GitHub's own terms remain governed by those platform terms. This notice does not try to remove rights GitHub's terms or applicable law grant.
 
 3. THIRD-PARTY MATERIALS
-This notice does not apply to third-party libraries, fonts, icons, models, OCR language data or other materials. Those materials remain under their respective licences and notices. See THIRD_PARTY_NOTICES.md. If a third-party licence conflicts with this notice, the third-party licence governs that third-party material.
 
-4. TRADEMARKS
-No right to use the PageCraft name, logos, marks, product names or confusingly similar branding is granted by this notice. Third-party names and marks belong to their respective owners.
+This notice does not cover npm packages, open-source software, fonts, icons, model files, OCR language data, CDN assets, sample material or any other third-party material. Each remains subject to its own copyright, licence, attribution, conditions and restrictions. See THIRD_PARTY_NOTICES.md and the generated licence records.
 
-5. PERMISSION REQUESTS
-For permission requests, contact: k210209.studios@gmail.com.
-The public handle does not replace the creator's legal identity where applicable law requires it. The contact email is the project's public rights-request route.
+4. USER CONTENT
 
-6. NO WARRANTY
-The PageCraft Materials are provided for inspection and development purposes on an "AS IS" basis, without warranties to the extent permitted by applicable law. Nothing in this paragraph excludes a warranty or right that cannot lawfully be excluded.
+Users retain rights they already hold in documents and other content they upload or create. The service receives only the limited permissions needed to process, store, transmit and display content for features the user requests, as described in the Terms and Privacy Policy. This notice does not grant the operator ownership of user content.
 
-7. GOVERNING LAW
-This notice is subject to applicable mandatory law. Any governing-law or jurisdiction clause must be confirmed by the rights holder's lawyer before commercial publication.
+5. TRADEMARKS
 
-This file is not legal advice. A custom proprietary notice cannot cure an ownership defect or override third-party licence obligations.
+No trademark licence is granted by this file. Product names, logos and marks may be protected by third-party rights. Public use of a name does not establish availability or registration.
+
+6. PERMISSIONS AND CONTACT
+
+For permissions relating to material that the operator is authorised to license, contact k210209.studios@gmail.com. This contact route is not proof that a request has been approved. Obtain written permission from the actual rights holder and retain the permission with the relevant version, scope, territory and duration.
+
+7. DISCLAIMER
+
+To the maximum extent permitted by law, original materials are made available on an "AS IS" basis. Nothing here excludes rights or liabilities that cannot lawfully be excluded.
+
+This file is not legal advice and cannot cure missing ownership, missing contributor permission, a third-party licence breach or an infringement claim.
