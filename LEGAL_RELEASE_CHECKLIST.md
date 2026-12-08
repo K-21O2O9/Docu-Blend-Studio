@@ -20,9 +20,12 @@ This is a release control list, not a legal opinion or certification. It applies
 - [ ] Run `npm ci --no-audit --no-fund`, `npm run licenses:verify`, `npm run build` and `npm run licenses:release-check` on the exact release commit.
 - [ ] Confirm the generated proof manifest package-instance count exactly matches the committed lockfile.
 - [ ] Confirm custom SheetJS tarball integrity is verified from its exact lockfile URL, not incorrectly reported as an npm registry lookup failure.
-- [ ] Record exact SHA-256 hashes for each Tesseract language pack and the pinned AccuScan ONNX model.
-- [ ] Capture the resolved jsDelivr +esm dependency graph and content hashes for PaddleOCR.js 0.4.2 and all transitive dependencies.
-- [ ] Record exact SHA-256 hashes and model metadata for PP-OCRv6 tiny/small detection and recognition archives.
+- [x] Record SHA-256 hashes for the six Tesseract language-pack mirror responses and the pinned AccuScan ONNX model (`licenses/runtime-asset-hashes.json`).
+- [ ] Compare each Tesseract mirror file byte-for-byte with the pinned tessdata_fast source revision; mirror hashes alone do not prove source equivalence.
+- [x] Record the exact versioned jsDelivr +esm entry-response SHA-256 for PaddleOCR.js 0.4.2 (`licenses/runtime-asset-hashes.json`).
+- [ ] Capture and hash the complete resolved jsDelivr +esm transitive dependency graph for PaddleOCR.js 0.4.2.
+- [x] Record SHA-256 hashes and byte sizes for the four versioned PP-OCRv6 tiny/small detection and recognition archives (`licenses/runtime-asset-hashes.json`).
+- [ ] Extract and review each Paddle archive's internal file manifest, metadata and model provenance.
 - [x] Replace embedded PDF Editor CDN library tags with local vendor files matching the current package-lock versions.
 - [ ] Review generated licence texts, package versions, registry integrity, SPDX expressions and all bundled/transitive packages.
 - [ ] Review the non-npm asset register against every file actually shipped or fetched at runtime: Font Awesome, fonts, Tesseract data, AccuScan model, PaddleOCR package/models, ONNX runtime and embedded tools.
