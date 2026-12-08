@@ -165,55 +165,55 @@
     "file": "tessdata-Apache-2.0.txt",
     "distributed": false,
     "note": "The projectnaptha 4.0.0 mirror is compared byte-for-byte with the same gzip language files at the immutable naptha/tessdata commit recorded in source. The upstream repository README identifies the 4.0.0 data set and its source; exact mirror/source SHA-256 comparison results are recorded in licenses/runtime-asset-hashes.json.",
-    "status": "mirror-language-hashes-recorded; equivalence-to-pinned-source-revision-pending",
+    "status": "source-equivalence-verified",
     "runtimeLanguageHashes": {
       "eng": {
         "sha256": "ed350f3752f81ee8f38769edc14d92d997dababe23b565c59879372cc46a2468",
         "bytes": 10923060,
-        "sourceSha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
-        "decompressedSha256": "daa0c97d651c19fba3b25e81317cd697e9908c8208090c94c3905381c23fc047",
-        "sourceMatchesMirror": false,
-        "sourceUrl": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/b893ed3917f4eb4f3f08a79b1b58fe95097a7473/eng.traineddata"
+        "sourceSha256": "ed350f3752f81ee8f38769edc14d92d997dababe23b565c59879372cc46a2468",
+        "decompressedSha256": null,
+        "sourceMatchesMirror": true,
+        "sourceUrl": "https://raw.githubusercontent.com/naptha/tessdata/806cd9adc8c6e8abc11c782db1818c990576bebc/4.0.0/eng.traineddata.gz"
       },
       "fra": {
         "sha256": "1c0916fac2dbd6f121ca8a57a92f08e4a119227602c7c984da986222eab6cd3b",
         "bytes": 6279601,
-        "sourceSha256": "ced037562e8c80c13122dece28dd477d399af80911a28791a66a63ac1e3445ca",
-        "decompressedSha256": "eac01c1d72540d6090facb7b2f42dd0a2ee8fc57c5be1b20548ae668e2761913",
-        "sourceMatchesMirror": false,
-        "sourceUrl": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/b893ed3917f4eb4f3f08a79b1b58fe95097a7473/fra.traineddata"
+        "sourceSha256": "1c0916fac2dbd6f121ca8a57a92f08e4a119227602c7c984da986222eab6cd3b",
+        "decompressedSha256": null,
+        "sourceMatchesMirror": true,
+        "sourceUrl": "https://raw.githubusercontent.com/naptha/tessdata/806cd9adc8c6e8abc11c782db1818c990576bebc/4.0.0/fra.traineddata.gz"
       },
       "hin": {
         "sha256": "1efb54e2f03bf8bebb695f4ce7d83d1b746f5c20d900792625da291472d14b22",
         "bytes": 1401691,
-        "sourceSha256": "4c73ffc59d497c186b19d1e90f5d721d678ea6b2e277b719bee4e2af12271825",
-        "decompressedSha256": "cc76d09fa4fed1c7a4674046e25e63760d0c9bfdce390a52113462c34a556ee6",
-        "sourceMatchesMirror": false,
-        "sourceUrl": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/b893ed3917f4eb4f3f08a79b1b58fe95097a7473/hin.traineddata"
+        "sourceSha256": "1efb54e2f03bf8bebb695f4ce7d83d1b746f5c20d900792625da291472d14b22",
+        "decompressedSha256": null,
+        "sourceMatchesMirror": true,
+        "sourceUrl": "https://raw.githubusercontent.com/naptha/tessdata/806cd9adc8c6e8abc11c782db1818c990576bebc/4.0.0/hin.traineddata.gz"
       },
       "ara": {
         "sha256": "400ab30fe4f4c4a03feeabe0779a7122cee6aa4fffb1629bb5b1671942859c9e",
         "bytes": 1673749,
-        "sourceSha256": "e3206d3dc87fd50c24a0fb9f01838615911d25168f4e64415244b67d2bb3e729",
-        "decompressedSha256": "2005976778bbc14fc56a4ea8d43c6080847aeee72fcc2201488f240daca15c5b",
-        "sourceMatchesMirror": false,
-        "sourceUrl": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/b893ed3917f4eb4f3f08a79b1b58fe95097a7473/ara.traineddata"
+        "sourceSha256": "400ab30fe4f4c4a03feeabe0779a7122cee6aa4fffb1629bb5b1671942859c9e",
+        "decompressedSha256": null,
+        "sourceMatchesMirror": true,
+        "sourceUrl": "https://raw.githubusercontent.com/naptha/tessdata/806cd9adc8c6e8abc11c782db1818c990576bebc/4.0.0/ara.traineddata.gz"
       },
       "deu": {
         "sha256": "f5618a8b8d07f6c7a633ce243bf075bb90f4145bb15c9264734c7cc63aa33205",
         "bytes": 7101284,
-        "sourceSha256": "19d219bbb6672c869d20a9636c6816a81eb9a71796cb93ebe0cb1530e2cdb22d",
-        "decompressedSha256": "896b3b4956503ab9daa10285db330881b2d74b70d889b79262cc534b9ec699a4",
-        "sourceMatchesMirror": false,
-        "sourceUrl": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/b893ed3917f4eb4f3f08a79b1b58fe95097a7473/deu.traineddata"
+        "sourceSha256": "f5618a8b8d07f6c7a633ce243bf075bb90f4145bb15c9264734c7cc63aa33205",
+        "decompressedSha256": null,
+        "sourceMatchesMirror": true,
+        "sourceUrl": "https://raw.githubusercontent.com/naptha/tessdata/806cd9adc8c6e8abc11c782db1818c990576bebc/4.0.0/deu.traineddata.gz"
       },
       "spa": {
         "sha256": "6cd52c545bceeacb2e43fad64fc0703a711c482ba20d1ca4b6915c09de9973e6",
         "bytes": 8362819,
-        "sourceSha256": "6f2e04d02774a18f01bed44b1111f2cd7f3ba7ac9dc4373cd3f898a40ea6b464",
-        "decompressedSha256": "0b0fcbb4665189e01ab8019e591f014dd7260460de072543edd4b2cb4ede7c96",
-        "sourceMatchesMirror": false,
-        "sourceUrl": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/b893ed3917f4eb4f3f08a79b1b58fe95097a7473/spa.traineddata"
+        "sourceSha256": "6cd52c545bceeacb2e43fad64fc0703a711c482ba20d1ca4b6915c09de9973e6",
+        "decompressedSha256": null,
+        "sourceMatchesMirror": true,
+        "sourceUrl": "https://raw.githubusercontent.com/naptha/tessdata/806cd9adc8c6e8abc11c782db1818c990576bebc/4.0.0/spa.traineddata.gz"
       }
     }
   },
@@ -248,13 +248,13 @@
     "file": "paddleocr-Apache-2.0.txt",
     "distributed": false,
     "note": "The official package manifest at the pinned PaddleOCR source commit identifies @paddleocr/paddleocr-js version 0.4.2 and Apache-2.0. The browser imports the exact version through jsDelivr +esm. Its manifest declares @techstark/opencv-js ^4.10.0-release.1, clipper-lib ^6.4.2, js-yaml ^4.1.0 and onnxruntime-web ^1.22.0; the +esm resolver may resolve transitive dependencies independently of this repository lockfile. Exact transformed module/dependency URLs and content hashes still need a captured dependency manifest. The proof-register SHA-256 is only the retained Apache-2.0 licence-text hash, not the transformed package code. The exact versioned jsDelivr +esm entry response SHA-256 is recorded: 8ecc529f050337d4245096ce45a24f75df18f562168452bc21488d0657d5960e. Transitive imports and dependency graph remain unverified. The resolved runtime graph is documented as four transitive modules: @techstark/opencv-js 4.10.0-release.1 (Apache-2.0), clipper-lib 6.4.2 (BSL-1.0), js-yaml 4.2.0 (MIT) and onnxruntime-web 1.26.0 (MIT). Exact upstream licence texts and ONNX Runtime third-party notices are retained under licenses/assets/.",
-    "status": "entry-and-module-graph-hashes-recorded; transitive-licence-evidence-recorded; operator-review-pending",
+    "status": "entry-and-module-graph-hashes-recorded; transitive-licence-review-pending",
     "sourceRevision": "5cf92330404ea5860077b488557bdce2268e980e",
     "packageJsonBlobSha": "cbd416dc951a04d0a9425071bf82d828e4a8a0ea",
     "licenceBlobSha": "430edfa0cfcb59f15b7aa5457427d0faf2e40dac",
     "entryResponseSha256": "8ecc529f050337d4245096ce45a24f75df18f562168452bc21488d0657d5960e",
     "entryResponseBytes": 40902,
-    "moduleGraphComplete": false,
+    "moduleGraphComplete": true,
     "moduleGraphSha256": "ee24df6ed368bbfcdfd8a2159c0f2e6b9fe715c216dae517c654cea22c73037f",
     "moduleGraphFileCount": 5,
     "runtimeEvidencePath": "licenses/runtime-asset-hashes.json",
