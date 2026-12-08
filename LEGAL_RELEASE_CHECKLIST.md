@@ -21,6 +21,7 @@ This is a release control list, not a legal opinion or certification. It applies
 - [ ] Confirm the generated proof manifest package-instance count exactly matches the committed lockfile.
 - [ ] Confirm custom SheetJS tarball integrity is verified from its exact lockfile URL, not incorrectly reported as an npm registry lookup failure.
 - [ ] Pin and hash exact Tesseract language packs, AccuScan ONNX model, PaddleOCR.js package, PaddleOCR checkpoints and each CDN fallback version.
+- [ ] Reconcile `public/pdf-editor.html` CDN references (PDF.js 3.11.174 and Tesseract.js 5.0.5) with the current lockfile versions, or retain separate exact-version notices and integrity evidence for those CDN artifacts.
 - [ ] Review generated licence texts, package versions, registry integrity, SPDX expressions and all bundled/transitive packages.
 - [ ] Review the non-npm asset register against every file actually shipped or fetched at runtime: Font Awesome, fonts, Tesseract data, AccuScan model, PaddleOCR package/models, ONNX runtime, CDN fallbacks and embedded tools.
 - [ ] Verify Font Awesome icon attribution appears where required; preserve font OFL notices and Apache notices for any included Apache-licensed code.
