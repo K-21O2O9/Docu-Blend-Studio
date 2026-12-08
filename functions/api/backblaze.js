@@ -8,7 +8,16 @@ const json = (data, status = 200) => new Response(JSON.stringify(data), {
 });
 const errorMessage = data => data?.message || data?.error_description || data?.code || "Backblaze request failed";
 
-async function authenticate(request) {
+async function authenticate(request, env) {
+  const url = new URL(request.url);
+  if (url.pathname === "/api/cloud/cleanup" && request.method === "POST") {
+    const expected = String(env.B2_CLEANUP_SECRET || "");
+    const supplied = String(request.headers.get("X-Cleanup-Secret") || "");
+    if (expected && supplied.length === expected.length && Buffer.from(supplied).equals(Buffer.from(expected))) {
+      return { id: "scheduled-cleanup", email: "scheduled-cleanup@internal" };
+    }
+    throw Object.assign(new Error("Cleanup authorization failed."), { status: 403 });
+  }
   const token = (request.headers.get("Authorization") || "").match(/^Bearer\s+(.+)$/i)?.[1];
   if (!token) throw Object.assign(new Error("Sign in is required."), { status: 401 });
   const response = await fetch(SUPABASE_URL + "/auth/v1/user", {
@@ -149,7 +158,7 @@ async function listBucketUsage(auth) {
 
 export async function onRequest({ request, env }) {
   try {
-    const user = await authenticate(request);
+    const user = await authenticate(request, env);
     const url = new URL(request.url);
     const auth = await authorize(env);
     if (url.pathname === "/api/cloud/upload" && request.method === "POST") {
