@@ -37,8 +37,7 @@
   <link href="/api/proxy?url=https%3A%2F%2Ffonts.googleapis.com%2Fcss2%3Ffamily%3DDancing%2BScript%3Awght%40400%3B500%3B600%3B700%26family%3DCaveat%3Awght%40400%3B500%3B600%3B700%26family%3DPatrick%2BHand%26family%3DIndie%2BFlower%26family%3DKalam%3Awght%40300%3B400%3B700%26family%3DInter%3Awght%40400%3B500%3B600%3B700%26family%3DJetBrains%2BMono%3Awght%40400%3B500%3B700%26family%3DSpace%2BGrotesk%3Awght%40400%3B500%3B600%3B700%26family%3DPlus%2BJakarta%2BSans%3Awght%40400%3B500%3B600%3B700%26display%3Dswap" rel="stylesheet" crossorigin="anonymous">
   
   <!-- Core Engines -->
-  <script src="/vendor/pdfjs/pdf.min.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js'"></script>
-  <script src="/vendor/fabric/fabric.min.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/fabric@5.3.0/dist/fabric.min.js'"></script>
+  <script src="/vendor/fabric/fabric.min.js" onload="window.PageCraftConfigureFabric&&window.PageCraftConfigureFabric()" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/fabric@7.4.0/dist/index.min.js'"></script>
   <script src="/vendor/pdf-lib/pdf-lib.min.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js'"></script>
   <script src="/vendor/downloadjs/download.min.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/downloadjs@1.4.7/download.min.js'"></script>
   
@@ -65,9 +64,65 @@
       }).catch(error => { delete window.__pageCraftDependencyLoads[globalName]; throw error; });
       return window.__pageCraftDependencyLoads[globalName];
     };
+    window.PageCraftLoadPDFJS = function() {
+      if (window.pdfjsLib && typeof window.pdfjsLib.getDocument === 'function') {
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc = '/vendor/pdfjs/pdf.worker.min.mjs';
+        return Promise.resolve(window.pdfjsLib);
+      }
+      if (window.__pageCraftPdfJsLoad) return window.__pageCraftPdfJsLoad;
+      const sources = ['/vendor/pdfjs/pdf.min.mjs','https://cdn.jsdelivr.net/npm/pdfjs-dist@4.8.69/build/pdf.min.mjs','https://unpkg.com/pdfjs-dist@4.8.69/build/pdf.min.mjs'];
+      let index = 0;
+      const attempt = async () => {
+        let lastError = null;
+        while (index < sources.length) {
+          const source = sources[index++];
+          try {
+            const module = await import(source);
+            if (!module || typeof module.getDocument !== 'function') throw new Error('The PDF.js module did not expose getDocument.');
+            window.pdfjsLib = module;
+            module.GlobalWorkerOptions.workerSrc = '/vendor/pdfjs/pdf.worker.min.mjs';
+            return module;
+          } catch (error) { lastError = error; }
+        }
+        throw lastError || new Error('PDF.js could not be loaded from the available module sources.');
+      };
+      window.__pageCraftPdfJsLoad = attempt().catch(error => { delete window.__pageCraftPdfJsLoad; throw error; });
+      return window.__pageCraftPdfJsLoad;
+    };
+
+    window.PageCraftConfigureFabric = function() {
+      const engine = window.fabric;
+      if (!engine) return null;
+      if (!engine.Image && engine.FabricImage) engine.Image = engine.FabricImage;
+      if (!engine.Object && engine.FabricObject) engine.Object = engine.FabricObject;
+      const ObjectClass = engine.FabricObject || engine.Object;
+      if (ObjectClass && ObjectClass.ownDefaults) {
+        ObjectClass.ownDefaults.originX = 'left';
+        ObjectClass.ownDefaults.originY = 'top';
+      }
+      return engine;
+    };
+    window.PageCraftLoadFabric = async function() {
+      const engine = window.fabric || await window.PageCraftLoadGlobal('fabric', ['/vendor/fabric/fabric.min.js','https://cdn.jsdelivr.net/npm/fabric@7.4.0/dist/index.min.js']);
+      return window.PageCraftConfigureFabric() || engine;
+    };
+    window.PageCraftEnlivenObjects = function(objects, callback) {
+      const engine = window.PageCraftConfigureFabric();
+      const major = Number.parseInt(String(engine && engine.version || '7').split('.')[0], 10);
+      if (major >= 6) return Promise.resolve(engine.util.enlivenObjects(objects)).then(callback).catch(error => console.error('Fabric object restoration failed', error));
+      return engine.util.enlivenObjects(objects, callback);
+    };
+    window.PageCraftFabricImageFromURL = function(url, callback) {
+      const engine = window.PageCraftConfigureFabric();
+      const ImageClass = engine.Image || engine.FabricImage;
+      const major = Number.parseInt(String(engine && engine.version || '7').split('.')[0], 10);
+      if (major >= 6) return Promise.resolve(ImageClass.fromURL(url)).then(callback).catch(error => console.error('Fabric image loading failed', error));
+      return ImageClass.fromURL(url, callback);
+    };
     if (window.pdfjsLib && window.pdfjsLib.GlobalWorkerOptions) {
-      window.pdfjsLib.GlobalWorkerOptions.workerSrc = '/vendor/pdfjs/pdf.worker.min.js';
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = '/vendor/pdfjs/pdf.worker.min.mjs';
     }
+    if (window.fabric) window.PageCraftConfigureFabric();
   </script>
 
   <style>
@@ -3986,7 +4041,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
         // Ask fabric to reconstruct real Textbox/Path instances from the
         // stored serialized data, then add each one back to the canvas.
         try {
-          fabric.util.enlivenObjects(texts, (objs) => {
+          PageCraftEnlivenObjects(texts, (objs) => {
             objs.forEach((obj, i) => {
               obj._wid = texts[i]._wid; // keep the same stable id for future matching
               fc.add(obj);
@@ -4992,7 +5047,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
         fc.remove(object);
         let pending = archived.length;
         archived.forEach(data => {
-          fabric.util.enlivenObjects([data], objects => {
+          PageCraftEnlivenObjects([data], objects => {
             objects.forEach(item => {
               item.set({ opacity: 1, selectable: true, evented: true, excludeFromExport: false, isBeautifiedSource: false, pageCraftSourceId: null });
               fc.add(item);
@@ -5284,7 +5339,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
           let activeRuler = null;
 
           fc.on('mouse:down', o => {
-            const pt = fc.getPointer(o.e);
+            const pt = fc.getScenePoint(o.e);
             activeRuler = null;
             
             // Search for available rulers in close proximity to the start stroke
@@ -5338,7 +5393,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 
           fc.on('mouse:move', o => {
             if (isRulerGuided && activeRuler && rulerGuideLine) {
-              const pt = fc.getPointer(o.e);
+              const pt = fc.getScenePoint(o.e);
               
               // Constrain mouse coordinates to rigid axis matrix identical to ruler mathematical mapping
               const inv = fabric.util.invertTransform(activeRuler.calcTransformMatrix());
@@ -5373,7 +5428,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
         else if (tool === 'textbox') {
           fc.on('mouse:down', o => {
             if (o.target && (o.target.type === 'textbox' || o.target.type === 'i-text')) return;
-            const tb = new fabric.Textbox('Text', { left: fc.getPointer(o.e).x, top: fc.getPointer(o.e).y, width: 150, fontSize: Math.max(16, size*2), fill: color, opacity: op, fontFamily: 'sans-serif' });
+            const tb = new fabric.Textbox('Text', { left: fc.getScenePoint(o.e).x, top: fc.getScenePoint(o.e).y, width: 150, fontSize: Math.max(16, size*2), fill: color, opacity: op, fontFamily: 'sans-serif' });
             fc.add(tb); fc.setActiveObject(tb); tb.enterEditing(); tb.selectAll(); fc.requestRenderAll();
           });
         }
@@ -5421,7 +5476,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
       },
       insertImage(file) {
         const url = URL.createObjectURL(file);
-        fabric.Image.fromURL(url, (img) => {
+        PageCraftFabricImageFromURL(url, (img) => {
           const fc = ShapeInsertEngine.getActiveCanvas(); if (!fc) return;
           const dim = AppState.pageDimensions[AppState.currentPage] || { width: 600, height: 800 };
           const scale = Math.min(1, (dim.width * 0.8) / img.width, (dim.height * 0.8) / img.height);
@@ -6920,10 +6975,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
     /** Render Engine */
     const RenderEngine = {
       async loadDocument(fileOrArrayBuffer, isRestore = false, fileHandle = null) {
-        if (!window.pdfjsLib || typeof window.pdfjsLib.getDocument !== 'function') await window.PageCraftLoadGlobal('pdfjsLib', ['/vendor/pdfjs/pdf.min.js','https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js','https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.min.js']);
-        if (!window.fabric) await window.PageCraftLoadGlobal('fabric', ['/vendor/fabric/fabric.min.js','https://cdn.jsdelivr.net/npm/fabric@5.3.0/dist/fabric.min.js','https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js']);
+        await window.PageCraftLoadPDFJS();
+        await window.PageCraftLoadFabric();
         if (!window.pdfjsLib || typeof window.pdfjsLib.getDocument !== 'function') throw new Error('PDF.js could not be loaded. Check the internet connection or browser content-blocking settings, then reload Docu Blend Studio.');
-        window.pdfjsLib.GlobalWorkerOptions.workerSrc = '/vendor/pdfjs/pdf.worker.min.js';
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc = '/vendor/pdfjs/pdf.worker.min.mjs';
         if(typeof PDFTextEditing!=='undefined'&&PDFTextEditing.active)PDFTextEditing.finishEdit(PDFTextEditing.active.span,false);
         DrawerController.showLoading("Loading PDF...");
         if (typeof MultiFormatEngine !== 'undefined') { AppState.activeFormat = 'pdf'; AppState.currentFileName = fileOrArrayBuffer instanceof File ? fileOrArrayBuffer.name : 'Untitled.pdf'; document.title = 'Docu Blend Studio — ' + AppState.currentFileName; const desktopState=document.getElementById('pc-desktop-file-state'); if(desktopState)desktopState.textContent=AppState.currentFileName+' · PDF'; document.getElementById('universal-editor')?.classList.add('hidden'); document.getElementById('bottom-nav')?.classList.remove('hidden'); document.getElementById('pdf-zoom-controls')?.classList.remove('hidden'); document.getElementById('write-history-controls')?.classList.remove('hidden'); document.getElementById('btn-open-right-drawer')?.classList.remove('hidden'); }
@@ -7293,7 +7348,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
         try {
           // Load required engines only after the Save As picker has received the user's gesture.
           if (!window.PDFLib) await window.PageCraftLoadGlobal('PDFLib', ['/vendor/pdf-lib/pdf-lib.min.js','https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js','https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js']);
-          if (!window.fabric) await window.PageCraftLoadGlobal('fabric', ['/vendor/fabric/fabric.min.js','https://cdn.jsdelivr.net/npm/fabric@5.3.0/dist/fabric.min.js','https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js']);
+          await window.PageCraftLoadFabric();
         } catch (dependencyError) { this.isExporting=false; alert('PDF export dependencies are unavailable: '+dependencyError.message); return; }
         DrawerController.showLoading("Generating High-Quality PDF...");
         PageCraftTaskProgress.start('Download Manager','Building the edited PDF…');
@@ -7553,7 +7608,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
         // PDF.js visual verification is an additional check, not a requirement for
         // a structurally valid export. Some browsers cannot render particular PDFs
         // after re-serialization; do not discard a valid file for that limitation.
-        if (!window.pdfjsLib || typeof pdfjsLib.getDocument !== 'function') {
+        try { await window.PageCraftLoadPDFJS(); } catch (error) {
           this.lastValidationWarning = 'Structural validation passed; visual verification was unavailable in this browser.';
           return true;
         }
@@ -7661,8 +7716,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
         return S.libs[key];
       }
       const needZip=()=>loadScript(['/vendor/jszip/jszip.min.js','https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js','https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js'],'JSZip');
-      const needXLSX=()=>loadScript(['/vendor/xlsx/xlsx.full.min.js','https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js','https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'],'XLSX');
-      const needMammoth=()=>loadScript(['/vendor/mammoth/mammoth.browser.min.js','https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js','https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js'],'mammoth');
+      const needXLSX=()=>loadScript(['/vendor/xlsx/xlsx.full.min.js','https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js'],'XLSX');
+      const needMammoth=()=>loadScript(['/vendor/mammoth/mammoth.browser.min.js','https://cdn.jsdelivr.net/npm/mammoth@1.13.1/mammoth.browser.min.js','https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.13.1/mammoth.browser.min.js'],'mammoth');
       const needPptxGen=()=>loadScript(['/vendor/pptxgenjs/pptxgen.bundle.js','https://cdn.jsdelivr.net/npm/pptxgenjs@4.0.0/dist/pptxgen.bundle.js','https://unpkg.com/pptxgenjs@4.0.0/dist/pptxgen.bundle.js'],'PptxGenJS');
       const needUTIF=()=>loadScript(['/vendor/utif/UTIF.min.js','https://cdn.jsdelivr.net/npm/utif@3.1.0/UTIF.min.js','https://unpkg.com/utif@3.1.0/UTIF.min.js'],'UTIF');
 
