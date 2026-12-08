@@ -3,10 +3,10 @@ const MAX_REDIRECTS = 3;
 const FETCH_TIMEOUT_MS = 15000;
 const REDIRECT_CODES = new Set([301, 302, 303, 307, 308]);
 const ALLOWED_MIME = [
-  /^image\\//i,
-  /^font\\//i,
-  /^text\\/css(?:;|$)/i,
-  /^application\\/(?:font-woff|x-font-ttf|vnd\\.ms-fontobject|octet-stream|wasm|gzip|x-gzip)(?:;|$)/i
+  /^image\//i,
+  /^font\//i,
+  /^text\/css(?:;|$)/i,
+  /^application\/(?:font-woff|x-font-ttf|vnd\.ms-fontobject|octet-stream|wasm|gzip|x-gzip)(?:;|$)/i
 ];
 const MIME_BY_EXTENSION = {
   png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif',
@@ -70,11 +70,11 @@ function corsHeaders(request, env) {
 }
 
 function isIPv4Literal(host) {
-  return /^(?:\\d{1,3}\\.){3}\\d{1,3}$/.test(host);
+  return /^(?:\d{1,3}\.){3}\d{1,3}$/.test(host);
 }
 
 function isSafePublicHostname(hostname) {
-  const host = String(hostname || '').toLowerCase().replace(/\\.$/, '');
+  const host = String(hostname || '').toLowerCase().replace(/\.$/, '');
   if (!host || host.length > 253) return false;
   if (host.includes(':') || host.startsWith('[') || isIPv4Literal(host)) return false;
   if (!host.includes('.') || !/^[a-z0-9.-]+$/.test(host)) return false;
@@ -96,7 +96,7 @@ function validateTarget(raw, allowlist) {
   }
   if (!isSafePublicHostname(target.hostname)) throw proxyError('Private, local, or IP-literal hosts are blocked.', 403);
 
-  const host = target.hostname.toLowerCase().replace(/\\.$/, '');
+  const host = target.hostname.toLowerCase().replace(/\.$/, '');
   // Exact matching deliberately avoids trusting arbitrary user-controlled subdomains.
   if (!allowlist.includes(host)) throw proxyError('This exact asset hostname is not in ASSET_PROXY_ALLOWED_HOSTS.', 403);
 
