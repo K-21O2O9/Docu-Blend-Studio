@@ -49,7 +49,7 @@ function config(env) {
 
 async function authorize(env) {
   const c = config(env);
-  if (authCache && authCache.expiresAt > Date.now() + 60000) return { ...authCache, config: c };
+  if (authCache && authCache.expiresAt > Date.now() + 60000) return { ...authCache };
   const basic = Buffer.from(c.keyId + ":" + c.applicationKey).toString("base64");
   const response = await fetch("https://api.backblazeb2.com/b2api/v2/b2_authorize_account", {
     headers: { Authorization: "Basic " + basic }, cache: "no-store"
