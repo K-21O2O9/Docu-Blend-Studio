@@ -1,0 +1,13 @@
+project_id = "qfkbvwtpbjqodaqlhixu"
+
+# These functions perform their own explicit authentication:
+# - studio-admin/studio-stats verify the Supabase access token with Auth.
+# - studio-expire-files verifies a SHA-256 hash of a Vault-backed cleanup token.
+[functions.studio-admin]
+verify_jwt = false
+
+[functions.studio-stats]
+verify_jwt = false
+
+[functions.studio-expire-files]
+verify_jwt = false
