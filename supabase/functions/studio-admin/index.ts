@@ -36,19 +36,56 @@ Deno.serve(async (request: Request) => {
     return respond({ error: "A verified administrator account is required" }, 403, cors);
   }
   const actorEmail = identity.user.email.toLowerCase();
-  const { data: allow, error: allowError } = await admin.from("studio_admins")
-    .select("enabled").eq("email", actorEmail).maybeSingle();
-  if (allowError || !allow?.enabled) return respond({ error: "Administrator access denied" }, 403, cors);
-
   const url = new URL(request.url);
   const pathParts = url.pathname.split("/").filter(Boolean);
   const functionIndex = pathParts.lastIndexOf("studio-admin");
-  // Supabase may expose the full route or strip the /functions/v1 prefix
-  // before delivering the request to the function. Resolve both safely.
   const segments = functionIndex >= 0
     ? pathParts.slice(functionIndex + 1)
     : pathParts.filter(part => part !== "functions" && part !== "v1");
   const resource = segments[0] || "";
+
+  if (request.method === "GET" && resource === "authz") {
+    const { data: allow, error: allowError } = await admin.from("studio_admins")
+      .select("enabled").eq("email", identity.user.email.toLowerCase()).maybeSingle();
+    if (allowError) return respond({ error: "Could not verify account permissions" }, 500, cors);
+    return respond({ user_id: identity.user.id, is_admin: Boolean(allow?.enabled) }, 200, cors);
+  }
+
+  // Aggregate-only storage overview is available to any verified account.
+  // No email, username, account ID, or per-user usage is returned.
+  if (request.method === "GET" && resource === "stats") {
+    let totalUsers = 0;
+    for (let page = 1; page <= 1000; page += 1) {
+      const { data: authPage, error: authError } = await admin.auth.admin.listUsers({ page, perPage: 1000 });
+      if (authError) return respond({ error: "Could not load account statistics" }, 500, cors);
+      const batch = authPage.users || [];
+      totalUsers += batch.length;
+      if (batch.length < 1000) break;
+    }
+    const { data: limits, error: limitsError } = await admin.from("studio_storage_limits").select("user_id,quota_bytes");
+    if (limitsError) return respond({ error: "Could not load storage allowances" }, 500, cors);
+    let totalUsed = 0;
+    for (let offset = 0; offset < 50000; offset += 1000) {
+      const { data, error } = await admin.from("studio_files").select("size_bytes").range(offset, offset + 999);
+      if (error) return respond({ error: "Could not load storage usage" }, 500, cors);
+      totalUsed += (data || []).reduce((sum, file) => sum + Number(file.size_bytes || 0), 0);
+      if (!data || data.length < 1000) break;
+    }
+    const configuredQuota = (limits || []).reduce((sum, row) => sum + Number(row.quota_bytes || 0), 0);
+    const totalQuota = configuredQuota + Math.max(0, totalUsers - (limits || []).length) * 52428800;
+    return respond({
+      total_users: totalUsers,
+      total_storage_bytes: totalQuota,
+      storage_used_bytes: totalUsed,
+      storage_remaining_bytes: Math.max(0, totalQuota - totalUsed),
+      updated_at: new Date().toISOString()
+    }, 200, cors);
+  }
+
+  const { data: allow, error: allowError } = await admin.from("studio_admins")
+    .select("enabled").eq("email", actorEmail).maybeSingle();
+  if (allowError || !allow?.enabled) return respond({ error: "Administrator access denied" }, 403, cors);
+
   const targetId = segments[1] || "";
   const audit = async (action: string, target: string | null, details: Record<string, unknown> = {}) => {
     await admin.from("studio_admin_audit").insert({ actor_email: actorEmail, action, target_user_id: target, details });
@@ -143,8 +180,12 @@ Deno.serve(async (request: Request) => {
       const { data: rows, error: listError } = await admin.from("studio_files").select("id,object_path").eq("user_id", targetId);
       if (listError) throw listError;
       const paths = (rows || []).map(row => row.object_path);
-      // Binary objects are removed from private Backblaze B2 by the authenticated
-      // Docu Blend server before this account-deletion endpoint is called.
+      // The account UI first removes private Backblaze B2 objects through the authenticated
+      // Docu Blend server. This is additional legacy Supabase Storage cleanup only.
+      for (let offset = 0; offset < paths.length; offset += 100) {
+        const { error } = await admin.storage.from("studio-shared").remove(paths.slice(offset, offset + 100));
+        if (error) throw new Error("Storage cleanup failed; account was not deleted: " + error.message);
+      }
       const ids = (rows || []).map(row => row.id);
       for (let offset = 0; offset < ids.length; offset += 100) {
         const { error } = await admin.from("studio_files").delete().in("id", ids.slice(offset, offset + 100));
