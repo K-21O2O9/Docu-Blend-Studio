@@ -12536,6 +12536,17 @@ $('uf-undo').addEventListener('click',undoMultiFormat);$('uf-redo').addEventList
       safeInit('Watermark tools', WatermarkEngine);
       safeInit('AccuWrite', AccuWriteEngine);
       safeInit('Multi-format editor', MultiFormatEngine);
+      window.addEventListener('docu-blend:open-cloud-file', async event => {
+        const file = event.detail && event.detail.file;
+        if (!(file instanceof File)) return;
+        try {
+          DrawerController.closeLeft?.();
+          await MultiFormatEngine.importFile(file);
+        } catch (error) {
+          console.error('[Docu Blend] Could not open the cloud file.', error);
+          alert('Could not open this cloud file: ' + (error?.message || 'Unknown error'));
+        }
+      });
 
       // IndexedDB is optional. A blocked or slow storage request must not
       // hold the entire interface hostage; DBManager has an in-memory fallback.
