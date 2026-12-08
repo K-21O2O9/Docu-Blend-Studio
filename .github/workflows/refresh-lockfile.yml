@@ -35,5 +35,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add package-lock.json
-          git commit -m "[skip ci] Regenerate dependency lockfile for security updates"
+          git commit -m "Regenerate dependency lockfile for security updates"
           git push
