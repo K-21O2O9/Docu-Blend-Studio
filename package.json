@@ -1,9 +1,9 @@
 {
-  "name": "pagecraft",
+  "name": "docu-blend-studio",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "PageCraft document editor source code and local Node.js runtime.",
+  "description": "Docu Blend Studio browser-based document, PDF, presentation, spreadsheet and image editing workspace.",
   "scripts": {
     "build": "node ./scripts/check-inline-scripts.mjs && node ./scripts/prepare-public.mjs && tailwindcss -c tailwind.config.cjs -i ./src/tailwind.css -o ./public/vendor/tailwind.css --minify && node ./scripts/copy-vendor-dependencies.mjs && node ./scripts/collect-third-party-licenses.mjs",
     "dev": "npm run build && node server.mjs",
@@ -41,6 +41,6 @@
     "node": ">=20.0.0",
     "npm": ">=10.0.0"
   },
-  "author": "K210209",
+  "author": "K210209 (public project attribution)",
   "license": "SEE LICENSE IN LICENSE"
 }
