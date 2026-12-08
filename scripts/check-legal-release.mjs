@@ -53,6 +53,9 @@ console.log('Lockfile package instances:', lockPackages.length);
 console.log('Proof-register package instances:', records.length);
 console.log('Collected notice texts missing:', proof.totals?.noticeMissing ?? 'unknown');
 console.log('Integrity-verified package instances:', proof.totals?.integrityVerified ?? 'unknown');
+console.log('Custom lockfile tarballs verified:', proof.totals?.customTarballVerified ?? 'unknown');
+console.log('Package integrity unverified:', proof.totals?.integrityUnverified ?? 'unknown');
+console.log('Registry lookups unavailable:', proof.totals?.registryUnavailable ?? 'unknown');
 console.log('Registered non-npm assets:', assets.length);
 
 if (blockers.length) {
