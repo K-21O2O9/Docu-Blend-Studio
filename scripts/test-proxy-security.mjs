@@ -52,6 +52,15 @@ try {
   assert.equal(sibling.status, 403);
   assert.equal(calls, 0);
 
+  // Plain HTTP is never accepted, even for an allowlisted host.
+  calls = 0;
+  const plainHttp = await onRequest({
+    request: request("/api/proxy?url=" + encodeURIComponent("http://cdn.example.com/a.png")),
+    env: { ASSET_PROXY_ALLOWED_HOSTS: "cdn.example.com" },
+  });
+  assert.equal(plainHttp.status, 403);
+  assert.equal(calls, 0);
+
   // IP literals are rejected even if a caller tries to allow the host.
   const privateIp = await onRequest({
     request: request("/api/proxy?url=" + encodeURIComponent("http://127.0.0.1/private.png")),
