@@ -27,6 +27,61 @@ async function collect(id, url, licenceEvidence, maxBytes = 100 * 1024 * 1024) {
   };
 }
 
+async function collectModuleGraph(rootUrl) {
+  const allowedHosts = new Set(["cdn.jsdelivr.net", "esm.run", "esm.sh", "unpkg.com"]);
+  const queue = [rootUrl];
+  const seen = new Set();
+  const modules = [];
+  const unresolvedImports = [];
+  let totalBytes = 0;
+  while (queue.length && modules.length < 100) {
+    const requestedUrl = queue.shift();
+    if (seen.has(requestedUrl)) continue;
+    seen.add(requestedUrl);
+    const result = await fetchBytes(requestedUrl, 25 * 1024 * 1024);
+    const code = result.bytes.toString("utf8");
+    const record = {
+      requestedUrl,
+      resolvedUrl: result.finalUrl,
+      contentType: result.contentType,
+      bytes: result.bytes.length,
+      sha256: sha256(result.bytes)
+    };
+    modules.push(record);
+    totalBytes += result.bytes.length;
+    const specifiers = new Set();
+    const patterns = [
+      /\\bfrom\\s*["']([^"']+)["']/g,
+      /\\bimport\\s*["']([^"']+)["']/g,
+      /\\bimport\\s*\\(\\s*["']([^"']+)["']\\s*\\)/g
+    ];
+    for (const pattern of patterns) {
+      for (const match of code.matchAll(pattern)) specifiers.add(match[1]);
+    }
+    for (const specifier of specifiers) {
+      let resolved;
+      try { resolved = new URL(specifier, result.finalUrl); }
+      catch { unresolvedImports.push({ from: result.finalUrl, specifier, reason: "unresolvable-specifier" }); continue; }
+      if (!["https:", "http:"].includes(resolved.protocol) || !allowedHosts.has(resolved.hostname)) {
+        unresolvedImports.push({ from: result.finalUrl, specifier, reason: "host-not-in-evidence-allowlist" });
+        continue;
+      }
+      if (!seen.has(resolved.href)) queue.push(resolved.href);
+    }
+  }
+  if (queue.length) unresolvedImports.push({ reason: "module-count-limit", remaining: queue.length });
+  const sorted = modules.slice().sort((a,b) => a.resolvedUrl.localeCompare(b.resolvedUrl));
+  return {
+    rootUrl,
+    complete: queue.length === 0 && unresolvedImports.length === 0,
+    moduleCount: modules.length,
+    totalBytes,
+    graphSha256: sha256(JSON.stringify(sorted.map(({resolvedUrl,bytes,sha256}) => ({resolvedUrl,bytes,sha256})))),
+    modules: sorted,
+    unresolvedImports
+  };
+}
+
 const assets = [];
 const tesseractRevision = "b893ed3917f4eb4f3f08a79b1b58fe95097a7473";
 const tessdataAssets = await Promise.all(["eng", "fra", "hin", "ara", "deu", "spa"].map(async (lang) => {
@@ -87,26 +142,30 @@ const paddleAssets = await Promise.all(["PP-OCRv6_tiny_det", "PP-OCRv6_tiny_rec"
 )));
 assets.push(...paddleAssets);
 
-assets.push(await collect(
+const paddleEntryUrl = "https://cdn.jsdelivr.net/npm/@paddleocr/paddleocr-js@0.4.2/+esm";
+const paddleEntry = await collect(
   "paddleocr-js-esm-entry",
-  "https://cdn.jsdelivr.net/npm/@paddleocr/paddleocr-js@0.4.2/+esm",
-  { licence: "Apache-2.0", upstreamProject: "PaddleOCR", sourceRevision: "5cf92330404ea5860077b488557bdce2268e980e", note: "Entry response only. Transitive import graph and every dependency response are not covered by this hash." },
+  paddleEntryUrl,
+  { licence: "Apache-2.0", upstreamProject: "PaddleOCR", sourceRevision: "5cf92330404ea5860077b488557bdce2268e980e", note: "Exact versioned entry response is hashed; transitive module graph is recorded separately below." },
   25 * 1024 * 1024
-));
+);
+assets.push(paddleEntry);
+const paddleModuleGraph = await collectModuleGraph(paddleEntryUrl);
 
 const output = {
   schemaVersion: 1,
   generatedAt: new Date().toISOString(),
   method: "SHA-256 computed from complete HTTP response bytes, following redirects; requested and final URLs are retained.",
   assets,
+  moduleGraphs: { paddleocr: paddleModuleGraph },
   limitations: [
     "Hashes prove the captured bytes only. They do not establish legal permission, authorship, model training provenance, or all applicable licence conditions.",
     "Tesseract mirror payloads are decompressed and compared against the exact traineddata files at the pinned GitHub revision; a mismatch or decompression failure remains a release blocker.",
-    "PaddleOCR.js transitive ESM dependencies are not included in the entry-response hash.",
+    "PaddleOCR.js transitive ESM dependencies are captured in moduleGraphs when every discovered import is on an approved CDN host; unresolved imports are explicitly listed.",
     "Paddle model archive internal file manifests and metadata still require extraction and review."
   ]
 };
 await mkdir(path.join(root, "licenses"), { recursive: true });
 await writeFile(path.join(root, "licenses/runtime-asset-hashes.json"), JSON.stringify(output, null, 2) + "\n");
-console.log(`Wrote ${assets.length} runtime asset hashes to licenses/runtime-asset-hashes.json`);
+console.log(`Wrote ${assets.length} runtime asset hashes and ${paddleModuleGraph.moduleCount} PaddleOCR module hashes (complete: ${paddleModuleGraph.complete}) to licenses/runtime-asset-hashes.json`);
 for (const asset of assets) console.log(`${asset.id}: ${asset.bytes} bytes sha256=${asset.sha256}`);
