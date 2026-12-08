@@ -124,6 +124,7 @@ async function upload(auth, path, request) {
   });
   const result = await response.json().catch(() => ({}));
   if (!response.ok) throw Object.assign(new Error(errorMessage(result)), { status: response.status });
+  usageCache = null;
   return { fileId: result.fileId, fileName: result.fileName, size: bytes.length };
 }
 
@@ -164,6 +165,7 @@ async function removeFile(auth, path) {
   if ((remaining.files || []).some(file => file.fileName === path)) {
     throw Object.assign(new Error("Backblaze still reports file versions after deletion; metadata was retained for safety."), { status: 502 });
   }
+  usageCache = null;
 }
 
 async function listBucketUsage(auth) {
@@ -260,6 +262,7 @@ export async function onRequest({ request, env }) {
         startFileName = result.nextFileName || null;
         if (files.length < 1000) break;
       } while (startFileName);
+      usageCache = null;
       return json({ ok: true, removed });
     }
     if (url.pathname === "/api/cloud/internal-self-test" && request.method === "POST") {
