@@ -29,6 +29,11 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      - name: Synchronize with latest main
+        run: |
+          git fetch origin main
+          git checkout -B main origin/main
+
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -55,6 +60,5 @@ jobs:
             echo "No generated licence or lockfile changes to commit."
           else
             git commit -m "Generate dependency lockfile and third-party licences"
-            git pull --rebase origin main
-            git push
+            git push origin main
           fi
