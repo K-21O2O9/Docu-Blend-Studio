@@ -50,11 +50,31 @@ const pendingAssetStatuses = new Set([
   'pending-exact-model-checkpoint-revision-and-hash',
   'pending-exact-cdn-fallback-version-inventory',
   'pending-model-file-sha256',
+  'mirror-language-hashes-recorded; equivalence-to-pinned-source-revision-pending',
+  'entry-response-hash-recorded; transitive-integrity-pending',
+  'archive-hashes-recorded; internal-manifest-and-metadata-review-pending',
   'pending-paddle-esm-transitive-integrity',
   'pending-paddle-model-file-hashes'
 ]);
 for (const asset of assets) {
   if (pendingAssetStatuses.has(asset.status)) blockers.push('Runtime asset provenance remains incomplete: ' + asset.id + ' (' + asset.status + ')');
+  if (asset.id === 'accuscan-model' && !/^[a-f0-9]{64}$/i.test(asset.runtimeSha256 || '')) {
+    blockers.push('AccuScan runtime model SHA-256 evidence is missing.');
+  }
+  if (asset.id === 'tessdata-ocr') {
+    const languages = asset.runtimeLanguageHashes || {};
+    for (const lang of ['eng', 'fra', 'hin', 'ara', 'deu', 'spa']) {
+      if (!/^[a-f0-9]{64}$/i.test(languages[lang]?.sha256 || '')) blockers.push('Tesseract runtime SHA-256 is missing for language ' + lang + '.');
+    }
+  }
+  if (asset.id === 'paddleocr-js' && !/^[a-f0-9]{64}$/i.test(asset.entryResponseSha256 || '')) {
+    blockers.push('PaddleOCR.js exact ESM entry-response SHA-256 evidence is missing.');
+  }
+  if (asset.id === 'paddle-models') {
+    for (const model of ['PP-OCRv6_tiny_det', 'PP-OCRv6_tiny_rec', 'PP-OCRv6_small_det', 'PP-OCRv6_small_rec']) {
+      if (!/^[a-f0-9]{64}$/i.test(asset.runtimeArchiveHashes?.[model]?.sha256 || '')) blockers.push('Paddle model archive SHA-256 is missing for ' + model + '.');
+    }
+  }
 }
 
 console.log('Docu Blend Studio licence release gate');
