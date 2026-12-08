@@ -104,7 +104,7 @@ for (const token of progressPanelChecks) {
 const pptxRecoveryChecks = [
   "const isPptxBlob=String(blob.type||'').split(';')[0].toLowerCase()",
   "if(!isPptxBlob)",
-  "const approved=confirm('PageCraft could not complete the source-preserving PowerPoint export:",
+  "const approved=confirm('Docu Blend Studio could not complete the source-preserving PowerPoint export:",
   "const rebuilt=await makePPTX(c.slides||[],c.slideSettings||{})",
   "mergePptxSlidesPreservingSource(c.pptxBuffer,rebuilt)",
   "A standalone compatibility deck was generated.",
