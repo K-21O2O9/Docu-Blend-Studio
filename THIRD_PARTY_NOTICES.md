@@ -2,7 +2,7 @@
 
 **Important status clarification:** This is an inventory and notice collection, not legal clearance or permission from rights holders. Package metadata and copied licence text do not prove provenance, satisfy every condition, or authorise uses outside the licence. Review each distributed asset, model, font, CDN fallback and exact release build. See LEGAL_RELEASE_CHECKLIST.md and RELEASE_BLOCKERS.md.
 
-**Status: verified inventory.** Every installed npm package instance (219, including nested transitive dependencies) has a licence text. Where a publisher shipped no licence file, the text was recovered from the publisher's own repository or, when none exists, composed from the declared licence plus the canonical SPDX text, with the source URL and hash recorded. Per-package hashes, versions and npm integrity matches are in `LICENSES_VERIFIED.md` and on the **Licence Verification** page (`/license-proof.html`).
+**Status: package-notice inventory; not legal clearance.** The collected npm inventory records 219 installed package instances, including nested transitive dependencies. Collected texts and evidence must still be checked against the exact release build and all applicable licence conditions. Where a publisher shipped no licence file, the text was recovered from the publisher's own repository or, when none exists, composed from the declared licence plus the canonical SPDX text, with the source URL and hash recorded. Per-package hashes, versions and npm integrity matches are in `LICENSES_VERIFIED.md` and on the **Licence Verification** page (`/license-proof.html`).
 
 This is evidence, not a legal opinion. It does not replace reading the licence text that governs each component.
 
