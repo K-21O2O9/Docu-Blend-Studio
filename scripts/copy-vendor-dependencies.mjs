@@ -48,9 +48,9 @@ const copyDir = async (from, to) => {
 };
 
 const files = [
-  ['node_modules/pdfjs-dist/build/pdf.min.js', 'public/vendor/pdfjs/pdf.min.js'],
-  ['node_modules/pdfjs-dist/build/pdf.worker.min.js', 'public/vendor/pdfjs/pdf.worker.min.js'],
-  ['node_modules/fabric/dist/fabric.min.js', 'public/vendor/fabric/fabric.min.js'],
+  ['node_modules/pdfjs-dist/build/pdf.min.mjs', 'public/vendor/pdfjs/pdf.min.mjs'],
+  ['node_modules/pdfjs-dist/build/pdf.worker.min.mjs', 'public/vendor/pdfjs/pdf.worker.min.mjs'],
+  ['node_modules/fabric/dist/index.min.js', 'public/vendor/fabric/fabric.min.js'],
   ['node_modules/pdf-lib/dist/pdf-lib.min.js', 'public/vendor/pdf-lib/pdf-lib.min.js'],
   ['node_modules/downloadjs/download.min.js', 'public/vendor/downloadjs/download.min.js'],
   ['node_modules/jszip/dist/jszip.min.js', 'public/vendor/jszip/jszip.min.js'],
