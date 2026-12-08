@@ -247,8 +247,8 @@
     "proofUrl": "https://raw.githubusercontent.com/PaddlePaddle/PaddleOCR/5cf92330404ea5860077b488557bdce2268e980e/LICENSE",
     "file": "paddleocr-Apache-2.0.txt",
     "distributed": false,
-    "note": "The official package manifest at the pinned PaddleOCR source commit identifies @paddleocr/paddleocr-js version 0.4.2 and Apache-2.0. The browser imports the exact version through jsDelivr +esm. Its manifest declares @techstark/opencv-js ^4.10.0-release.1, clipper-lib ^6.4.2, js-yaml ^4.1.0 and onnxruntime-web ^1.22.0; the +esm resolver may resolve transitive dependencies independently of this repository lockfile. Exact transformed module/dependency URLs and content hashes still need a captured dependency manifest. The proof-register SHA-256 is only the retained Apache-2.0 licence-text hash, not the transformed package code. The exact versioned jsDelivr +esm entry response SHA-256 is recorded: 8ecc529f050337d4245096ce45a24f75df18f562168452bc21488d0657d5960e. Transitive imports and dependency graph remain unverified. The resolved runtime graph is documented as four transitive modules: @techstark/opencv-js 4.10.0-release.1 (Apache-2.0), clipper-lib 6.4.2 (BSL-1.0), js-yaml 4.2.0 (MIT) and onnxruntime-web 1.26.0 (MIT). Exact upstream licence texts and ONNX Runtime third-party notices are retained under licenses/assets/.",
-    "status": "entry-and-module-graph-hashes-recorded; transitive-licence-evidence-recorded",
+    "note": "The official package manifest at the pinned PaddleOCR source commit identifies @paddleocr/paddleocr-js version 0.4.2 and Apache-2.0. The browser imports the exact version through jsDelivr +esm. Its manifest declares @techstark/opencv-js ^4.10.0-release.1, clipper-lib ^6.4.2, js-yaml ^4.1.0 and onnxruntime-web ^1.22.0; the +esm resolver may resolve transitive dependencies independently of this repository lockfile. Exact transformed module/dependency URLs and content hashes still need a captured dependency manifest. The proof-register SHA-256 is only the retained Apache-2.0 licence-text hash, not the transformed package code. The exact versioned jsDelivr +esm entry response SHA-256 is recorded: 8ecc529f050337d4245096ce45a24f75df18f562168452bc21488d0657d5960e. Transitive imports and dependency graph remain unverified. The resolved runtime graph is documented as four transitive modules: @techstark/opencv-js 4.10.0-release.1 (Apache-2.0), clipper-lib 6.4.2 (BSL-1.0), js-yaml 4.2.0 (MIT) and onnxruntime-web 1.26.0 (MIT). Exact upstream licence texts and ONNX Runtime third-party notices are retained under licenses/assets/. The resolved runtime graph contains four transitive modules with exact upstream licence texts and ONNX Runtime third-party notices retained under licenses/assets/. The jsDelivr +esm transformed response hash varied between separate captures despite the same versioned package URL; the stored hash is a capture snapshot, not an immutable content-addressed guarantee. Local vendoring or end-to-end integrity verification is required before claiming immutable runtime delivery.",
+    "status": "entry-and-module-graph-hashes-recorded; transitive-licence-evidence-recorded; immutable-runtime-delivery-pending",
     "sourceRevision": "5cf92330404ea5860077b488557bdce2268e980e",
     "packageJsonBlobSha": "cbd416dc951a04d0a9425071bf82d828e4a8a0ea",
     "licenceBlobSha": "430edfa0cfcb59f15b7aa5457427d0faf2e40dac",
@@ -291,7 +291,8 @@
         "runtimeSha256": "481176f850b6d44c7ffc6091056e534e5e3e238be24cc9e764426ce529984ce4",
         "licenceFile": "paddleocr-onnxruntime-web-MIT.txt"
       }
-    ]
+    ],
+    "runtimeDeliveryStatus": "pending-local-vendoring-or-end-to-end-integrity-verification"
   },
   {
     "id": "paddle-models",

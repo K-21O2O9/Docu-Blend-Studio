@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-08T19:14:15.956Z",
+  "generatedAt": "2026-12-08T19:18:50.852Z",
   "method": "SHA-256 computed from complete HTTP response bytes, following redirects; requested and final URLs are retained.",
   "assets": [
     {
@@ -23,7 +23,7 @@
         "upstreamRevision": "806cd9adc8c6e8abc11c782db1818c990576bebc",
         "note": "The exact gzip mirror bytes are compared byte-for-byte by SHA-256 with the corresponding gzip file at the pinned naptha/tessdata 4.0.0 Git revision."
       },
-      "capturedAt": "2026-12-08T19:13:27.089Z"
+      "capturedAt": "2026-12-08T19:17:49.156Z"
     },
     {
       "id": "tessdata-fra",
@@ -45,7 +45,7 @@
         "upstreamRevision": "806cd9adc8c6e8abc11c782db1818c990576bebc",
         "note": "The exact gzip mirror bytes are compared byte-for-byte by SHA-256 with the corresponding gzip file at the pinned naptha/tessdata 4.0.0 Git revision."
       },
-      "capturedAt": "2026-12-08T19:13:27.049Z"
+      "capturedAt": "2026-12-08T19:17:49.246Z"
     },
     {
       "id": "tessdata-hin",
@@ -67,7 +67,7 @@
         "upstreamRevision": "806cd9adc8c6e8abc11c782db1818c990576bebc",
         "note": "The exact gzip mirror bytes are compared byte-for-byte by SHA-256 with the corresponding gzip file at the pinned naptha/tessdata 4.0.0 Git revision."
       },
-      "capturedAt": "2026-12-08T19:13:26.973Z"
+      "capturedAt": "2026-12-08T19:17:49.109Z"
     },
     {
       "id": "tessdata-ara",
@@ -89,7 +89,7 @@
         "upstreamRevision": "806cd9adc8c6e8abc11c782db1818c990576bebc",
         "note": "The exact gzip mirror bytes are compared byte-for-byte by SHA-256 with the corresponding gzip file at the pinned naptha/tessdata 4.0.0 Git revision."
       },
-      "capturedAt": "2026-12-08T19:13:26.980Z"
+      "capturedAt": "2026-12-08T19:17:49.055Z"
     },
     {
       "id": "tessdata-deu",
@@ -111,7 +111,7 @@
         "upstreamRevision": "806cd9adc8c6e8abc11c782db1818c990576bebc",
         "note": "The exact gzip mirror bytes are compared byte-for-byte by SHA-256 with the corresponding gzip file at the pinned naptha/tessdata 4.0.0 Git revision."
       },
-      "capturedAt": "2026-12-08T19:13:27.286Z"
+      "capturedAt": "2026-12-08T19:17:49.208Z"
     },
     {
       "id": "tessdata-spa",
@@ -133,7 +133,7 @@
         "upstreamRevision": "806cd9adc8c6e8abc11c782db1818c990576bebc",
         "note": "The exact gzip mirror bytes are compared byte-for-byte by SHA-256 with the corresponding gzip file at the pinned naptha/tessdata 4.0.0 Git revision."
       },
-      "capturedAt": "2026-12-08T19:13:27.157Z"
+      "capturedAt": "2026-12-08T19:17:49.276Z"
     },
     {
       "id": "accuscan-model",
@@ -147,7 +147,7 @@
         "upstreamRepository": "https://github.com/shashank11yadav/AccuScan",
         "upstreamRevision": "5d554ed5837308c5d5bf3cae22284be3a2b3738a"
       },
-      "capturedAt": "2026-12-08T19:13:27.432Z"
+      "capturedAt": "2026-12-08T19:17:49.386Z"
     },
     {
       "id": "paddle-PP-OCRv6_tiny_det",
@@ -179,7 +179,7 @@
         "releasePath": "paddle3.0.0",
         "note": "Archive bytes and every non-empty regular member are hashed; inference YAML metadata is retained verbatim for review. This does not replace review of model training provenance or applicable terms."
       },
-      "capturedAt": "2026-12-08T19:13:54.683Z"
+      "capturedAt": "2026-12-08T19:18:17.904Z"
     },
     {
       "id": "paddle-PP-OCRv6_tiny_rec",
@@ -211,7 +211,7 @@
         "releasePath": "paddle3.0.0",
         "note": "Archive bytes and every non-empty regular member are hashed; inference YAML metadata is retained verbatim for review. This does not replace review of model training provenance or applicable terms."
       },
-      "capturedAt": "2026-12-08T19:14:12.920Z"
+      "capturedAt": "2026-12-08T19:18:28.486Z"
     },
     {
       "id": "paddle-PP-OCRv6_small_det",
@@ -243,7 +243,7 @@
         "releasePath": "paddle3.0.0",
         "note": "Archive bytes and every non-empty regular member are hashed; inference YAML metadata is retained verbatim for review. This does not replace review of model training provenance or applicable terms."
       },
-      "capturedAt": "2026-12-08T19:14:15.680Z"
+      "capturedAt": "2026-12-08T19:18:50.608Z"
     },
     {
       "id": "paddle-PP-OCRv6_small_rec",
@@ -275,7 +275,7 @@
         "releasePath": "paddle3.0.0",
         "note": "Archive bytes and every non-empty regular member are hashed; inference YAML metadata is retained verbatim for review. This does not replace review of model training provenance or applicable terms."
       },
-      "capturedAt": "2026-12-08T19:14:05.517Z"
+      "capturedAt": "2026-12-08T19:18:08.344Z"
     },
     {
       "id": "paddleocr-js-esm-entry",
@@ -290,7 +290,7 @@
         "sourceRevision": "5cf92330404ea5860077b488557bdce2268e980e",
         "note": "Exact versioned entry response is hashed; transitive module graph is recorded separately below."
       },
-      "capturedAt": "2026-12-08T19:14:15.746Z"
+      "capturedAt": "2026-12-08T19:18:50.672Z"
     }
   ],
   "moduleGraphs": {
