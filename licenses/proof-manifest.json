@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T19:23:26.648Z",
+  "generatedAt": "2026-12-08T19:24:55.714Z",
   "totals": {
     "packages": 212,
     "distributed": 13,
@@ -5652,7 +5652,7 @@
       "name": "PaddleOCR PP-OCR inference models",
       "version": "PP-OCRv6_tiny_det/rec and PP-OCRv6_small_det/rec · Paddle model release path paddle3.0.0",
       "kind": "model",
-      "licence": "Apache-2.0",
+      "licence": "not independently verified",
       "copyright": "PaddlePaddle Authors",
       "source": "https://paddle-model-ecology.bj.bcebos.com/paddlex/official_inference_model/paddle3.0.0/",
       "proofUrl": "https://raw.githubusercontent.com/PaddlePaddle/PaddleOCR/5cf92330404ea5860077b488557bdce2268e980e/LICENSE",
@@ -5703,6 +5703,7 @@
         }
       },
       "licenceEvidenceScope": "PaddleOCR project-level Apache-2.0 only; the four hosted model-weight archives do not contain a separate model-specific LICENSE/NOTICE, and an artifact-specific grant has not been independently confirmed.",
+      "projectLicence": "Apache-2.0 (PaddleOCR project-level licence)",
       "localSha256": "3840c5c0c61c294264d2dd77b8777be6ddd90121ef4e0e64abcd22edea581d6e",
       "localPath": "licenses/assets/paddle-models-Apache-2.0.txt"
     },
