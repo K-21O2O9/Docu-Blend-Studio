@@ -12129,17 +12129,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
             }catch(error){failures.push(error?.message||String(error));}
           }
           if(!blob){
-            try{
-              const base='https://huggingface.co/PaddlePaddle/'+modelName+'_onnx/resolve/main/';
-              const [onnx,yml]=await Promise.all([
-                fetchPaddleModelBytes(base+'inference.onnx'),
-                fetchPaddleModelBytes(base+'inference.yml')
-              ]);
-              blob=buildPaddleModelTar([{name:'inference.onnx',bytes:onnx},{name:'inference.yml',bytes:yml}]);
-            }catch(error){
-              failures.push(error?.message||String(error));
-              throw new Error('The OCR model could not be downloaded from the official Paddle CDN or its Hugging Face mirror. '+failures.join(' | '));
-            }
+            throw new Error('The versioned Paddle model archive is unavailable. Tesseract fallback will be used; an unpinned Hugging Face model branch is not downloaded.');
           }
           if(!blob||blob.size<1024)throw new Error('The OCR model archive is empty.');
           if(typeof caches!=='undefined'){
