@@ -16,7 +16,7 @@ for (let i = 0; i < inlineScripts.length; i++) {
   const source = inlineScripts[i][2] || "";
   if (!source.trim() || /\bsrc\s*=/.test(attrs)) continue;
   try { new vm.Script(source, { filename: "public/index.html:inline-script-" + i }); }
-  catch (error) { console.error("[Docu Blend] Inline JavaScript syntax error:", error.stack || error); }
+  catch (error) { console.error("[Docu Blend] Inline JavaScript syntax error:", error.stack || error); throw error; }
 }
 
 const port = Number(process.env.PORT ?? 3000);
