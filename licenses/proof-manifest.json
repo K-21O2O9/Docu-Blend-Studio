@@ -1,13 +1,15 @@
 {
-  "generatedAt": "2026-12-08T16:42:13.127Z",
+  "generatedAt": "2026-12-08T18:11:11.425Z",
   "totals": {
     "packages": 212,
     "distributed": 13,
-    "integrityVerified": 211,
+    "integrityVerified": 212,
     "noticeFromPackage": 203,
     "noticeFromUpstream": 9,
     "noticeMissing": 0,
-    "registryUnavailable": 1
+    "registryUnavailable": 0,
+    "customTarballVerified": 1,
+    "integrityUnverified": 0
   },
   "packages": [
     {
@@ -20,6 +22,8 @@
       "lockIntegrity": "sha512-U4+70Pc5ZS9osnCBCE5Jha/ciHM+Yp+CNMNC/7HvYbNRk1Ldd+f7qO65W5qfhu/TCv+/ozljlXXe9Nj8419DMA==",
       "publishedIntegrity": "sha512-U4+70Pc5ZS9osnCBCE5Jha/ciHM+Yp+CNMNC/7HvYbNRk1Ldd+f7qO65W5qfhu/TCv+/ozljlXXe9Nj8419DMA==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -43,6 +47,8 @@
       "lockIntegrity": "sha512-K1A6z8tS3XsmCMM86xoWdn7Fkdn9m6RSVtocUrJYIwZnFVkng/PvkEoWtOWmP+Scc6saYWHWZYbndEEXxl24jw==",
       "publishedIntegrity": "sha512-K1A6z8tS3XsmCMM86xoWdn7Fkdn9m6RSVtocUrJYIwZnFVkng/PvkEoWtOWmP+Scc6saYWHWZYbndEEXxl24jw==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -66,6 +72,8 @@
       "lockIntegrity": "sha512-S11EXWJyy0Mz5SYvRmY8nJYTFFd1LCNV+7cXyAgQtOOuzb4EsgfqDufL+9esx72/eLhsRdGZwaldu/h+E4t4BA==",
       "publishedIntegrity": "sha512-S11EXWJyy0Mz5SYvRmY8nJYTFFd1LCNV+7cXyAgQtOOuzb4EsgfqDufL+9esx72/eLhsRdGZwaldu/h+E4t4BA==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -89,6 +97,8 @@
       "lockIntegrity": "sha512-3N8oaj+0juUw/1H3YwmDDJXCgTB1gKU6Hc/bB502u9zR0q2vd786XJH9QfrKIEgFlZmhZiq6epXl4rHqhzsIgQ==",
       "publishedIntegrity": "sha512-3N8oaj+0juUw/1H3YwmDDJXCgTB1gKU6Hc/bB502u9zR0q2vd786XJH9QfrKIEgFlZmhZiq6epXl4rHqhzsIgQ==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -112,6 +122,8 @@
       "lockIntegrity": "sha512-nbtKwh3a6xNVIp/VRuXV64yTKnb1IjTAEEh3irzS+HkKjAOYLTGNb9pmVNntZ8iVBHcWDA2Dof0QtPgFI1BaTA==",
       "publishedIntegrity": "sha512-nbtKwh3a6xNVIp/VRuXV64yTKnb1IjTAEEh3irzS+HkKjAOYLTGNb9pmVNntZ8iVBHcWDA2Dof0QtPgFI1BaTA==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -135,6 +147,8 @@
       "lockIntegrity": "sha512-DaDeUkXZKjdGhgYaHNJTV9pV7Y9B3b644jCLs9Upc3VeNGg6LWARAT6O+Q+/COo+2gg/bM5rhpMAtf70WqfBdQ==",
       "publishedIntegrity": "sha512-DaDeUkXZKjdGhgYaHNJTV9pV7Y9B3b644jCLs9Upc3VeNGg6LWARAT6O+Q+/COo+2gg/bM5rhpMAtf70WqfBdQ==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -158,6 +172,8 @@
       "lockIntegrity": "sha512-Vd/9EVDiu6PPJt9yAh6roZP6El1xHrdvIVGjyBsHR0RYwNHgL7FJPyIIW4fANJNG6FtyZfvlRPpFI4ZM/lubvw==",
       "publishedIntegrity": "sha512-Vd/9EVDiu6PPJt9yAh6roZP6El1xHrdvIVGjyBsHR0RYwNHgL7FJPyIIW4fANJNG6FtyZfvlRPpFI4ZM/lubvw==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -181,6 +197,8 @@
       "lockIntegrity": "sha512-0NyytTlPJwB/BF5LtRV8rrABDbe3TdTXqNB3PdZ+UUUZAEIrdOJdmABqKjt4AXwIoJNaRVVZEXxpNrqvE1GAYQ==",
       "publishedIntegrity": "sha512-0NyytTlPJwB/BF5LtRV8rrABDbe3TdTXqNB3PdZ+UUUZAEIrdOJdmABqKjt4AXwIoJNaRVVZEXxpNrqvE1GAYQ==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -204,6 +222,8 @@
       "lockIntegrity": "sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==",
       "publishedIntegrity": "sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -227,6 +247,8 @@
       "lockIntegrity": "sha512-lhTtjtoEArWBjismtfS761S9Hlyn+nIZqOZVYoZ1Xn82PMNMVnk+jj/NhC4fAXGTs7ydONcJiR5vyQBTMDu27g==",
       "publishedIntegrity": "sha512-lhTtjtoEArWBjismtfS761S9Hlyn+nIZqOZVYoZ1Xn82PMNMVnk+jj/NhC4fAXGTs7ydONcJiR5vyQBTMDu27g==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -250,6 +272,8 @@
       "lockIntegrity": "sha512-T7jf+5zgsZHwNJ4lvQ7/aezbyk0nNX+zJVWpmHA7VYsEx7a7qr5Rg5IbtJFqkgze5Y2sruq1RUY8Q837Od7iFw==",
       "publishedIntegrity": "sha512-T7jf+5zgsZHwNJ4lvQ7/aezbyk0nNX+zJVWpmHA7VYsEx7a7qr5Rg5IbtJFqkgze5Y2sruq1RUY8Q837Od7iFw==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -273,6 +297,8 @@
       "lockIntegrity": "sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==",
       "publishedIntegrity": "sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -296,6 +322,8 @@
       "lockIntegrity": "sha512-vq24Bq3ym5HEQm2NKCr3yXDwjc7vTsEThRDnkp2DK9p1uqLR+DHurm/NOTo0KG7HYHU7eppKZj3MyqYuMBf62g==",
       "publishedIntegrity": "sha512-vq24Bq3ym5HEQm2NKCr3yXDwjc7vTsEThRDnkp2DK9p1uqLR+DHurm/NOTo0KG7HYHU7eppKZj3MyqYuMBf62g==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -319,6 +347,8 @@
       "lockIntegrity": "sha512-RkhPPp2zrqDAQA/2jNhnztcPAlv64XdhIp7a7454A5ovI7Bukxgt7MX7udwAu3zg1DcpPU0rz3VV1SeaqvY4+A==",
       "publishedIntegrity": "sha512-RkhPPp2zrqDAQA/2jNhnztcPAlv64XdhIp7a7454A5ovI7Bukxgt7MX7udwAu3zg1DcpPU0rz3VV1SeaqvY4+A==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -342,6 +372,8 @@
       "lockIntegrity": "sha512-oGB+UxlgWcgQkgwo8GcEGwemoTFt3FIO9ababBmaGwXIoBKZ+GTy0pP185beGg7Llih/NSHSV2XAs1lnznocSg==",
       "publishedIntegrity": "sha512-oGB+UxlgWcgQkgwo8GcEGwemoTFt3FIO9ababBmaGwXIoBKZ+GTy0pP185beGg7Llih/NSHSV2XAs1lnznocSg==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -365,6 +397,8 @@
       "lockIntegrity": "sha512-hU30BK9IUN/su0Mn9VdlVKsWBS6GyhVfqjwl1FjZN4TxP6cCw0jP2w7V3Hf5uX7M0AZJ16vey9yE0ny7Sa59ZA==",
       "publishedIntegrity": "sha512-hU30BK9IUN/su0Mn9VdlVKsWBS6GyhVfqjwl1FjZN4TxP6cCw0jP2w7V3Hf5uX7M0AZJ16vey9yE0ny7Sa59ZA==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -388,6 +422,8 @@
       "lockIntegrity": "sha512-dQK2FUMQtowVP00mtIksrlZhdFXQZPC+taih1q4CvPZ5vqdxR/LKBaFg0oAfzd1GlHZXXSPdQfzQnt+ViGvEIQ==",
       "publishedIntegrity": "sha512-dQK2FUMQtowVP00mtIksrlZhdFXQZPC+taih1q4CvPZ5vqdxR/LKBaFg0oAfzd1GlHZXXSPdQfzQnt+ViGvEIQ==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -411,6 +447,8 @@
       "lockIntegrity": "sha512-j+gKExEuLmKwvz3OgROXtrJ2UG2x8Ch2YZUxahh+s1F2HZ+wAceUNLkvy6zKCPVRkU++ZWQrdxsUeQXmcg4uoQ==",
       "publishedIntegrity": "sha512-j+gKExEuLmKwvz3OgROXtrJ2UG2x8Ch2YZUxahh+s1F2HZ+wAceUNLkvy6zKCPVRkU++ZWQrdxsUeQXmcg4uoQ==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -434,6 +472,8 @@
       "lockIntegrity": "sha512-AZkcAA5vnN/v4PDqKyMR5lx7hZttPDgClv83E//FMNhR2TMcLUhfRUBHCmSl0oi9zMgDDqRUJkSxO3wm85+XLg==",
       "publishedIntegrity": "sha512-AZkcAA5vnN/v4PDqKyMR5lx7hZttPDgClv83E//FMNhR2TMcLUhfRUBHCmSl0oi9zMgDDqRUJkSxO3wm85+XLg==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -457,6 +497,8 @@
       "lockIntegrity": "sha512-zgXFLzW3Ap33e6d0Wlj4MGIm6Ce8O89n/apUaGNB/jx+hw+ruWEp7EwGUshdLKVRCxZW12fp9r40E1mQrf/34g==",
       "publishedIntegrity": "sha512-zgXFLzW3Ap33e6d0Wlj4MGIm6Ce8O89n/apUaGNB/jx+hw+ruWEp7EwGUshdLKVRCxZW12fp9r40E1mQrf/34g==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -480,6 +522,8 @@
       "lockIntegrity": "sha512-vW1GmwMZNnL+gMRaovlh9yZX74kc+TTU3FObkkurpMaRtBfLP3ldjS9KQWlwZgraRE0+dheEEoAxdzcJQ8eXZg==",
       "publishedIntegrity": "sha512-vW1GmwMZNnL+gMRaovlh9yZX74kc+TTU3FObkkurpMaRtBfLP3ldjS9KQWlwZgraRE0+dheEEoAxdzcJQ8eXZg==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -503,6 +547,8 @@
       "lockIntegrity": "sha512-GpptLrs57adMSuHi3VNj0mAF8dwh36LMaYF6XyJ6JMWlVsc+t42tm1HSEDmOs3A8fC9yyeisgLhsTVQokOZ0zw==",
       "publishedIntegrity": "sha512-GpptLrs57adMSuHi3VNj0mAF8dwh36LMaYF6XyJ6JMWlVsc+t42tm1HSEDmOs3A8fC9yyeisgLhsTVQokOZ0zw==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -526,6 +572,8 @@
       "lockIntegrity": "sha512-Ddb+kVXlXst9d+R9PfTIxh1EdNkgoRe5tOX6t01f1lYWOvJnSPDBlG241QLzcyPdoNTsblLUdujGSE4RzrTZGQ==",
       "publishedIntegrity": "sha512-Ddb+kVXlXst9d+R9PfTIxh1EdNkgoRe5tOX6t01f1lYWOvJnSPDBlG241QLzcyPdoNTsblLUdujGSE4RzrTZGQ==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -549,6 +597,8 @@
       "lockIntegrity": "sha512-6JOcJ5Tm08dOHAbdR3GrvP+yUUfkjG5ePsHYczMFLq3ZmMkAD98cDgcT2iA1lJ9NVwFd4tH/iSSoe44YWkltEA==",
       "publishedIntegrity": "sha512-6JOcJ5Tm08dOHAbdR3GrvP+yUUfkjG5ePsHYczMFLq3ZmMkAD98cDgcT2iA1lJ9NVwFd4tH/iSSoe44YWkltEA==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -572,6 +622,8 @@
       "lockIntegrity": "sha512-0kELaGSIDBKvcgS4zkjz1PeddatrjYcmMWOlAuAPwAeccUrPHdUqo/J6LiymHHEiJT5NrF1UVwxY14f+fy4WQw==",
       "publishedIntegrity": "sha512-0kELaGSIDBKvcgS4zkjz1PeddatrjYcmMWOlAuAPwAeccUrPHdUqo/J6LiymHHEiJT5NrF1UVwxY14f+fy4WQw==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -595,6 +647,8 @@
       "lockIntegrity": "sha512-b1UQwcEZ4yCnMCD8DAL1VlbvBJE9/IX4FTIp7BG1xYpf29SLazLSrqUkj4w7Y5y7cCVP6E5tcqqcI0xemPkHug==",
       "publishedIntegrity": "sha512-b1UQwcEZ4yCnMCD8DAL1VlbvBJE9/IX4FTIp7BG1xYpf29SLazLSrqUkj4w7Y5y7cCVP6E5tcqqcI0xemPkHug==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -618,6 +672,8 @@
       "lockIntegrity": "sha512-F/Mcc4pD3YwXQCG50hb8BjB5RmrOere6hge7n2XHf0V8tpkZOVEjwYv9Ql7n0MpMn8Bv7+q12P9w6UHsBm0Sfw==",
       "publishedIntegrity": "sha512-F/Mcc4pD3YwXQCG50hb8BjB5RmrOere6hge7n2XHf0V8tpkZOVEjwYv9Ql7n0MpMn8Bv7+q12P9w6UHsBm0Sfw==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -641,6 +697,8 @@
       "lockIntegrity": "sha512-/5NV/vDALVFDXgLmfsy9TRCBlKwO2LNBFzpzvb9iIj+jR+eSc6DLYYvVOdivT/jm7MtU6TebYuRmzEOI7w40UA==",
       "publishedIntegrity": "sha512-/5NV/vDALVFDXgLmfsy9TRCBlKwO2LNBFzpzvb9iIj+jR+eSc6DLYYvVOdivT/jm7MtU6TebYuRmzEOI7w40UA==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -664,6 +722,8 @@
       "lockIntegrity": "sha512-MnA+YT8fwfJPgBx3m60MNqakm30XOkyIoH1y6huTQvC0PwZG7ki8NacLBcrPbNoo8vEZy7Jpuk7+jMO+CUovTQ==",
       "publishedIntegrity": "sha512-MnA+YT8fwfJPgBx3m60MNqakm30XOkyIoH1y6huTQvC0PwZG7ki8NacLBcrPbNoo8vEZy7Jpuk7+jMO+CUovTQ==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -687,6 +747,8 @@
       "lockIntegrity": "sha512-7UvmKalWRt1wgjL1RrGxoSJW/0QZFIegpeGvZG9kjp8vrRu55XTHbwnqq2GpXm9uLbcuhxm3IqX9OB4MZR1b2A==",
       "publishedIntegrity": "sha512-7UvmKalWRt1wgjL1RrGxoSJW/0QZFIegpeGvZG9kjp8vrRu55XTHbwnqq2GpXm9uLbcuhxm3IqX9OB4MZR1b2A==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -710,6 +772,8 @@
       "lockIntegrity": "sha512-KMReFUr0B4t+D+OBkjR3KYqvocp2XaSzO55UcB6mgQMd3KbcE+mWTyvVV7D/zsdEbNnV6acZUutkiHQXvTr1Rw==",
       "publishedIntegrity": "sha512-KMReFUr0B4t+D+OBkjR3KYqvocp2XaSzO55UcB6mgQMd3KbcE+mWTyvVV7D/zsdEbNnV6acZUutkiHQXvTr1Rw==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -733,6 +797,8 @@
       "lockIntegrity": "sha512-PYjyFOLKQ9y57JvQ6QLo8dAgNqswh8M1RMJYdQduT6xbWSgK36P/Z/v+p888pM69jMMfS8Xd8F6I1kQ/I9HUGg==",
       "publishedIntegrity": "sha512-PYjyFOLKQ9y57JvQ6QLo8dAgNqswh8M1RMJYdQduT6xbWSgK36P/Z/v+p888pM69jMMfS8Xd8F6I1kQ/I9HUGg==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -756,6 +822,8 @@
       "lockIntegrity": "sha512-fwWK3Zq22l4XJJjx5mcBHGikIk+hJqO+32dPm0Jur7+rtG5x1scOjSfdT9ZKeWHPpsya/l0HHK4tDImBkTrtvA==",
       "publishedIntegrity": "sha512-fwWK3Zq22l4XJJjx5mcBHGikIk+hJqO+32dPm0Jur7+rtG5x1scOjSfdT9ZKeWHPpsya/l0HHK4tDImBkTrtvA==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -779,6 +847,8 @@
       "lockIntegrity": "sha512-AKpaYlHn8t4SVbOHCy+b5+KKgvR4vrsD8vbvrbiQJps7fKDTkjkDry6ji0rUJjC0kzbNePLwzxq8iypo41qeWA==",
       "publishedIntegrity": "sha512-AKpaYlHn8t4SVbOHCy+b5+KKgvR4vrsD8vbvrbiQJps7fKDTkjkDry6ji0rUJjC0kzbNePLwzxq8iypo41qeWA==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -802,6 +872,8 @@
       "lockIntegrity": "sha512-Ceh+7ox5qe7LJuLHoY0feh3pHuUDHAcRUeyL2VYghZwfpkNIy/+8Ocg0a3UuSoYzavmylwuLWQOf3hl0jjMMIw==",
       "publishedIntegrity": "sha512-Ceh+7ox5qe7LJuLHoY0feh3pHuUDHAcRUeyL2VYghZwfpkNIy/+8Ocg0a3UuSoYzavmylwuLWQOf3hl0jjMMIw==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -825,6 +897,8 @@
       "lockIntegrity": "sha512-1W07cM9gS6DcLperZfFSj+bWLtaPGSOHWhPiGzXmvVJbRLdG82sH/Kn8EtW1VqWVA54AKf2h5k5BbnIbwF3h6w==",
       "publishedIntegrity": "sha512-1W07cM9gS6DcLperZfFSj+bWLtaPGSOHWhPiGzXmvVJbRLdG82sH/Kn8EtW1VqWVA54AKf2h5k5BbnIbwF3h6w==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -848,6 +922,8 @@
       "lockIntegrity": "sha512-vHdS19CnY3hwiNdkaqk93DvjVLfbEcI8mys4UjuWrlX1haDmroo8o4xCzh4wD6DGV6HxRCyauwhHRqMTfERtjw==",
       "publishedIntegrity": "sha512-vHdS19CnY3hwiNdkaqk93DvjVLfbEcI8mys4UjuWrlX1haDmroo8o4xCzh4wD6DGV6HxRCyauwhHRqMTfERtjw==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -871,6 +947,8 @@
       "lockIntegrity": "sha512-yQbXgO/OSZVD2IsiLlro+7Hf6Q18EJrKSEsdoMzKePKXct3gvD8oLcOQdIzGupr5Fj+EDe8gO/lxc1BzfMpxvA==",
       "publishedIntegrity": "sha512-yQbXgO/OSZVD2IsiLlro+7Hf6Q18EJrKSEsdoMzKePKXct3gvD8oLcOQdIzGupr5Fj+EDe8gO/lxc1BzfMpxvA==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -894,6 +972,8 @@
       "lockIntegrity": "sha512-EHcyIPBQ4BSGlvjB16k5KgAJ27CIsHY/2JBmCRReo48y9rQ3MaUzWX3KVlBa4U7MyX02HdVj0K7C3WaB3ju7FQ==",
       "publishedIntegrity": "sha512-EHcyIPBQ4BSGlvjB16k5KgAJ27CIsHY/2JBmCRReo48y9rQ3MaUzWX3KVlBa4U7MyX02HdVj0K7C3WaB3ju7FQ==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -917,6 +997,8 @@
       "lockIntegrity": "sha512-QOSvevhslijgYwRx6Rv7zKdMF8lbRmx+uQGx2+vDc+KI/eBnsy9kit5aj23AgGu3pa4t9AgwbnXWqS+iOY+2aA==",
       "publishedIntegrity": "sha512-QOSvevhslijgYwRx6Rv7zKdMF8lbRmx+uQGx2+vDc+KI/eBnsy9kit5aj23AgGu3pa4t9AgwbnXWqS+iOY+2aA==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -940,6 +1022,8 @@
       "lockIntegrity": "sha512-SPB2AJmCd31jaF1VQ0nymJKUPwNAg78LVnkWwCDYsA4jcEHnmo2VCU3isAmhUiurJpW13K3KmJxlLi+K9yvUDA==",
       "publishedIntegrity": "sha512-SPB2AJmCd31jaF1VQ0nymJKUPwNAg78LVnkWwCDYsA4jcEHnmo2VCU3isAmhUiurJpW13K3KmJxlLi+K9yvUDA==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "upstream",
       "notices": [
@@ -963,6 +1047,8 @@
       "lockIntegrity": "sha512-7VT13fmjotKpGipCW9JEQAusEPE+Ei8nl6/g4FBAmIm0GOOLMua9NDDo/DWp0ZAxCr3cPq5ZpBqmPAQgDda2Pw==",
       "publishedIntegrity": "sha512-7VT13fmjotKpGipCW9JEQAusEPE+Ei8nl6/g4FBAmIm0GOOLMua9NDDo/DWp0ZAxCr3cPq5ZpBqmPAQgDda2Pw==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -986,6 +1072,8 @@
       "lockIntegrity": "sha512-jJ0bqzaylmJtVnNgzTeSOs8DPavpbYgEr/b0YL8/2GO3xJEhInFmhKMUnEJQjZumK7KXGFhUy89PrsJWlakBVg==",
       "publishedIntegrity": "sha512-jJ0bqzaylmJtVnNgzTeSOs8DPavpbYgEr/b0YL8/2GO3xJEhInFmhKMUnEJQjZumK7KXGFhUy89PrsJWlakBVg==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -1009,6 +1097,8 @@
       "lockIntegrity": "sha512-NOKm8xhkzAjzFx8B2v5OAHT+u5pRQc2UCa2Vq9jYL/31o2wi9mxBA7LIFs3sV5VSC49z6pEhfbMULvShKj26WA==",
       "publishedIntegrity": "sha512-NOKm8xhkzAjzFx8B2v5OAHT+u5pRQc2UCa2Vq9jYL/31o2wi9mxBA7LIFs3sV5VSC49z6pEhfbMULvShKj26WA==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -1032,6 +1122,8 @@
       "lockIntegrity": "sha512-ZQBvi1DcpJ4GDqanjucZ2Hj3wEO5pZDS89BWbkcrvdxksJorwUDDZamX9ldFkp9aw2lmBDLgkObEA4DWNJ9FYQ==",
       "publishedIntegrity": "sha512-ZQBvi1DcpJ4GDqanjucZ2Hj3wEO5pZDS89BWbkcrvdxksJorwUDDZamX9ldFkp9aw2lmBDLgkObEA4DWNJ9FYQ==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -1055,6 +1147,8 @@
       "lockIntegrity": "sha512-2z+rWdzbbSZv6/rhtvzvqeZQHrBaqgogqt85sqFNbabZOuFbCVFb8kPeEtZjiKkbrm395irpNKiYeFeLiQnFPg==",
       "publishedIntegrity": "sha512-2z+rWdzbbSZv6/rhtvzvqeZQHrBaqgogqt85sqFNbabZOuFbCVFb8kPeEtZjiKkbrm395irpNKiYeFeLiQnFPg==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -1078,6 +1172,8 @@
       "lockIntegrity": "sha512-ZYP5VBHshaDAiVZxjbRVcFJpc+4xGgT0bK3vzy1HLN8jTO975HEbuYzZJcHoQEY5K1a0z8YayJkyVETa08eNTg==",
       "publishedIntegrity": "sha512-ZYP5VBHshaDAiVZxjbRVcFJpc+4xGgT0bK3vzy1HLN8jTO975HEbuYzZJcHoQEY5K1a0z8YayJkyVETa08eNTg==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -1101,6 +1197,8 @@
       "lockIntegrity": "sha512-RGwwWnwQvkVfavKVt22FGLw+xYSdzARwm0ru6DhTVA3umU5hZc28V3kO4stgYryrTlLpuvgI9GiijltAjNbcqA==",
       "publishedIntegrity": "sha512-RGwwWnwQvkVfavKVt22FGLw+xYSdzARwm0ru6DhTVA3umU5hZc28V3kO4stgYryrTlLpuvgI9GiijltAjNbcqA==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -1124,6 +1222,8 @@
       "lockIntegrity": "sha512-YpgQiITW3JXGntzdUmyUR1V812Hn8T1YVXhCu+wO3OpS4eU9l4YdD3qjyiKdV6mvV29zapkMeD390UVEf2lkUg==",
       "publishedIntegrity": "sha512-YpgQiITW3JXGntzdUmyUR1V812Hn8T1YVXhCu+wO3OpS4eU9l4YdD3qjyiKdV6mvV29zapkMeD390UVEf2lkUg==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -1147,6 +1247,8 @@
       "lockIntegrity": "sha512-aW35yZM6Bb/4oJlZncMH2LCoZtJXTRxES17vE3hoRiowU2kWHaJKFkSBDnDR+cm9J+9QhXmREyIfv0pji9ejCQ==",
       "publishedIntegrity": "sha512-aW35yZM6Bb/4oJlZncMH2LCoZtJXTRxES17vE3hoRiowU2kWHaJKFkSBDnDR+cm9J+9QhXmREyIfv0pji9ejCQ==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -1170,6 +1272,8 @@
       "lockIntegrity": "sha512-LOHxIOaPYdHlJRtCQfDIVZtfw/ufM8+rVj649RIHzcm/vGwQRXFt6OPqIFWsm2XEMrNIEtWR64sY1LEKD2vAOA==",
       "publishedIntegrity": "sha512-LOHxIOaPYdHlJRtCQfDIVZtfw/ufM8+rVj649RIHzcm/vGwQRXFt6OPqIFWsm2XEMrNIEtWR64sY1LEKD2vAOA==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -1193,6 +1297,8 @@
       "lockIntegrity": "sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ==",
       "publishedIntegrity": "sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -1216,6 +1322,8 @@
       "lockIntegrity": "sha512-gxtyfqMg7GKyhQmb056K7M3xszy/myH8w+B4RT+QXBQsvAOdc3XymqDDPHx1BgPgsdAA5SIifona89YtRATDzw==",
       "publishedIntegrity": "sha512-gxtyfqMg7GKyhQmb056K7M3xszy/myH8w+B4RT+QXBQsvAOdc3XymqDDPHx1BgPgsdAA5SIifona89YtRATDzw==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -1239,6 +1347,8 @@
       "lockIntegrity": "sha512-R0bRerYzy/EZP6QzD3Hkl6JjUDA1Mnn+pd928w0nWjPzihnbAR6dcjGJGiRyznj5E4S1duEKzWrTqw02DPcdzg==",
       "publishedIntegrity": "sha512-R0bRerYzy/EZP6QzD3Hkl6JjUDA1Mnn+pd928w0nWjPzihnbAR6dcjGJGiRyznj5E4S1duEKzWrTqw02DPcdzg==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -1262,6 +1372,8 @@
       "lockIntegrity": "sha512-+HlytyjlPKnIG8XuRG8WvmBP8xs8P71y+SKKS6ZXWoEgLuePxtDoUEiH7WkdePWrQ5JBpE6aoVqfZfJUQkjXwA==",
       "publishedIntegrity": "sha512-+HlytyjlPKnIG8XuRG8WvmBP8xs8P71y+SKKS6ZXWoEgLuePxtDoUEiH7WkdePWrQ5JBpE6aoVqfZfJUQkjXwA==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "upstream",
       "notices": [
@@ -1285,6 +1397,8 @@
       "lockIntegrity": "sha512-LN1gO7+u9xjU5oEScGFKvXhYf7Y/empUIIEAGBs1LzUq/rg5duiDrkuH5A2lQGd5jfMOb9X9usDa2oVXwJ0U/Q==",
       "publishedIntegrity": "sha512-LN1gO7+u9xjU5oEScGFKvXhYf7Y/empUIIEAGBs1LzUq/rg5duiDrkuH5A2lQGd5jfMOb9X9usDa2oVXwJ0U/Q==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -1308,6 +1422,8 @@
       "lockIntegrity": "sha512-wkctla1O6VfP89gQ+J/yDesM0S7B7XLXjKGzXxMDVFg7uEn706niAtyYovKbyq1oT9YwDcly721/iUWoc8MVRg==",
       "publishedIntegrity": "sha512-wkctla1O6VfP89gQ+J/yDesM0S7B7XLXjKGzXxMDVFg7uEn706niAtyYovKbyq1oT9YwDcly721/iUWoc8MVRg==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -1331,6 +1447,8 @@
       "lockIntegrity": "sha512-ooEGc6HP26xXq/N+GCGOT0JKCLDGrq2bQUZrQ7gyrJiZANJ/8YDTxTpQBXGMn+WbIQXNVpyWymm7KYVICQnyOg==",
       "publishedIntegrity": "sha512-ooEGc6HP26xXq/N+GCGOT0JKCLDGrq2bQUZrQ7gyrJiZANJ/8YDTxTpQBXGMn+WbIQXNVpyWymm7KYVICQnyOg==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -1354,6 +1472,8 @@
       "lockIntegrity": "sha512-aN97NXWF6AWBTahfVOIrB/NShkzi5H7F9r1s9mD3cDj4Ko5f2qhhVoYMibXF7GlLveb/D2ioWay8lxI97Ven3g==",
       "publishedIntegrity": "sha512-aN97NXWF6AWBTahfVOIrB/NShkzi5H7F9r1s9mD3cDj4Ko5f2qhhVoYMibXF7GlLveb/D2ioWay8lxI97Ven3g==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -1377,6 +1497,8 @@
       "lockIntegrity": "sha512-Zf5H2Kxt2xjTvbJvP2ZWLEICxA6j+hAmMzIlypy4xcBg1vKVnx89Wy0GbS+kf5cwCVFFzdCFh2XSCFNULS6csw==",
       "publishedIntegrity": "sha512-Zf5H2Kxt2xjTvbJvP2ZWLEICxA6j+hAmMzIlypy4xcBg1vKVnx89Wy0GbS+kf5cwCVFFzdCFh2XSCFNULS6csw==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -1400,6 +1522,8 @@
       "lockIntegrity": "sha512-XYfuKMvj4O35f/pOXLObndIRvyQ+/+6AhODh+OKWj9S9498pHHn/IMszH+gt0fBCRWMNfk1ZSp5x3AifmnI2vg==",
       "publishedIntegrity": "sha512-XYfuKMvj4O35f/pOXLObndIRvyQ+/+6AhODh+OKWj9S9498pHHn/IMszH+gt0fBCRWMNfk1ZSp5x3AifmnI2vg==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -1423,6 +1547,8 @@
       "lockIntegrity": "sha512-NalYDc3eifTl1C33zryQwpH6+XA/2ClxQrH9vkASkZw3tbkRmorpikhYMmxhUTmi7O3e9ODz0vOT8qfaCh9IVA==",
       "publishedIntegrity": "sha512-NalYDc3eifTl1C33zryQwpH6+XA/2ClxQrH9vkASkZw3tbkRmorpikhYMmxhUTmi7O3e9ODz0vOT8qfaCh9IVA==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -1446,6 +1572,8 @@
       "lockIntegrity": "sha512-7MptL8U0cqcFdzIzwOTHoilX9x5BrNqye7Z/LuC7kCMRio1EMSyqRK3BEAUD7sXRq4iT4AzTVuZdhgQ2TCvYLg==",
       "publishedIntegrity": "sha512-7MptL8U0cqcFdzIzwOTHoilX9x5BrNqye7Z/LuC7kCMRio1EMSyqRK3BEAUD7sXRq4iT4AzTVuZdhgQ2TCvYLg==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -1469,6 +1597,8 @@
       "lockIntegrity": "sha512-XKv5nnLs6nLF71NgiKJLIZFLkPyIEuOselLG7ujZnGrRfQK8HpvY+WqKhAJUAdLomwVHErVS4LfxFlPq0/FTAw==",
       "publishedIntegrity": "sha512-XKv5nnLs6nLF71NgiKJLIZFLkPyIEuOselLG7ujZnGrRfQK8HpvY+WqKhAJUAdLomwVHErVS4LfxFlPq0/FTAw==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -1492,6 +1622,8 @@
       "lockIntegrity": "sha512-tIbYtZbucOs0BRGqPJkshJUYdL+SDH7dVM8gjy+ERp3WAUjLEFJE+02kanyHtwjWOnwrKYBiwAmM0p4kLJAnXg==",
       "publishedIntegrity": "sha512-tIbYtZbucOs0BRGqPJkshJUYdL+SDH7dVM8gjy+ERp3WAUjLEFJE+02kanyHtwjWOnwrKYBiwAmM0p4kLJAnXg==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -1515,6 +1647,8 @@
       "lockIntegrity": "sha512-YsGpe3WHLK8ZYi4tWDg2Jy3ebRz2rXowDxnld4bkQB00cc/1Zw9AWnC0i9ztDJitivtQvaI9KaLyKrc+hBW0yg==",
       "publishedIntegrity": "sha512-YsGpe3WHLK8ZYi4tWDg2Jy3ebRz2rXowDxnld4bkQB00cc/1Zw9AWnC0i9ztDJitivtQvaI9KaLyKrc+hBW0yg==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -1538,6 +1672,8 @@
       "lockIntegrity": "sha512-MI1qs7Lo4Syw0EOzUl0xjs2lsoeqFku44KpngfIduHBYvzm8h2+7K8YMQh1JtVVVrUvhLpNwqVi4DERegUJhPQ==",
       "publishedIntegrity": "sha512-MI1qs7Lo4Syw0EOzUl0xjs2lsoeqFku44KpngfIduHBYvzm8h2+7K8YMQh1JtVVVrUvhLpNwqVi4DERegUJhPQ==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -1561,6 +1697,8 @@
       "lockIntegrity": "sha512-y6OAwoSIf7FyjMIv94u+b5rdheZEjzR63GTyZJm5qh4Bi+2YgwLCcI/fPFZkL5PSixOt6ZNKm+w+Hfp/Bciwow==",
       "publishedIntegrity": "sha512-y6OAwoSIf7FyjMIv94u+b5rdheZEjzR63GTyZJm5qh4Bi+2YgwLCcI/fPFZkL5PSixOt6ZNKm+w+Hfp/Bciwow==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -1584,6 +1722,8 @@
       "lockIntegrity": "sha512-7XHNxH7qX9xG5mIwxkhumTox/MIRNcOgDrxWsMt2pAr23WHp6MrRlN7FBSFpCpr+oVO0F744iUgR82nJMfG2SA==",
       "publishedIntegrity": "sha512-7XHNxH7qX9xG5mIwxkhumTox/MIRNcOgDrxWsMt2pAr23WHp6MrRlN7FBSFpCpr+oVO0F744iUgR82nJMfG2SA==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -1607,6 +1747,8 @@
       "lockIntegrity": "sha512-SyHy3T1v2NUXn29OsWdxmK6RwHD+vkj3v8en8AOBZ1wBQ/hCAQ5bAQTD02kW4W9tUp/3Qh6J8r9EvntiyCmOOw==",
       "publishedIntegrity": "sha512-SyHy3T1v2NUXn29OsWdxmK6RwHD+vkj3v8en8AOBZ1wBQ/hCAQ5bAQTD02kW4W9tUp/3Qh6J8r9EvntiyCmOOw==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -1630,6 +1772,8 @@
       "lockIntegrity": "sha512-AOIgSQCepiJYwP3ARnGx+5VnTu2HBYdzbGP45eLw1vr3zB3vZLeyed1sC9hnbcOc9/SrMyM5RPQrkGz4aS9Zow==",
       "publishedIntegrity": "sha512-AOIgSQCepiJYwP3ARnGx+5VnTu2HBYdzbGP45eLw1vr3zB3vZLeyed1sC9hnbcOc9/SrMyM5RPQrkGz4aS9Zow==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -1653,6 +1797,8 @@
       "lockIntegrity": "sha512-AOIgSQCepiJYwP3ARnGx+5VnTu2HBYdzbGP45eLw1vr3zB3vZLeyed1sC9hnbcOc9/SrMyM5RPQrkGz4aS9Zow==",
       "publishedIntegrity": "sha512-AOIgSQCepiJYwP3ARnGx+5VnTu2HBYdzbGP45eLw1vr3zB3vZLeyed1sC9hnbcOc9/SrMyM5RPQrkGz4aS9Zow==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -1676,6 +1822,8 @@
       "lockIntegrity": "sha512-XxwI8EOhVQgWp6iDL+3b0r86f4d6AX6zSU55HfB4ydCEuXLXc5FcYeOu+nnGftS4TEju/11rt4KJPTMgbfmv4A==",
       "publishedIntegrity": "sha512-XxwI8EOhVQgWp6iDL+3b0r86f4d6AX6zSU55HfB4ydCEuXLXc5FcYeOu+nnGftS4TEju/11rt4KJPTMgbfmv4A==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -1699,6 +1847,8 @@
       "lockIntegrity": "sha512-Y8T4vYhEfwJOTbouREvG+3XDsjr8E3kIr7uf+JZ0BYloFsttiHU0WfvANVsR7TxNUJa/WpCnw/Ino/p+DeBhBQ==",
       "publishedIntegrity": "sha512-Y8T4vYhEfwJOTbouREvG+3XDsjr8E3kIr7uf+JZ0BYloFsttiHU0WfvANVsR7TxNUJa/WpCnw/Ino/p+DeBhBQ==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "upstream",
       "notices": [
@@ -1722,6 +1872,8 @@
       "lockIntegrity": "sha512-T2UbfbBEF32wiepXIsMlTW9+dDYC6wMh/t/vYA4tuOMKqWz/n3vr1NFSxQiyP+zk2mXsoMA/i/7qV6LKut1t1A==",
       "publishedIntegrity": "sha512-T2UbfbBEF32wiepXIsMlTW9+dDYC6wMh/t/vYA4tuOMKqWz/n3vr1NFSxQiyP+zk2mXsoMA/i/7qV6LKut1t1A==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -1745,6 +1897,8 @@
       "lockIntegrity": "sha512-Y22oTqIU4uuPgEemfz7NDJz6OeKf12Lsu+QC+s3BVpda64lTiMYCyGwg5ki4vFxkMwQdeZDl2adZoqUgdFuTgQ==",
       "publishedIntegrity": "sha512-Y22oTqIU4uuPgEemfz7NDJz6OeKf12Lsu+QC+s3BVpda64lTiMYCyGwg5ki4vFxkMwQdeZDl2adZoqUgdFuTgQ==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -1768,6 +1922,8 @@
       "lockIntegrity": "sha512-T1gkAiYYDWYx3V5Bmyu7HcfcvL7mUrTWiM6yOfa3PIphViJ/gFPbvidQ+veqSOHci/PxBcDabeUNCzpOODJZig==",
       "publishedIntegrity": "sha512-T1gkAiYYDWYx3V5Bmyu7HcfcvL7mUrTWiM6yOfa3PIphViJ/gFPbvidQ+veqSOHci/PxBcDabeUNCzpOODJZig==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -1791,6 +1947,8 @@
       "lockIntegrity": "sha512-4EC57ddXrkaF0x83Oj8sM6SLQHAWXw90Skqu2M4AEWENZ3F02dFJE/GARA8igO79tcgYqGrD7ae4f5L3um2lgg==",
       "publishedIntegrity": "sha512-4EC57ddXrkaF0x83Oj8sM6SLQHAWXw90Skqu2M4AEWENZ3F02dFJE/GARA8igO79tcgYqGrD7ae4f5L3um2lgg==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "upstream",
       "notices": [
@@ -1814,6 +1972,8 @@
       "lockIntegrity": "sha512-vK9P5/iUfdl95AI+JVyUuIcVtd4ofvtrOr3HNtM2yxC9bnMbEdp3x01OhQNnjb8IJYi38VlTE3mBXwcfvywuSw==",
       "publishedIntegrity": "sha512-vK9P5/iUfdl95AI+JVyUuIcVtd4ofvtrOr3HNtM2yxC9bnMbEdp3x01OhQNnjb8IJYi38VlTE3mBXwcfvywuSw==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -1837,6 +1997,8 @@
       "lockIntegrity": "sha512-4fCk79wshMdzMp2rH06qWrJE4iolqLhCUH+OiuIgU++RB0+94NlDL81atO7GX55uUKueo0txHNtvEyI6D7WdMw==",
       "publishedIntegrity": "sha512-4fCk79wshMdzMp2rH06qWrJE4iolqLhCUH+OiuIgU++RB0+94NlDL81atO7GX55uUKueo0txHNtvEyI6D7WdMw==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -1860,6 +2022,8 @@
       "lockIntegrity": "sha512-um+2dgAWmYsu615EXpWVwSmapJhON0G43t3Ka/EVaohzPQXSMqKEqeDK/oIW3Ow+BXaF2PvSc+oBTFp793A5Ow==",
       "publishedIntegrity": "sha512-um+2dgAWmYsu615EXpWVwSmapJhON0G43t3Ka/EVaohzPQXSMqKEqeDK/oIW3Ow+BXaF2PvSc+oBTFp793A5Ow==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -1883,6 +2047,8 @@
       "lockIntegrity": "sha512-dcyqhDvX1C46lXZcVqCpK+FtMRQVdIMN6/Df5js2zouUsqG7I6sFxitIC+7KYK29KdXOLHdu9zL4sFnoVQnqaA==",
       "publishedIntegrity": "sha512-dcyqhDvX1C46lXZcVqCpK+FtMRQVdIMN6/Df5js2zouUsqG7I6sFxitIC+7KYK29KdXOLHdu9zL4sFnoVQnqaA==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -1906,6 +2072,8 @@
       "lockIntegrity": "sha512-9BJAtVCBth+76NwqnEfWr3PiRnYhbquk6K/USuQ1GQajz5NgLzO7tNsnoNjHfO7LuftgkBf+CCH6j28hjMbIYQ==",
       "publishedIntegrity": "sha512-9BJAtVCBth+76NwqnEfWr3PiRnYhbquk6K/USuQ1GQajz5NgLzO7tNsnoNjHfO7LuftgkBf+CCH6j28hjMbIYQ==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -1929,6 +2097,8 @@
       "lockIntegrity": "sha512-XXOFtyqDjNDAQxVfYxuF7g9Il/IbWmmlQg2MYKOH8ExIT1qg6xc4zyS3HaEEATgs1btfzxq15ciUiY7gjSXRGQ==",
       "publishedIntegrity": "sha512-XXOFtyqDjNDAQxVfYxuF7g9Il/IbWmmlQg2MYKOH8ExIT1qg6xc4zyS3HaEEATgs1btfzxq15ciUiY7gjSXRGQ==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -1952,6 +2122,8 @@
       "lockIntegrity": "sha512-k/vGaX4/Yla3WzyMCvTQOXYeIHvqOKtnqBduzTHpzpQZzAskKMhZ2K+EnBiSM9zGSoIFeMpXKxa4dYeZIQqewQ==",
       "publishedIntegrity": "sha512-k/vGaX4/Yla3WzyMCvTQOXYeIHvqOKtnqBduzTHpzpQZzAskKMhZ2K+EnBiSM9zGSoIFeMpXKxa4dYeZIQqewQ==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -1975,6 +2147,8 @@
       "lockIntegrity": "sha512-JV/yugV2uzW5iMRSiZAyDtQd+nxtUnjeLt0acNdw98kKLrvuRVyB80tsREOE7yvGVgalhZ6RNXCmEHkUKBKxew==",
       "publishedIntegrity": "sha512-JV/yugV2uzW5iMRSiZAyDtQd+nxtUnjeLt0acNdw98kKLrvuRVyB80tsREOE7yvGVgalhZ6RNXCmEHkUKBKxew==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -1998,6 +2172,8 @@
       "lockIntegrity": "sha512-ZMERYes6pDydyuGidse7OsHxtbI7WVeUEozgR/g7rd0xUimYNlvZRE/K2MgZTjWy725IfelLeVcEM97mmtRGXw==",
       "publishedIntegrity": "sha512-ZMERYes6pDydyuGidse7OsHxtbI7WVeUEozgR/g7rd0xUimYNlvZRE/K2MgZTjWy725IfelLeVcEM97mmtRGXw==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -2021,6 +2197,8 @@
       "lockIntegrity": "sha512-qyax9fgaKOEC4qK8WZn7Q4IcoZC9RC1O1fFxRcRTq/oMMkWT/uXpqpXa12kzWR409zAt1drYN9N9BO26UmBCmw==",
       "publishedIntegrity": "sha512-qyax9fgaKOEC4qK8WZn7Q4IcoZC9RC1O1fFxRcRTq/oMMkWT/uXpqpXa12kzWR409zAt1drYN9N9BO26UmBCmw==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -2044,6 +2222,8 @@
       "lockIntegrity": "sha512-FO/Rhvz5tuw4MCWkpMzHFKWD2LsfHzIb7i6MdPYZ/KW7AlxawyLkqdy+jPZP1WubqEADE3O4FUENlJHDfQASRg==",
       "publishedIntegrity": "sha512-FO/Rhvz5tuw4MCWkpMzHFKWD2LsfHzIb7i6MdPYZ/KW7AlxawyLkqdy+jPZP1WubqEADE3O4FUENlJHDfQASRg==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -2067,6 +2247,8 @@
       "lockIntegrity": "sha512-SbKbANkN603Vi4jEZv49LeVJMn4yGwsbzZworEoyEiutsN3nJYdbO36zfhGJ6QEDpOZIFkDtnq5JRxmvl3jsoQ==",
       "publishedIntegrity": "sha512-SbKbANkN603Vi4jEZv49LeVJMn4yGwsbzZworEoyEiutsN3nJYdbO36zfhGJ6QEDpOZIFkDtnq5JRxmvl3jsoQ==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -2090,6 +2272,8 @@
       "lockIntegrity": "sha512-xelSayHH36ZgE7ZWhli7pW34hNbNl8Ojv5KVmkJD4hBdD3th8Tfk9vYasLM+mXWOZhFkgZfxhLSnrwRr4elSSg==",
       "publishedIntegrity": "sha512-xelSayHH36ZgE7ZWhli7pW34hNbNl8Ojv5KVmkJD4hBdD3th8Tfk9vYasLM+mXWOZhFkgZfxhLSnrwRr4elSSg==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -2113,6 +2297,8 @@
       "lockIntegrity": "sha512-41Cifkg6e8TylSpdtTpeLVMqvSBEVzTttHvERD741+pnZ8ANv0004MRL43QKPDlK9cGvNp6NZWZUBlbGXYxxng==",
       "publishedIntegrity": "sha512-41Cifkg6e8TylSpdtTpeLVMqvSBEVzTttHvERD741+pnZ8ANv0004MRL43QKPDlK9cGvNp6NZWZUBlbGXYxxng==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -2136,6 +2322,8 @@
       "lockIntegrity": "sha512-bCYeRA2rVibKZd+s2625gGnGF/t7DSqDs4dP7CrLA1m7jKWz6pps0LpYLJN8Q64HtmPKJ1hrN3nzPNKFEKOUiQ==",
       "publishedIntegrity": "sha512-bCYeRA2rVibKZd+s2625gGnGF/t7DSqDs4dP7CrLA1m7jKWz6pps0LpYLJN8Q64HtmPKJ1hrN3nzPNKFEKOUiQ==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -2159,6 +2347,8 @@
       "lockIntegrity": "sha512-ITvGim8FhRiYe4IQ5uHSkj7pVaPDrCTkNd3yq3cV7iZAcJdHTUMPMEHcqSOy9xZ9qFenQCvi+2wjH9a1nXqHww==",
       "publishedIntegrity": "sha512-ITvGim8FhRiYe4IQ5uHSkj7pVaPDrCTkNd3yq3cV7iZAcJdHTUMPMEHcqSOy9xZ9qFenQCvi+2wjH9a1nXqHww==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -2182,6 +2372,8 @@
       "lockIntegrity": "sha512-VLghIWNM6ELQzo7zwmcg0NmTVyWKYjvIeM83yjp0wRDTmUnrM678fQbcKBo6n2CJEF0szoG//ytg+TKla89ALQ==",
       "publishedIntegrity": "sha512-VLghIWNM6ELQzo7zwmcg0NmTVyWKYjvIeM83yjp0wRDTmUnrM678fQbcKBo6n2CJEF0szoG//ytg+TKla89ALQ==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "upstream",
       "notices": [
@@ -2205,6 +2397,8 @@
       "lockIntegrity": "sha512-/imKNG4EbWNrVjoNC/1H5/9GFy+tqjGBHCaSsN+P2RnPqjsLmv6UD3Ej+Kj8nBWaRAwyk7kK5ZUc+OEatnTR3A==",
       "publishedIntegrity": "sha512-/imKNG4EbWNrVjoNC/1H5/9GFy+tqjGBHCaSsN+P2RnPqjsLmv6UD3Ej+Kj8nBWaRAwyk7kK5ZUc+OEatnTR3A==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -2228,6 +2422,8 @@
       "lockIntegrity": "sha512-Cvc9WUhxSMEo4McES3P7oK3QaXldCfNWp7pl2NNeiIFlCoLr3kfq9kb1fxftiwk1FLV7CvpvDfonxtzUDeSOPg==",
       "publishedIntegrity": "sha512-Cvc9WUhxSMEo4McES3P7oK3QaXldCfNWp7pl2NNeiIFlCoLr3kfq9kb1fxftiwk1FLV7CvpvDfonxtzUDeSOPg==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -2251,6 +2447,8 @@
       "lockIntegrity": "sha512-xXDvecyTpGLrqFrvkrUSoxxfJI5AH7U8zxxtVclpsUtMCq4JQ290LY8AW5c7Ggnr/Y/oK+bQMbqK2qmtk3pN4g==",
       "publishedIntegrity": "sha512-xXDvecyTpGLrqFrvkrUSoxxfJI5AH7U8zxxtVclpsUtMCq4JQ290LY8AW5c7Ggnr/Y/oK+bQMbqK2qmtk3pN4g==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -2274,6 +2472,8 @@
       "lockIntegrity": "sha512-UaiMJzeWRlEujzAuw5LokY1L5ecNQYZKfmyZ9L7wDHb/p5etKaxXhohBcrw0EYby+G/NA52vRSN4N39dxHAIwQ==",
       "publishedIntegrity": "sha512-UaiMJzeWRlEujzAuw5LokY1L5ecNQYZKfmyZ9L7wDHb/p5etKaxXhohBcrw0EYby+G/NA52vRSN4N39dxHAIwQ==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -2297,6 +2497,8 @@
       "lockIntegrity": "sha512-aRAOI9Ia43ygL4o1EOmC/sc/0OFxrm7qcQngiIyWaqVnSnz932ybJ07zyCcgMNGSDP8Yxaf88Xj1zHEXmvQ4SA==",
       "publishedIntegrity": "sha512-aRAOI9Ia43ygL4o1EOmC/sc/0OFxrm7qcQngiIyWaqVnSnz932ybJ07zyCcgMNGSDP8Yxaf88Xj1zHEXmvQ4SA==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -2320,6 +2522,8 @@
       "lockIntegrity": "sha512-7ylylesZQ/PV29jhEDl3Ufjo6ZX7gCqJr5F7PKrqc93v7fzSymt1BpwEU8nAUXs8qzzvqhbjhK5QZg6Mt/HkBg==",
       "publishedIntegrity": "sha512-7ylylesZQ/PV29jhEDl3Ufjo6ZX7gCqJr5F7PKrqc93v7fzSymt1BpwEU8nAUXs8qzzvqhbjhK5QZg6Mt/HkBg==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -2343,6 +2547,8 @@
       "lockIntegrity": "sha512-mNAgZ1GmyNhD7AuqnTG3/VQ26o760+ZYBPKjPvugO8+nLbYfX6TVpJPseBvopbdY+qpZ/lKUnmEc1LeZYS3QAA==",
       "publishedIntegrity": "sha512-mNAgZ1GmyNhD7AuqnTG3/VQ26o760+ZYBPKjPvugO8+nLbYfX6TVpJPseBvopbdY+qpZ/lKUnmEc1LeZYS3QAA==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -2366,6 +2572,8 @@
       "lockIntegrity": "sha512-RefILVDQ4DKoRZsJ4Pj22TxE3omDO47yFpkIBoDKzkqPRISs5U1cnAdg/5583YPkWPaLIYHOKRMQSvjFsO26cw==",
       "publishedIntegrity": "sha512-RefILVDQ4DKoRZsJ4Pj22TxE3omDO47yFpkIBoDKzkqPRISs5U1cnAdg/5583YPkWPaLIYHOKRMQSvjFsO26cw==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -2389,6 +2597,8 @@
       "lockIntegrity": "sha512-JNAzZcXrCt42VGLuYz0zfAzDfAvJWW6AfYlDBQyDV5DClI2m5sAmK+OIO7s59XfsRsWHp02jAJrRadPRGTt6SQ==",
       "publishedIntegrity": "sha512-JNAzZcXrCt42VGLuYz0zfAzDfAvJWW6AfYlDBQyDV5DClI2m5sAmK+OIO7s59XfsRsWHp02jAJrRadPRGTt6SQ==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -2412,6 +2622,8 @@
       "lockIntegrity": "sha512-DfEUYgI3VP4nJtY8zcW+0+u1yHC2lthlfLYVPDQHQhISwGIqHZiBqIvdMBNOslADb0PHipJG7IvhFe6snZlAuw==",
       "publishedIntegrity": "sha512-DfEUYgI3VP4nJtY8zcW+0+u1yHC2lthlfLYVPDQHQhISwGIqHZiBqIvdMBNOslADb0PHipJG7IvhFe6snZlAuw==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -2435,6 +2647,8 @@
       "lockIntegrity": "sha512-8q7VEgMJW4J8tcfVPy8g09NcQwZdbwFEqhe/WZkoIzjn/3TGDwtOCYtXGxA3O8tPzpczCCDgv+P2P5y00ZJOOg==",
       "publishedIntegrity": "sha512-8q7VEgMJW4J8tcfVPy8g09NcQwZdbwFEqhe/WZkoIzjn/3TGDwtOCYtXGxA3O8tPzpczCCDgv+P2P5y00ZJOOg==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -2458,6 +2672,8 @@
       "lockIntegrity": "sha512-PXwfBhYu0hBCPw8Dn0E+WDYb7af3dSLVWKi3HGv84IdF4TyFoC0ysxFd0Goxw7nSv4T/PzEJQxsYsEiFCKo2BA==",
       "publishedIntegrity": "sha512-PXwfBhYu0hBCPw8Dn0E+WDYb7af3dSLVWKi3HGv84IdF4TyFoC0ysxFd0Goxw7nSv4T/PzEJQxsYsEiFCKo2BA==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -2481,6 +2697,8 @@
       "lockIntegrity": "sha512-z0yWI+4FDrrweS8Zmt4Ej5HdJmky15+L2e6Wgn3+iK5fWzb6T3fhNFq2+MeTRb064c6Wr4N/wv0DzQTjNzHNGQ==",
       "publishedIntegrity": "sha512-z0yWI+4FDrrweS8Zmt4Ej5HdJmky15+L2e6Wgn3+iK5fWzb6T3fhNFq2+MeTRb064c6Wr4N/wv0DzQTjNzHNGQ==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -2504,6 +2722,8 @@
       "lockIntegrity": "sha512-2yyAR8qBkN3YuheJanUpWC5U3bb5osDywNB8RzDVlDwDHbocAJveqqj1u8+SVD7jkWT4yvsHCpWqqWqAxb0zCA==",
       "publishedIntegrity": "sha512-2yyAR8qBkN3YuheJanUpWC5U3bb5osDywNB8RzDVlDwDHbocAJveqqj1u8+SVD7jkWT4yvsHCpWqqWqAxb0zCA==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -2527,6 +2747,8 @@
       "lockIntegrity": "sha512-gKLcREMhtuZRwRAfqP3RFW+TK4JqApVBtOIftVgjuABpAtpxhPGaDcfvbhNvD0B8iD1oUr/txX35NjcaY6Ns/A==",
       "publishedIntegrity": "sha512-gKLcREMhtuZRwRAfqP3RFW+TK4JqApVBtOIftVgjuABpAtpxhPGaDcfvbhNvD0B8iD1oUr/txX35NjcaY6Ns/A==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -2550,6 +2772,8 @@
       "lockIntegrity": "sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==",
       "publishedIntegrity": "sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -2573,6 +2797,8 @@
       "lockIntegrity": "sha512-z81GNO7nnYMEhrGh9LeymoE4+Yr0Wn5McHIZMK5cfQCl+NDX08sCZgUc9/6MHni9IWuFLm1Z3HTCXu2z9fN62Q==",
       "publishedIntegrity": "sha512-z81GNO7nnYMEhrGh9LeymoE4+Yr0Wn5McHIZMK5cfQCl+NDX08sCZgUc9/6MHni9IWuFLm1Z3HTCXu2z9fN62Q==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -2596,6 +2822,8 @@
       "lockIntegrity": "sha512-uKdg2G3GNCKQn9byYOpxbGqrT2fGO5KRt5J/8b3pok8rT6qxGWF6hxMyJiEYtAf+FVyYuD9hRaDqX5uPFYJ4ZQ==",
       "publishedIntegrity": "sha512-uKdg2G3GNCKQn9byYOpxbGqrT2fGO5KRt5J/8b3pok8rT6qxGWF6hxMyJiEYtAf+FVyYuD9hRaDqX5uPFYJ4ZQ==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -2619,6 +2847,8 @@
       "lockIntegrity": "sha512-GEbrYkbfF7MoNaoh2iGG84Mnf/WZfB0GdGEsM8wz7Expx/LlWf5U8t9nvJKXSp3qr5IsEbK04cBGhol/KwOsWA==",
       "publishedIntegrity": "sha512-GEbrYkbfF7MoNaoh2iGG84Mnf/WZfB0GdGEsM8wz7Expx/LlWf5U8t9nvJKXSp3qr5IsEbK04cBGhol/KwOsWA==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -2642,6 +2872,8 @@
       "lockIntegrity": "sha512-J2lVAHTQ8v1J7hl2k1eX70d/Fm+HE1EyUes2dOew59JgBlAW6NB7DABI8kdrgRPehhepJd18p1ivekA8BF7AOg==",
       "publishedIntegrity": "sha512-J2lVAHTQ8v1J7hl2k1eX70d/Fm+HE1EyUes2dOew59JgBlAW6NB7DABI8kdrgRPehhepJd18p1ivekA8BF7AOg==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -2665,6 +2897,8 @@
       "lockIntegrity": "sha512-5m3bsyrjFWE1xf7nz7YXdN4udnVtXK6/Yfgn5qnahL6bCkf2yKt4k3nuTKAtT4r3IG8JNR2ncsIMdZuAzJjHQQ==",
       "publishedIntegrity": "sha512-5m3bsyrjFWE1xf7nz7YXdN4udnVtXK6/Yfgn5qnahL6bCkf2yKt4k3nuTKAtT4r3IG8JNR2ncsIMdZuAzJjHQQ==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -2688,6 +2922,8 @@
       "lockIntegrity": "sha512-c4FRfUm/dbcWZ7U+1Wq0AwCyFL+3nt2bEw05wfxSz+DWpWsitgmSgYmy2dQdWyKC1694ELPqMs/YzUSNozLt8A==",
       "publishedIntegrity": "sha512-c4FRfUm/dbcWZ7U+1Wq0AwCyFL+3nt2bEw05wfxSz+DWpWsitgmSgYmy2dQdWyKC1694ELPqMs/YzUSNozLt8A==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -2711,6 +2947,8 @@
       "lockIntegrity": "sha512-6eZs5Ls3WtCisHWp9S2GUy8dqkpGi4BVSz3GaqiE6ezub0512ESztXUwUB6C6IKbQkY2Pnb/mD4WYojCRwcwLA==",
       "publishedIntegrity": "sha512-6eZs5Ls3WtCisHWp9S2GUy8dqkpGi4BVSz3GaqiE6ezub0512ESztXUwUB6C6IKbQkY2Pnb/mD4WYojCRwcwLA==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -2734,6 +2972,8 @@
       "lockIntegrity": "sha512-IlVB7OS7qrOsVYlpnFIkETjMwT9jwvmocJmmM+GZU/PAB3uGi9Ezd7vcWhWBUnSc0ya4ppmQITOyP1ez9gg8cg==",
       "publishedIntegrity": "sha512-IlVB7OS7qrOsVYlpnFIkETjMwT9jwvmocJmmM+GZU/PAB3uGi9Ezd7vcWhWBUnSc0ya4ppmQITOyP1ez9gg8cg==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -2757,6 +2997,8 @@
       "lockIntegrity": "sha512-rJgTQnkUnH1sFw8yT6VSU3zD3sWmu6sZhIseY8VX+GRu3P6F7Fu+JNDoXfklElbLJSnc3FUQHVe4cU5hj+BcUg==",
       "publishedIntegrity": "sha512-rJgTQnkUnH1sFw8yT6VSU3zD3sWmu6sZhIseY8VX+GRu3P6F7Fu+JNDoXfklElbLJSnc3FUQHVe4cU5hj+BcUg==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -2780,6 +3022,8 @@
       "lockIntegrity": "sha512-RSn9F68PjH9HqtltsSnqYC1XXoWe9Bju5+213R98cNGttag9q9yAOTzdbsqvIa7aNm5WffBZFpWYr2aWrklWAw==",
       "publishedIntegrity": "sha512-RSn9F68PjH9HqtltsSnqYC1XXoWe9Bju5+213R98cNGttag9q9yAOTzdbsqvIa7aNm5WffBZFpWYr2aWrklWAw==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -2803,6 +3047,8 @@
       "lockIntegrity": "sha512-lNaJgI+2Q5URQBkccEKHTQOPaXdUxnZZElQTZY0MFUAuaEqe1E+Nyvgdz/aIyNi6Z9MzO5dv1H8n58/GELp3+w==",
       "publishedIntegrity": "sha512-lNaJgI+2Q5URQBkccEKHTQOPaXdUxnZZElQTZY0MFUAuaEqe1E+Nyvgdz/aIyNi6Z9MzO5dv1H8n58/GELp3+w==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -2826,6 +3072,8 @@
       "lockIntegrity": "sha512-F+nnYNiQtmNJ95V6R/isBJqiVpdANCrsMEg1OaF+Bkbl3GAtzWLR7Ng17Ld0QtYtYJyotOHPJzOQn1Y6PLZjpg==",
       "publishedIntegrity": "sha512-F+nnYNiQtmNJ95V6R/isBJqiVpdANCrsMEg1OaF+Bkbl3GAtzWLR7Ng17Ld0QtYtYJyotOHPJzOQn1Y6PLZjpg==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "upstream",
       "notices": [
@@ -2849,6 +3097,8 @@
       "lockIntegrity": "sha512-5GeH+bWQ+HxM10z7erGlsWqryrwMbSvm/1tkIsKTT48g0fI19VXVVC435t4t7VsPdSQeS7NmuZPXrQ73k82URw==",
       "publishedIntegrity": "sha512-5GeH+bWQ+HxM10z7erGlsWqryrwMbSvm/1tkIsKTT48g0fI19VXVVC435t4t7VsPdSQeS7NmuZPXrQ73k82URw==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "upstream",
       "notices": [
@@ -2872,6 +3122,8 @@
       "lockIntegrity": "sha512-8AV/sCtuzUeTo8gQK5qDZzARrulB3egtLzFgteqB2tcT4Mw7B8Kt7JcDHmltjz6FOAHsvTevk70gZEbhM4ZS9Q==",
       "publishedIntegrity": "sha512-8AV/sCtuzUeTo8gQK5qDZzARrulB3egtLzFgteqB2tcT4Mw7B8Kt7JcDHmltjz6FOAHsvTevk70gZEbhM4ZS9Q==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -2895,6 +3147,8 @@
       "lockIntegrity": "sha512-pkEqbDyl8ou5cpq+VsnQbe/WlEy5qS7xPzMS1U55OCG9KPvwFD46zDbxQIj3egJSFc3D+XhYOPUzz49zQAVy7A==",
       "publishedIntegrity": "sha512-pkEqbDyl8ou5cpq+VsnQbe/WlEy5qS7xPzMS1U55OCG9KPvwFD46zDbxQIj3egJSFc3D+XhYOPUzz49zQAVy7A==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -2918,6 +3172,8 @@
       "lockIntegrity": "sha512-4hLB8Py4zZce5s4yd9XzopqwVv/yGNhV1Bl8NTmCq1763HeK2+EwVTv+leGeL13Dnh2wfbqowVPXCIO0z4taYw==",
       "publishedIntegrity": "sha512-4hLB8Py4zZce5s4yd9XzopqwVv/yGNhV1Bl8NTmCq1763HeK2+EwVTv+leGeL13Dnh2wfbqowVPXCIO0z4taYw==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -2941,6 +3197,8 @@
       "lockIntegrity": "sha512-IInvU7fabl34qmi9gY8XOVxhYyMyuH2xUNpb2q8/Y+7552KlejkRvqvD19nMoUW/uQGGbqNpA6Tufu5FL5BZgw==",
       "publishedIntegrity": "sha512-IInvU7fabl34qmi9gY8XOVxhYyMyuH2xUNpb2q8/Y+7552KlejkRvqvD19nMoUW/uQGGbqNpA6Tufu5FL5BZgw==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -2964,6 +3222,8 @@
       "lockIntegrity": "sha512-LDJzPVEEEPR+y48z93A0Ed0yXb8pAByGWo/k5YYdYgpY2/2EsOsksJrq7lOHxryrVOn1ejG6oAp8ahvOIQD8sw==",
       "publishedIntegrity": "sha512-LDJzPVEEEPR+y48z93A0Ed0yXb8pAByGWo/k5YYdYgpY2/2EsOsksJrq7lOHxryrVOn1ejG6oAp8ahvOIQD8sw==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -2987,6 +3247,8 @@
       "lockIntegrity": "sha512-+vnG6S4dYcYxZd+CZxzXCNKdELYZSKfohrk98yajCo1PtRoDgCTrrwOvK1GT0UoAdVszagDVllQc0U1vaX4NUQ==",
       "publishedIntegrity": "sha512-+vnG6S4dYcYxZd+CZxzXCNKdELYZSKfohrk98yajCo1PtRoDgCTrrwOvK1GT0UoAdVszagDVllQc0U1vaX4NUQ==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -3010,6 +3272,8 @@
       "lockIntegrity": "sha512-V/mpyJAoTsN4cnP31vc0wfNA1+p20evqqnap0KLoRUN0Yk/p3wN52DOEsL4oBFcLdb76hlpKPtzJIgo67j/XLw==",
       "publishedIntegrity": "sha512-V/mpyJAoTsN4cnP31vc0wfNA1+p20evqqnap0KLoRUN0Yk/p3wN52DOEsL4oBFcLdb76hlpKPtzJIgo67j/XLw==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -3033,6 +3297,8 @@
       "lockIntegrity": "sha512-IHZsA4T7YElCKNNXtiLgqScw4zPd3pG9do8UrznC757gMd7UPeHSL2qwNNMJo4r79fl8oj1Xx+1nh2YkzdMpLQ==",
       "publishedIntegrity": "sha512-IHZsA4T7YElCKNNXtiLgqScw4zPd3pG9do8UrznC757gMd7UPeHSL2qwNNMJo4r79fl8oj1Xx+1nh2YkzdMpLQ==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -3056,6 +3322,8 @@
       "lockIntegrity": "sha512-xceH2snhtb5M9liqDsmEw56le376mTZkEX/jEb/RxNFyegNul7eNslCXP9FDj/Lcu0X8KEyMceP2ntpaHrDEVA==",
       "publishedIntegrity": "sha512-xceH2snhtb5M9liqDsmEw56le376mTZkEX/jEb/RxNFyegNul7eNslCXP9FDj/Lcu0X8KEyMceP2ntpaHrDEVA==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -3079,6 +3347,8 @@
       "lockIntegrity": "sha512-V7+vQEJ06Z+c5tSye8S+nHUfI51xoXIXjHQ99cQtKUkQqqO1kO/KCJUfZXuB47h/YBlDhah2H3hdUGXn8ie0oA==",
       "publishedIntegrity": "sha512-V7+vQEJ06Z+c5tSye8S+nHUfI51xoXIXjHQ99cQtKUkQqqO1kO/KCJUfZXuB47h/YBlDhah2H3hdUGXn8ie0oA==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -3102,6 +3372,8 @@
       "lockIntegrity": "sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==",
       "publishedIntegrity": "sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -3125,6 +3397,8 @@
       "lockIntegrity": "sha512-TfySrs/5nm8fQJDcBDuUng3VOUKsd7S+zqvbOTiGXHfxX4wK31ard+hoNuvkicM/2YFzlpDgABOevKSsB4G/FA==",
       "publishedIntegrity": "sha512-TfySrs/5nm8fQJDcBDuUng3VOUKsd7S+zqvbOTiGXHfxX4wK31ard+hoNuvkicM/2YFzlpDgABOevKSsB4G/FA==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -3148,6 +3422,8 @@
       "lockIntegrity": "sha512-fnWVljUchTro6RiCFvCXBbNhJc2NijN7oIQxbwsyL0buWJPG85v81ehlHI9fXrJsMNgTofEoWIQeClKpgxFLrg==",
       "publishedIntegrity": "sha512-fnWVljUchTro6RiCFvCXBbNhJc2NijN7oIQxbwsyL0buWJPG85v81ehlHI9fXrJsMNgTofEoWIQeClKpgxFLrg==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -3171,6 +3447,8 @@
       "lockIntegrity": "sha512-P1Qzj0XXZjMda74C7qiVnBG90UKNbyNUAOeQRBW8X63RsIMV57gevRqjnkELdwtZ/S2/uQFksJhmwuN8xShLPw==",
       "publishedIntegrity": "sha512-P1Qzj0XXZjMda74C7qiVnBG90UKNbyNUAOeQRBW8X63RsIMV57gevRqjnkELdwtZ/S2/uQFksJhmwuN8xShLPw==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -3194,6 +3472,8 @@
       "lockIntegrity": "sha512-hpr+J05B2FVYUAXHeK1YyI267J/dDDhMU6B6civm8hSY1jYJnBXxzKDKDswzJmtLHryrjhnDjqqp/49t8FALew==",
       "publishedIntegrity": "sha512-hpr+J05B2FVYUAXHeK1YyI267J/dDDhMU6B6civm8hSY1jYJnBXxzKDKDswzJmtLHryrjhnDjqqp/49t8FALew==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -3217,6 +3497,8 @@
       "lockIntegrity": "sha512-oIAOTqgIo7q2EOwbhb8UalYePMvYoIeRY2YKntdpFQXNosSu3vLrniGgmH9OKs/qAkfoj5oB3le/7mINW1LCfw==",
       "publishedIntegrity": "sha512-oIAOTqgIo7q2EOwbhb8UalYePMvYoIeRY2YKntdpFQXNosSu3vLrniGgmH9OKs/qAkfoj5oB3le/7mINW1LCfw==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -3240,6 +3522,8 @@
       "lockIntegrity": "sha512-bSVhyJGL00wMVoPUzAVAnbEoWyqRxkjv64tUl427SKnPrENtq6hJwUojroMz2VB+Q1edmi4IfrAPpami5VVgMQ==",
       "publishedIntegrity": "sha512-bSVhyJGL00wMVoPUzAVAnbEoWyqRxkjv64tUl427SKnPrENtq6hJwUojroMz2VB+Q1edmi4IfrAPpami5VVgMQ==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -3263,6 +3547,8 @@
       "lockIntegrity": "sha512-HQbt28KulC5AJzG+cZtj9kvKB93CFCdLvog1WFLf1D+xmMvPGlBstkpTEZfK5+AN9hfJocyBFCNiqyS48bpgzQ==",
       "publishedIntegrity": "sha512-HQbt28KulC5AJzG+cZtj9kvKB93CFCdLvog1WFLf1D+xmMvPGlBstkpTEZfK5+AN9hfJocyBFCNiqyS48bpgzQ==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -3286,6 +3572,8 @@
       "lockIntegrity": "sha512-BK87/Qgti3DIcgS2PaCVoteFIkjIFvCJBizZDIVSjdlFNg4Jv+SRqbN2JONb/qQUH4ZFqfXYF+izg15W2HVRvA==",
       "publishedIntegrity": "sha512-BK87/Qgti3DIcgS2PaCVoteFIkjIFvCJBizZDIVSjdlFNg4Jv+SRqbN2JONb/qQUH4ZFqfXYF+izg15W2HVRvA==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -3309,6 +3597,8 @@
       "lockIntegrity": "sha512-1NNCs6uurfkVbeXG4S8JFT9t19m45ICnif8zWLd5oPSZ50QnwMfK+H3jv408d4jw/7Bttv5axS5IiHoLaVNHeQ==",
       "publishedIntegrity": "sha512-1NNCs6uurfkVbeXG4S8JFT9t19m45ICnif8zWLd5oPSZ50QnwMfK+H3jv408d4jw/7Bttv5axS5IiHoLaVNHeQ==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -3332,6 +3622,8 @@
       "lockIntegrity": "sha512-iXpmNbivy64cxb4W05nDpUBkhoa73qCmvDZ2CTXYhvvX7LkJKAs6wWEEWlm3OSVJdaZtjY+AAmWgcmwNH8fSkA==",
       "publishedIntegrity": "sha512-iXpmNbivy64cxb4W05nDpUBkhoa73qCmvDZ2CTXYhvvX7LkJKAs6wWEEWlm3OSVJdaZtjY+AAmWgcmwNH8fSkA==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -3355,6 +3647,8 @@
       "lockIntegrity": "sha512-8Mf2cbV7x1cXPUILADGI3wuhfqWvtiLA1iclTDbFRZkgRQS0NqsPZphna9V+HyTEadheuPmjaJMsbzKQFOzLug==",
       "publishedIntegrity": "sha512-8Mf2cbV7x1cXPUILADGI3wuhfqWvtiLA1iclTDbFRZkgRQS0NqsPZphna9V+HyTEadheuPmjaJMsbzKQFOzLug==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -3378,6 +3672,8 @@
       "lockIntegrity": "sha512-3ouUOpQhtgrbOa17J7+uxOTpITYWaGP7/AhoR3+A+/1e9skrzelGi/dXzEYyvbxubEF6Wn2ypscTKiKJFFn1ag==",
       "publishedIntegrity": "sha512-3ouUOpQhtgrbOa17J7+uxOTpITYWaGP7/AhoR3+A+/1e9skrzelGi/dXzEYyvbxubEF6Wn2ypscTKiKJFFn1ag==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -3401,6 +3697,8 @@
       "lockIntegrity": "sha512-dYDWdjSl5RNb7SgPxGQcRU+GtvP7s2fpkrY0r432PcOIaZ0/rBcxEZnQN67iJhFuQiVw754JDoPruPCNdGsbjg==",
       "publishedIntegrity": "sha512-dYDWdjSl5RNb7SgPxGQcRU+GtvP7s2fpkrY0r432PcOIaZ0/rBcxEZnQN67iJhFuQiVw754JDoPruPCNdGsbjg==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -3424,6 +3722,8 @@
       "lockIntegrity": "sha512-VS7sjc6KR7e1ukRFhQSY5LM2uBWAUPiOPa/A3mkKmiMwSmRFUITt0xuj+/lesgnCv+dPIEYlkzrcyXgquIHMcA==",
       "publishedIntegrity": "sha512-VS7sjc6KR7e1ukRFhQSY5LM2uBWAUPiOPa/A3mkKmiMwSmRFUITt0xuj+/lesgnCv+dPIEYlkzrcyXgquIHMcA==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -3447,6 +3747,8 @@
       "lockIntegrity": "sha512-vYt7UD1U9Wg6138shLtLOvdAu+8DsC/ilFtEVHcH+wydcSpNE20AfSOduf6MkRFahL5FY7X1oU7nKVZFtfq8Fg==",
       "publishedIntegrity": "sha512-vYt7UD1U9Wg6138shLtLOvdAu+8DsC/ilFtEVHcH+wydcSpNE20AfSOduf6MkRFahL5FY7X1oU7nKVZFtfq8Fg==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -3470,6 +3772,8 @@
       "lockIntegrity": "sha512-NuaNSa6flKT5JaSYQzJok04JzTL1CA6aGhv5rfLW3PgqA+M2ChpZQnAC8h8i4ZFkBS8X5RqkDBHA7r4hej3K9A==",
       "publishedIntegrity": "sha512-NuaNSa6flKT5JaSYQzJok04JzTL1CA6aGhv5rfLW3PgqA+M2ChpZQnAC8h8i4ZFkBS8X5RqkDBHA7r4hej3K9A==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -3493,6 +3797,8 @@
       "lockIntegrity": "sha512-y3bGgqKj3QBdxLbLkomlohkvsA8gdAiUQlSBJnBhfn+BPxg4bc62d8TcBW15wavDfgexCgccckhcZvywyQYPOw==",
       "publishedIntegrity": "sha512-y3bGgqKj3QBdxLbLkomlohkvsA8gdAiUQlSBJnBhfn+BPxg4bc62d8TcBW15wavDfgexCgccckhcZvywyQYPOw==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -3526,6 +3832,8 @@
       "lockIntegrity": "sha512-/peqiBB/n07gQGLsWaHho3WfvUyRscw0gYTsEFMhrIe/nWLkYaf5SbKYjGYqtRV3aPwykJgF2VEMo1ac4bnsGA==",
       "publishedIntegrity": "sha512-/peqiBB/n07gQGLsWaHho3WfvUyRscw0gYTsEFMhrIe/nWLkYaf5SbKYjGYqtRV3aPwykJgF2VEMo1ac4bnsGA==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -3549,6 +3857,8 @@
       "lockIntegrity": "sha512-8p0AUk4XODgIewSi0l8Epjs+EVnWiK7NoDIEGU0HhE7+ZyY8D1IMY7odu5lRrFXGg71L15KG8QrPmum45RTtdA==",
       "publishedIntegrity": "sha512-8p0AUk4XODgIewSi0l8Epjs+EVnWiK7NoDIEGU0HhE7+ZyY8D1IMY7odu5lRrFXGg71L15KG8QrPmum45RTtdA==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -3572,6 +3882,8 @@
       "lockIntegrity": "sha512-9u/sniCrY3D5WdsERHzHE4G2YCXqoG5FTHUiCC4SIbr6XcLZBY05ya9EKjYek9O5xOAwjGq+1JdGBAS7Q9ScoA==",
       "publishedIntegrity": "sha512-9u/sniCrY3D5WdsERHzHE4G2YCXqoG5FTHUiCC4SIbr6XcLZBY05ya9EKjYek9O5xOAwjGq+1JdGBAS7Q9ScoA==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -3595,6 +3907,8 @@
       "lockIntegrity": "sha512-9u/sniCrY3D5WdsERHzHE4G2YCXqoG5FTHUiCC4SIbr6XcLZBY05ya9EKjYek9O5xOAwjGq+1JdGBAS7Q9ScoA==",
       "publishedIntegrity": "sha512-9u/sniCrY3D5WdsERHzHE4G2YCXqoG5FTHUiCC4SIbr6XcLZBY05ya9EKjYek9O5xOAwjGq+1JdGBAS7Q9ScoA==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -3618,6 +3932,8 @@
       "lockIntegrity": "sha512-hOS089on8RduqdbhvQ5Z37A0ESjsqz6qnRcffsMU3495FuTdqSm+7bhJ29JvIOsBDEEnan5DPu9t3To9VRlMzA==",
       "publishedIntegrity": "sha512-hOS089on8RduqdbhvQ5Z37A0ESjsqz6qnRcffsMU3495FuTdqSm+7bhJ29JvIOsBDEEnan5DPu9t3To9VRlMzA==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -3641,6 +3957,8 @@
       "lockIntegrity": "sha512-kY1AZVr2Ra+t+piVaJ4gxaFaReZVH40AKNo7UCX6W+dEwBo/2oZJzqfuN1qLq1oL45o56cPaTXELwrTh8Fpggg==",
       "publishedIntegrity": "sha512-kY1AZVr2Ra+t+piVaJ4gxaFaReZVH40AKNo7UCX6W+dEwBo/2oZJzqfuN1qLq1oL45o56cPaTXELwrTh8Fpggg==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -3664,6 +3982,8 @@
       "lockIntegrity": "sha512-1ZjYvR9sbkiwC5+9QHetqW5HmA2pHRMaoupD01t2HlYnV/vydC2zPwLixhsMieSWVZt0JJRg5LVIk0Ow1D/TrA==",
       "publishedIntegrity": "sha512-1ZjYvR9sbkiwC5+9QHetqW5HmA2pHRMaoupD01t2HlYnV/vydC2zPwLixhsMieSWVZt0JJRg5LVIk0Ow1D/TrA==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -3687,6 +4007,8 @@
       "lockIntegrity": "sha512-g6QUff04oZpHs0eG5p83rFLhHeV00ug/Yf9nZM6fLeUrPguBTkTQOdpAWWspMh55TZfVQDPaN3NQJfbVRAxdIw==",
       "publishedIntegrity": "sha512-g6QUff04oZpHs0eG5p83rFLhHeV00ug/Yf9nZM6fLeUrPguBTkTQOdpAWWspMh55TZfVQDPaN3NQJfbVRAxdIw==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -3710,6 +4032,8 @@
       "lockIntegrity": "sha512-guoltQEx+9aMf2gDZ0s62EcV8lsXR+0w8915TC3ITdn2YueuNjdAYh/levpU9nFaoChh9RUS5ZdQMrKfVEN9tw==",
       "publishedIntegrity": "sha512-guoltQEx+9aMf2gDZ0s62EcV8lsXR+0w8915TC3ITdn2YueuNjdAYh/levpU9nFaoChh9RUS5ZdQMrKfVEN9tw==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -3733,6 +4057,8 @@
       "lockIntegrity": "sha512-5l4VyZR86LZ/lDxZTR6jqL8AFE2S0IFLMP26AbjsLVADxHdhB/c0GUsH+y39UfCi3dzz8OlQuPmnaJOMoDHQBA==",
       "publishedIntegrity": "sha512-5l4VyZR86LZ/lDxZTR6jqL8AFE2S0IFLMP26AbjsLVADxHdhB/c0GUsH+y39UfCi3dzz8OlQuPmnaJOMoDHQBA==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -3756,6 +4082,8 @@
       "lockIntegrity": "sha512-Gd2UZBJDkXlY7GbJxfsE8/nvKkUEU1G38c1siN6QP6a9PT9MmHB8GnpscSmMJSoF8LOIrt8ud/wPtojys4G6+g==",
       "publishedIntegrity": "sha512-Gd2UZBJDkXlY7GbJxfsE8/nvKkUEU1G38c1siN6QP6a9PT9MmHB8GnpscSmMJSoF8LOIrt8ud/wPtojys4G6+g==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -3779,6 +4107,8 @@
       "lockIntegrity": "sha512-YZo3K82SD7Riyi0E1EQPojLz7kpepnSQI9IyPbHHg1XXXevb5dJI7tpyN2ADxGcQbHG7vcyRHk0cbwqcQriUtg==",
       "publishedIntegrity": "sha512-YZo3K82SD7Riyi0E1EQPojLz7kpepnSQI9IyPbHHg1XXXevb5dJI7tpyN2ADxGcQbHG7vcyRHk0cbwqcQriUtg==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -3802,6 +4132,8 @@
       "lockIntegrity": "sha512-xAg7SOnEhrm5zI3puOOKyy1OMcMlIJZYNJY7xLBwSze0UjhPLnWfj2GF2EpT0jmzaJKIWKHLsaSSajf35bcYnA==",
       "publishedIntegrity": "sha512-xAg7SOnEhrm5zI3puOOKyy1OMcMlIJZYNJY7xLBwSze0UjhPLnWfj2GF2EpT0jmzaJKIWKHLsaSSajf35bcYnA==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "upstream",
       "notices": [
@@ -3825,6 +4157,8 @@
       "lockIntegrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
       "publishedIntegrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -3848,6 +4182,8 @@
       "lockIntegrity": "sha512-MATJdZp8sLqDl/68LfQmbP8zKPLQNV6BIZoIgrscFDQ+RsvK/BxeDQOgyxKKoh0y/8h3BqVFnCqQ/gd+reiIXA==",
       "publishedIntegrity": "sha512-MATJdZp8sLqDl/68LfQmbP8zKPLQNV6BIZoIgrscFDQ+RsvK/BxeDQOgyxKKoh0y/8h3BqVFnCqQ/gd+reiIXA==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -3871,6 +4207,8 @@
       "lockIntegrity": "sha512-cSFtAPtRhljv69IK0hTVZQ+OfE9nePi/rtJmw5UjHeVyVroEqJXP1sFztKUy1qU+xvz3u/sfYJLa947b7nAN2Q==",
       "publishedIntegrity": "sha512-cSFtAPtRhljv69IK0hTVZQ+OfE9nePi/rtJmw5UjHeVyVroEqJXP1sFztKUy1qU+xvz3u/sfYJLa947b7nAN2Q==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -3894,6 +4232,8 @@
       "lockIntegrity": "sha512-brv7p5WgH0jmQJr1ZDDfKDOSeWWg+OVypG99A/5vYGPqJ6pxiaHLy8nxtFjBA7oMa01ebA9gfh1uMCFqOuXxvA==",
       "publishedIntegrity": "sha512-brv7p5WgH0jmQJr1ZDDfKDOSeWWg+OVypG99A/5vYGPqJ6pxiaHLy8nxtFjBA7oMa01ebA9gfh1uMCFqOuXxvA==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -3917,6 +4257,8 @@
       "lockIntegrity": "sha512-pdUVfIWcK0kCgK831ibqkZDcL7I9zljjOu0TQFnA+fiQ6y1CYqYB7RkTOHHO45FGMg5P/Mvk/+4ToQ7gAYAL5Q==",
       "publishedIntegrity": "sha512-pdUVfIWcK0kCgK831ibqkZDcL7I9zljjOu0TQFnA+fiQ6y1CYqYB7RkTOHHO45FGMg5P/Mvk/+4ToQ7gAYAL5Q==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -3940,6 +4282,8 @@
       "lockIntegrity": "sha512-n/ShnvDi6FHbbVfviro+WojiFzv+s8MPMHBczVePfUpDJLwoLT0ht1l4YwBCbi8pJAveEEdnkHyPyTP/mzRfwg==",
       "publishedIntegrity": "sha512-n/ShnvDi6FHbbVfviro+WojiFzv+s8MPMHBczVePfUpDJLwoLT0ht1l4YwBCbi8pJAveEEdnkHyPyTP/mzRfwg==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -3963,6 +4307,8 @@
       "lockIntegrity": "sha512-4gB8na07fecVVkOI6Rs4e7T6NOTki5EmL7TUduTs6bu3EdnSycntVJ4re8kgZA+wx9IueI2Y11bfbgwtzuE0KQ==",
       "publishedIntegrity": "sha512-4gB8na07fecVVkOI6Rs4e7T6NOTki5EmL7TUduTs6bu3EdnSycntVJ4re8kgZA+wx9IueI2Y11bfbgwtzuE0KQ==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -3986,6 +4332,8 @@
       "lockIntegrity": "sha512-DhuTmvZWux4H1UOnWMB3sk0sbaCVOoQZjv8u1rDoTV0HTdGem9hkAZtl4JZy8P2z4Bg0nT+YMeOFyVr4zcG5Tw==",
       "publishedIntegrity": "sha512-DhuTmvZWux4H1UOnWMB3sk0sbaCVOoQZjv8u1rDoTV0HTdGem9hkAZtl4JZy8P2z4Bg0nT+YMeOFyVr4zcG5Tw==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -4009,6 +4357,8 @@
       "lockIntegrity": "sha512-ot0WnXS9fgdkgIcePe6RHNk1WA8+muPa6cSjeR3V8K27q9BB1rTE3R1p7Hv0z1ZyAc8s6Vvv8DIyWf681MAt0w==",
       "publishedIntegrity": "sha512-ot0WnXS9fgdkgIcePe6RHNk1WA8+muPa6cSjeR3V8K27q9BB1rTE3R1p7Hv0z1ZyAc8s6Vvv8DIyWf681MAt0w==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -4032,6 +4382,8 @@
       "lockIntegrity": "sha512-9QNk5KwDF+Bvz+PyObkmSYjI5ksVUYtjW7AU22r2NKcfLJcXp96hkDWU3+XndOsUb+AQ9QhfzfCT2O+CNWT5Tw==",
       "publishedIntegrity": "sha512-9QNk5KwDF+Bvz+PyObkmSYjI5ksVUYtjW7AU22r2NKcfLJcXp96hkDWU3+XndOsUb+AQ9QhfzfCT2O+CNWT5Tw==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -4055,6 +4407,8 @@
       "lockIntegrity": "sha512-w33E2aCvSDP0tW9RZuNXadXlkHXqFzSkQew/aIa2i/Sj8fThxwovwlXHSPXTbAHwEIhBFXAedUhP2tueAKP8Og==",
       "publishedIntegrity": "sha512-w33E2aCvSDP0tW9RZuNXadXlkHXqFzSkQew/aIa2i/Sj8fThxwovwlXHSPXTbAHwEIhBFXAedUhP2tueAKP8Og==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -4078,6 +4432,8 @@
       "lockIntegrity": "sha512-vsdruOmnweDIXJXWpfc5aszWMVOj6qFI+dXxNuprh6Kt+WrGJh1MQL/2xYUEzI3EX86o9b2Rop8ziIF5Ol/UoQ==",
       "publishedIntegrity": "sha512-vsdruOmnweDIXJXWpfc5aszWMVOj6qFI+dXxNuprh6Kt+WrGJh1MQL/2xYUEzI3EX86o9b2Rop8ziIF5Ol/UoQ==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -4101,6 +4457,8 @@
       "lockIntegrity": "sha512-ujeqbceABgwMZxEJnk2HDY2DlnUZ+9oEcb1KzTVfYHio0UE6dG71n60d8D2I4qNvleWrrXpmjpt7vZeF1LnMZQ==",
       "publishedIntegrity": "sha512-ujeqbceABgwMZxEJnk2HDY2DlnUZ+9oEcb1KzTVfYHio0UE6dG71n60d8D2I4qNvleWrrXpmjpt7vZeF1LnMZQ==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -4124,6 +4482,8 @@
       "lockIntegrity": "sha512-lzVl/Ar3P3zhpUT31NjqeCo1f+D5+YfpZ5J62eo2S14QNVOmHBTtbchHm/YAbOOOzCegFnKf4B3Qih9LuldcYQ==",
       "publishedIntegrity": "sha512-lzVl/Ar3P3zhpUT31NjqeCo1f+D5+YfpZ5J62eo2S14QNVOmHBTtbchHm/YAbOOOzCegFnKf4B3Qih9LuldcYQ==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -4147,6 +4507,8 @@
       "lockIntegrity": "sha512-KX3bYSU5iGcO1XJa+QGPbi+Zjo2qq6eBhNjSGR5E5q0JtzkoipJKOUQD7ph8kFyteCEfEQ0maWLu8MCXtvX5uQ==",
       "publishedIntegrity": "sha512-KX3bYSU5iGcO1XJa+QGPbi+Zjo2qq6eBhNjSGR5E5q0JtzkoipJKOUQD7ph8kFyteCEfEQ0maWLu8MCXtvX5uQ==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -4170,6 +4532,8 @@
       "lockIntegrity": "sha512-RVZSIV5IG10Hk3enotrhvz0T9em6cyHBLkH/YAZuKqd8hRkKhSfCGIcP2KUY0EPxndzANBmNllzWPwak+bheSw==",
       "publishedIntegrity": "sha512-RVZSIV5IG10Hk3enotrhvz0T9em6cyHBLkH/YAZuKqd8hRkKhSfCGIcP2KUY0EPxndzANBmNllzWPwak+bheSw==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -4193,6 +4557,8 @@
       "lockIntegrity": "sha512-RNxQH/qI8/t3thXJDwcstUO4zeqo64+Uy/+sNVRBx4Xn2OX+OZ9oP+iJnNFqplFra2ZUVeKCSa2oVWi3T4uVmA==",
       "publishedIntegrity": "sha512-RNxQH/qI8/t3thXJDwcstUO4zeqo64+Uy/+sNVRBx4Xn2OX+OZ9oP+iJnNFqplFra2ZUVeKCSa2oVWi3T4uVmA==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -4216,6 +4582,8 @@
       "lockIntegrity": "sha512-wXR/dYpcqKmfWpEdZjiKJOwCNFndD0DMnrW/cYjVGttEkBfVgcLFHoNrlj47mjOVic9yyNu65alsgF4NQyTa2g==",
       "publishedIntegrity": "sha512-wXR/dYpcqKmfWpEdZjiKJOwCNFndD0DMnrW/cYjVGttEkBfVgcLFHoNrlj47mjOVic9yyNu65alsgF4NQyTa2g==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -4239,6 +4607,8 @@
       "lockIntegrity": "sha512-WMi/OQ2axVTf/ykqCQgXiIct+mSQDFdH2fkwhPwgEwvJ1kSzZRiinb0zF2Xb8u4+OqPChmyI6MEu4EezNJz+FQ==",
       "publishedIntegrity": "sha512-WMi/OQ2axVTf/ykqCQgXiIct+mSQDFdH2fkwhPwgEwvJ1kSzZRiinb0zF2Xb8u4+OqPChmyI6MEu4EezNJz+FQ==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -4262,6 +4632,8 @@
       "lockIntegrity": "sha512-Je6p7pkk+KMzMv2XXKmAE3McmolOQFdxkKw0R8EYNr7sELW46JqnNeTX8ybPiQgvg1ymCoF8LXs5fzFaZvJPTA==",
       "publishedIntegrity": "sha512-Je6p7pkk+KMzMv2XXKmAE3McmolOQFdxkKw0R8EYNr7sELW46JqnNeTX8ybPiQgvg1ymCoF8LXs5fzFaZvJPTA==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -4285,6 +4657,8 @@
       "lockIntegrity": "sha512-65P7iz6X5yEr1cwcgvQxbbIw7Uk3gOy5dIdtZ4rDveLqhrdJP+Li/Hx6tyK0NEb+2GCyneCMJiGqrADCSNk8sQ==",
       "publishedIntegrity": "sha512-65P7iz6X5yEr1cwcgvQxbbIw7Uk3gOy5dIdtZ4rDveLqhrdJP+Li/Hx6tyK0NEb+2GCyneCMJiGqrADCSNk8sQ==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -4308,6 +4682,8 @@
       "lockIntegrity": "sha512-FVDYdxtnj0G6Qm/DhNPSb8Ju59ULcup3tuJxkFb5K8Bv2pUXILbf0xZWU8PX8Ov19OXljbUyveOFwRMwkXzO+A==",
       "publishedIntegrity": "sha512-FVDYdxtnj0G6Qm/DhNPSb8Ju59ULcup3tuJxkFb5K8Bv2pUXILbf0xZWU8PX8Ov19OXljbUyveOFwRMwkXzO+A==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -4331,6 +4707,8 @@
       "lockIntegrity": "sha512-N3WMsuqV66lT30CrXNbEjx4GEwlow3v6rr4mCcv6prnfwhS01rkgyFdjPNBYd9br7LpXV1+Emh01fHnq2Gdgrw==",
       "publishedIntegrity": "sha512-N3WMsuqV66lT30CrXNbEjx4GEwlow3v6rr4mCcv6prnfwhS01rkgyFdjPNBYd9br7LpXV1+Emh01fHnq2Gdgrw==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "upstream",
       "notices": [
@@ -4354,6 +4732,8 @@
       "lockIntegrity": "sha512-hdF5ZgjTqgAntKkklYw0R03MG2x/bSzTtkxmIRw/sTNV8YXsCJ1tfLAX23lhxhHJlEf3CRCOCGGWw3vI3GaSPw==",
       "publishedIntegrity": "sha512-hdF5ZgjTqgAntKkklYw0R03MG2x/bSzTtkxmIRw/sTNV8YXsCJ1tfLAX23lhxhHJlEf3CRCOCGGWw3vI3GaSPw==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -4377,6 +4757,8 @@
       "lockIntegrity": "sha512-Y/arvbn+rrz3JCKl9C4kVNfTfSm2/mEp5FSz5EsZSANGPSlQrpRI5M4PKF+mJnE52jOO90PnPSc3Ur3bTQw0gA==",
       "publishedIntegrity": "sha512-Y/arvbn+rrz3JCKl9C4kVNfTfSm2/mEp5FSz5EsZSANGPSlQrpRI5M4PKF+mJnE52jOO90PnPSc3Ur3bTQw0gA==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -4400,6 +4782,8 @@
       "lockIntegrity": "sha512-Xni35NKzjgMrwevysHTCArtLDpPvye8zV/0E4EyYn43P7/7qvQwPh9BGkHewbMulVntbigmcT7rdX3BNo9wRJg==",
       "publishedIntegrity": "sha512-Xni35NKzjgMrwevysHTCArtLDpPvye8zV/0E4EyYn43P7/7qvQwPh9BGkHewbMulVntbigmcT7rdX3BNo9wRJg==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -4423,6 +4807,8 @@
       "lockIntegrity": "sha512-McnNiV1l8RYeY8tBgEpuodCC1mLUdbSN+CYBL7kJsJNInOP8UjDDEwdk6Mw60vdLLrr5NHKZhMAOSrR2NZuQ+w==",
       "publishedIntegrity": "sha512-McnNiV1l8RYeY8tBgEpuodCC1mLUdbSN+CYBL7kJsJNInOP8UjDDEwdk6Mw60vdLLrr5NHKZhMAOSrR2NZuQ+w==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -4446,6 +4832,8 @@
       "lockIntegrity": "sha512-DXtD3ZtEQzc7M8m4cXotyHR+FAS18C64asBYY5vqZexfYryNNnDc02W4hKg3rdQuqOYas1jkseX0+nZXjTXnvQ==",
       "publishedIntegrity": "sha512-DXtD3ZtEQzc7M8m4cXotyHR+FAS18C64asBYY5vqZexfYryNNnDc02W4hKg3rdQuqOYas1jkseX0+nZXjTXnvQ==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -4469,6 +4857,8 @@
       "lockIntegrity": "sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ==",
       "publishedIntegrity": "sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -4492,6 +4882,8 @@
       "lockIntegrity": "sha512-WEo4D/xOvFW53K5f5QTaTbbiORcm2/pCL9P6qmJnup+17eYfKaEhDeX9PeQkuyEoIxlbGklDuGl8xwuXYMrrXQ==",
       "publishedIntegrity": "sha512-WEo4D/xOvFW53K5f5QTaTbbiORcm2/pCL9P6qmJnup+17eYfKaEhDeX9PeQkuyEoIxlbGklDuGl8xwuXYMrrXQ==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -4515,6 +4907,8 @@
       "lockIntegrity": "sha512-EPD5q1uXyFxJpCrLnCc1nHnq3gOa6DZBocAIiI2TaSCA7VCJ1UJDMagCzIkXNsUYfD1daK//LTEQ8xiIbrHtcw==",
       "publishedIntegrity": "sha512-EPD5q1uXyFxJpCrLnCc1nHnq3gOa6DZBocAIiI2TaSCA7VCJ1UJDMagCzIkXNsUYfD1daK//LTEQ8xiIbrHtcw==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -4538,6 +4932,8 @@
       "lockIntegrity": "sha512-o8qghlI8NZHU1lLPrpi2+Uq7abh4GGPpYANlalzWxyWteJOCsr/P+oPBA49TOLu5FTZO4d3F9MnWJfiMo4BkmA==",
       "publishedIntegrity": "sha512-o8qghlI8NZHU1lLPrpi2+Uq7abh4GGPpYANlalzWxyWteJOCsr/P+oPBA49TOLu5FTZO4d3F9MnWJfiMo4BkmA==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -4561,6 +4957,8 @@
       "lockIntegrity": "sha512-+wz9+WpMKgQ7H1tm41nJbFwAvwX4DqY0jNY8Blw5Qe6hHg1yhCJ+AqU0R4lgX7p3pyo8irYIl1+mMNoBwSj2Zg==",
       "publishedIntegrity": "sha512-+wz9+WpMKgQ7H1tm41nJbFwAvwX4DqY0jNY8Blw5Qe6hHg1yhCJ+AqU0R4lgX7p3pyo8irYIl1+mMNoBwSj2Zg==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -4584,6 +4982,8 @@
       "lockIntegrity": "sha512-2JAn3z8AR6rjK8Sm8orRC0h/bcl/DqL7tRPdGZ4I1CjdF+EaMLmYxBHyXuKL849eucPFhvBoxMsflfOb8kxaeQ==",
       "publishedIntegrity": "sha512-2JAn3z8AR6rjK8Sm8orRC0h/bcl/DqL7tRPdGZ4I1CjdF+EaMLmYxBHyXuKL849eucPFhvBoxMsflfOb8kxaeQ==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -4607,6 +5007,8 @@
       "lockIntegrity": "sha512-VwddBukDzu71offAQR975unBIGqfKZpM+8ZX6ySk8nYhVoo5CYaZyzt3YBvYtRtO+aoGlqxPg/B87NGVZ/fu6g==",
       "publishedIntegrity": "sha512-VwddBukDzu71offAQR975unBIGqfKZpM+8ZX6ySk8nYhVoo5CYaZyzt3YBvYtRtO+aoGlqxPg/B87NGVZ/fu6g==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -4630,6 +5032,8 @@
       "lockIntegrity": "sha512-6qN4hJdMwfYBtE3YBTTHhoeuUrDBPZmbQaxWAqSALV/MeEnR5z1xd8UKud2RAkFoPkmB+hli1TZSnyi84xz1vQ==",
       "publishedIntegrity": "sha512-6qN4hJdMwfYBtE3YBTTHhoeuUrDBPZmbQaxWAqSALV/MeEnR5z1xd8UKud2RAkFoPkmB+hli1TZSnyi84xz1vQ==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -4653,6 +5057,8 @@
       "lockIntegrity": "sha512-QaKxh0eNIi2mE9p2vEdzfagOKHCcj1pJ56EEHGQOVxp8r9/iszLUUV7v89x9O1p/T+NlTM5W7jW6+cz4Fq1YVg==",
       "publishedIntegrity": "sha512-QaKxh0eNIi2mE9p2vEdzfagOKHCcj1pJ56EEHGQOVxp8r9/iszLUUV7v89x9O1p/T+NlTM5W7jW6+cz4Fq1YVg==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -4676,6 +5082,8 @@
       "lockIntegrity": "sha512-De72GdQZzNTUBBChsXueQUnPKDkg/5A5zp7pFDuQAj5UFoENpiACU0wlCvzpAGnTkj++ihpKwKyYewn/XNUbKw==",
       "publishedIntegrity": "sha512-De72GdQZzNTUBBChsXueQUnPKDkg/5A5zp7pFDuQAj5UFoENpiACU0wlCvzpAGnTkj++ihpKwKyYewn/XNUbKw==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -4699,6 +5107,8 @@
       "lockIntegrity": "sha512-saE57nupxk6v3HY35+jzBwYa0rKSy0XR8JSxZPwgLr7ys0IBzhGviA1/TUGJLmSVqs8pb9AnvICXEuOHLprYTw==",
       "publishedIntegrity": "sha512-saE57nupxk6v3HY35+jzBwYa0rKSy0XR8JSxZPwgLr7ys0IBzhGviA1/TUGJLmSVqs8pb9AnvICXEuOHLprYTw==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -4722,6 +5132,8 @@
       "lockIntegrity": "sha512-l4Sp/DRseor9wL6EvV2+TuQn63dMkPjZ/sp9XkghTEbV9KlPS1xUsZ3u7/IQO4wxtcFB4bgpQPRcR3QCvezPcQ==",
       "publishedIntegrity": "sha512-l4Sp/DRseor9wL6EvV2+TuQn63dMkPjZ/sp9XkghTEbV9KlPS1xUsZ3u7/IQO4wxtcFB4bgpQPRcR3QCvezPcQ==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -4745,6 +5157,8 @@
       "lockIntegrity": "sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA==",
       "publishedIntegrity": "sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -4764,11 +5178,13 @@
       "declared": "Apache-2.0",
       "registryLicense": null,
       "registryUrl": null,
-      "tarball": null,
+      "tarball": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz",
       "lockIntegrity": "sha512-oLDq3jw7AcLqKWH2AhCpVTZl8mf6X2YReP+Neh0SJUzV/BdZYjth94tG5toiMB1PPrYtxOCfaoUCkvtuH+3AJA==",
-      "publishedIntegrity": null,
-      "integrityMatch": false,
-      "registryError": "HTTP 404",
+      "publishedIntegrity": "sha512-oLDq3jw7AcLqKWH2AhCpVTZl8mf6X2YReP+Neh0SJUzV/BdZYjth94tG5toiMB1PPrYtxOCfaoUCkvtuH+3AJA==",
+      "integrityMatch": true,
+      "integritySource": "resolved lockfile tarball",
+      "integrityError": null,
+      "registryError": null,
       "noticeSource": "package",
       "notices": [
         {
@@ -4791,6 +5207,8 @@
       "lockIntegrity": "sha512-EvGK8EJ3DhaHfbRlETOWAS5pO9MZITeauHKJyb8wyajUfQUenkIg2MvLDTZ4T/TgIcm3HU0TFBgWWboAZ30UHg==",
       "publishedIntegrity": "sha512-EvGK8EJ3DhaHfbRlETOWAS5pO9MZITeauHKJyb8wyajUfQUenkIg2MvLDTZ4T/TgIcm3HU0TFBgWWboAZ30UHg==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -4814,6 +5232,8 @@
       "lockIntegrity": "sha512-OyzrcFLL/nb6fMGHbiRDuPup9ljBycsdCypwuyg5AAHvyWzGfChJpCXMG88AGTIMFhGZ9RccFN1e6lhg3hkwKg==",
       "publishedIntegrity": "sha512-OyzrcFLL/nb6fMGHbiRDuPup9ljBycsdCypwuyg5AAHvyWzGfChJpCXMG88AGTIMFhGZ9RccFN1e6lhg3hkwKg==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -4837,6 +5257,8 @@
       "lockIntegrity": "sha512-JZnDKK8B0RCDw84FNdDAIpZK+JuJw+s7Lz8nksI7SIuU3UXJJslUthsi+uWBUYOwPFwW7W7PRLRfUKpxjtjFCw==",
       "publishedIntegrity": "sha512-JZnDKK8B0RCDw84FNdDAIpZK+JuJw+s7Lz8nksI7SIuU3UXJJslUthsi+uWBUYOwPFwW7W7PRLRfUKpxjtjFCw==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -4860,6 +5282,8 @@
       "lockIntegrity": "sha512-3NxN8+78OdzbT7C/WjGsyfPAtJaN3FNDsWxv7Y7mcDsT/oOmgW8BpyQQFFBnvZE3j9Y2Sdz1ULFLezL7Eb2yFw==",
       "publishedIntegrity": "sha512-3NxN8+78OdzbT7C/WjGsyfPAtJaN3FNDsWxv7Y7mcDsT/oOmgW8BpyQQFFBnvZE3j9Y2Sdz1ULFLezL7Eb2yFw==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -4883,6 +5307,8 @@
       "lockIntegrity": "sha512-+J9RrgTKOmlxFSDHo0pI1xM6BLVUv+o0ZT9ANtCxGkjIVCCUdx9alUF8Gm+dGLKbkkkidWIHFDZHDMpfITt4+w==",
       "publishedIntegrity": "sha512-+J9RrgTKOmlxFSDHo0pI1xM6BLVUv+o0ZT9ANtCxGkjIVCCUdx9alUF8Gm+dGLKbkkkidWIHFDZHDMpfITt4+w==",
       "integrityMatch": true,
+      "integritySource": "npm registry metadata",
+      "integrityError": null,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
@@ -5077,15 +5503,15 @@
     {
       "id": "tessdata-ocr",
       "name": "Tesseract OCR language data (*.traineddata.gz)",
-      "version": "tessdata 4.0.0 (projectnaptha mirror)",
+      "version": "tessdata 4.0.0 (versioned projectnaptha endpoint)",
       "kind": "model",
       "licence": "Apache-2.0",
       "copyright": "Tesseract OCR project contributors",
-      "source": "https://github.com/tesseract-ocr/tessdata_fast",
-      "proofUrl": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/main/LICENSE",
+      "source": "https://tessdata.projectnaptha.com/4.0.0/",
+      "proofUrl": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/LICENSE",
       "file": "tessdata-Apache-2.0.txt",
       "distributed": false,
-      "note": "Downloaded on demand by the OCR endpoint from tessdata.projectnaptha.com/4.0.0/, not stored in the repository. Language packs originate from the Apache-2.0 licensed tessdata_fast repository.",
+      "note": "The application fetches `${lang}.traineddata.gz` through /api/tessdata and the server endpoint pins the projectnaptha 4.0.0 path. The Apache-2.0 licence text is pinned to tessdata_fast commit 87416418657359cb625c412a48b6e1d6d41c29bd. Each language pack is a separate data artifact; exact per-language SHA-256 values and proof that each mirror file corresponds to the declared upstream data revision are still required.",
       "status": "pending-exact-language-data-and-runtime-hash",
       "localSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
       "localPath": "licenses/assets/tessdata-Apache-2.0.txt"
@@ -5093,83 +5519,71 @@
     {
       "id": "accuscan-model",
       "name": "AccuScan handwriting recognition model (model.onnx)",
-      "version": "main branch, model.onnx",
+      "version": "AccuScan commit 5d554ed5837308c5d5bf3cae22284be3a2b3738a · web/public/models/model.onnx · 4,812,573 bytes",
       "kind": "model",
       "licence": "MIT",
       "copyright": "Shashank Yadav (2026)",
-      "source": "https://github.com/shashank11yadav/AccuScan",
-      "proofUrl": "https://raw.githubusercontent.com/shashank11yadav/AccuScan/main/LICENSE",
+      "source": "https://raw.githubusercontent.com/shashank11yadav/AccuScan/5d554ed5837308c5d5bf3cae22284be3a2b3738a/web/public/models/model.onnx",
+      "proofUrl": "https://raw.githubusercontent.com/shashank11yadav/AccuScan/5d554ed5837308c5d5bf3cae22284be3a2b3738a/LICENSE",
       "file": "accuscan-MIT.txt",
       "distributed": false,
-      "note": "The ONNX weights are fetched from the AccuScan repository at runtime and are not redistributed in this repository. The upstream project is MIT licensed; attribution is reproduced on the notices page.",
-      "status": "pending-immutable-model-revision-and-hash",
+      "note": "The application URL is pinned to this immutable AccuScan commit. Git tree metadata identifies model.onnx as 4,812,573 bytes with Git blob SHA-1 46ff2419f5263d0d2905af5f9ad24a3eae8bce3b. The upstream repository metadata declares MIT and its LICENSE is pinned to the same commit. The SHA-256 of the exact ONNX bytes has not yet been independently recomputed; the earlier main-branch hash is not reused as proof for this pinned revision.",
+      "status": "pending-model-file-sha256",
+      "gitBlobSha": "46ff2419f5263d0d2905af5f9ad24a3eae8bce3b",
+      "repositoryRevision": "5d554ed5837308c5d5bf3cae22284be3a2b3738a",
       "localSha256": "25c4e0ffa628fd593cd08cdc4bbe07183b1a766a9e07bd5a1ab642d37b545c06",
       "localPath": "licenses/assets/accuscan-MIT.txt"
     },
     {
       "id": "paddleocr-js",
       "name": "PaddleOCR.js (@paddleocr/paddleocr-js)",
-      "version": "0.4.2 (loaded from jsDelivr on demand)",
+      "version": "0.4.2 · source commit 5cf92330404ea5860077b488557bdce2268e980e",
       "kind": "library",
       "licence": "Apache-2.0",
       "copyright": "PaddlePaddle Authors",
-      "source": "https://github.com/PaddlePaddle/PaddleOCR",
-      "proofUrl": "https://raw.githubusercontent.com/PaddlePaddle/PaddleOCR/main/LICENSE",
+      "source": "https://cdn.jsdelivr.net/npm/@paddleocr/paddleocr-js@0.4.2/+esm",
+      "proofUrl": "https://raw.githubusercontent.com/PaddlePaddle/PaddleOCR/5cf92330404ea5860077b488557bdce2268e980e/LICENSE",
       "file": "paddleocr-Apache-2.0.txt",
       "distributed": false,
-      "note": "Optional OCR engine loaded from cdn.jsdelivr.net at runtime, not bundled here. Apache-2.0 requires the licence text and retention of notices when redistributed.",
-      "status": "pending-exact-package-artifact-licence-and-integrity",
+      "note": "The official package manifest at the pinned PaddleOCR source commit identifies @paddleocr/paddleocr-js version 0.4.2 and Apache-2.0. The browser imports the exact version through jsDelivr +esm. Its manifest declares @techstark/opencv-js ^4.10.0-release.1, clipper-lib ^6.4.2, js-yaml ^4.1.0 and onnxruntime-web ^1.22.0; the +esm resolver may resolve transitive dependencies independently of this repository lockfile. Exact transformed module/dependency URLs and content hashes still need a captured dependency manifest.",
+      "status": "pending-paddle-esm-transitive-integrity",
+      "sourceRevision": "5cf92330404ea5860077b488557bdce2268e980e",
+      "packageJsonBlobSha": "cbd416dc951a04d0a9425071bf82d828e4a8a0ea",
+      "licenceBlobSha": "430edfa0cfcb59f15b7aa5457427d0faf2e40dac",
       "localSha256": "3840c5c0c61c294264d2dd77b8777be6ddd90121ef4e0e64abcd22edea581d6e",
       "localPath": "licenses/assets/paddleocr-Apache-2.0.txt"
     },
     {
       "id": "paddle-models",
       "name": "PaddleOCR PP-OCR inference models",
-      "version": "paddle3.0.0 ONNX inference models",
+      "version": "PP-OCRv6_tiny_det/rec and PP-OCRv6_small_det/rec · Paddle model release path paddle3.0.0",
       "kind": "model",
       "licence": "Apache-2.0",
       "copyright": "PaddlePaddle Authors",
-      "source": "https://github.com/PaddlePaddle/PaddleOCR",
-      "proofUrl": "https://raw.githubusercontent.com/PaddlePaddle/PaddleOCR/main/LICENSE",
+      "source": "https://paddle-model-ecology.bj.bcebos.com/paddlex/official_inference_model/paddle3.0.0/",
+      "proofUrl": "https://raw.githubusercontent.com/PaddlePaddle/PaddleOCR/5cf92330404ea5860077b488557bdce2268e980e/LICENSE",
       "file": "paddle-models-Apache-2.0.txt",
       "distributed": false,
-      "note": "Model archives are fetched on demand from paddle-model-ecology.bj.bcebos.com. The PaddleOCR project and its published model weights are Apache-2.0; the project documentation lists the weights as covered by the same licence.",
-      "status": "pending-exact-model-checkpoint-revision-and-hash",
+      "note": "The application downloads PP-OCRv6_tiny_det, PP-OCRv6_tiny_rec, PP-OCRv6_small_det and PP-OCRv6_small_rec archives from the versioned paddle3.0.0 official inference-model path. The unpinned Hugging Face main-branch fallback has been removed. Exact archive SHA-256 values and per-model manifest/metadata are still required before the model files can be marked verified.",
+      "status": "pending-paddle-model-file-hashes",
       "localSha256": "3840c5c0c61c294264d2dd77b8777be6ddd90121ef4e0e64abcd22edea581d6e",
       "localPath": "licenses/assets/paddle-models-Apache-2.0.txt"
     },
     {
-      "id": "cdn-fallbacks",
-      "name": "CDN fallback copies (jsDelivr, cdnjs, unpkg)",
-      "version": "same versions as the bundled packages",
-      "kind": "distribution",
-      "licence": "Identical to the bundled package licences",
-      "copyright": "Respective package authors",
-      "source": "https://cdn.jsdelivr.net",
-      "proofUrl": null,
-      "file": null,
-      "distributed": false,
-      "note": "The previous inventory mentioned a Fabric 5.3.1 CDN fallback against a 5.3.0 lockfile pin. The current lockfile pins Fabric 7.4.0, and a source scan did not find a corresponding Fabric 5.3.1 CDN URL. Treat that earlier entry as historical until the actual deployed URLs are verified; remove unused fallback references rather than assuming they remain active.",
-      "status": "pending-exact-cdn-fallback-version-inventory",
-      "localSha256": null,
-      "localPath": null
-    },
-    {
-      "id": "pdf-editor-embedded-cdn-libraries",
-      "name": "Standalone PDF Editor CDN libraries",
-      "version": "PDF.js 3.11.174; pdf-lib 1.17.1; JSZip 3.10.1; Tesseract.js 5.0.5",
+      "id": "pdf-editor-vendored-libraries",
+      "name": "PDF Editor locally vendored libraries",
+      "version": "PDF.js 4.8.69; pdf-lib 1.17.1; JSZip 3.10.1; Tesseract.js 5.1.1; Tesseract.js-core 5.1.1",
       "kind": "runtime-library-set",
-      "licence": "Mixed: Apache-2.0; MIT; MIT OR GPL-3.0-or-later",
+      "licence": "Apache-2.0; MIT; MIT OR GPL-3.0-or-later; Apache-2.0; Apache-2.0",
       "copyright": "Respective upstream authors",
-      "source": "https://cdnjs.cloudflare.com",
-      "proofUrl": null,
+      "source": "package-lock.json and scripts/copy-vendor-dependencies.mjs",
+      "proofUrl": "https://github.com/K-21O2O9/Docu-Blend-Studio/blob/main/scripts/copy-vendor-dependencies.mjs",
       "file": null,
-      "distributed": false,
-      "note": "public/pdf-editor.html and its PDF.js worker load these exact versions from cdnjs at runtime. PDF.js 3.11.174 and Tesseract.js 5.0.5 do not match the current package.json/lockfile versions (pdfjs-dist 4.8.69 and tesseract.js 5.1.1). Confirm the actual CDN artifact licences, retain their exact notices and decide whether to align the HTML versions with the lockfile.",
-      "status": "pending-exact-cdn-fallback-version-inventory",
+      "distributed": true,
+      "note": "public/pdf-editor.html now loads PDF.js, pdf-lib, JSZip and Tesseract.js from /vendor paths generated from the exact package-lock versions by scripts/copy-vendor-dependencies.mjs. Their package licence texts are handled by the generated npm third-party notice inventory. Tesseract language packs remain a separate on-demand model-data asset and still require exact per-language hashes and provenance.",
+      "status": "versions-matched-to-lockfile-and-local-vendor-copy",
       "localSha256": null,
       "localPath": null
     }
-  ],
-  "assetRegisterUpdatedAt": "2026-12-08"
+  ]
 }
