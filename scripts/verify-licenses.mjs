@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * PageCraft licence verification.
+ * Docu Blend Studio licence verification.
  *
  * For every installed npm package instance this checks that
  *   (a) the installed version is the version pinned in package-lock.json,
@@ -127,7 +127,7 @@ async function fetchText(url) {
   const response = await fetch(url, {
     redirect: 'follow',
     signal: AbortSignal.timeout(20000),
-    headers: { 'user-agent': 'PageCraft-licence-verifier (+https://github.com/K-21O2O9/Page-Craft-Pro)' }
+    headers: { 'user-agent': 'Docu Blend Studio-licence-verifier (+https://github.com/K-21O2O9/Docu-Blend-Studio)' }
   });
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   const text = await response.text();
@@ -539,13 +539,13 @@ const page = `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<title>PageCraft — License Verification Register</title>
+<title>Docu Blend Studio — License Verification Register</title>
 <link rel="stylesheet" href="/legal.css">
 </head>
 <body>
 <main>
 <nav class="legal-bar" aria-label="Legal documents">
-<a href="/">← PageCraft</a>
+<a href="/">← Docu Blend Studio</a>
 <a href="/terms.html">Terms</a>
 <a href="/privacy.html">Privacy</a>
 <a href="/third-party-notices.html">Notices</a>
