@@ -50,7 +50,9 @@ async function collectPaddleArchive(model) {
       });
       const bytes = Buffer.isBuffer(extracted.stdout) ? extracted.stdout : Buffer.from(extracted.stdout);
       if (!bytes.length) continue;
-      files.push({ path: member, bytes: bytes.length, sha256: sha256(bytes) });
+      const fileRecord = { path: member, bytes: bytes.length, sha256: sha256(bytes) };
+      if (/\\.(yml|yaml)$/i.test(member)) fileRecord.metadataText = bytes.toString("utf8");
+      files.push(fileRecord);
     }
     const sorted = files.slice().sort((a,b) => a.path.localeCompare(b.path));
     return {
@@ -69,7 +71,7 @@ async function collectPaddleArchive(model) {
         licence: "Apache-2.0",
         upstreamProject: "PaddleOCR",
         releasePath: "paddle3.0.0",
-        note: "Archive bytes and every non-empty regular member are hashed. This does not replace review of model metadata, training provenance or applicable terms."
+        note: "Archive bytes and every non-empty regular member are hashed; inference YAML metadata is retained verbatim for review. This does not replace review of model training provenance or applicable terms."
       },
       capturedAt: new Date().toISOString()
     };
