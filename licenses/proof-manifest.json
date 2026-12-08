@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T16:41:15.425Z",
+  "generatedAt": "2026-12-08T16:42:13.127Z",
   "totals": {
     "packages": 212,
     "distributed": 13,
@@ -945,11 +945,11 @@
       "notices": [
         {
           "file": "LICENSE",
-          "sha256": "9015f4bc13f92c5d11869e5d7fbcd0c1fffa1b4d141b961c7b5d09a3a14570c0",
-          "bytes": 25816
+          "sha256": "6be7f7252b18f43712043c7efb8a3e656460df75198a3aaa63f39529bbdd74db",
+          "bytes": 2417
         }
       ],
-      "upstreamNoticeUrl": "https://github.com/Automattic/node-canvas/raw/HEAD/README.md",
+      "upstreamNoticeUrl": "https://github.com/Automattic/node-canvas",
       "distributed": false,
       "lockPath": "node_modules/canvas"
     },
