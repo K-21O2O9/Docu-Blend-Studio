@@ -1168,7 +1168,7 @@
         </div>
       </div>
       <div class="topbar-actions">
-        <button class="home-btn" id="returnToDocu Blend StudioBtn" type="button" aria-label="Return to Docu Blend Studio main menu" title="Return to Docu Blend Studio main menu">
+        <button class="home-btn" id="returnToPageCraftBtn" type="button" aria-label="Return to Docu Blend Studio main menu" title="Return to PageCraft main menu">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/><path d="M9 12h12"/><path d="M4 5v14"/></svg>
           <span>Back to Docu Blend Studio</span>
         </button>
@@ -1494,9 +1494,9 @@
   </div>
 
   <script>
-    /* Return to the Docu Blend Studio workspace when embedded; otherwise open its main page. */
+    /* Return to the PageCraft workspace when embedded; otherwise open its main page. */
     (function () {
-      const button = document.getElementById('returnToDocu Blend StudioBtn');
+      const button = document.getElementById('returnToPageCraftBtn');
       if (!button) return;
       button.addEventListener('click', function () {
         if (window.parent && window.parent !== window) {

@@ -68,7 +68,8 @@ function allowedContentType(value, url) {
   if (!mime || mime === 'application/octet-stream') {
     const ext = url.pathname.split('.').pop()?.toLowerCase();
     const inferred = MIME_BY_EXTENSION[ext];
-    if (inferred) mime = inferred.split(';')[0];
+    if (!inferred) return null;
+    mime = inferred.split(';')[0];
   }
   return ALLOWED_MIME.some(pattern => pattern.test(mime)) ? mime : null;
 }

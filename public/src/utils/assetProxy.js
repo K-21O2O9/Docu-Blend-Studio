@@ -1,6 +1,6 @@
 /*
  * Docu Blend Studio same-origin external asset helper.
- * This is plain browser JavaScript because the uploaded Docu Blend Studio app is a single
+ * This is plain browser JavaScript because the uploaded Studio app is a single
  * HTML application (not a React/Vite project). Keep this file framework-neutral.
  */
 (function (global) {
@@ -100,7 +100,7 @@
     return cssText;
   }
 
-  global.Docu Blend StudioAssetProxy = Object.freeze({
+  global.PageCraftAssetProxy = Object.freeze({
     toProxiedUrl,
     urlToBase64,
     inlineCssFonts,
