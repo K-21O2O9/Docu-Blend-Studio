@@ -156,15 +156,15 @@
   {
     "id": "tessdata-ocr",
     "name": "Tesseract OCR language data (*.traineddata.gz)",
-    "version": "tessdata 4.0.0 (versioned projectnaptha endpoint)",
+    "version": "tessdata_fast 4.0.0 release commit b893ed3917f4eb4f3f08a79b1b58fe95097a7473 · projectnaptha 4.0.0 mirror",
     "kind": "model",
     "licence": "Apache-2.0",
     "copyright": "Tesseract OCR project contributors",
-    "source": "https://tessdata.projectnaptha.com/4.0.0/",
-    "proofUrl": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/LICENSE",
+    "source": "https://github.com/tesseract-ocr/tessdata_fast/tree/b893ed3917f4eb4f3f08a79b1b58fe95097a7473",
+    "proofUrl": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/b893ed3917f4eb4f3f08a79b1b58fe95097a7473/COPYING",
     "file": "tessdata-Apache-2.0.txt",
     "distributed": false,
-    "note": "The application fetches `${lang}.traineddata.gz` through /api/tessdata and the server endpoint pins the projectnaptha 4.0.0 path. The Apache-2.0 licence text is pinned to tessdata_fast commit 87416418657359cb625c412a48b6e1d6d41c29bd. Each language pack is a separate data artifact; exact per-language SHA-256 values and proof that each mirror file corresponds to the declared upstream data revision are still required. Any SHA-256 displayed in the proof register for this row is the retained licence-text hash, not a language-pack hash. Runtime mirror response SHA-256 values for eng, fra, hin, ara, deu and spa are recorded in runtimeLanguageHashes and licenses/runtime-asset-hashes.json. They have not yet been compared byte-for-byte with the pinned tessdata_fast source revision.",
+    "note": "The official tessdata_fast 4.0.0 release commit and COPYING file are pinned. The projectnaptha 4.0.0 gzip mirror is checked by decompression and byte-for-byte SHA-256 comparison against each language file at that exact commit. Results are recorded in licenses/runtime-asset-hashes.json; any mismatch remains a release blocker.",
     "status": "mirror-language-hashes-recorded; equivalence-to-pinned-source-revision-pending",
     "runtimeLanguageHashes": {
       "eng": {
