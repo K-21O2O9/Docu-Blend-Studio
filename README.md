@@ -114,6 +114,7 @@ Hosting-provider deployment settings are separate from this repository. Review p
 - [Supabase production security audit](SUPABASE_AUDIT.md)
 - [Public release checklist](LEGAL_RELEASE_CHECKLIST.md)
 - [Outstanding release blockers](RELEASE_BLOCKERS.md)
+- [Cross-app account deletion runbook](ACCOUNT_DELETION_RUNBOOK.md)
 
 These documents are working notices and engineering records, not a legal opinion, permission from third-party rights holders, security certification or confirmation of every live production setting. The current service model is free, without subscriptions, paid features or advertising. Public release remains blocked until the external legal, licensing and production checks are completed.
 
