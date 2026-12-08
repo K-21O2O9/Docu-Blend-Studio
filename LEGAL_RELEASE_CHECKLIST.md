@@ -56,7 +56,7 @@ This is a release control list, not a legal opinion or certification. It applies
 - [x] Remove excessive anon privileges from studio_files, preserve authenticated SELECT/INSERT/DELETE and folder-only UPDATE, and verify the grants.
 - [x] Update the signup Terms trigger to accept both v1 and v2; verify the deployed function definition.
 - [ ] Enable Supabase leaked-password protection; the security advisor currently reports it disabled.
-- [ ] Reconcile remote Supabase migration history with committed migrations; 20261208101500 was not present in the remote history listing.
+- [x] Reconcile Supabase migration history by re-applying the idempotent folders/Terms migration as 20261208161753_reconcile_studio_folders_terms_v2; see SUPABASE_AUDIT.md. The original 20261208101500 timestamp remains absent, but its schema/policy state is now captured in the recorded reconciliation migration.
 - [ ] Reconcile the live studio-admin Edge Function source with GitHub while preserving legacy Supabase Storage cleanup; verify the deployed version after deployment.
 - [ ] Verify Supabase Auth MFA/email settings, service-role key handling and end-to-end account deletion.
 - [ ] Verify Neon network/role permissions, backups, retention and owner-scoped document access.
