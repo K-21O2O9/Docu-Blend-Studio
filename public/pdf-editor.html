@@ -1290,6 +1290,48 @@
       }
     }
   </style>
+
+<style id="pdf-toolkit-responsive-header">
+/* Responsive PDF toolbar: allow the brand and controls to reflow without overlap. */
+.app-header{height:auto;min-height:var(--header-h);width:100%;max-width:100%;flex-wrap:wrap;align-items:center;row-gap:7px;padding:8px 12px}
+.header-left,.header-center,.header-right{min-width:0;flex-wrap:wrap}
+.header-left{flex:1 1 auto}
+.brand-lockup{min-width:0;max-width:min(48vw,270px);flex:0 1 auto}
+.brand-titles{min-width:0;max-width:100%}
+.brand-name{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.brand-tagline{white-space:nowrap}
+.header-center{flex:0 1 auto}
+.header-right{flex:0 1 auto;justify-content:flex-end}
+#btnHeaderOpenPdf{flex:0 0 auto}
+@media(max-width:760px){
+ .app-header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 8px;padding:8px max(10px,env(safe-area-inset-right)) 8px max(10px,env(safe-area-inset-left))}
+ .header-left{grid-column:1 / -1;width:100%;display:flex;flex-wrap:nowrap;gap:7px}
+ .brand-lockup{flex:1 1 auto;max-width:none;min-width:0;gap:7px}
+ .brand-mark{width:34px;height:34px;flex:0 0 34px}
+ .brand-titles{min-width:0;flex:1 1 auto}
+ .brand-name{font-size:clamp(10px,2.8vw,12.5px);letter-spacing:.035em}
+ .brand-tagline{font-size:9px}
+ #btnHeaderOpenPdf{height:36px;padding:0 10px;font-size:11px}
+ .header-center{grid-column:1;grid-row:2;min-width:0;gap:2px;justify-content:flex-start}
+ .header-right{grid-column:2;grid-row:2;min-width:0;gap:3px;justify-content:flex-end}
+ .header-center .btn,.header-right .btn{flex:0 0 auto}
+ .header-sep{display:none}
+}
+@media(max-width:380px){
+ .app-header{padding-left:8px;padding-right:8px;gap:6px}
+ .header-left{gap:5px}
+ .brand-mark{width:30px;height:30px;flex-basis:30px}
+ .brand-name{font-size:10px;letter-spacing:0}
+ #btnHeaderOpenPdf{padding:0 8px;gap:4px;font-size:10px}
+ .header-center .btn-icon,.header-right .btn-icon{width:30px;height:30px}
+ .header-center,.header-right{gap:1px}
+}
+@media(min-width:761px){
+ .app-header{flex-wrap:nowrap}
+ .brand-lockup{max-width:250px}
+}
+</style>
+
 </head>
 <body>
   <div class="app-shell" id="appShell">
