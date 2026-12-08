@@ -8950,7 +8950,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
               const wanted=comparablePptxText(pptxPlainTextForExport(obj));
               if(!wanted)continue;
               if(nativeText.includes(wanted))continue;
-              // Not every text box PageCraft shows is stored in the slide part: the importer
+              // Not every text box Docu Blend Studio shows is stored in the slide part: the importer
               // also reads the slide's layout and master, and PowerPoint keeps a shape's text
               // in the part that owns the shape. Check the object against the part it came
               // from before calling the text lost, otherwise an untouched inherited text box
@@ -11774,7 +11774,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
       function commitRichChange(){const ed=activeFormattingSurface();if(ed&&S.current){if(S.current.kind==='word')S.current.content=TextFormattingEngine.cleanMarkup(ed);else if(S.current.kind==='slides'){const slide=S.current.slides[S.activeSlide];const obj=slide?.objects?.find(o=>o.id===S.selectedSlideObjectId);if(obj){obj.textHtml=TextFormattingEngine.cleanMarkup(ed);obj.text=(ed.innerText||ed.textContent||'').replace(/ /g,' ');}else{slide.html=TextFormattingEngine.cleanMarkup(ed);slide.text=(ed.innerText||ed.textContent||'').replace(/ /g,' ');}pptxMarkChanged();}scheduleSave();}}
 
       /**
-       * PAGECRAFT TEXT FORMATTING ENGINE
+       * DOCU BLEND STUDIO TEXT FORMATTING ENGINE
        * Separates document styles, selection formatting and future typing attributes.
        * Character formatting is applied to selected text-node slices or to a caret-only
        * insertion marker. No formatting control writes to the editor root element.
