@@ -22,3 +22,8 @@ This is a starting list derived from external hosts referenced in the current ap
 - Check that production legal pages match the repository and that external provider/data-flow statements remain accurate.
 
 Do not publish a release as “security certified” based on these changes. Arrange independent production testing.
+
+
+## OCR language data endpoint
+
+The Tesseract language-data endpoint is fixed to the upstream `tessdata.projectnaptha.com` host, has a 45 MiB stream-size cap and a request timeout. Same-origin use requires no CORS setting. Set `TESSDATA_ALLOWED_ORIGINS` only if a separately hosted trusted frontend must request OCR data; use exact origins separated by commas, never `*`.
