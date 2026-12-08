@@ -243,11 +243,11 @@ if (accuscan && accuscanEvidence) {
   accuscan.status = "runtime-file-sha256-recorded";
 }
 const paddleJs = registry.find((asset) => asset.id === "paddleocr-js");
-const paddleEntry = byId.get("paddleocr-js-esm-entry");
+const paddleEntryEvidence = byId.get("paddleocr-js-esm-entry");
 const paddleGraph = output.moduleGraphs?.paddleocr;
-if (paddleJs && paddleEntry) {
-  paddleJs.entryResponseSha256 = paddleEntry.sha256;
-  paddleJs.entryResponseBytes = paddleEntry.bytes;
+if (paddleJs && paddleEntryEvidence) {
+  paddleJs.entryResponseSha256 = paddleEntryEvidence.sha256;
+  paddleJs.entryResponseBytes = paddleEntryEvidence.bytes;
   paddleJs.moduleGraphComplete = paddleGraph?.complete === true;
   paddleJs.moduleGraphSha256 = paddleGraph?.graphSha256 || null;
   paddleJs.moduleGraphFileCount = paddleGraph?.moduleCount || 0;
