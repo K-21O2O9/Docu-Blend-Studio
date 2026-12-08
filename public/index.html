@@ -12079,35 +12079,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
           if(bytes.byteLength>45*1024*1024)throw new Error('An OCR model exceeded the 45 MB safety limit.');
           return bytes;
         }
-        function buildPaddleModelTar(entries){
-          const encoder=new TextEncoder(),chunks=[];
-          const field=(header,offset,length,value)=>{
-            const bytes=encoder.encode(String(value));
-            header.set(bytes.subarray(0,length),offset);
-          };
-          const octal=(value,width)=>Number(value).toString(8).padStart(width-1,'0')+'\0';
-          for(const entry of entries){
-            const bytes=entry.bytes instanceof Uint8Array?entry.bytes:new Uint8Array(entry.bytes);
-            const header=new Uint8Array(512);
-            field(header,0,100,entry.name);
-            field(header,100,8,octal(0o644,8));
-            field(header,108,8,octal(0,8));
-            field(header,116,8,octal(0,8));
-            field(header,124,12,octal(bytes.byteLength,12));
-            field(header,136,12,octal(0,12));
-            header.fill(32,148,156);
-            field(header,156,1,'0');
-            field(header,257,6,'ustar\0');
-            field(header,263,2,'00');
-            const checksum=header.reduce((sum,value)=>sum+value,0);
-            field(header,148,8,checksum.toString(8).padStart(6,'0')+'\0 ');
-            chunks.push(header,bytes);
-            const padding=(512-(bytes.byteLength%512))%512;
-            if(padding)chunks.push(new Uint8Array(padding));
-          }
-          chunks.push(new Uint8Array(1024));
-          return new Blob(chunks,{type:'application/x-tar'});
-        }
         async function getPaddleModelBlob(modelName){
           const cacheKey=new URL('/__pagecraft_ocr_models_v1/'+encodeURIComponent(modelName)+'.tar',location.origin).href;
           if(typeof caches!=='undefined'){
@@ -12120,13 +12091,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
               }
             }catch(error){console.info('Docu Blend Studio OCR model cache unavailable; downloading a fresh model.',error);}
           }
-          let blob=null,failures=[];
+          let blob=null;
           for(const query of ['?source=pagecraft','?retry='+Date.now()]){
             try{
               const bytes=await fetchPaddleModelBytes(PADDLE_MODEL_BASE+modelName+'_onnx_infer.tar'+query);
               blob=new Blob([bytes],{type:'application/x-tar'});
               break;
-            }catch(error){failures.push(error?.message||String(error));}
+            }catch(error){console.warn('PaddleOCR versioned model archive request failed:',error);}
           }
           if(!blob){
             throw new Error('The versioned Paddle model archive is unavailable. Tesseract fallback will be used; an unpinned Hugging Face model branch is not downloaded.');
