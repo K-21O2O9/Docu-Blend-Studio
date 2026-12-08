@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-08T19:07:30.185Z",
+  "generatedAt": "2026-12-08T19:09:18.393Z",
   "method": "SHA-256 computed from complete HTTP response bytes, following redirects; requested and final URLs are retained.",
   "assets": [
     {
@@ -23,7 +23,7 @@
         "upstreamRevision": "806cd9adc8c6e8abc11c782db1818c990576bebc",
         "note": "The exact gzip mirror bytes are compared byte-for-byte by SHA-256 with the corresponding gzip file at the pinned naptha/tessdata 4.0.0 Git revision."
       },
-      "capturedAt": "2026-12-08T19:06:44.480Z"
+      "capturedAt": "2026-12-08T19:08:17.997Z"
     },
     {
       "id": "tessdata-fra",
@@ -45,7 +45,7 @@
         "upstreamRevision": "806cd9adc8c6e8abc11c782db1818c990576bebc",
         "note": "The exact gzip mirror bytes are compared byte-for-byte by SHA-256 with the corresponding gzip file at the pinned naptha/tessdata 4.0.0 Git revision."
       },
-      "capturedAt": "2026-12-08T19:06:44.580Z"
+      "capturedAt": "2026-12-08T19:08:18.102Z"
     },
     {
       "id": "tessdata-hin",
@@ -67,7 +67,7 @@
         "upstreamRevision": "806cd9adc8c6e8abc11c782db1818c990576bebc",
         "note": "The exact gzip mirror bytes are compared byte-for-byte by SHA-256 with the corresponding gzip file at the pinned naptha/tessdata 4.0.0 Git revision."
       },
-      "capturedAt": "2026-12-08T19:06:44.346Z"
+      "capturedAt": "2026-12-08T19:08:17.938Z"
     },
     {
       "id": "tessdata-ara",
@@ -89,7 +89,7 @@
         "upstreamRevision": "806cd9adc8c6e8abc11c782db1818c990576bebc",
         "note": "The exact gzip mirror bytes are compared byte-for-byte by SHA-256 with the corresponding gzip file at the pinned naptha/tessdata 4.0.0 Git revision."
       },
-      "capturedAt": "2026-12-08T19:06:44.490Z"
+      "capturedAt": "2026-12-08T19:08:18.068Z"
     },
     {
       "id": "tessdata-deu",
@@ -111,7 +111,7 @@
         "upstreamRevision": "806cd9adc8c6e8abc11c782db1818c990576bebc",
         "note": "The exact gzip mirror bytes are compared byte-for-byte by SHA-256 with the corresponding gzip file at the pinned naptha/tessdata 4.0.0 Git revision."
       },
-      "capturedAt": "2026-12-08T19:06:44.600Z"
+      "capturedAt": "2026-12-08T19:08:18.208Z"
     },
     {
       "id": "tessdata-spa",
@@ -133,7 +133,7 @@
         "upstreamRevision": "806cd9adc8c6e8abc11c782db1818c990576bebc",
         "note": "The exact gzip mirror bytes are compared byte-for-byte by SHA-256 with the corresponding gzip file at the pinned naptha/tessdata 4.0.0 Git revision."
       },
-      "capturedAt": "2026-12-08T19:06:44.530Z"
+      "capturedAt": "2026-12-08T19:08:18.410Z"
     },
     {
       "id": "accuscan-model",
@@ -147,7 +147,7 @@
         "upstreamRepository": "https://github.com/shashank11yadav/AccuScan",
         "upstreamRevision": "5d554ed5837308c5d5bf3cae22284be3a2b3738a"
       },
-      "capturedAt": "2026-12-08T19:06:44.762Z"
+      "capturedAt": "2026-12-08T19:08:18.648Z"
     },
     {
       "id": "paddle-PP-OCRv6_tiny_det",
@@ -176,9 +176,9 @@
         "licence": "Apache-2.0",
         "upstreamProject": "PaddleOCR",
         "releasePath": "paddle3.0.0",
-        "note": "Archive bytes and every non-empty regular member are hashed. This does not replace review of model metadata, training provenance or applicable terms."
+        "note": "Archive bytes and every non-empty regular member are hashed; inference YAML metadata is retained verbatim for review. This does not replace review of model training provenance or applicable terms."
       },
-      "capturedAt": "2026-12-08T19:07:11.447Z"
+      "capturedAt": "2026-12-08T19:08:22.092Z"
     },
     {
       "id": "paddle-PP-OCRv6_tiny_rec",
@@ -207,9 +207,9 @@
         "licence": "Apache-2.0",
         "upstreamProject": "PaddleOCR",
         "releasePath": "paddle3.0.0",
-        "note": "Archive bytes and every non-empty regular member are hashed. This does not replace review of model metadata, training provenance or applicable terms."
+        "note": "Archive bytes and every non-empty regular member are hashed; inference YAML metadata is retained verbatim for review. This does not replace review of model training provenance or applicable terms."
       },
-      "capturedAt": "2026-12-08T19:07:29.897Z"
+      "capturedAt": "2026-12-08T19:08:35.626Z"
     },
     {
       "id": "paddle-PP-OCRv6_small_det",
@@ -238,9 +238,9 @@
         "licence": "Apache-2.0",
         "upstreamProject": "PaddleOCR",
         "releasePath": "paddle3.0.0",
-        "note": "Archive bytes and every non-empty regular member are hashed. This does not replace review of model metadata, training provenance or applicable terms."
+        "note": "Archive bytes and every non-empty regular member are hashed; inference YAML metadata is retained verbatim for review. This does not replace review of model training provenance or applicable terms."
       },
-      "capturedAt": "2026-12-08T19:07:04.036Z"
+      "capturedAt": "2026-12-08T19:09:02.270Z"
     },
     {
       "id": "paddle-PP-OCRv6_small_rec",
@@ -269,9 +269,9 @@
         "licence": "Apache-2.0",
         "upstreamProject": "PaddleOCR",
         "releasePath": "paddle3.0.0",
-        "note": "Archive bytes and every non-empty regular member are hashed. This does not replace review of model metadata, training provenance or applicable terms."
+        "note": "Archive bytes and every non-empty regular member are hashed; inference YAML metadata is retained verbatim for review. This does not replace review of model training provenance or applicable terms."
       },
-      "capturedAt": "2026-12-08T19:07:29.998Z"
+      "capturedAt": "2026-12-08T19:09:18.085Z"
     },
     {
       "id": "paddleocr-js-esm-entry",
@@ -286,7 +286,7 @@
         "sourceRevision": "5cf92330404ea5860077b488557bdce2268e980e",
         "note": "Exact versioned entry response is hashed; transitive module graph is recorded separately below."
       },
-      "capturedAt": "2026-12-08T19:07:30.042Z"
+      "capturedAt": "2026-12-08T19:09:18.166Z"
     }
   ],
   "moduleGraphs": {
@@ -294,8 +294,8 @@
       "rootUrl": "https://cdn.jsdelivr.net/npm/@paddleocr/paddleocr-js@0.4.2/+esm",
       "complete": true,
       "moduleCount": 5,
-      "totalBytes": 12396499,
-      "graphSha256": "ee24df6ed368bbfcdfd8a2159c0f2e6b9fe715c216dae517c654cea22c73037f",
+      "totalBytes": 12393814,
+      "graphSha256": "62a41d4a4e53f6b1ae6d5d15f19e5245c6366c9d31ebbecf9135960f7a2b282b",
       "modules": [
         {
           "requestedUrl": "https://cdn.jsdelivr.net/npm/@paddleocr/paddleocr-js@0.4.2/+esm",
@@ -308,8 +308,8 @@
           "requestedUrl": "https://cdn.jsdelivr.net/npm/@techstark/opencv-js@4.10.0-release.1/+esm",
           "resolvedUrl": "https://cdn.jsdelivr.net/npm/@techstark/opencv-js@4.10.0-release.1/+esm",
           "contentType": "application/javascript; charset=utf-8",
-          "bytes": 11807882,
-          "sha256": "aaf40699fa2417af74d3b399fa78349928141f3c9a94300827e671f0b5b4eed8"
+          "bytes": 11805197,
+          "sha256": "19b787834b1390fa39806e2e93ef1d47a31ca8e57ab5a1900e78dc7252ca0df3"
         },
         {
           "requestedUrl": "https://cdn.jsdelivr.net/npm/clipper-lib@6.4.2/+esm",
