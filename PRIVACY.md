@@ -68,7 +68,7 @@ The cloud library is designed to be accessible to the signed-in owner through th
 
 ## 9. Retention and deletion
 
-Docu Blend cloud files are intended to expire seven days after upload, subject to actual scheduled-cleanup operation. Folder records and account records may remain until deleted or no longer needed. Provider logs, backups and diagnostic records may have separate provider-controlled retention periods; no fixed period is promised here.
+Docu Blend cloud files are intended to expire seven days after upload, subject to actual scheduled-cleanup operation. Folder records and account records may remain until deleted or no longer needed. Administrator audit entries may retain the acting administrator email, action, target account identifier, timestamp and limited non-content metadata after account deletion for security and accountability. The operator must set and apply a documented retention period; no fixed period is currently promised. Provider logs, backups and diagnostic records may have separate provider-controlled retention periods.
 
 Users can delete individual cloud files and folders using the account interface. For account closure, correction, access or deletion requests, email **k210209.studios@gmail.com** from the registered account address where possible. The operator will verify the request and explain any information that must be retained. Account-wide deletion across Supabase, Backblaze, Neon, logs and backups must be tested and coordinated; this policy does not promise that one button currently erases every system copy instantly.
 
