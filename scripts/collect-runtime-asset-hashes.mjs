@@ -51,9 +51,9 @@ async function collectModuleGraph(rootUrl) {
     totalBytes += result.bytes.length;
     const specifiers = new Set();
     const patterns = [
-      /\\bfrom\\s*["']([^"']+)["']/g,
-      /\\bimport\\s*["']([^"']+)["']/g,
-      /\\bimport\\s*\\(\\s*["']([^"']+)["']\\s*\\)/g
+      /\bfrom\s*["']([^"']+)["']/g,
+      /\bimport\s*["']([^"']+)["']/g,
+      /\bimport\s*\(\s*["']([^"']+)["']\s*\)/g
     ];
     for (const pattern of patterns) {
       for (const match of code.matchAll(pattern)) specifiers.add(match[1]);
