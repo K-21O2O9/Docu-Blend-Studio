@@ -1,11 +1,15 @@
 import { createHash } from "node:crypto";
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
 import { gunzipSync } from "node:zlib";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
+import os from "node:os";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex");
+const execFileAsync = promisify(execFile);
 const headers = { "user-agent": "Docu-Blend-Studio-asset-evidence/1.0 (+https://github.com/K-21O2O9/Docu-Blend-Studio)" };
 
 async function fetchBytes(url, maxBytes = 100 * 1024 * 1024) {
@@ -25,6 +29,53 @@ async function collect(id, url, licenceEvidence, maxBytes = 100 * 1024 * 1024) {
     licenceEvidence,
     capturedAt: new Date().toISOString()
   };
+}
+
+async function collectPaddleArchive(model) {
+  const url = `${paddleBase}${model}_onnx_infer.tar`;
+  const result = await fetchBytes(url, 45 * 1024 * 1024);
+  const tempDir = await mkdtemp(path.join(os.tmpdir(), "docu-paddle-"));
+  const archivePath = path.join(tempDir, "model.tar");
+  try {
+    await writeFile(archivePath, result.bytes);
+    const listing = await execFileAsync("tar", ["-tf", archivePath], {
+      encoding: "utf8", maxBuffer: 10 * 1024 * 1024, timeout: 120000
+    });
+    const members = listing.stdout.split(/\r?\n/).filter(Boolean);
+    const files = [];
+    for (const member of members) {
+      if (member.endsWith("/")) continue;
+      const extracted = await execFileAsync("tar", ["-xOf", archivePath, "--", member], {
+        encoding: "buffer", maxBuffer: 100 * 1024 * 1024, timeout: 120000
+      });
+      const bytes = Buffer.isBuffer(extracted.stdout) ? extracted.stdout : Buffer.from(extracted.stdout);
+      if (!bytes.length) continue;
+      files.push({ path: member, bytes: bytes.length, sha256: sha256(bytes) });
+    }
+    const sorted = files.slice().sort((a,b) => a.path.localeCompare(b.path));
+    return {
+      id: `paddle-${model}`,
+      requestedUrl: url,
+      resolvedUrl: result.finalUrl,
+      contentType: result.contentType,
+      bytes: result.bytes.length,
+      sha256: sha256(result.bytes),
+      archiveMemberCount: members.length,
+      archiveFileCount: sorted.length,
+      archiveUncompressedBytes: sorted.reduce((sum,file) => sum + file.bytes, 0),
+      archiveFileManifestSha256: sorted.length ? sha256(JSON.stringify(sorted)) : null,
+      archiveFiles: sorted,
+      licenceEvidence: {
+        licence: "Apache-2.0",
+        upstreamProject: "PaddleOCR",
+        releasePath: "paddle3.0.0",
+        note: "Archive bytes and every non-empty regular member are hashed. This does not replace review of model metadata, training provenance or applicable terms."
+      },
+      capturedAt: new Date().toISOString()
+    };
+  } finally {
+    await rm(tempDir, { recursive: true, force: true });
+  }
 }
 
 async function collectModuleGraph(rootUrl) {
@@ -138,12 +189,7 @@ assets.push(await collect(
 ));
 
 const paddleBase = "https://paddle-model-ecology.bj.bcebos.com/paddlex/official_inference_model/paddle3.0.0/";
-const paddleAssets = await Promise.all(["PP-OCRv6_tiny_det", "PP-OCRv6_tiny_rec", "PP-OCRv6_small_det", "PP-OCRv6_small_rec"].map((model) => collect(
-  `paddle-${model}`,
-  `${paddleBase}${model}_onnx_infer.tar`,
-  { licence: "Apache-2.0", upstreamProject: "PaddleOCR", releasePath: "paddle3.0.0", note: "Archive hash establishes the exact bytes fetched from this versioned endpoint, not the archive's internal per-file inventory or training provenance." },
-  45 * 1024 * 1024
-)));
+const paddleAssets = await Promise.all(["PP-OCRv6_tiny_det", "PP-OCRv6_tiny_rec", "PP-OCRv6_small_det", "PP-OCRv6_small_rec"].map(collectPaddleArchive));
 assets.push(...paddleAssets);
 
 const paddleEntryUrl = "https://cdn.jsdelivr.net/npm/@paddleocr/paddleocr-js@0.4.2/+esm";
