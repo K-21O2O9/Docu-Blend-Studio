@@ -1,111 +1,82 @@
-# Docu Blend Studio & K2-X — Terms and Conditions
+# Terms and Conditions — Docu Blend Studio and shared Studio account services
 
 **Effective date:** 8 December 2026  
-**Version:** 2026-12-08-v1  
-**Operator:** K210209 Studios (an independently operated project; not a registered company as of the effective date)  
+**Version:** 2026-12-08-v2  
+**Public operator attribution:** K210209 Studios  
 **Contact:** k210209.studios@gmail.com
 
-These Terms apply to Docu Blend Studio, K2-X, and the shared account and cloud-file services used by those applications (together, the **Service**). Please read them before creating an account or signing in.
+These Terms apply to Docu Blend Studio and the shared Studio account/cloud-library services. K2-X has a service-specific notice in its repository. Read the applicable Privacy Policy before creating an account or using account-only features.
 
-## 1. Agreement and scope
+## 1. Current price and service model
 
-By selecting “I agree” during registration or sign-in, you confirm that you have read and accepted these Terms. Acceptance is recorded against your Studio account ID and applies across Docu Blend Studio and K2-X for this version. You will be asked again if a materially revised version requires renewed acceptance.
+As at the effective date, Docu Blend Studio and K2-X are offered with no user fee, subscription, paid feature or advertising. The current model is intended to make the tools accessible. This is not a promise of perpetual operation, unlimited storage, uninterrupted access or permanent availability. Any material future change will be communicated and handled in accordance with applicable law.
 
-You may browse public pages without an account. An account is required for private cloud storage and other account-only features. You must not use account features unless you accept these Terms.
+## 2. Agreement and eligibility
 
-## 2. Eligibility and permission
+By selecting “I agree” during registration or sign-in, you confirm that you have reviewed these Terms. Terms acceptance is recorded against the Studio account and may apply across the Studio applications. A materially revised version may require renewed acceptance before account features continue.
 
-You must be legally able to enter into these Terms where you live. If you are under 18, you may use the Service only with permission from a parent or legal guardian, and you must follow any additional age requirements that apply in your country. Do not create an account on behalf of another person without authority.
+You must be legally able to enter into these Terms where you live. If you are under 18, obtain parent or legal guardian permission and follow any additional age or consent requirements that apply. Do not create an account for another person without authority.
 
-## 3. Your account
+## 3. Accounts and security
 
-You are responsible for providing an email address you control, keeping your password confidential, protecting access to your device, and notifying us promptly if you believe your account has been accessed without permission. You are responsible for activity carried out through your account, except to the extent applicable law provides otherwise.
+Provide an email address you control, protect your password and device, and notify the operator if you suspect unauthorised access. Do not share credentials, bypass access controls or attempt to access another user's account. Users are responsible for activity through their account except where applicable law provides otherwise.
 
-Do not share your password or attempt to access another user's account. We may require verification or temporarily restrict account access to protect users, files, or the Service.
+## 4. Cloud files and limits
 
-## 4. Cloud files, folders and expiry
+The Studio cloud library is shared between Docu Blend Studio and K2-X and is intended to be restricted to the signed-in account owner. Docu Blend Studio cloud-file objects are stored in Backblaze B2 and related metadata/authentication records use Supabase services.
 
-The account library is private to the signed-in account and is shared between Docu Blend Studio and K2-X. The Service currently provides a default allocation of 50 MiB per account and a maximum individual file size of 50 MiB. Allocations and limits may change for operational, security, or capacity reasons; the limits displayed in the account panel apply.
+The current Docu Blend Studio account interface has a default quota of 50 MiB per account and a maximum file size of 50 MiB. **Docu Blend Studio cloud files are intended to expire seven days after upload.** Folders do not expire automatically. Files may be removed earlier by their owner or where reasonably required for security, legal compliance or service operation. Deleted/expired content may not be recoverable. The library is not an archival or backup service; keep your own copy of important work.
 
-**Files expire seven days after upload.** A file may also be deleted earlier by its owner or where removal is reasonably required for security, legal compliance, or service operation. Expired or deleted files may be permanently removed and may not be recoverable. The cloud library is not an archival or backup service. Download important work before the expiry date and keep your own backup.
+K2-X document records are stored separately in Neon PostgreSQL and do not inherit the Docu Blend seven-day Backblaze file-expiry rule. K2-X users should delete documents they no longer need and request account-wide deletion by contacting the operator.
 
-Folders are organisational labels stored separately from files and do not expire automatically. Files placed inside a folder still expire seven days after upload. Deleting a folder does not delete its files; those files remain in the library as unfiled items. Deleting a file does not delete its folder.
+Limits and availability may change for operational, security or capacity reasons. Do not use the service as the sole copy of essential records.
 
-You authorise the Service and its infrastructure providers to store, retrieve, transmit, and make available your selected files between your own signed-in Studio sessions and applications solely to provide the cloud-library features you request.
+## 5. Your content and intellectual property
 
-## 5. Your content and responsibilities
+You retain rights you already hold in documents, text, images, scans and other content you upload, create or edit. You are responsible for ensuring that you have permission to use and upload content, including other people's personal or confidential information.
 
-You retain the rights you already hold in files, text, images, scans, and other material that you upload, create, or edit (**User Content**). You are responsible for ensuring that you have the legal rights and permissions needed to use and upload User Content.
-
-You must not upload information that you are not authorised to store or process, including another person's confidential or personal information without a valid legal basis or permission. You are responsible for checking documents before sharing, publishing, submitting, or relying on them.
-
-We do not claim ownership of your User Content. The limited permission in section 4 allows the Service to process and store it only as needed to operate the features you choose.
+You give the service only the limited permission needed to receive, store, process, transmit and display the content for features you request. The operator does not claim ownership of your User Content. The operator's original materials and third-party components remain subject to their respective rights and licences.
 
 ## 6. Acceptable use
 
-You must not use the Service to:
-- break the law or infringe another person's copyright, privacy, confidentiality, or other rights;
-- create or distribute malware, phishing material, fraudulent records, forged documents, or deceptive content;
-- upload unlawful, abusive, harmful, or malicious files;
-- bypass authentication, account quotas, file ownership checks, expiry controls, or other security measures;
-- probe, disrupt, overload, reverse engineer, or interfere with the Service or its infrastructure;
-- use automated or high-volume activity that harms availability or creates unreasonable infrastructure costs.
+Do not use the service to break the law; infringe copyright, trademarks, privacy, confidentiality or other rights; create malware, phishing, forged or deceptive documents; upload malicious or unlawful files; bypass authentication or quotas; probe or disrupt infrastructure; or generate traffic that harms service availability or creates unreasonable costs.
 
-We may investigate suspected misuse and take proportionate action to protect users, rights holders, the Service, or infrastructure.
+The operator may take proportionate steps to investigate misuse, protect users and rights holders, comply with law or maintain the service.
 
-## 7. Editing, OCR, AI and exports
+## 7. Document editing, OCR and AI outputs
 
-The Service may provide document editing, scanning, OCR, conversion, AI-assisted processing, and export features. These features can produce errors, omissions, altered formatting, missing fonts, inaccurate recognition, or incomplete output. Some formats and advanced features may not round-trip perfectly.
+Editing, OCR, conversion and AI features can produce inaccurate recognition, omissions, altered formatting, missing fonts, incomplete exports or factual errors. AI output is not legal, financial, medical, academic or other professional advice. Review important output before signing, filing, publishing, submitting or relying on it. Do not treat a quality check as independent fact verification.
 
-You must review important results before signing, filing, publishing, submitting, or relying on them. Do not treat generated or converted output as legal, financial, medical, academic, or other professional advice. Where you use an AI feature, the content you submit may be processed by the model provider selected in that feature; the relevant provider's terms and privacy practices may also apply.
+When using browser-local AI, model files may be downloaded to your device. When using a cloud AI provider, prompts and relevant document text may be sent to that provider. The Privacy Policy describes the possible providers and data flows. Do not submit confidential material to a provider unless you have the right to do so and accept that provider's terms.
 
 ## 8. Third-party services and availability
 
-The Service relies on third-party hosting, authentication, database, file-storage, network, and software providers, including Render and Supabase. Those providers may process technical information and User Content as needed to operate the Service. Their infrastructure, outages, policies, or limits may affect availability.
+The service depends on hosting, identity, database, file-storage, AI, network, software and model providers. Third-party outages, policy changes, region choices, limits or service termination may affect the service. The operator may maintain, change, restrict, suspend or discontinue a feature. No uninterrupted availability or compatibility with every device, browser or file type is promised.
 
-We may update, maintain, restrict, suspend, or discontinue parts of the Service. We do not promise uninterrupted availability, permanent storage, or compatibility with every device, browser, or file.
+## 9. Privacy
 
-## 9. Intellectual property
+The Privacy Policy explains categories of personal information, uploaded content, technical information, providers, purposes, retention and user requests. It is available at [Privacy Policy](https://docu-blend-studio.onrender.com/privacy.html). It should be read with these Terms.
 
-The Service's branding, original interface, and original materials remain with their respective rights holders. Open-source libraries, fonts, icons, and other third-party components remain subject to their own licences and notices. These Terms do not transfer ownership of those materials or grant rights beyond ordinary use of the Service.
+## 10. Suspension and termination
 
-Third-party product and file-format names are used to describe compatibility. Unless expressly stated otherwise, the Service is not affiliated with or endorsed by those third parties.
+You may stop using the service and sign out at any time. You can delete individual files or documents where the interface supports it. For account closure or account-wide deletion, contact **k210209.studios@gmail.com**. Some information may remain for a limited period in backups, logs or where required/permitted by law. The operator will explain any material limitation on a deletion request.
 
-## 10. Security and account actions
+## 11. Disclaimers and liability
 
-We use access controls intended to keep cloud files private to their owners. No online service can guarantee complete security. You should use a strong, unique password and keep backups of important files.
+The service is a productivity tool, not a document-custody service, professional adviser, accountant, medical provider, legal adviser or verification service. You are responsible for reviewing output and retaining backups.
 
-We may suspend or limit an account where reasonably necessary to investigate suspected unauthorised access, prevent abuse, respond to a security incident, comply with law, or protect the Service. Where appropriate and lawful, we will provide an explanation or a way to contact support.
+To the maximum extent permitted by applicable law, the service is provided on an “as available” basis and without warranties that may lawfully be excluded. Nothing in these Terms excludes mandatory statutory rights, consumer protections or liabilities that cannot legally be excluded or limited, including liability where exclusion is prohibited by law.
 
-## 11. Privacy
+## 12. Changes
 
-The Privacy Policy explains the categories of account information, file metadata, cloud-stored content, and technical information that may be processed, together with the purposes and relevant service providers. It is available at **[Privacy Policy](https://docu-blend-studio.onrender.com/privacy.html)**. The Privacy Policy forms part of the information provided about the Service and should be read with these Terms.
+The current version and effective date will be shown on the public Terms page. Material changes will be highlighted and may require renewed acceptance. You may stop using account features if you do not agree to revised Terms.
 
-## 12. No professional advice; disclaimers
+## 13. Governing law and contact
 
-The Service is a productivity tool. It is not a document-custody service, legal adviser, accountant, medical provider, or professional verification service. You are responsible for independently verifying important documents and retaining your own copies.
+These Terms are intended to operate consistently with the laws of Mauritius and any mandatory law that applies in the user's country. Nothing here removes a right that cannot legally be waived. The appropriate legal identity of the operator and any additional disclosures must be confirmed with qualified advice.
 
-To the maximum extent permitted by applicable law, the Service is provided on an “as available” basis and without warranties that may lawfully be excluded. Nothing in these Terms excludes a consumer right, statutory guarantee, or remedy that cannot legally be excluded.
+**Public operator attribution:** K210209 Studios  
+**Contact:** k210209.studios@gmail.com  
+**Version:** 2026-12-08-v2
 
-## 13. Liability
-
-To the maximum extent permitted by applicable law, we are not responsible for indirect or consequential losses, loss of opportunity, or loss of data resulting from use of the Service, an outage, an expired file, or an export or conversion error. This does not exclude or limit liability where applicable law prohibits that exclusion or limitation, including liability for fraud or for death or personal injury caused by negligence where such limitation is unlawful.
-
-## 14. Changes to the Service or these Terms
-
-We may change the Service or these Terms to reflect new features, security requirements, operational changes, or legal requirements. The current version and effective date will be shown on this page. Where renewed agreement is required, the Service will ask you to accept the revised version before account access continues. You may decline; in that case you must stop using account features and may sign out.
-
-## 15. Suspension and termination
-
-You may stop using the Service and sign out at any time. Account closure or deletion requests can be sent to the contact email below. Deleting an account may permanently delete its cloud files and related records. We may retain limited information where required by law or reasonably necessary for security, dispute resolution, or compliance.
-
-## 16. Governing law and contact
-
-These Terms are intended to be interpreted consistently with the laws of Mauritius, subject to mandatory consumer, privacy, and other protections that apply in your country. Nothing here removes a right you cannot legally waive.
-
-**Service operator:** K210209 Studios (independently operated project; not a registered company as of the effective date)  
-**Email:** k210209.studios@gmail.com  
-**Effective date:** 8 December 2026  
-**Version:** 2026-12-08-v1
-
-These Terms describe the Service as currently configured. They are not legal advice and should be reviewed by a qualified legal adviser before being relied upon as a complete statement of the operator's legal obligations.
+These Terms are a working user notice, not legal advice or a guarantee that all legal requirements have been met. Obtain review from a qualified Mauritius legal adviser before public production release.

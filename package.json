@@ -1,15 +1,15 @@
 {
-  "name": "pagecraft",
+  "name": "docu-blend-studio",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "PageCraft document editor source code and local Node.js runtime.",
+  "description": "Docu Blend Studio browser-based document, PDF, presentation, spreadsheet and image editing workspace.",
   "scripts": {
     "build": "node ./scripts/check-inline-scripts.mjs && node ./scripts/prepare-public.mjs && tailwindcss -c tailwind.config.cjs -i ./src/tailwind.css -o ./public/vendor/tailwind.css --minify && node ./scripts/copy-vendor-dependencies.mjs && node ./scripts/collect-third-party-licenses.mjs",
     "dev": "npm run build && node server.mjs",
     "start": "node server.mjs",
     "cleanup:expired": "node ./scripts/expire-backblaze.mjs",
-    "check": "node ./scripts/check-inline-scripts.mjs && node --check ./public/account-client.js && node ./scripts/check-project.mjs && node ./scripts/test-document-integrity.mjs && node ./scripts/test-pptx-native-text.mjs && node ./scripts/test-pptx-export.mjs && node ./scripts/test-pptx-content-fidelity.mjs && node ./scripts/test-pptx-resource-guard.mjs && node ./scripts/test-server-integration.mjs && node ./scripts/test-pptx-assets.mjs",
+    "check": "node --input-type=module --check < ./functions/api/proxy.js && node --input-type=module --check < './functions/api/tessdata/[lang].js' && node --check ./server.mjs && node ./scripts/check-inline-scripts.mjs && node --check ./public/account-client.js && node ./scripts/check-project.mjs && node ./scripts/test-document-integrity.mjs && node ./scripts/test-pptx-native-text.mjs && node ./scripts/test-pptx-export.mjs && node ./scripts/test-pptx-content-fidelity.mjs && node ./scripts/test-pptx-resource-guard.mjs && node ./scripts/test-server-integration.mjs && node ./scripts/test-pptx-assets.mjs && node ./scripts/test-proxy-security.mjs && node ./scripts/test-account-deletion.mjs",
     "test:pptx": "node ./scripts/test-pptx-export.mjs",
     "test:pptx:content": "node ./scripts/test-pptx-content-fidelity.mjs",
     "test:assets": "node ./scripts/test-pptx-assets.mjs",
@@ -17,30 +17,36 @@
     "test:server": "node ./scripts/test-server-integration.mjs",
     "licenses": "node ./scripts/collect-third-party-licenses.mjs",
     "licenses:verify": "node ./scripts/verify-licenses.mjs",
-    "licenses:fetch": "node ./scripts/verify-licenses.mjs --fetch-missing"
+    "licenses:fetch": "node ./scripts/verify-licenses.mjs --fetch-missing",
+    "vendor:copy": "node scripts/copy-vendor-dependencies.mjs",
+    "security:audit": "npm audit --audit-level=high",
+    "test:vendor": "node ./scripts/test-vendor-dependencies.mjs"
   },
   "dependencies": {
     "@fortawesome/fontawesome-free": "6.4.0",
     "downloadjs": "1.4.7",
-    "fabric": "5.3.0",
+    "fabric": "7.4.0",
     "jszip": "3.10.1",
-    "mammoth": "1.8.0",
+    "mammoth": "1.13.1",
     "onnxruntime-web": "1.31.1",
     "pdf-lib": "1.17.1",
-    "pdfjs-dist": "3.11.174",
+    "pdfjs-dist": "4.8.69",
     "pptxgenjs": "4.0.0",
     "tesseract.js": "5.1.1",
     "tesseract.js-core": "5.1.1",
     "utif": "3.1.0",
-    "xlsx": "0.18.5"
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
   },
   "devDependencies": {
     "tailwindcss": "3.4.17"
   },
   "engines": {
-    "node": ">=20.0.0",
+    "node": ">=20",
     "npm": ">=10.0.0"
   },
-  "author": "K210209",
-  "license": "SEE LICENSE IN LICENSE"
+  "author": "K210209 (public project attribution)",
+  "license": "SEE LICENSE IN LICENSE",
+  "overrides": {
+    "image-size": "2.0.3"
+  }
 }

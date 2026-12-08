@@ -1,5 +1,6 @@
 const MAX_BYTES = 25 * 1024 * 1024;
 const MAX_REDIRECTS = 3;
+const FETCH_TIMEOUT_MS = 15000;
 const REDIRECT_CODES = new Set([301, 302, 303, 307, 308]);
 const ALLOWED_MIME = [
   /^image\//i,
@@ -15,17 +16,57 @@ const MIME_BY_EXTENSION = {
   wasm: 'application/wasm', onnx: 'application/octet-stream', gz: 'application/gzip'
 };
 
+function proxyError(message, status = 400) {
+  return Object.assign(new Error(message), { status });
+}
+
 function json(data, status = 200, extra = {}) {
   return new Response(JSON.stringify(data), {
     status,
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
-      'Access-Control-Allow-Origin': '*',
       'Cache-Control': 'no-store',
       'X-Content-Type-Options': 'nosniff',
+      'Referrer-Policy': 'no-referrer',
       ...extra
     }
   });
+}
+
+function configuredHosts(env) {
+  const raw = String(env?.ASSET_PROXY_ALLOWED_HOSTS || '');
+  const hosts = raw.split(',').map(value => value.trim().toLowerCase()).filter(Boolean);
+  if (!hosts.length) {
+    throw proxyError('Asset proxy is disabled until ASSET_PROXY_ALLOWED_HOSTS is configured.', 503);
+  }
+  const valid = hosts.every(host =>
+    host.length <= 253 &&
+    /^[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?$/.test(host) &&
+    !host.includes('..') &&
+    !host.includes('*') &&
+    !host.startsWith('.') &&
+    !host.endsWith('.')
+  );
+  if (!valid) throw proxyError('ASSET_PROXY_ALLOWED_HOSTS must contain exact hostnames only (no schemes, paths or wildcards).', 503);
+  return [...new Set(hosts)];
+}
+
+function corsHeaders(request, env) {
+  const origin = request.headers.get('Origin');
+  const ownOrigin = new URL(request.url).origin;
+  if (!origin || origin === ownOrigin) return {};
+  const allowed = String(env?.ASSET_PROXY_ALLOWED_ORIGINS || '')
+    .split(',')
+    .map(value => value.trim())
+    .filter(Boolean);
+  if (!allowed.includes(origin)) throw proxyError('Cross-origin asset proxy requests are not permitted.', 403);
+  return {
+    'Access-Control-Allow-Origin': origin,
+    'Access-Control-Allow-Methods': 'GET, HEAD, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type',
+    'Access-Control-Max-Age': '86400',
+    'Vary': 'Origin'
+  };
 }
 
 function isIPv4Literal(host) {
@@ -35,32 +76,30 @@ function isIPv4Literal(host) {
 function isSafePublicHostname(hostname) {
   const host = String(hostname || '').toLowerCase().replace(/\.$/, '');
   if (!host || host.length > 253) return false;
-  // Reject all literal IPs (including IPv6), localhost, single-label names,
-  // and common private/special-use DNS suffixes.
   if (host.includes(':') || host.startsWith('[') || isIPv4Literal(host)) return false;
   if (!host.includes('.') || !/^[a-z0-9.-]+$/.test(host)) return false;
   if (host.startsWith('.') || host.endsWith('.') || host.includes('..')) return false;
   const blockedSuffixes = ['.localhost', '.local', '.internal', '.home', '.lan', '.test', '.invalid', '.example'];
   if (blockedSuffixes.some(suffix => host === suffix.slice(1) || host.endsWith(suffix))) return false;
-  if (host === 'localhost' || host === 'metadata.google.internal') return false;
-  return true;
+  return host !== 'localhost' && host !== 'metadata.google.internal';
 }
 
 function validateTarget(raw, allowlist) {
   let target;
-  try { target = new URL(raw); } catch { throw new Error('Invalid target URL.'); }
-  if (!['http:', 'https:'].includes(target.protocol)) throw new Error('Only HTTP and HTTPS asset URLs are supported.');
-  if (target.username || target.password) throw new Error('URLs containing credentials are blocked.');
-  if (target.port && !((target.protocol === 'http:' && target.port === '80') || (target.protocol === 'https:' && target.port === '443'))) {
-    throw new Error('Non-standard destination ports are blocked.');
-  }
-  if (!isSafePublicHostname(target.hostname)) throw new Error('Private, local, or IP-literal hosts are blocked.');
+  try { target = new URL(raw); }
+  catch { throw proxyError('Invalid target URL.'); }
 
-  if (allowlist.length) {
-    const host = target.hostname.toLowerCase();
-    const allowed = allowlist.some(domain => host === domain || host.endsWith('.' + domain));
-    if (!allowed) throw new Error('This asset host is not in ASSET_PROXY_ALLOWED_HOSTS.');
+  if (target.protocol !== 'https:') throw proxyError('Only HTTPS asset URLs are supported.', 403);
+  if (target.username || target.password) throw proxyError('URLs containing credentials are blocked.', 403);
+  if (target.port && !((target.protocol === 'http:' && target.port === '80') || (target.protocol === 'https:' && target.port === '443'))) {
+    throw proxyError('Non-standard destination ports are blocked.', 403);
   }
+  if (!isSafePublicHostname(target.hostname)) throw proxyError('Private, local, or IP-literal hosts are blocked.', 403);
+
+  const host = target.hostname.toLowerCase().replace(/\.$/, '');
+  // Exact matching deliberately avoids trusting arbitrary user-controlled subdomains.
+  if (!allowlist.includes(host)) throw proxyError('This exact asset hostname is not in ASSET_PROXY_ALLOWED_HOSTS.', 403);
+
   target.hash = '';
   return target;
 }
@@ -77,7 +116,7 @@ function allowedContentType(value, url) {
 
 async function readLimited(response, maxBytes) {
   const declared = Number(response.headers.get('content-length') || 0);
-  if (declared > maxBytes) throw new Error('Asset exceeds the proxy size limit.');
+  if (declared > maxBytes) throw proxyError('Asset exceeds the proxy size limit.', 413);
   if (!response.body) return new Uint8Array();
 
   const reader = response.body.getReader();
@@ -90,7 +129,7 @@ async function readLimited(response, maxBytes) {
       total += part.value.byteLength;
       if (total > maxBytes) {
         await reader.cancel('Asset size limit exceeded.');
-        throw new Error('Asset exceeds the proxy size limit.');
+        throw proxyError('Asset exceeds the proxy size limit.', 413);
       }
       chunks.push(part.value);
     }
@@ -104,71 +143,83 @@ async function readLimited(response, maxBytes) {
   return output;
 }
 
+async function upstreamFetch(url, options = {}) {
+  return fetch(url, {
+    ...options,
+    signal: options.signal || AbortSignal.timeout(FETCH_TIMEOUT_MS)
+  });
+}
+
 async function fetchWithValidatedRedirects(initialUrl, maxBytes, allowlist) {
   let target = validateTarget(initialUrl, allowlist);
   for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
-    const response = await fetch(target.href, {
+    const response = await upstreamFetch(target.href, {
       method: 'GET',
       redirect: 'manual',
       headers: {
         'Accept': 'image/*,font/*,text/css,application/octet-stream,application/wasm,application/gzip;q=0.8,*/*;q=0.5',
-        'User-Agent': 'PageCraft-Asset-Proxy/1.0'
+        'User-Agent': 'Docu-Blend-Studio-Asset-Proxy/1.0'
       },
       cf: { cacheEverything: true, cacheTtl: 86400 }
     });
 
     if (REDIRECT_CODES.has(response.status)) {
       const location = response.headers.get('location');
-      if (!location) throw new Error('The asset host returned an invalid redirect.');
-      if (hop === MAX_REDIRECTS) throw new Error('The asset host redirected too many times.');
-      try { target = validateTarget(new URL(location, target).href, allowlist); }
-      catch (error) { throw new Error('Blocked redirect: ' + error.message); }
+      if (!location) throw proxyError('The asset host returned an invalid redirect.', 502);
+      if (hop === MAX_REDIRECTS) throw proxyError('The asset host redirected too many times.', 502);
+      target = validateTarget(new URL(location, target).href, allowlist);
       continue;
     }
 
     return { response, target };
   }
-  throw new Error('The asset host redirected too many times.');
+  throw proxyError('The asset host redirected too many times.', 502);
 }
 
 export async function onRequest(context) {
   const { request, env } = context;
-  const cors = {
-    'Access-Control-Allow-Origin': '*',
-    'Access-Control-Allow-Methods': 'GET, HEAD, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type',
-    'Access-Control-Max-Age': '86400',
-    'Vary': 'Origin'
-  };
+  let cors;
+  let allowlist;
+  try {
+    cors = corsHeaders(request, env);
+    allowlist = configuredHosts(env);
+  } catch (error) {
+    return json({ error: error.message }, error.status || 503);
+  }
 
-  if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
-  if (request.method !== 'GET' && request.method !== 'HEAD') return json({ error: 'Method not allowed.' }, 405, { ...cors, Allow: 'GET, HEAD, OPTIONS' });
+  if (request.method === 'OPTIONS') {
+    return new Response(null, { status: 204, headers: { ...cors, 'Allow': 'GET, HEAD, OPTIONS' } });
+  }
+  if (request.method !== 'GET' && request.method !== 'HEAD') {
+    return json({ error: 'Method not allowed.' }, 405, { ...cors, Allow: 'GET, HEAD, OPTIONS' });
+  }
 
   const incoming = new URL(request.url);
   const rawTarget = incoming.searchParams.get('url');
   if (!rawTarget) return json({ error: 'Missing ?url= parameter.' }, 400, cors);
 
-  const allowlist = String(env?.ASSET_PROXY_ALLOWED_HOSTS || '').split(',')
-    .map(value => value.trim().toLowerCase().replace(/^\.+|\.+$/g, ''))
-    .filter(Boolean);
-
   let target;
   try { target = validateTarget(rawTarget, allowlist); }
-  catch (error) { return json({ error: error.message }, 403, cors); }
+  catch (error) { return json({ error: error.message }, error.status || 403, cors); }
 
   try {
-    // HEAD requests are handled separately; the content body is never downloaded.
     if (request.method === 'HEAD') {
-      const response = await fetch(target.href, {
-        method: 'HEAD', redirect: 'error',
-        headers: { 'Accept': 'image/*,font/*,text/css,application/octet-stream,application/wasm,*/*;q=0.5' },
-        cf: { cacheEverything: true, cacheTtl: 86400 }
+      const response = await upstreamFetch(target.href, {
+        method: 'HEAD',
+        redirect: 'error',
+        headers: { 'Accept': 'image/*,font/*,text/css,application/octet-stream,application/wasm,*/*;q=0.5' }
       });
       if (!response.ok) return json({ error: 'Upstream asset request failed.' }, response.status, cors);
       const mime = allowedContentType(response.headers.get('content-type'), target);
       if (!mime) return json({ error: 'The upstream resource is not an allowed asset type.' }, 415, cors);
       if (env?.ASSET_PROXY_IMAGE_ONLY && !mime.startsWith('image/')) return json({ error: 'This endpoint only accepts image assets.' }, 415, cors);
-      const headers = new Headers({ ...cors, 'Content-Type': mime, 'Cache-Control': 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800', 'X-Content-Type-Options': 'nosniff' });
+      const headers = new Headers({
+        ...cors,
+        'Content-Type': mime,
+        'Cache-Control': 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800',
+        'X-Content-Type-Options': 'nosniff',
+        'Referrer-Policy': 'no-referrer'
+      });
       const length = response.headers.get('content-length');
       if (length) headers.set('Content-Length', length);
       return new Response(null, { status: 200, headers });
@@ -184,8 +235,7 @@ export async function onRequest(context) {
     let bytes;
     try { bytes = await readLimited(upstream, MAX_BYTES); }
     catch (error) {
-      const status = /size limit/i.test(error.message) ? 413 : 502;
-      return json({ error: error.message || 'Could not read upstream asset.' }, status, cors);
+      return json({ error: error.message || 'Could not read upstream asset.' }, error.status || 502, cors);
     }
     if (!bytes.byteLength) return json({ error: 'The upstream asset was empty.' }, 502, cors);
 
@@ -194,15 +244,11 @@ export async function onRequest(context) {
       'Content-Type': mime,
       'Cache-Control': 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800',
       'X-Content-Type-Options': 'nosniff',
-      'Cross-Origin-Resource-Policy': 'cross-origin'
+      'Referrer-Policy': 'no-referrer'
     });
-    const etag = upstream.headers.get('etag');
-    const modified = upstream.headers.get('last-modified');
-    if (etag) headers.set('ETag', etag);
-    if (modified) headers.set('Last-Modified', modified);
     return new Response(bytes, { status: 200, headers });
   } catch (error) {
-    // Do not expose upstream URLs, credentials, or runtime internals in public errors.
-    return json({ error: 'The asset could not be fetched. The host may be unavailable or may block automated requests.' }, 502, cors);
+    const status = error.status || (error.name === 'TimeoutError' ? 504 : 502);
+    return json({ error: error.message || 'Could not retrieve the asset.' }, status, cors);
   }
 }

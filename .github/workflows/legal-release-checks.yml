@@ -1,0 +1,26 @@
+name: Legal release checks
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - legal-security-hardening-2026-12-08
+
+permissions:
+  contents: read
+
+jobs:
+  docu-blend-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm install --no-audit --no-fund
+      - name: Run project checks and regression tests
+        run: npm run check
+      - name: Build production assets and third-party notices
+        run: npm run build

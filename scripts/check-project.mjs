@@ -104,7 +104,7 @@ for (const token of progressPanelChecks) {
 const pptxRecoveryChecks = [
   "const isPptxBlob=String(blob.type||'').split(';')[0].toLowerCase()",
   "if(!isPptxBlob)",
-  "const approved=confirm('PageCraft could not complete the source-preserving PowerPoint export:",
+  "const approved=confirm('Docu Blend Studio could not complete the source-preserving PowerPoint export:",
   "const rebuilt=await makePPTX(c.slides||[],c.slideSettings||{})",
   "mergePptxSlidesPreservingSource(c.pptxBuffer,rebuilt)",
   "A standalone compatibility deck was generated.",
@@ -258,8 +258,8 @@ for (const token of pptxImageChecks) {
 }
 
 
-if (!html.includes("const deltaImage=actualImages.find(o=>/^PageCraft Edited Elements - Slide /i.test(String(o.name||'')))") ||
-    !html.includes("PageCraft visual edit layer by name") ||
+if (!html.includes("const deltaImage=actualImages.find(o=>/^Docu Blend Studio Edited Elements - Slide /i.test(String(o.name||'')))") ||
+    !html.includes("Docu Blend Studio visual edit layer by name") ||
     !html.includes("if(!hasVisualDelta){")) {
   throw new Error("PPTX round-trip validation must identify composed visual edit layers while keeping importer-only mismatches non-fatal.");
 }
@@ -278,7 +278,7 @@ if (!html.includes("generatePptxBlobFromZip") || !html.includes("outputType:'uin
 if (!html.includes("ZIP end-of-central-directory record is missing") || !html.includes("PowerPoint export byte mismatch")) {
   throw new Error("PowerPoint ZIP byte-integrity verification is missing.");
 }
-for (const required of ["/api/proxy?url=", "/vendor/pdfjs/pdf.worker.min.js", "/api/tessdata/", "PageCraftAssetProxy", "/src/utils/documentIntegrity.js", "renderMissingPdfTextEdits", "modifiedPageNumbers", "recognitionQueue", "saveTargetHandle"]) {
+for (const required of ["/api/proxy?url=", "/vendor/pdfjs/pdf.min.mjs", "/vendor/pdfjs/pdf.worker.min.mjs", "/api/tessdata/", "PageCraftAssetProxy", "/src/utils/documentIntegrity.js", "renderMissingPdfTextEdits", "modifiedPageNumbers", "recognitionQueue", "saveTargetHandle"]) {
   if (!html.includes(required)) throw new Error(`The HTML integration is missing ${required}`);
 }
 
@@ -504,4 +504,4 @@ if (!html.includes("const partTextCache=new Map(),slideParts=[]")) {
   throw new Error("Package part text must be cached across the validation pass.");
 }
 
-console.log("PageCraft source checks passed.");
+console.log("Docu Blend Studio source checks passed.");

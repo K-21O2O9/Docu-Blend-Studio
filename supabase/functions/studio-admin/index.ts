@@ -36,19 +36,56 @@ Deno.serve(async (request: Request) => {
     return respond({ error: "A verified administrator account is required" }, 403, cors);
   }
   const actorEmail = identity.user.email.toLowerCase();
-  const { data: allow, error: allowError } = await admin.from("studio_admins")
-    .select("enabled").eq("email", actorEmail).maybeSingle();
-  if (allowError || !allow?.enabled) return respond({ error: "Administrator access denied" }, 403, cors);
-
   const url = new URL(request.url);
   const pathParts = url.pathname.split("/").filter(Boolean);
   const functionIndex = pathParts.lastIndexOf("studio-admin");
-  // Supabase may expose the full route or strip the /functions/v1 prefix
-  // before delivering the request to the function. Resolve both safely.
   const segments = functionIndex >= 0
     ? pathParts.slice(functionIndex + 1)
     : pathParts.filter(part => part !== "functions" && part !== "v1");
   const resource = segments[0] || "";
+
+  if (request.method === "GET" && resource === "authz") {
+    const { data: allow, error: allowError } = await admin.from("studio_admins")
+      .select("enabled").eq("email", identity.user.email.toLowerCase()).maybeSingle();
+    if (allowError) return respond({ error: "Could not verify account permissions" }, 500, cors);
+    return respond({ user_id: identity.user.id, is_admin: Boolean(allow?.enabled) }, 200, cors);
+  }
+
+  // Aggregate-only storage overview is available to any verified account.
+  // No email, username, account ID, or per-user usage is returned.
+  if (request.method === "GET" && resource === "stats") {
+    let totalUsers = 0;
+    for (let page = 1; page <= 1000; page += 1) {
+      const { data: authPage, error: authError } = await admin.auth.admin.listUsers({ page, perPage: 1000 });
+      if (authError) return respond({ error: "Could not load account statistics" }, 500, cors);
+      const batch = authPage.users || [];
+      totalUsers += batch.length;
+      if (batch.length < 1000) break;
+    }
+    const { data: limits, error: limitsError } = await admin.from("studio_storage_limits").select("user_id,quota_bytes");
+    if (limitsError) return respond({ error: "Could not load storage allowances" }, 500, cors);
+    let totalUsed = 0;
+    for (let offset = 0; offset < 50000; offset += 1000) {
+      const { data, error } = await admin.from("studio_files").select("size_bytes").range(offset, offset + 999);
+      if (error) return respond({ error: "Could not load storage usage" }, 500, cors);
+      totalUsed += (data || []).reduce((sum, file) => sum + Number(file.size_bytes || 0), 0);
+      if (!data || data.length < 1000) break;
+    }
+    const configuredQuota = (limits || []).reduce((sum, row) => sum + Number(row.quota_bytes || 0), 0);
+    const totalQuota = configuredQuota + Math.max(0, totalUsers - (limits || []).length) * 52428800;
+    return respond({
+      total_users: totalUsers,
+      total_storage_bytes: totalQuota,
+      storage_used_bytes: totalUsed,
+      storage_remaining_bytes: Math.max(0, totalQuota - totalUsed),
+      updated_at: new Date().toISOString()
+    }, 200, cors);
+  }
+
+  const { data: allow, error: allowError } = await admin.from("studio_admins")
+    .select("enabled").eq("email", actorEmail).maybeSingle();
+  if (allowError || !allow?.enabled) return respond({ error: "Administrator access denied" }, 403, cors);
+
   const targetId = segments[1] || "";
   const audit = async (action: string, target: string | null, details: Record<string, unknown> = {}) => {
     await admin.from("studio_admin_audit").insert({ actor_email: actorEmail, action, target_user_id: target, details });
@@ -140,20 +177,82 @@ Deno.serve(async (request: Request) => {
     }
     if (request.method === "DELETE" && resource === "users" && targetId && uuidPattern.test(targetId)) {
       if (targetId === identity.user.id) return respond({ error: "You cannot delete your own administrator account" }, 400, cors);
-      const { data: rows, error: listError } = await admin.from("studio_files").select("id,object_path").eq("user_id", targetId);
-      if (listError) throw listError;
-      const paths = (rows || []).map(row => row.object_path);
-      // Binary objects are removed from private Backblaze B2 by the authenticated
-      // Docu Blend server before this account-deletion endpoint is called.
+
+      const { data: targetData, error: targetLookupError } = await admin.auth.admin.getUserById(targetId);
+      if (targetLookupError || !targetData.user) return respond({ error: "The target account was not found" }, 404, cors);
+      const targetEmail = String(targetData.user.email || "").trim().toLowerCase();
+      if (targetEmail === "k210209.studios@gmail.com") {
+        return respond({ error: "The primary K210209 Studios administrator account cannot be deleted from this interface" }, 403, cors);
+      }
+
+      // K2-X stores document content separately in Neon. Require that cleanup to
+      // succeed before deleting the shared Studio identity.
+      const k2xResponse = await fetch("https://k2-x.onrender.com/api/admin/users/" + encodeURIComponent(targetId) + "/data", {
+        method: "DELETE",
+        headers: { Authorization: "Bearer " + token, Accept: "application/json" },
+        signal: AbortSignal.timeout(30000),
+        cache: "no-store"
+      });
+      const k2xResult = await k2xResponse.json().catch(() => ({}));
+      if (!k2xResponse.ok || k2xResult.success !== true) {
+        throw new Error("K2-X data cleanup failed; the Studio account was not deleted. Retry after K2-X is available.");
+      }
+
+      const rows: { id: string; object_path: string }[] = [];
+      for (let offset = 0; offset < 100000; offset += 1000) {
+        const { data, error } = await admin.from("studio_files")
+          .select("id,object_path").eq("user_id", targetId).range(offset, offset + 999);
+        if (error) throw error;
+        rows.push(...(data || []));
+        if (!data || data.length < 1000) break;
+      }
+      const paths = rows.map(row => row.object_path);
+
+      // The account UI first removes private Backblaze B2 objects through the
+      // authenticated Docu Blend server. Keep legacy Supabase Storage cleanup too.
+      for (let offset = 0; offset < paths.length; offset += 100) {
+        const { error } = await admin.storage.from("studio-shared").remove(paths.slice(offset, offset + 100));
+        if (error) throw new Error("Legacy Storage cleanup failed; account was not deleted: " + error.message);
+      }
+
       const ids = (rows || []).map(row => row.id);
       for (let offset = 0; offset < ids.length; offset += 100) {
         const { error } = await admin.from("studio_files").delete().in("id", ids.slice(offset, offset + 100));
         if (error) throw error;
       }
+
+      const [folderDelete, quotaDelete, termsDelete, adminAllowlistDelete] = await Promise.all([
+        admin.from("studio_folders").delete().eq("user_id", targetId).select("id"),
+        admin.from("studio_storage_limits").delete().eq("user_id", targetId).select("user_id"),
+        admin.from("studio_terms_acceptances").delete().eq("user_id", targetId).select("terms_version"),
+        targetEmail ? admin.from("studio_admins").delete().eq("email", targetEmail).select("email") : Promise.resolve({ data: [], error: null })
+      ]);
+      for (const result of [folderDelete, quotaDelete, termsDelete, adminAllowlistDelete]) {
+        if (result.error) throw result.error;
+      }
+
       const { error: deleteError } = await admin.auth.admin.deleteUser(targetId);
       if (deleteError) throw deleteError;
-      await audit("user_deleted", targetId, { removed_files: paths.length });
-      return respond({ success: true, removed_files: paths.length }, 200, cors);
+      await audit("user_deleted", targetId, {
+        removed_files: paths.length,
+        removed_folders: folderDelete.data?.length || 0,
+        removed_storage_limits: quotaDelete.data?.length || 0,
+        removed_terms_acceptances: termsDelete.data?.length || 0,
+        removed_admin_allowlist: adminAllowlistDelete.data?.length || 0,
+        removed_k2x_documents: Number(k2xResult.documents_deleted || 0),
+        removed_k2x_revisions: Number(k2xResult.revisions_deleted || 0),
+        removed_k2x_jobs: Number(k2xResult.jobs_deleted || 0)
+      });
+      return respond({
+        success: true,
+        removed_files: paths.length,
+        removed_k2x_documents: Number(k2xResult.documents_deleted || 0),
+        removed_k2x_revisions: Number(k2xResult.revisions_deleted || 0),
+        removed_k2x_jobs: Number(k2xResult.jobs_deleted || 0),
+        removed_folders: folderDelete.data?.length || 0,
+        removed_storage_limits: quotaDelete.data?.length || 0,
+        removed_terms_acceptances: termsDelete.data?.length || 0
+      }, 200, cors);
     }
     if (request.method === "GET" && resource === "audit") {
       const { data, error } = await admin.from("studio_admin_audit").select("id,actor_email,action,target_user_id,details,created_at")

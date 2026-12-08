@@ -37,14 +37,13 @@
   <link href="/api/proxy?url=https%3A%2F%2Ffonts.googleapis.com%2Fcss2%3Ffamily%3DDancing%2BScript%3Awght%40400%3B500%3B600%3B700%26family%3DCaveat%3Awght%40400%3B500%3B600%3B700%26family%3DPatrick%2BHand%26family%3DIndie%2BFlower%26family%3DKalam%3Awght%40300%3B400%3B700%26family%3DInter%3Awght%40400%3B500%3B600%3B700%26family%3DJetBrains%2BMono%3Awght%40400%3B500%3B700%26family%3DSpace%2BGrotesk%3Awght%40400%3B500%3B600%3B700%26family%3DPlus%2BJakarta%2BSans%3Awght%40400%3B500%3B600%3B700%26display%3Dswap" rel="stylesheet" crossorigin="anonymous">
   
   <!-- Core Engines -->
-  <script src="/vendor/pdfjs/pdf.min.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js'"></script>
-  <script src="/vendor/fabric/fabric.min.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/fabric@5.3.0/dist/fabric.min.js'"></script>
+  <script src="/vendor/fabric/fabric.min.js" onload="window.PageCraftConfigureFabric&&window.PageCraftConfigureFabric()" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/fabric@7.4.0/dist/index.min.js'"></script>
   <script src="/vendor/pdf-lib/pdf-lib.min.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js'"></script>
   <script src="/vendor/downloadjs/download.min.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/downloadjs@1.4.7/download.min.js'"></script>
   
   <script>
     // Load a known library from its primary or alternate CDN only when needed.
-    // This does not make PageCraft offline: network policy must allow at least one source.
+    // This does not make Docu Blend Studio offline: network policy must allow at least one source.
     window.PageCraftLoadGlobal = function(globalName, sources) {
       if (window[globalName]) return Promise.resolve(window[globalName]);
       window.__pageCraftDependencyLoads = window.__pageCraftDependencyLoads || {};
@@ -65,9 +64,65 @@
       }).catch(error => { delete window.__pageCraftDependencyLoads[globalName]; throw error; });
       return window.__pageCraftDependencyLoads[globalName];
     };
+    window.PageCraftLoadPDFJS = function() {
+      if (window.pdfjsLib && typeof window.pdfjsLib.getDocument === 'function') {
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc = '/vendor/pdfjs/pdf.worker.min.mjs';
+        return Promise.resolve(window.pdfjsLib);
+      }
+      if (window.__pageCraftPdfJsLoad) return window.__pageCraftPdfJsLoad;
+      const sources = ['/vendor/pdfjs/pdf.min.mjs','https://cdn.jsdelivr.net/npm/pdfjs-dist@4.8.69/build/pdf.min.mjs','https://unpkg.com/pdfjs-dist@4.8.69/build/pdf.min.mjs'];
+      let index = 0;
+      const attempt = async () => {
+        let lastError = null;
+        while (index < sources.length) {
+          const source = sources[index++];
+          try {
+            const module = await import(source);
+            if (!module || typeof module.getDocument !== 'function') throw new Error('The PDF.js module did not expose getDocument.');
+            window.pdfjsLib = module;
+            module.GlobalWorkerOptions.workerSrc = '/vendor/pdfjs/pdf.worker.min.mjs';
+            return module;
+          } catch (error) { lastError = error; }
+        }
+        throw lastError || new Error('PDF.js could not be loaded from the available module sources.');
+      };
+      window.__pageCraftPdfJsLoad = attempt().catch(error => { delete window.__pageCraftPdfJsLoad; throw error; });
+      return window.__pageCraftPdfJsLoad;
+    };
+
+    window.PageCraftConfigureFabric = function() {
+      const engine = window.fabric;
+      if (!engine) return null;
+      if (!engine.Image && engine.FabricImage) engine.Image = engine.FabricImage;
+      if (!engine.Object && engine.FabricObject) engine.Object = engine.FabricObject;
+      const ObjectClass = engine.FabricObject || engine.Object;
+      if (ObjectClass && ObjectClass.ownDefaults) {
+        ObjectClass.ownDefaults.originX = 'left';
+        ObjectClass.ownDefaults.originY = 'top';
+      }
+      return engine;
+    };
+    window.PageCraftLoadFabric = async function() {
+      const engine = window.fabric || await window.PageCraftLoadGlobal('fabric', ['/vendor/fabric/fabric.min.js','https://cdn.jsdelivr.net/npm/fabric@7.4.0/dist/index.min.js']);
+      return window.PageCraftConfigureFabric() || engine;
+    };
+    window.PageCraftEnlivenObjects = function(objects, callback) {
+      const engine = window.PageCraftConfigureFabric();
+      const major = Number.parseInt(String(engine && engine.version || '7').split('.')[0], 10);
+      if (major >= 6) return Promise.resolve(engine.util.enlivenObjects(objects)).then(callback).catch(error => console.error('Fabric object restoration failed', error));
+      return engine.util.enlivenObjects(objects, callback);
+    };
+    window.PageCraftFabricImageFromURL = function(url, callback) {
+      const engine = window.PageCraftConfigureFabric();
+      const ImageClass = engine.Image || engine.FabricImage;
+      const major = Number.parseInt(String(engine && engine.version || '7').split('.')[0], 10);
+      if (major >= 6) return Promise.resolve(ImageClass.fromURL(url)).then(callback).catch(error => console.error('Fabric image loading failed', error));
+      return ImageClass.fromURL(url, callback);
+    };
     if (window.pdfjsLib && window.pdfjsLib.GlobalWorkerOptions) {
-      window.pdfjsLib.GlobalWorkerOptions.workerSrc = '/vendor/pdfjs/pdf.worker.min.js';
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = '/vendor/pdfjs/pdf.worker.min.mjs';
     }
+    if (window.fabric) window.PageCraftConfigureFabric();
   </script>
 
   <style>
@@ -155,7 +210,7 @@
       background-size: 20px 20px; background-position: 0 0, 10px 10px;
     }
 
-    /* PageCraft adaptive editing surfaces */
+    /* Docu Blend Studio adaptive editing surfaces */
     .uf-small-btn{width:34px;height:34px;border-radius:10px;background:#171717;border:1px solid #404040;color:#d4d4d4;display:inline-flex;align-items:center;justify-content:center}
     .uf-small-btn:hover,.uf-tool-btn:hover{border-color:#B11235;color:#FFC0CB;background:rgba(220, 20, 60,.18)}
     .uf-primary-btn{border-radius:10px;background:linear-gradient(110deg,#B11235,#DC143C);padding:9px 13px;color:#fff;font-size:12px;font-weight:700;white-space:nowrap}
@@ -226,7 +281,7 @@
 
 
 
-    /* PageCraft advanced customization layer */
+    /* Docu Blend Studio advanced customization layer */
     .uf-table-wrap{max-width:100%;overflow-x:auto;margin:1rem 0;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}
     .uf-rich-editor table{max-width:100%;table-layout:fixed;break-inside:auto}
     .uf-rich-editor table td,.uf-rich-editor table th{position:relative;min-width:42px;overflow-wrap:anywhere;vertical-align:middle}
@@ -290,7 +345,7 @@
 
   
 
-    /* PAGECRAFT CROSS-DEVICE / CROSS-BROWSER RESPONSIVE SAFETY LAYER.
+    /* DOCU BLEND STUDIO CROSS-DEVICE / CROSS-BROWSER RESPONSIVE SAFETY LAYER.
        Layout-only overrides: existing features, controls and workflows remain intact. */
     :root {
       --pc-app-height: 100vh;
@@ -505,7 +560,7 @@
     }
     @media (prefers-reduced-motion:reduce) { #pc-desktop-bar * { transition:none!important; } }
 
-    /* PAGECRAFT MERGED VIEWPORT: common zoom, pan and fit behaviour for every format. */
+    /* DOCU BLEND STUDIO MERGED VIEWPORT: common zoom, pan and fit behaviour for every format. */
     :root { --pc-doc-zoom: 1; --pc-app-height: 100dvh; }
     #viewport-container { min-width:0; min-height:0; width:100%; max-width:100%; overflow-x:auto; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; touch-action:pan-x pan-y; }
     #document-wrapper { width:max-content; min-width:100%; min-height:100%; transform-origin:top left; }
@@ -537,7 +592,7 @@
 
 
 
-    /* PAGECRAFT CONTEXTUAL TOOLBAR + WRITE / SWIPE MODES */
+    /* DOCU BLEND STUDIO CONTEXTUAL TOOLBAR + WRITE / SWIPE MODES */
     #uf-toolbar.pc-toolbar-collapsed {
       display:flex !important; max-height:0; min-height:0; overflow:hidden !important;
       padding-top:0 !important; padding-bottom:0 !important; border-width:0 !important;
@@ -603,7 +658,7 @@
     }
 
 
-    /* PAGECRAFT POWERPOINT WORKSPACE — object-based slide canvas */
+    /* DOCU BLEND STUDIO POWERPOINT WORKSPACE — object-based slide canvas */
     .pc-pptx-workspace{width:100%;height:min(86dvh,calc(var(--pc-app-height,100dvh) - 120px));min-height:min(70dvh,720px);max-height:calc(var(--pc-app-height,100dvh) - 96px);display:flex;flex-direction:column;gap:0;background:#0B0B0F;border:1px solid #38202a;border-radius:14px;overflow:hidden;color:#f4f4f5}
     .pc-pptx-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px;background:#111015;border-bottom:1px solid #39202b;flex:0 0 auto}
     .pc-pptx-toolbar-group{display:flex;align-items:center;gap:5px;min-width:0;flex-wrap:wrap}
@@ -979,7 +1034,7 @@
  #pc-desktop-bar .pc-view-btn{min-height:36px;min-width:36px}
 }
 
-/* PAGECRAFT UNIVERSAL RESPONSIVE PASS — every non-PDF format surface */
+/* DOCU BLEND STUDIO UNIVERSAL RESPONSIVE PASS — every non-PDF format surface */
 #universal-editor,#uf-content,#uf-content>*{min-width:0;max-width:100%;box-sizing:border-box}
 #universal-editor{width:100%;overflow:visible}
 #universal-editor .uf-document-bar{min-width:0;max-width:100%;flex-wrap:wrap}
@@ -2827,7 +2882,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
     };
 
     /**
-     * PageCraft Universal Document Engine
+     * Docu Blend Studio Universal Document Engine
      * Central format dispatch and capability reporting. Each format family keeps
      * its own parser/serializer; this registry deliberately reports where the
      * current browser implementation performs reconstruction rather than native
@@ -2836,9 +2891,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
     const UniversalDocumentEngine = (() => {
       const profiles = {
         pdf:   {family:'PDF', engine:'PDF.js + Fabric.js + pdf-lib + Tesseract.js', mode:'text-layer editing with visual replacement overlays', level:'hybrid', fidelity:'partial', note:'Text-based PDFs use positioned editable text-layer spans. Scanned pages use OCR-assisted line reconstruction with confidence estimates. Export adds visual page overlays; it does not rewrite arbitrary original PDF text operators. Complex fonts, rotated runs and non-uniform backgrounds need review.'},
-        docx:  {family:'Word', engine:'Mammoth + PageCraft rich-text editor', mode:'converted rich-text editing', level:'conversion', fidelity:'partial', note:'Text and common rich formatting are editable. The current writer rebuilds a simplified DOCX package; advanced original layouts, embedded objects, revisions and some media are not round-trip safe.'},
-        odt:   {family:'Word', engine:'ODF XML + PageCraft rich-text editor', mode:'text-focused conversion', level:'conversion', fidelity:'partial', note:'Text-focused editing is available. Frames, advanced styles, embedded objects and full package fidelity are not guaranteed.'},
-        rtf:   {family:'Word', engine:'RTF text parser + PageCraft rich-text editor', mode:'simplified rich-text conversion', level:'conversion', fidelity:'partial', note:'RTF is converted to editable paragraphs. Advanced RTF controls and embedded objects are not preserved.'},
+        docx:  {family:'Word', engine:'Mammoth + Docu Blend Studio rich-text editor', mode:'converted rich-text editing', level:'conversion', fidelity:'partial', note:'Text and common rich formatting are editable. The current writer rebuilds a simplified DOCX package; advanced original layouts, embedded objects, revisions and some media are not round-trip safe.'},
+        odt:   {family:'Word', engine:'ODF XML + Docu Blend Studio rich-text editor', mode:'text-focused conversion', level:'conversion', fidelity:'partial', note:'Text-focused editing is available. Frames, advanced styles, embedded objects and full package fidelity are not guaranteed.'},
+        rtf:   {family:'Word', engine:'RTF text parser + Docu Blend Studio rich-text editor', mode:'simplified rich-text conversion', level:'conversion', fidelity:'partial', note:'RTF is converted to editable paragraphs. Advanced RTF controls and embedded objects are not preserved.'},
         txt:   {family:'Text', engine:'UTF-8 text editor', mode:'direct source editing', level:'native', fidelity:'high', note:'Text content and line breaks are edited directly. Original encoding is normalised to UTF-8 on export.'},
         md:    {family:'Text', engine:'Markdown source editor + preview', mode:'direct source editing', level:'native', fidelity:'high', note:'Markdown source is edited directly; preview is a rendered view.'},
         html:  {family:'Web', engine:'HTML source editor + sandboxed preview', mode:'direct source editing', level:'native', fidelity:'high', note:'HTML source is edited directly. The preview sanitises active content and does not run imported scripts.'},
@@ -2853,8 +2908,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
         csv:   {family:'Spreadsheet', engine:'SheetJS delimited-data adapter', mode:'cell-level data editing', level:'native', fidelity:'high', note:'CSV represents one flat data table; multiple sheets, formulas and cell styling do not exist in the format.'},
         tsv:   {family:'Spreadsheet', engine:'SheetJS delimited-data adapter', mode:'cell-level data editing', level:'native', fidelity:'high', note:'TSV represents one flat data table; multiple sheets, formulas and cell styling do not exist in the format.'},
         ods:   {family:'Spreadsheet', engine:'SheetJS ODF adapter', mode:'cell-level workbook editing', level:'conversion', fidelity:'partial', note:'Cells and supported workbook data are editable. Complex OpenDocument features may not round-trip.'},
-        pptx:  {family:'Presentation', engine:'PageCraft OOXML slide parser + object-based canvas renderer + PPTXGenJS export', mode:'positioned slide-object editing with original package retained for untouched exports', level:'conversion', fidelity:'partial', note:'Imports slide order, dimensions, text runs, common shapes, fills, lines and embedded images into an editable object canvas. Complex SmartArt, charts, media, animations, transitions and some master/theme effects are surfaced as fallbacks and may require external review after edited export.'},
-        odp:   {family:'Presentation', engine:'ODF package writer + PageCraft SVG slide renderer', mode:'full-slide visual reconstruction', level:'conversion', fidelity:'partial', note:'Exports each slide as an embedded high-resolution PNG inside a valid ODP package, preserving its visible layout and imagery. The exported slide is a visual snapshot rather than individually editable ODF text and shapes; advanced animations and transitions are not retained.'},
+        pptx:  {family:'Presentation', engine:'Docu Blend Studio OOXML slide parser + object-based canvas renderer + PPTXGenJS export', mode:'positioned slide-object editing with original package retained for untouched exports', level:'conversion', fidelity:'partial', note:'Imports slide order, dimensions, text runs, common shapes, fills, lines and embedded images into an editable object canvas. Complex SmartArt, charts, media, animations, transitions and some master/theme effects are surfaced as fallbacks and may require external review after edited export.'},
+        odp:   {family:'Presentation', engine:'ODF package writer + Docu Blend Studio SVG slide renderer', mode:'full-slide visual reconstruction', level:'conversion', fidelity:'partial', note:'Exports each slide as an embedded high-resolution PNG inside a valid ODP package, preserving its visible layout and imagery. The exported slide is a visual snapshot rather than individually editable ODF text and shapes; advanced animations and transitions are not retained.'},
         png:   {family:'Image', engine:'Canvas image editor + Tesseract.js OCR adapter', mode:'pixel editing with OCR-assisted replacement', level:'hybrid', fidelity:'partial', note:'OCR uses selectable Tesseract language data and returns line regions with confidence. This is not a specialised handwriting model, so handwriting and low-quality scans may need manual correction. Image text replacement samples a flat background; textured backgrounds may require cleanup.'},
         jpg:   {family:'Image', engine:'Canvas image editor + OCR overlay adapter', mode:'pixel editing with OCR-assisted replacement', level:'hybrid', fidelity:'partial', note:'Image pixels are preserved unless changed. OCR text replacement is a visual reconstruction using sampled background colour; export is re-encoded.'},
         jpeg:  {family:'Image', engine:'Canvas image editor + OCR overlay adapter', mode:'pixel editing with OCR-assisted replacement', level:'hybrid', fidelity:'partial', note:'Image pixels are preserved unless changed. OCR text replacement is a visual reconstruction using sampled background colour; export is re-encoded.'},
@@ -3599,7 +3654,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
         this.opening = new Promise((resolve) => {
           let req;
           try { req = idb.open(this.dbName, 2); }
-          catch (error) { console.warn('PageCraft: persistent storage unavailable; using in-tab storage.', error); this.memoryOnly = true; resolve(null); return; }
+          catch (error) { console.warn('Docu Blend Studio: persistent storage unavailable; using in-tab storage.', error); this.memoryOnly = true; resolve(null); return; }
           req.onupgradeneeded = (e) => {
             const db = e.target.result;
             if (!db.objectStoreNames.contains(this.storeName)) db.createObjectStore(this.storeName);
@@ -3610,16 +3665,16 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
             resolve(this.db);
           };
           req.onerror = () => {
-            console.warn('PageCraft: IndexedDB could not be opened; using in-tab storage.', req.error);
+            console.warn('Docu Blend Studio: IndexedDB could not be opened; using in-tab storage.', req.error);
             this.memoryOnly = true;
             resolve(null);
           };
           req.onblocked = () => {
-            console.warn('PageCraft: IndexedDB is blocked; using in-tab storage for this session.');
+            console.warn('Docu Blend Studio: IndexedDB is blocked; using in-tab storage for this session.');
             this.memoryOnly = true;
             resolve(null);
           };
-        }).catch(error => { console.warn('PageCraft storage initialisation failed; using in-tab storage.', error); this.memoryOnly = true; return null; });
+        }).catch(error => { console.warn('Docu Blend Studio storage initialisation failed; using in-tab storage.', error); this.memoryOnly = true; return null; });
         try { return await this.opening; } finally { this.opening = null; }
       },
       async get(key) {
@@ -3628,12 +3683,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
         return new Promise((resolve) => {
           let tx;
           try { tx = this.db.transaction(this.storeName, 'readonly'); }
-          catch (error) { console.warn('PageCraft storage read failed; checking in-tab storage.', error); this.memoryOnly = true; resolve(this.memory.get(key) ?? null); return; }
+          catch (error) { console.warn('Docu Blend Studio storage read failed; checking in-tab storage.', error); this.memoryOnly = true; resolve(this.memory.get(key) ?? null); return; }
           const req = tx.objectStore(this.storeName).get(key);
           let value;
           req.onsuccess = () => { value = req.result; };
           tx.oncomplete = () => resolve(value ?? null);
-          tx.onerror = () => { console.warn('PageCraft storage read failed.', tx.error); resolve(this.memory.get(key) ?? null); };
+          tx.onerror = () => { console.warn('Docu Blend Studio storage read failed.', tx.error); resolve(this.memory.get(key) ?? null); };
           tx.onabort = () => resolve(this.memory.get(key) ?? null);
         });
       },
@@ -3643,10 +3698,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
         return new Promise((resolve) => {
           let tx;
           try { tx = this.db.transaction(this.storeName, 'readwrite'); }
-          catch (error) { console.warn('PageCraft storage write failed; keeping this-tab copy.', error); this.memoryOnly = true; this.memory.set(key, val); this.showMemoryFallbackNotice(); resolve(); return; }
+          catch (error) { console.warn('Docu Blend Studio storage write failed; keeping this-tab copy.', error); this.memoryOnly = true; this.memory.set(key, val); this.showMemoryFallbackNotice(); resolve(); return; }
           tx.objectStore(this.storeName).put(val, key);
           tx.oncomplete = () => resolve();
-          tx.onerror = () => { console.warn('PageCraft storage write failed.', tx.error); this.memoryOnly = true; this.memory.set(key, val); this.showMemoryFallbackNotice(); resolve(); };
+          tx.onerror = () => { console.warn('Docu Blend Studio storage write failed.', tx.error); this.memoryOnly = true; this.memory.set(key, val); this.showMemoryFallbackNotice(); resolve(); };
           tx.onabort = () => { this.memoryOnly = true; this.memory.set(key, val); this.showMemoryFallbackNotice(); resolve(); };
         });
       },
@@ -3657,10 +3712,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
         return new Promise((resolve) => {
           let tx;
           try { tx = this.db.transaction(this.storeName, 'readwrite'); }
-          catch (error) { console.warn('PageCraft storage clear failed.', error); this.memoryOnly = true; resolve(); return; }
+          catch (error) { console.warn('Docu Blend Studio storage clear failed.', error); this.memoryOnly = true; resolve(); return; }
           tx.objectStore(this.storeName).clear();
           tx.oncomplete = () => resolve();
-          tx.onerror = () => { console.warn('PageCraft storage clear failed.', tx.error); this.memoryOnly = true; resolve(); };
+          tx.onerror = () => { console.warn('Docu Blend Studio storage clear failed.', tx.error); this.memoryOnly = true; resolve(); };
           tx.onabort = () => { this.memoryOnly = true; resolve(); };
         });
       },
@@ -3986,7 +4041,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
         // Ask fabric to reconstruct real Textbox/Path instances from the
         // stored serialized data, then add each one back to the canvas.
         try {
-          fabric.util.enlivenObjects(texts, (objs) => {
+          PageCraftEnlivenObjects(texts, (objs) => {
             objs.forEach((obj, i) => {
               obj._wid = texts[i]._wid; // keep the same stable id for future matching
               fc.add(obj);
@@ -4091,7 +4146,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
     };
 
     /**
-     * PageCraft Smart Handwriting Engine v3
+     * Docu Blend Studio Smart Handwriting Engine v3
      *
      * Recognition: AccuScan CRNN (ONNX, English line-level HTR), loaded only
      * when the first line needs recognition and run in a dedicated Web Worker.
@@ -4661,7 +4716,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
               } else if (kind === 'Z') ctx.closePath();
             }
             ctx.stroke();
-          } catch (error) { console.warn('PageCraft could not rasterise a pen path:', error); }
+          } catch (error) { console.warn('Docu Blend Studio could not rasterise a pen path:', error); }
         }
         ctx.restore();
         return { canvas, bounds, scale, pad };
@@ -4764,7 +4819,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
           }
           return { text, confidence, bounds: raster.bounds, accepted, squeezed: !!result.squeezed, charConfidences: confidences };
         } catch (error) {
-          console.warn('PageCraft handwriting recognition:', error);
+          console.warn('Docu Blend Studio handwriting recognition:', error);
           status('Recognition unavailable. Original ink was preserved. ' + (error?.message || ''));
           return null;
         } finally {
@@ -4892,10 +4947,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
             const previewText = result.text.length > 42 ? result.text.slice(0, 42) + '…' : result.text;
             status(`Beautified “${previewText}” (${Math.round(result.confidence)}% model score). Original ink remains recoverable.`);
           } catch (error) {
-            console.warn('PageCraft beautification render failed:', error);
+            console.warn('Docu Blend Studio beautification render failed:', error);
             status('Could not place the improved handwriting. Original ink was kept.');
           }
-        }).catch(error => console.warn('PageCraft handwriting queue:', error));
+        }).catch(error => console.warn('Docu Blend Studio handwriting queue:', error));
         await state.queue;
       }
 
@@ -4992,7 +5047,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
         fc.remove(object);
         let pending = archived.length;
         archived.forEach(data => {
-          fabric.util.enlivenObjects([data], objects => {
+          PageCraftEnlivenObjects([data], objects => {
             objects.forEach(item => {
               item.set({ opacity: 1, selectable: true, evented: true, excludeFromExport: false, isBeautifiedSource: false, pageCraftSourceId: null });
               fc.add(item);
@@ -5066,7 +5121,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
           saveCanvasState(fc);
           status(`Beautified “${result.text.slice(0, 42)}${result.text.length > 42 ? '…' : ''}” (${Math.round(result.confidence)}% model score).`);
         } catch (error) {
-          console.warn('PageCraft manual beautification:', error);
+          console.warn('Docu Blend Studio manual beautification:', error);
           status('Could not place the improved handwriting. Original ink was kept.');
         }
       }
@@ -5164,7 +5219,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
           closePreview();
           status('Reviewed handwriting applied. Original pen strokes remain recoverable.');
         } catch (error) {
-          console.warn('PageCraft preview apply:', error);
+          console.warn('Docu Blend Studio preview apply:', error);
           status('Could not apply the preview. Original ink remains unchanged.');
         }
       }
@@ -5284,7 +5339,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
           let activeRuler = null;
 
           fc.on('mouse:down', o => {
-            const pt = fc.getPointer(o.e);
+            const pt = fc.getScenePoint(o.e);
             activeRuler = null;
             
             // Search for available rulers in close proximity to the start stroke
@@ -5338,7 +5393,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 
           fc.on('mouse:move', o => {
             if (isRulerGuided && activeRuler && rulerGuideLine) {
-              const pt = fc.getPointer(o.e);
+              const pt = fc.getScenePoint(o.e);
               
               // Constrain mouse coordinates to rigid axis matrix identical to ruler mathematical mapping
               const inv = fabric.util.invertTransform(activeRuler.calcTransformMatrix());
@@ -5373,7 +5428,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
         else if (tool === 'textbox') {
           fc.on('mouse:down', o => {
             if (o.target && (o.target.type === 'textbox' || o.target.type === 'i-text')) return;
-            const tb = new fabric.Textbox('Text', { left: fc.getPointer(o.e).x, top: fc.getPointer(o.e).y, width: 150, fontSize: Math.max(16, size*2), fill: color, opacity: op, fontFamily: 'sans-serif' });
+            const tb = new fabric.Textbox('Text', { left: fc.getScenePoint(o.e).x, top: fc.getScenePoint(o.e).y, width: 150, fontSize: Math.max(16, size*2), fill: color, opacity: op, fontFamily: 'sans-serif' });
             fc.add(tb); fc.setActiveObject(tb); tb.enterEditing(); tb.selectAll(); fc.requestRenderAll();
           });
         }
@@ -5421,7 +5476,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
       },
       insertImage(file) {
         const url = URL.createObjectURL(file);
-        fabric.Image.fromURL(url, (img) => {
+        PageCraftFabricImageFromURL(url, (img) => {
           const fc = ShapeInsertEngine.getActiveCanvas(); if (!fc) return;
           const dim = AppState.pageDimensions[AppState.currentPage] || { width: 600, height: 800 };
           const scale = Math.min(1, (dim.width * 0.8) / img.width, (dim.height * 0.8) / img.height);
@@ -6920,13 +6975,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
     /** Render Engine */
     const RenderEngine = {
       async loadDocument(fileOrArrayBuffer, isRestore = false, fileHandle = null) {
-        if (!window.pdfjsLib || typeof window.pdfjsLib.getDocument !== 'function') await window.PageCraftLoadGlobal('pdfjsLib', ['/vendor/pdfjs/pdf.min.js','https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js','https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.min.js']);
-        if (!window.fabric) await window.PageCraftLoadGlobal('fabric', ['/vendor/fabric/fabric.min.js','https://cdn.jsdelivr.net/npm/fabric@5.3.0/dist/fabric.min.js','https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js']);
-        if (!window.pdfjsLib || typeof window.pdfjsLib.getDocument !== 'function') throw new Error('PDF.js could not be loaded. Check the internet connection or browser content-blocking settings, then reload PageCraft.');
-        window.pdfjsLib.GlobalWorkerOptions.workerSrc = '/vendor/pdfjs/pdf.worker.min.js';
+        await window.PageCraftLoadPDFJS();
+        await window.PageCraftLoadFabric();
+        if (!window.pdfjsLib || typeof window.pdfjsLib.getDocument !== 'function') throw new Error('PDF.js could not be loaded. Check the internet connection or browser content-blocking settings, then reload Docu Blend Studio.');
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc = '/vendor/pdfjs/pdf.worker.min.mjs';
         if(typeof PDFTextEditing!=='undefined'&&PDFTextEditing.active)PDFTextEditing.finishEdit(PDFTextEditing.active.span,false);
         DrawerController.showLoading("Loading PDF...");
-        if (typeof MultiFormatEngine !== 'undefined') { AppState.activeFormat = 'pdf'; AppState.currentFileName = fileOrArrayBuffer instanceof File ? fileOrArrayBuffer.name : 'Untitled.pdf'; document.title = 'PageCraft — ' + AppState.currentFileName; const desktopState=document.getElementById('pc-desktop-file-state'); if(desktopState)desktopState.textContent=AppState.currentFileName+' · PDF'; document.getElementById('universal-editor')?.classList.add('hidden'); document.getElementById('bottom-nav')?.classList.remove('hidden'); document.getElementById('pdf-zoom-controls')?.classList.remove('hidden'); document.getElementById('write-history-controls')?.classList.remove('hidden'); document.getElementById('btn-open-right-drawer')?.classList.remove('hidden'); }
+        if (typeof MultiFormatEngine !== 'undefined') { AppState.activeFormat = 'pdf'; AppState.currentFileName = fileOrArrayBuffer instanceof File ? fileOrArrayBuffer.name : 'Untitled.pdf'; document.title = 'Docu Blend Studio — ' + AppState.currentFileName; const desktopState=document.getElementById('pc-desktop-file-state'); if(desktopState)desktopState.textContent=AppState.currentFileName+' · PDF'; document.getElementById('universal-editor')?.classList.add('hidden'); document.getElementById('bottom-nav')?.classList.remove('hidden'); document.getElementById('pdf-zoom-controls')?.classList.remove('hidden'); document.getElementById('write-history-controls')?.classList.remove('hidden'); document.getElementById('btn-open-right-drawer')?.classList.remove('hidden'); }
         try {
           Object.values(AppState.pageRenderTasks).forEach(t => { try { t.cancel(); } catch(e){} }); AppState.pageRenderTasks = {};
           for (const k in AppState.fabricInstances) MemoryManager.unloadPage(parseInt(k));
@@ -6987,7 +7042,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
             PDFTextEditing.bindPage(pageNum, cont);
           }
         } catch (err) {
-          if(err?.name!=='RenderingCancelledException')console.error('PageCraft PDF page render failed on page '+pageNum,err);
+          if(err?.name!=='RenderingCancelledException')console.error('Docu Blend Studio PDF page render failed on page '+pageNum,err);
         }
       }
     };
@@ -7284,7 +7339,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
         if (this.isExporting) return;
         if (!AppState.pdfBlob) { alert('PDF export could not start because the original PDF data is missing from this editing session. Reopen the PDF, then choose Save As again.'); return; }
         this.isExporting = true;
-        const outputName=(AppState.currentFileName||'PageCraft_Document.pdf').replace(/\.[^.]+$/,'')+'_Edited.pdf';
+        const outputName=(AppState.currentFileName||'Docu_Blend_Studio_Document.pdf').replace(/\.[^.]+$/,'')+'_Edited.pdf';
         // PDF Save As uses the same visible Download Manager on every browser.
         const targetHandle=null;
         // Save As always uses the verified Download Manager. This keeps the
@@ -7293,7 +7348,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
         try {
           // Load required engines only after the Save As picker has received the user's gesture.
           if (!window.PDFLib) await window.PageCraftLoadGlobal('PDFLib', ['/vendor/pdf-lib/pdf-lib.min.js','https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js','https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js']);
-          if (!window.fabric) await window.PageCraftLoadGlobal('fabric', ['/vendor/fabric/fabric.min.js','https://cdn.jsdelivr.net/npm/fabric@5.3.0/dist/fabric.min.js','https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js']);
+          await window.PageCraftLoadFabric();
         } catch (dependencyError) { this.isExporting=false; alert('PDF export dependencies are unavailable: '+dependencyError.message); return; }
         DrawerController.showLoading("Generating High-Quality PDF...");
         PageCraftTaskProgress.start('Download Manager','Building the edited PDF…');
@@ -7454,7 +7509,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
           if(state)state.textContent=deliveryState+outputName;
           MultiFormatEngine.setStatus((delivery.method==='file-system'?'PDF saved and verified · ':'PDF verified · download ready · ')+outputName+' · '+delivery.bytes.toLocaleString()+' bytes'+(delivery.fallbackError?' · file-picker write could not be confirmed; use the download link':''));
           if(this.lastValidationWarning){
-            console.warn('PageCraft PDF export validation note:',this.lastValidationWarning);
+            console.warn('Docu Blend Studio PDF export validation note:',this.lastValidationWarning);
             MultiFormatEngine.setStatus((delivery.method==='file-system'?'PDF saved and verified':'PDF verified · download ready')+' · '+outputName+' · '+delivery.bytes.toLocaleString()+' bytes · '+this.lastValidationWarning);
           }
           
@@ -7542,7 +7597,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
           return false;
         }
 
-        // Only pages that PageCraft actually changed need pixel verification.
+        // Only pages that Docu Blend Studio actually changed need pixel verification.
         // Re-rendering every page caused avoidable memory pressure on long PDFs and
         // low-memory phones, even when just one page had been edited.
         const modifiedSet = new Set((modifiedPages || [])
@@ -7553,7 +7608,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
         // PDF.js visual verification is an additional check, not a requirement for
         // a structurally valid export. Some browsers cannot render particular PDFs
         // after re-serialization; do not discard a valid file for that limitation.
-        if (!window.pdfjsLib || typeof pdfjsLib.getDocument !== 'function') {
+        try { await window.PageCraftLoadPDFJS(); } catch (error) {
           this.lastValidationWarning = 'Structural validation passed; visual verification was unavailable in this browser.';
           return true;
         }
@@ -7626,7 +7681,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
     };
 
     /** ==================================================================
-     * PAGECRAFT STUDIO — DOCUMENT-NEUTRAL MULTI-FORMAT ENGINE
+     * DOCU BLEND STUDIO — DOCUMENT-NEUTRAL MULTI-FORMAT ENGINE
      * Native format adapters, lazy libraries, adaptive rendering and export.
      * PDF remains handled by the original PDF.js/Fabric/pdf-lib pipeline.
      * ================================================================== */
@@ -7661,13 +7716,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
         return S.libs[key];
       }
       const needZip=()=>loadScript(['/vendor/jszip/jszip.min.js','https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js','https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js'],'JSZip');
-      const needXLSX=()=>loadScript(['/vendor/xlsx/xlsx.full.min.js','https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js','https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'],'XLSX');
-      const needMammoth=()=>loadScript(['/vendor/mammoth/mammoth.browser.min.js','https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js','https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js'],'mammoth');
+      const needXLSX=()=>loadScript(['/vendor/xlsx/xlsx.full.min.js','https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js'],'XLSX');
+      const needMammoth=()=>loadScript(['/vendor/mammoth/mammoth.browser.min.js','https://cdn.jsdelivr.net/npm/mammoth@1.13.1/mammoth.browser.min.js','https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.13.1/mammoth.browser.min.js'],'mammoth');
       const needPptxGen=()=>loadScript(['/vendor/pptxgenjs/pptxgen.bundle.js','https://cdn.jsdelivr.net/npm/pptxgenjs@4.0.0/dist/pptxgen.bundle.js','https://unpkg.com/pptxgenjs@4.0.0/dist/pptxgen.bundle.js'],'PptxGenJS');
       const needUTIF=()=>loadScript(['/vendor/utif/UTIF.min.js','https://cdn.jsdelivr.net/npm/utif@3.1.0/UTIF.min.js','https://unpkg.com/utif@3.1.0/UTIF.min.js'],'UTIF');
 
       /**
-       * PageCraft Export Reliability Engine
+       * Docu Blend Studio Export Reliability Engine
        * A format-neutral safety and verification layer. It never bypasses browser
        * origin rules: it fetches only resources the browser is permitted to read,
        * converts supported assets to self-contained data, and blocks known lossy
@@ -7754,7 +7809,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
           if(current.kind==='slides'){
             const fontResult=await PageCraftPptxFonts.ensure(current.slides||[],current.slideSettings?.themeFonts||{});
             report.checks.push('automatic PowerPoint font resolution');
-            if(fontResult.failures.length)report.warnings.push('Some display fonts could not be downloaded; PageCraft will use safe system fallbacks. Original PowerPoint font names remain unchanged in the package.');
+            if(fontResult.failures.length)report.warnings.push('Some display fonts could not be downloaded; Docu Blend Studio will use safe system fallbacks. Original PowerPoint font names remain unchanged in the package.');
           }
           if(document.fonts?.ready){
             try{await Promise.race([document.fonts.ready,new Promise(resolve=>setTimeout(resolve,2500))]);report.checks.push('font readiness');}
@@ -7778,7 +7833,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
             if(['docx','odt'].includes(current.ext)){
               for(let i=0;i<images.length;i++)if(!String(images[i].getAttribute('src')||'').trim())throw new Error('Document image '+(images[i].alt||i+1)+' has no readable source. Add a local or CORS-accessible image before exporting.');
               const backgroundAssets=[...root.querySelectorAll('[style]')].filter(node=>/background(?:-image)?\s*:[^;]*url\s*\(/i.test(node.getAttribute('style')||''));
-              if(backgroundAssets.length)throw new Error('This document contains CSS background images that the current DOCX/ODT writer cannot embed safely. Convert those backgrounds to inline pictures before exporting; PageCraft stopped rather than silently omitting them.');
+              if(backgroundAssets.length)throw new Error('This document contains CSS background images that the current DOCX/ODT writer cannot embed safely. Convert those backgrounds to inline pictures before exporting; Docu Blend Studio stopped rather than silently omitting them.');
               const styleAssets=[...root.querySelectorAll('style')].some(node=>/url\s*\(/i.test(node.textContent||''));
               if(styleAssets)throw new Error('This document contains stylesheet-linked image resources that the current DOCX/ODT writer cannot embed safely. Use inline pictures before exporting.');
             }else if(current.ext==='rtf'&&(images.length||root.querySelector('svg,canvas,video,audio,object,embed'))){
@@ -7881,7 +7936,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
         AppState.pdfDoc=null;AppState.pdfBlob=null;AppState.numPages=0;AppState.currentPage=1;AppState.pageDimensions=[];AppState.pageData={};AppState.autoFitWidth=false;AppState.activePages.clear();AppState.fabricInstances={};AppState.pageRenderTasks={};AppState.historyStack=[];AppState.historyIndex=-1;
         $('document-wrapper').innerHTML='';$('document-wrapper').classList.add('hidden');
       }
-      function setHeader(name,ext){$('uf-file-name').textContent=name;$('uf-format-badge').textContent='.'+ext;const profile=UniversalDocumentEngine.get(ext);$('uf-file-meta').textContent=(LABEL[ext]||'Document')+' • '+profile.level.toUpperCase()+' EDITING';document.title='PageCraft — '+name;const state=$('pc-desktop-file-state');if(state)state.textContent=name+' · '+ext.toUpperCase();}
+      function setHeader(name,ext){$('uf-file-name').textContent=name;$('uf-format-badge').textContent='.'+ext;const profile=UniversalDocumentEngine.get(ext);$('uf-file-meta').textContent=(LABEL[ext]||'Document')+' • '+profile.level.toUpperCase()+' EDITING';document.title='Docu Blend Studio — '+name;const state=$('pc-desktop-file-state');if(state)state.textContent=name+' · '+ext.toUpperCase();}
       function warn(message){const el=$('uf-warning');if(!message){el.classList.add('hidden');el.textContent='';return;}el.textContent=message;el.classList.remove('hidden');}
       function setToolbar(kind){
         const rich=kind==='word'||kind==='slides';const sheet=kind==='sheet';const slides=kind==='slides';
@@ -8339,7 +8394,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
               const xml=await zip.file(rel.target).async('string');
               const model=parseChartDocument(parseXml(xml,rel.target),rel.target);
               if(model)models[rel.target]=model;
-            }catch(error){console.warn('PageCraft could not parse embedded chart:',rel.target,error);}
+            }catch(error){console.warn('Docu Blend Studio could not parse embedded chart:',rel.target,error);}
           }
           return models;
         }
@@ -8513,7 +8568,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
           };
         }
         function objectFromNode(node, slideW, slideH, theme, rels, group=null, sequence={n:0}, chartModels={}, sourcePart='') {
-          // PageCraft may preserve an original shape but mark it hidden when its edited
+          // Docu Blend Studio may preserve an original shape but mark it hidden when its edited
           // replacement is stored in a transparent slide reconstruction image. Respect
           // the OOXML non-visual hidden flag on re-import or the original text is drawn
           // again underneath the replacement and appears duplicated.
@@ -8868,7 +8923,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
         const doc=new DOMParser().parseFromString(await entry.async('string'),'application/xml');
         if(doc.querySelector('parsererror'))throw new Error('PowerPoint validation failed: slide XML is malformed ('+part+').');
         return [...doc.getElementsByTagName('*')].some(node=>{
-          if(node.localName!=='cNvPr'||!/^PageCraft Edited Elements - Slide \d+$/i.test(String(node.getAttribute('name')||'')))return false;
+          if(node.localName!=='cNvPr'||!/^Docu Blend Studio Edited Elements - Slide \d+$/i.test(String(node.getAttribute('name')||'')))return false;
           let parent=node.parentElement;
           while(parent&&parent!==doc.documentElement){if(parent.localName==='pic')return true;parent=parent.parentElement;}
           return false;
@@ -8933,8 +8988,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
             if(actualSemanticObjects.length<expectedSemanticObjects.length)warnings.push('Slide '+(i+1)+': the browser importer recovered '+actualSemanticObjects.length+' of '+expectedSemanticObjects.length+' editable objects; the PPTX package itself remains structurally valid.');
             if(actualImages.length<expectedImages.length)warnings.push('Slide '+(i+1)+': the browser importer could not enumerate every original image. Internal image relationships are still checked below.');
           }else{
-            const deltaImage=actualImages.find(o=>/^PageCraft Edited Elements - Slide /i.test(String(o.name||'')));
-            if(!deltaImage)warnings.push('Slide '+(i+1)+': the browser importer did not recognise the PageCraft visual edit layer by name.');
+            const deltaImage=actualImages.find(o=>/^Docu Blend Studio Edited Elements - Slide /i.test(String(o.name||'')));
+            if(!deltaImage)warnings.push('Slide '+(i+1)+': the browser importer did not recognise the Docu Blend Studio visual edit layer by name.');
           }
           for(const imageObj of actualImages){
             if(imageObj.mediaExternal)continue;
@@ -8950,7 +9005,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
               const wanted=comparablePptxText(pptxPlainTextForExport(obj));
               if(!wanted)continue;
               if(nativeText.includes(wanted))continue;
-              // Not every text box PageCraft shows is stored in the slide part: the importer
+              // Not every text box Docu Blend Studio shows is stored in the slide part: the importer
               // also reads the slide's layout and master, and PowerPoint keeps a shape's text
               // in the part that owns the shape. Check the object against the part it came
               // from before calling the text lost, otherwise an untouched inherited text box
@@ -9303,7 +9358,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
             }
             await decodePptxImage(img);
           }catch(err){
-            console.warn('PageCraft PowerPoint image rendering failed:',path,err);
+            console.warn('Docu Blend Studio PowerPoint image rendering failed:',path,err);
             setPptxImageFallback(img,err?.message||'Image could not be decoded');
           }
         };
@@ -9441,7 +9496,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
       function copyPptxSlide(){
         const c=S.current;if(!c?.slides?.[S.activeSlide])return;
         S.pptxSlideClipboard=JSON.parse(JSON.stringify(c.slides[S.activeSlide]));
-        setStatus('Slide copied to PageCraft clipboard');
+        setStatus('Slide copied to Docu Blend Studio clipboard');
       }
       function pastePptxSlide(){
         const c=S.current;if(!c||!S.pptxSlideClipboard){alert('Copy a slide first.');return;}
@@ -9606,7 +9661,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
               PPTX_FONT_CSS.set(family,extractPptxFontFaceRules(embeddedCss,family));
             }catch(error){
               failures.push(family);
-              console.warn('PageCraft could not load a local, CORS-safe fallback font for '+family+'. A system sans-serif fallback will be used.',error);
+              console.warn('Docu Blend Studio could not load a local, CORS-safe fallback font for '+family+'. A system sans-serif fallback will be used.',error);
             }
           }
           let style=document.getElementById('pc-pptx-embedded-fonts');
@@ -10073,7 +10128,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
         try {
           renderSlidesUnsafe();
         } catch(error) {
-          console.error('PageCraft PowerPoint renderer failed:',error);
+          console.error('Docu Blend Studio PowerPoint renderer failed:',error);
           const host=$('uf-content');
           if(host) host.innerHTML='<section class=\"pc-pptx-render-error\" role=\"alert\"><strong>PowerPoint slide view could not be rendered</strong><p>'+escapeHTML(error?.message||'An unexpected rendering error occurred.')+'</p><button type=\"button\" id=\"pc-pptx-render-retry\">Retry rendering</button><small>Your imported slide data and original presentation remain available in this session.</small></section>';
           warn('PowerPoint rendering error: '+(error?.message||'Unexpected error')+'. Use Retry rendering to try again.');
@@ -10085,7 +10140,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
         // Opening a file must keep working when the previous document's autosave fails
         // (for example storage disabled in a private window or a blocked IndexedDB).
         if(!file)return;if(S.current){try{await saveSession();}catch(error){console.warn('Previous session could not be saved before opening another file:',error);}}const ext=extensionOf(file.name);if(['doc','ppt'].includes(ext)){alert('The legacy .'+ext+' binary format needs a dedicated conversion engine that is not bundled in this standalone build. Convert it to .docx or .pptx with Microsoft Office or LibreOffice, then open the converted file. The original has not been modified.');return;}if(!EXTENSIONS.includes(ext)){alert('Unsupported file type. Supported formats: '+formatList);return;}
-        if(ext==='pdf'){if(S.current){try{await saveSession();}catch(error){console.warn('Previous session could not be saved before opening a PDF:',error);}}S.current=null;if(S.imageUrl){URL.revokeObjectURL(S.imageUrl);S.imageUrl=null;}S.imageSource=null;$('uf-content').innerHTML='';setChrome(true);try{await RenderEngine.loadDocument(file,false,fileHandle);AppState.activeFormat='pdf';AppState.currentFileName=file.name;const profile=UniversalDocumentEngine.get('pdf');const fileState=$('pc-desktop-file-state');if(fileState)fileState.textContent=file.name+' · PDF';$('uf-file-name').textContent=file.name;$('uf-format-badge').textContent='.pdf';$('uf-file-meta').textContent='PDF • HYBRID EDITING';document.title='PageCraft — '+file.name;await DBManager.set('multiDocument',null);}catch(e){console.error(e);await restoreSession().catch(()=>false);alert('Could not open this PDF: '+(e.message||'The file may be damaged or a required PDF engine is unavailable.')+'\nAny previously open document remains saved locally.');}return;}
+        if(ext==='pdf'){if(S.current){try{await saveSession();}catch(error){console.warn('Previous session could not be saved before opening a PDF:',error);}}S.current=null;if(S.imageUrl){URL.revokeObjectURL(S.imageUrl);S.imageUrl=null;}S.imageSource=null;$('uf-content').innerHTML='';setChrome(true);try{await RenderEngine.loadDocument(file,false,fileHandle);AppState.activeFormat='pdf';AppState.currentFileName=file.name;const profile=UniversalDocumentEngine.get('pdf');const fileState=$('pc-desktop-file-state');if(fileState)fileState.textContent=file.name+' · PDF';$('uf-file-name').textContent=file.name;$('uf-format-badge').textContent='.pdf';$('uf-file-meta').textContent='PDF • HYBRID EDITING';document.title='Docu Blend Studio — '+file.name;await DBManager.set('multiDocument',null);}catch(e){console.error(e);await restoreSession().catch(()=>false);alert('Could not open this PDF: '+(e.message||'The file may be damaged or a required PDF engine is unavailable.')+'\nAny previously open document remains saved locally.');}return;}
         const sizeLimit=(navigator.deviceMemory||4)<=3?45*1024*1024:100*1024*1024;if(file.size>sizeLimit&&!confirm('This file is '+(file.size/1048576).toFixed(1)+' MB. Opening it may use significant memory on this device. Continue anyway?'))return;
         showLoading('Opening '+file.name+'…');try{
           await releasePDFWorkspace();
@@ -10124,7 +10179,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
               c.pptxZip=parsed.zip;c.pptxBuffer=buffer.slice(0);c.pptxChanged=false;
               if(externalMedia.embedded){
                 const localizedBuffer=await parsed.zip.generateAsync({type:'arraybuffer',compression:'DEFLATE',compressionOptions:{level:5},streamFiles:false});
-                if(!(localizedBuffer instanceof ArrayBuffer)||localizedBuffer.byteLength<22)throw new Error('PageCraft could not package the localized image assets into the original PowerPoint file.');
+                if(!(localizedBuffer instanceof ArrayBuffer)||localizedBuffer.byteLength<22)throw new Error('Docu Blend Studio could not package the localized image assets into the original PowerPoint file.');
                 c.pptxBuffer=localizedBuffer;
               }
               c.slideSettings={...(c.slideSettings||{}),...parsed.settings};
@@ -10270,7 +10325,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
         if(!downloadBytes.byteLength)throw new Error('The generated export contains no readable bytes. The download was cancelled rather than saving a 0-byte file.');
         if(typeof URL==='undefined'||typeof URL.createObjectURL!=='function')throw new Error('This browser cannot create a local download link. The verified file remains in memory; try a current browser with Blob URL support.');
         if(!document.body)throw new Error('The page is not ready to display the download link. Please retry after the editor has loaded.');
-        const safeName=String(name||'PageCraft_Export').replace(/[\\/:*?"<>|]+/g,'_');
+        const safeName=String(name||'Docu_Blend_Export').replace(/[\\/:*?"<>|]+/g,'_');
         const downloadPayload=blob.slice(0,blob.size,blob.type||'application/octet-stream');
         if(!(downloadPayload instanceof Blob)||downloadPayload.size!==blob.size||downloadPayload.size<=0)throw new Error('The browser could not attach the complete export data to the download file.');
         const url=URL.createObjectURL(downloadPayload);
@@ -10435,7 +10490,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
             onProgress?.('Saved file read back and verified · '+bytes.toLocaleString()+' bytes',1);
             return {method:'file-system',bytes};
           }catch(error){
-            console.warn('PageCraft could not verify the Save As file write; offering the verified download payload instead.',error);
+            console.warn('Docu Blend Studio could not verify the Save As file write; offering the verified download payload instead.',error);
             const bytes=await downloadBlob(verifiedBlob,name);
             onProgress?.('Verified download is ready · '+bytes.toLocaleString()+' bytes',1);
             return {method:'download',bytes,fallbackError:error?.message||String(error)};
@@ -10501,7 +10556,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
         if(!image)return '';
         const id=1000+image.index,extent='<wp:extent cx="'+image.widthEmu+'" cy="'+image.heightEmu+'"/>';
         const descr=xmlEscape(image.name||'Image');
-        return '<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0">'+extent+'<wp:docPr id="'+id+'" name="'+xmlEscape('PageCraft Image '+image.index)+'" descr="'+descr+'"/><wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="'+id+'" name="'+xmlEscape('Image '+image.index)+'"/><pic:cNvPicPr><a:picLocks noChangeAspect="1"/></pic:cNvPicPr></pic:nvPicPr><pic:blipFill><a:blip r:embed="'+image.relationId+'"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="'+image.widthEmu+'" cy="'+image.heightEmu+'"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>';
+        return '<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0">'+extent+'<wp:docPr id="'+id+'" name="'+xmlEscape('Docu Blend Studio Image '+image.index)+'" descr="'+descr+'"/><wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="'+id+'" name="'+xmlEscape('Image '+image.index)+'"/><pic:cNvPicPr><a:picLocks noChangeAspect="1"/></pic:cNvPicPr></pic:nvPicPr><pic:blipFill><a:blip r:embed="'+image.relationId+'"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="'+image.widthEmu+'" cy="'+image.heightEmu+'"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>';
       }
       function odtImageFrame(node,images){
         const image=images?.get(node.getAttribute('data-pc-office-image'));
@@ -10622,7 +10677,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
         const details=inspectPptxZipBytes(bytes,context);
         const blob=new Blob([bytes],{type:MIME.pptx});
         if(blob.size!==details.bytes)throw new Error(context+' Blob size mismatch: '+blob.size+' bytes from '+details.bytes+' generated bytes.');
-        console.info('[PageCraft PPTX] package generated and ZIP footer verified',details);
+        console.info('[Docu Blend Studio PPTX] package generated and ZIP footer verified',details);
         return blob;
       }
       async function generatePptxBlobFromZip(zip,context='PowerPoint archive',expectedSlides=null){
@@ -10656,7 +10711,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
           const heightIn=num(settings.heightEmu,6858000)/PCPptx.EMU_PER_INCH;
           const ratio=settings.ratio||'16 / 9';
           pptx.defineLayout({name:'PAGECRAFT_CUSTOM',width:widthIn,height:heightIn});pptx.layout='PAGECRAFT_CUSTOM';
-          pptx.author='PageCraft';pptx.subject='Edited presentation';pptx.title=c?.name||'PageCraft Presentation';pptx.company='PageCraft';pptx.lang='en-US';
+          pptx.author='K210209 Studios';pptx.subject='Edited presentation';pptx.title=c?.name||'Docu Blend Studio Presentation';pptx.company='K210209 Studios';pptx.lang='en-US';
           const themeFace=settings.themeFont||settings.themeFonts?.minor||'Arial';pptx.theme={headFontFace:themeFace,bodyFontFace:themeFace,lang:'en-US'};
           const pptColor=value=>colorToHex(String(value||''),'#202020').replace('#','').slice(0,6).toUpperCase();
           const sourceSlides=slides||[];
@@ -10665,7 +10720,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
           for(let index=0;index<sourceSlides.length;index++){
             const item=sourceSlides[index]||{};const slide=pptx.addSlide();
             const unknownObject=(item.objects||[]).find(obj=>!['image','unsupported','shape','text'].includes(obj.type));
-            if(unknownObject)throw new Error('Slide '+(index+1)+' contains an object type PageCraft cannot safely export ('+String(unknownObject.type||'unknown')+'). The file was not delivered; keep the original and remove or convert that object before retrying.');
+            if(unknownObject)throw new Error('Slide '+(index+1)+' contains an object type Docu Blend Studio cannot safely export ('+String(unknownObject.type||'unknown')+'). The file was not delivered; keep the original and remove or convert that object before retrying.');
             const bg=String(item.backgroundColor||item.background||'FFFFFF').replace('#','').slice(0,6).toUpperCase();
             if(/^[0-9A-F]{6}$/.test(bg))slide.background={color:bg};
             for(const obj of item.objects||[]){
@@ -10891,7 +10946,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
             obj.mediaPath=mediaPart;obj.mediaExternal=false;obj.dataUrl=null;embedded++;
           }catch(error){
             warnings.push('Slide image "'+(obj.name||'Image')+'" could not be localized automatically: '+(error?.message||'unknown error'));
-            console.warn('PageCraft could not embed an external PowerPoint image:',url,error);
+            console.warn('Docu Blend Studio could not embed an external PowerPoint image:',url,error);
           }
         }
         if(changedTypes)zip.file('[Content_Types].xml',new XMLSerializer().serializeToString(contentTypes));
@@ -10930,7 +10985,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
       }
       function pptxHideShapeById(slideDoc,shapeId,slideNumber){
         const matches=[...slideDoc.getElementsByTagName('*')].filter(n=>n.localName==='cNvPr'&&String(n.getAttribute('id')||'')===String(shapeId));
-        if(matches.length!==1)throw new Error('PageCraft could not uniquely identify source shape '+shapeId+' on slide '+slideNumber+'. No export was saved; the original presentation remains unchanged.');
+        if(matches.length!==1)throw new Error('Docu Blend Studio could not uniquely identify source shape '+shapeId+' on slide '+slideNumber+'. No export was saved; the original presentation remains unchanged.');
         matches[0].setAttribute('hidden','1');
       }
       function pptxMaxShapeId(slideDoc){
@@ -10947,7 +11002,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
         zip.file(path,await pngBlob.arrayBuffer());
         const rel=relDoc.createElementNS(pkgNs,'Relationship');rel.setAttribute('Id',rid);rel.setAttribute('Type',rNs+'/image');rel.setAttribute('Target','../media/'+path.split('/').pop());relRoot.appendChild(rel);zip.file(relPath,new XMLSerializer().serializeToString(relDoc));
         const pic=slideDoc.createElementNS(pNs,'p:pic');
-        const nv=slideDoc.createElementNS(pNs,'p:nvPicPr');const cNvPr=slideDoc.createElementNS(pNs,'p:cNvPr');cNvPr.setAttribute('id',String(pptxMaxShapeId(slideDoc)+1));cNvPr.setAttribute('name','PageCraft Edited Elements - Slide '+slideNumber);cNvPr.setAttribute('descr','High-resolution transparent reconstruction of objects edited in PageCraft. Untouched original PowerPoint objects remain in this slide.');
+        const nv=slideDoc.createElementNS(pNs,'p:nvPicPr');const cNvPr=slideDoc.createElementNS(pNs,'p:cNvPr');cNvPr.setAttribute('id',String(pptxMaxShapeId(slideDoc)+1));cNvPr.setAttribute('name','Docu Blend Studio Edited Elements - Slide '+slideNumber);cNvPr.setAttribute('descr','High-resolution transparent reconstruction of objects edited in Docu Blend Studio. Untouched original PowerPoint objects remain in this slide.');
         const cNvPicPr=slideDoc.createElementNS(pNs,'p:cNvPicPr'),picLocks=slideDoc.createElementNS(aNs,'a:picLocks');picLocks.setAttribute('noChangeAspect','1');cNvPicPr.appendChild(picLocks);const nvPr=slideDoc.createElementNS(pNs,'p:nvPr');nv.appendChild(cNvPr);nv.appendChild(cNvPicPr);nv.appendChild(nvPr);pic.appendChild(nv);
         const blipFill=slideDoc.createElementNS(pNs,'p:blipFill'),blip=slideDoc.createElementNS(aNs,'a:blip');blip.setAttributeNS(rNs,'r:embed',rid);const stretch=slideDoc.createElementNS(aNs,'a:stretch');stretch.appendChild(slideDoc.createElementNS(aNs,'a:fillRect'));blipFill.appendChild(blip);blipFill.appendChild(stretch);pic.appendChild(blipFill);
         const spPr=slideDoc.createElementNS(pNs,'p:spPr'),xfrm=slideDoc.createElementNS(aNs,'a:xfrm'),off=slideDoc.createElementNS(aNs,'a:off'),ext=slideDoc.createElementNS(aNs,'a:ext');off.setAttribute('x','0');off.setAttribute('y','0');ext.setAttribute('cx',String(Math.max(1,Math.round(widthEmu))));ext.setAttribute('cy',String(Math.max(1,Math.round(heightEmu))));xfrm.appendChild(off);xfrm.appendChild(ext);spPr.appendChild(xfrm);const geom=slideDoc.createElementNS(aNs,'a:prstGeom');geom.setAttribute('prst','rect');geom.appendChild(slideDoc.createElementNS(aNs,'a:avLst'));spPr.appendChild(geom);pic.appendChild(spPr);
@@ -11186,7 +11241,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
             const sourcePart=oldObjects[0]?.sourcePart||'',shapeId=oldObjects[0]?.sourceShapeId||'';
             const changed=oldObjects.length!==currentObjects.length||oldObjects.some((o,j)=>pptxVisualObjectFingerprint(o)!==pptxVisualObjectFingerprint(currentObjects[j]));
             if(!changed)continue;
-            if(sourcePart!==slidePart)throw new Error('Slide '+(i+1)+' contains an edited or deleted object inherited from a shared master/layout. PageCraft stopped the save to avoid changing other slides that share that master/layout. Edit only slide-level objects or detach the master object first.');
+            if(sourcePart!==slidePart)throw new Error('Slide '+(i+1)+' contains an edited or deleted object inherited from a shared master/layout. Docu Blend Studio stopped the save to avoid changing other slides that share that master/layout. Edit only slide-level objects or detach the master object first.');
             if(!shapeId)throw new Error('Slide '+(i+1)+' contains an edited object without a stable PowerPoint shape ID. The original has not been modified.');
             // Text-only changes are patched into the source OOXML shape. The original
             // shape remains visible and editable; no hide flag or PNG overlay is added.
@@ -11198,7 +11253,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
             }
             pptxHideShapeById(slideDoc,shapeId,i+1);hiddenCount++;changedCount++;
             if(currentObjects.length){
-              if(currentObjects.some(o=>o.type==='unsupported'))throw new Error('Slide '+(i+1)+' contains a changed chart or embedded object that PageCraft cannot faithfully redraw yet. The original has not been modified.');
+              if(currentObjects.some(o=>o.type==='unsupported'))throw new Error('Slide '+(i+1)+' contains a changed chart or embedded object that Docu Blend Studio cannot faithfully redraw yet. The original has not been modified.');
               deltaObjects.push(...currentObjects);
             }
           }
@@ -11606,7 +11661,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
             if(!unchangedPptx&&rebuildingPptx&&!c.pptxBuffer){
               const unsupported=(c.pptxImportWarnings||[]).filter(w=>/not fully reproduced|not reproduced|fallback|not directly editable|not retained/i.test(w));
               const detail=unsupported.length?'\n\nImport notes:\n• '+unsupported.join('\n• '):'';
-              if(!confirm('This presentation will be generated from PageCraft’s editable slide model. Some advanced PowerPoint elements may be simplified or omitted.'+detail+'\n\nContinue?'))return;
+              if(!confirm('This presentation will be generated from Docu Blend Studio’s editable slide model. Some advanced PowerPoint elements may be simplified or omitted.'+detail+'\n\nContinue?'))return;
             }else if(!unchangedPptx&&!(c.kind==='slides'&&c.ext==='pptx')&&!options.confirmedLossy){
               if(!confirm('This format uses a conversion/reconstruction adapter. Some advanced content may not be preserved. Export a separate copy and keep the original?'))return;
             }
@@ -11642,7 +11697,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
           }else if(c.kind==='slides'){
             if(c.ext==='pptx'){
               if(c.pptxBuffer&&!c.pptxChanged){
-                // This is the exact source package that PageCraft already opened.
+                // This is the exact source package that Docu Blend Studio already opened.
                 // Keep its original XML, relationships, themes, masters and media.
                 blob=new Blob([c.pptxBuffer],{type:MIME.pptx});
               }else if(c.pptxBuffer){
@@ -11652,7 +11707,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
                 }catch(nativeError){
                   const reason=String(nativeError?.message||nativeError||'Unknown native PowerPoint save error');
                   console.error('Native PowerPoint package update or validation failed; offering a compatibility copy.',nativeError);
-                  const approved=confirm('PageCraft could not complete the source-preserving PowerPoint export: '+reason.slice(0,650)+'\n\nTry a compatibility export from the current editable slides instead? This creates a separate .pptx and keeps the original unchanged. Supported text, shapes and images are reconstructed; advanced charts, SmartArt, animations, embedded objects and some original formatting may be simplified.');
+                  const approved=confirm('Docu Blend Studio could not complete the source-preserving PowerPoint export: '+reason.slice(0,650)+'\n\nTry a compatibility export from the current editable slides instead? This creates a separate .pptx and keeps the original unchanged. Supported text, shapes and images are reconstructed; advanced charts, SmartArt, animations, embedded objects and some original formatting may be simplified.');
                   if(!approved)throw nativeError;
                   PageCraftTaskProgress.update('Building a compatibility PowerPoint copy…',.34);
                   const rebuilt=await makePPTX(c.slides||[],c.slideSettings||{});
@@ -11670,7 +11725,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
                   }
                   compatibilityUsed=true;
                 }
-              }else if(c.pptxBaselineSignature)throw new Error('The original PowerPoint package is missing from this editing session. Reopen the source PPTX and retry Save As. PageCraft will not silently replace missing original presentation data.');
+              }else if(c.pptxBaselineSignature)throw new Error('The original PowerPoint package is missing from this editing session. Reopen the source PPTX and retry Save As. Docu Blend Studio will not silently replace missing original presentation data.');
               else{
                 blob=await makePPTX(c.slides,c.slideSettings||{});
                 await validatePptxExport(blob,c.slides||[]);
@@ -11774,7 +11829,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
       function commitRichChange(){const ed=activeFormattingSurface();if(ed&&S.current){if(S.current.kind==='word')S.current.content=TextFormattingEngine.cleanMarkup(ed);else if(S.current.kind==='slides'){const slide=S.current.slides[S.activeSlide];const obj=slide?.objects?.find(o=>o.id===S.selectedSlideObjectId);if(obj){obj.textHtml=TextFormattingEngine.cleanMarkup(ed);obj.text=(ed.innerText||ed.textContent||'').replace(/ /g,' ');}else{slide.html=TextFormattingEngine.cleanMarkup(ed);slide.text=(ed.innerText||ed.textContent||'').replace(/ /g,' ');}pptxMarkChanged();}scheduleSave();}}
 
       /**
-       * PAGECRAFT TEXT FORMATTING ENGINE
+       * DOCU BLEND STUDIO TEXT FORMATTING ENGINE
        * Separates document styles, selection formatting and future typing attributes.
        * Character formatting is applied to selected text-node slices or to a caret-only
        * insertion marker. No formatting control writes to the editor root element.
@@ -11882,7 +11937,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
         }
         html+='</table>';$('uf-table-preview').innerHTML=html;$('uf-table-preview-meta').textContent=cfg.rows+' × '+cfg.cols+(cfg.rows>5||cfg.cols>6?' • sample preview':'');
       }
-      function migrateLegacyTablePresets(){try{const current=localStorage.getItem('pagecraftTablePresets');if(current===null){const legacy=localStorage.getItem('docuforgeTablePresets');if(legacy!==null)localStorage.setItem('pagecraftTablePresets',legacy);}}catch(e){console.warn('PageCraft could not migrate older local table presets:',e);}}
+      function migrateLegacyTablePresets(){try{const current=localStorage.getItem('pagecraftTablePresets');if(current===null){const legacy=localStorage.getItem('docuforgeTablePresets');if(legacy!==null)localStorage.setItem('pagecraftTablePresets',legacy);}}catch(e){console.warn('Docu Blend Studio could not migrate older local table presets:',e);}}
       function loadUserTablePresets(){const select=$('uf-table-preset');if(!select)return;select.querySelectorAll('option[data-user-preset]').forEach(o=>o.remove());S.userTablePresets={};try{const saved=JSON.parse(localStorage.getItem('pagecraftTablePresets')||'[]');saved.forEach((item,i)=>{const key='user:'+i;S.userTablePresets[key]=item.config;const opt=document.createElement('option');opt.value=key;opt.textContent='My style: '+item.name;opt.dataset.userPreset='true';select.appendChild(opt);});}catch(e){}}
       function openTableDialog(table=null){const ed=richEditor();if(!ed){return;}rememberRichRange();S.selectedTable=table||S.selectedTable||null;loadUserTablePresets();const modal=$('uf-table-modal');fillTableForm(getTableConfig(table));modal.dataset.mode=table?'edit':'create';$('uf-table-title').textContent=table?'Table properties':'Insert a custom table';$('uf-table-apply').textContent=table?'Apply changes':'Insert table';modal.classList.add('open');renderTablePreview();}
       function styleTable(table,cfg){
@@ -12063,7 +12118,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
                 if(blob.size>1024)return blob;
                 await cache.delete(cacheKey);
               }
-            }catch(error){console.info('PageCraft OCR model cache unavailable; downloading a fresh model.',error);}
+            }catch(error){console.info('Docu Blend Studio OCR model cache unavailable; downloading a fresh model.',error);}
           }
           let blob=null,failures=[];
           for(const query of ['?source=pagecraft','?retry='+Date.now()]){
@@ -12091,7 +12146,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
             try{
               const cache=await caches.open(PADDLE_MODEL_CACHE);
               await cache.put(cacheKey,new Response(blob,{headers:{'Content-Type':'application/x-tar'}}));
-            }catch(error){console.info('PageCraft OCR model could not be cached; it will be downloaded again next time.',error);}
+            }catch(error){console.info('Docu Blend Studio OCR model could not be cached; it will be downloaded again next time.',error);}
           }
           return blob;
         }
@@ -12462,7 +12517,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
           if(!result.added){setStatus('OCR complete · '+result.matched+' existing regions retained');PDFTextEditing.showTip('Recognised text is already present. Select PDF Text mode is active; tap a highlighted OCR line to correct it.');return;}
           setStatus('OCR page '+pageNum+': '+result.added+' new lines, '+result.low+' need review');
           PDFTextEditing.showTip('OCR added '+result.added+' editable lines using '+(result.engine||'the browser OCR engine')+'. Select PDF Text mode is active: tap any highlighted line to correct it. '+result.low+' lines have lower confidence and should be reviewed.');
-        }catch(error){console.error('PageCraft OCR:',error);alert('OCR could not complete: '+(error.message||error));}
+        }catch(error){console.error('Docu Blend Studio OCR:',error);alert('OCR could not complete: '+(error.message||error));}
         finally{hideLoading();PageCraftTaskProgress.hide();}
       }
       async function runPdfOCRAll(){
@@ -13144,10 +13199,10 @@ $('uf-undo').addEventListener('click',undoMultiFormat);$('uf-redo').addEventList
         </button>
       </div>
     </header>
-    <iframe id="document-scanner-frame" src="about:blank" title="PageCraft Document Scanner" class="block w-full flex-1 min-h-0 border-0 bg-white" allow="camera; clipboard-read; clipboard-write" loading="lazy"></iframe>
+    <iframe id="document-scanner-frame" src="about:blank" title="Docu Blend Studio Document Scanner" class="block w-full flex-1 min-h-0 border-0 bg-white" allow="camera; clipboard-read; clipboard-write" loading="lazy"></iframe>
   </section>
   <script>
-    /* Open the scanner inside PageCraft without navigating away from the workspace. */
+    /* Open the scanner inside Docu Blend Studio without navigating away from the workspace. */
     (function () {
       const openButton = document.getElementById('btn-open-document-scanner');
       const overlay = document.getElementById('document-scanner-overlay');
@@ -13201,7 +13256,7 @@ $('uf-undo').addEventListener('click',undoMultiFormat);$('uf-redo').addEventList
       window.addEventListener('message', function (event) {
         if (event.origin !== window.location.origin) return;
         if (event.source !== frame.contentWindow) return;
-        if (event.data && event.data.type === 'PAGECRAFT_CLOSE_DOCUMENT_SCANNER') closeScanner();
+        if (event.data && event.data.type === 'DOCU_BLEND_STUDIO_CLOSE_DOCUMENT_SCANNER') closeScanner();
       });
       document.addEventListener('keydown', function (event) {
         if (event.key === 'Escape' && !overlay.classList.contains('hidden')) closeScanner();

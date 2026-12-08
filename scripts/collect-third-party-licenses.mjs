@@ -109,7 +109,7 @@ await rm(outputDir, { recursive: true, force: true });
 await mkdir(outputDir, { recursive: true });
 
 const markdown = [
-  '# PageCraft — Generated Third-Party JavaScript and Asset Licences',
+  '# Docu Blend Studio — Generated Third-Party JavaScript and Asset Licences',
   '',
   '> Generated from the exact installed node_modules tree during the build. Records installed packages, declared licence metadata and copies of the package-provided licence/notice text. Where a publisher shipped no licence file, the text recovered from the publisher repository by `scripts/verify-licenses.mjs` is used and labelled as an upstream copy.',
   '',
@@ -232,13 +232,13 @@ const page = `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<title>PageCraft — Installed Third-Party Licence Texts</title>
+<title>Docu Blend Studio — Installed Third-Party Licence Texts</title>
 <link rel="stylesheet" href="/legal.css">
 </head>
 <body>
 <main>
 <nav class="legal-bar" aria-label="Legal documents">
-<a href="/">← PageCraft</a>
+<a href="/">← Docu Blend Studio</a>
 <a href="/terms.html">Terms</a>
 <a href="/privacy.html">Privacy</a>
 <a href="/third-party-notices.html">Notices</a>

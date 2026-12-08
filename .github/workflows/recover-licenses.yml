@@ -1,0 +1,59 @@
+name: Recover third-party licence notices
+
+on:
+  push:
+    branches: [legal-security-hardening-2026-12-08]
+    paths:
+      - package.json
+      - package-lock.json
+      - scripts/verify-licenses.mjs
+      - licenses/**
+      - licenses/publisher-statements.json
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: legal-security-hardening-branch-updates
+  cancel-in-progress: false
+
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out branch
+        uses: actions/checkout@v4
+        with:
+          ref: legal-security-hardening-2026-12-08
+          fetch-depth: 0
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Fetch missing exact-version licence texts
+        shell: bash
+        run: |
+          npm run licenses:fetch || echo "Some notices remain unresolved; preserve all recovered evidence."
+      - name: Regenerate public third-party notice pages
+        run: npm run licenses
+      - name: Verify licence evidence
+        continue-on-error: true
+        run: npm run licenses:verify
+      - name: Commit recovered licence evidence
+        shell: bash
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No licence evidence changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Recover third-party licence evidence"
+          git fetch origin legal-security-hardening-2026-12-08
+          git rebase origin/legal-security-hardening-2026-12-08
+          git push
