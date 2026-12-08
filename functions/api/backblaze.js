@@ -66,9 +66,10 @@ async function authorize(env) {
     throw Object.assign(new Error("Backblaze application key is missing required capabilities: " + missing.join(", ") + ". Create a bucket-restricted key with listFiles, readFiles, writeFiles and deleteFiles."), { status: 403 });
   }
   const baseAuth = { apiUrl: data.apiUrl, downloadUrl: data.downloadUrl, authorizationToken: data.authorizationToken };
-  const bucket = await b2Post(baseAuth, "b2_get_bucket", { bucketId: c.bucketId });
-  if (!bucket.bucketName || bucket.bucketId !== c.bucketId) {
-    throw Object.assign(new Error("Backblaze could not confirm the configured bucket name."), { status: 502 });
+  const bucketList = await b2Post(baseAuth, "b2_list_buckets", { accountId: data.accountId, bucketId: c.bucketId });
+  const bucket = (bucketList.buckets || []).find(item => item.bucketId === c.bucketId);
+  if (!bucket?.bucketName) {
+    throw Object.assign(new Error("Backblaze could not confirm the configured bucket name. Check the key's listBuckets/readBuckets permissions and bucket ID."), { status: 502 });
   }
   if (c.bucketName && c.bucketName !== bucket.bucketName) {
     console.warn("[B2] B2_BUCKET_NAME did not match Backblaze's bucket record; using the verified bucket name.");
