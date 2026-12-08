@@ -2,7 +2,7 @@
 
 > Generated from the exact installed node_modules tree during the build. Records installed packages, declared licence metadata and copies of the package-provided licence/notice text. Where a publisher shipped no licence file, the text recovered from the publisher repository by `scripts/verify-licenses.mjs` is used and labelled as an upstream copy.
 
-Generated: 2026-12-08T18:11:10.683Z
+Generated: 2026-12-08T18:12:13.531Z
 Installed package instances scanned: 212
 
 ## @alloc/quick-lru@5.3.0
@@ -9449,7 +9449,7 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 - Declared licence: Apache-2.0
 - Package homepage: https://sheetjs.com/
 - Shipped to users: yes (vendored into public/vendor)
-- Registry integrity match: not verified
+- Registry integrity match: yes
 - Licence/notice files copied: LICENSE
 - Notice source: package
 

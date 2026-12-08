@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T18:11:11.425Z",
+  "generatedAt": "2026-12-08T18:12:15.378Z",
   "totals": {
     "packages": 212,
     "distributed": 13,
@@ -5511,7 +5511,7 @@
       "proofUrl": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/LICENSE",
       "file": "tessdata-Apache-2.0.txt",
       "distributed": false,
-      "note": "The application fetches `${lang}.traineddata.gz` through /api/tessdata and the server endpoint pins the projectnaptha 4.0.0 path. The Apache-2.0 licence text is pinned to tessdata_fast commit 87416418657359cb625c412a48b6e1d6d41c29bd. Each language pack is a separate data artifact; exact per-language SHA-256 values and proof that each mirror file corresponds to the declared upstream data revision are still required.",
+      "note": "The application fetches `${lang}.traineddata.gz` through /api/tessdata and the server endpoint pins the projectnaptha 4.0.0 path. The Apache-2.0 licence text is pinned to tessdata_fast commit 87416418657359cb625c412a48b6e1d6d41c29bd. Each language pack is a separate data artifact; exact per-language SHA-256 values and proof that each mirror file corresponds to the declared upstream data revision are still required. Any SHA-256 displayed in the proof register for this row is the retained licence-text hash, not a language-pack hash.",
       "status": "pending-exact-language-data-and-runtime-hash",
       "localSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
       "localPath": "licenses/assets/tessdata-Apache-2.0.txt"
@@ -5527,7 +5527,7 @@
       "proofUrl": "https://raw.githubusercontent.com/shashank11yadav/AccuScan/5d554ed5837308c5d5bf3cae22284be3a2b3738a/LICENSE",
       "file": "accuscan-MIT.txt",
       "distributed": false,
-      "note": "The application URL is pinned to this immutable AccuScan commit. Git tree metadata identifies model.onnx as 4,812,573 bytes with Git blob SHA-1 46ff2419f5263d0d2905af5f9ad24a3eae8bce3b. The upstream repository metadata declares MIT and its LICENSE is pinned to the same commit. The SHA-256 of the exact ONNX bytes has not yet been independently recomputed; the earlier main-branch hash is not reused as proof for this pinned revision.",
+      "note": "The application URL is pinned to this immutable AccuScan commit. Git tree metadata identifies model.onnx as 4,812,573 bytes with Git blob SHA-1 46ff2419f5263d0d2905af5f9ad24a3eae8bce3b. The upstream repository metadata declares MIT and its LICENSE is pinned to the same commit. No SHA-256 of the exact ONNX bytes has been recorded. The proof-register SHA-256 for this row is only the retained MIT licence-text hash, not the model hash.",
       "status": "pending-model-file-sha256",
       "gitBlobSha": "46ff2419f5263d0d2905af5f9ad24a3eae8bce3b",
       "repositoryRevision": "5d554ed5837308c5d5bf3cae22284be3a2b3738a",
@@ -5545,7 +5545,7 @@
       "proofUrl": "https://raw.githubusercontent.com/PaddlePaddle/PaddleOCR/5cf92330404ea5860077b488557bdce2268e980e/LICENSE",
       "file": "paddleocr-Apache-2.0.txt",
       "distributed": false,
-      "note": "The official package manifest at the pinned PaddleOCR source commit identifies @paddleocr/paddleocr-js version 0.4.2 and Apache-2.0. The browser imports the exact version through jsDelivr +esm. Its manifest declares @techstark/opencv-js ^4.10.0-release.1, clipper-lib ^6.4.2, js-yaml ^4.1.0 and onnxruntime-web ^1.22.0; the +esm resolver may resolve transitive dependencies independently of this repository lockfile. Exact transformed module/dependency URLs and content hashes still need a captured dependency manifest.",
+      "note": "The official package manifest at the pinned PaddleOCR source commit identifies @paddleocr/paddleocr-js version 0.4.2 and Apache-2.0. The browser imports the exact version through jsDelivr +esm. Its manifest declares @techstark/opencv-js ^4.10.0-release.1, clipper-lib ^6.4.2, js-yaml ^4.1.0 and onnxruntime-web ^1.22.0; the +esm resolver may resolve transitive dependencies independently of this repository lockfile. Exact transformed module/dependency URLs and content hashes still need a captured dependency manifest. The proof-register SHA-256 is only the retained Apache-2.0 licence-text hash, not the transformed package code.",
       "status": "pending-paddle-esm-transitive-integrity",
       "sourceRevision": "5cf92330404ea5860077b488557bdce2268e980e",
       "packageJsonBlobSha": "cbd416dc951a04d0a9425071bf82d828e4a8a0ea",
@@ -5564,7 +5564,7 @@
       "proofUrl": "https://raw.githubusercontent.com/PaddlePaddle/PaddleOCR/5cf92330404ea5860077b488557bdce2268e980e/LICENSE",
       "file": "paddle-models-Apache-2.0.txt",
       "distributed": false,
-      "note": "The application downloads PP-OCRv6_tiny_det, PP-OCRv6_tiny_rec, PP-OCRv6_small_det and PP-OCRv6_small_rec archives from the versioned paddle3.0.0 official inference-model path. The unpinned Hugging Face main-branch fallback has been removed. Exact archive SHA-256 values and per-model manifest/metadata are still required before the model files can be marked verified.",
+      "note": "The application downloads PP-OCRv6_tiny_det, PP-OCRv6_tiny_rec, PP-OCRv6_small_det and PP-OCRv6_small_rec archives from the versioned paddle3.0.0 official inference-model path. The unpinned Hugging Face main-branch fallback has been removed. Exact archive SHA-256 values and per-model manifest/metadata are still required before the model files can be marked verified. The proof-register SHA-256 is only the retained Apache-2.0 licence-text hash, not a model archive hash.",
       "status": "pending-paddle-model-file-hashes",
       "localSha256": "3840c5c0c61c294264d2dd77b8777be6ddd90121ef4e0e64abcd22edea581d6e",
       "localPath": "licenses/assets/paddle-models-Apache-2.0.txt"
