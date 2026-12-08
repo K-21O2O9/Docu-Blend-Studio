@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-08T18:41:48.187Z",
+  "generatedAt": "2026-12-08T18:44:10.790Z",
   "method": "SHA-256 computed from complete HTTP response bytes, following redirects; requested and final URLs are retained.",
   "assets": [
     {
@@ -16,7 +16,7 @@
         "upstreamRevision": "87416418657359cb625c412a48b6e1d6d41c29bd",
         "note": "Hash is of the live projectnaptha 4.0.0 mirror response; it does not independently prove that the mirror bytes equal the pinned GitHub revision."
       },
-      "capturedAt": "2026-12-08T18:40:33.972Z"
+      "capturedAt": "2026-12-08T18:43:51.492Z"
     },
     {
       "id": "tessdata-fra",
@@ -31,7 +31,7 @@
         "upstreamRevision": "87416418657359cb625c412a48b6e1d6d41c29bd",
         "note": "Hash is of the live projectnaptha 4.0.0 mirror response; it does not independently prove that the mirror bytes equal the pinned GitHub revision."
       },
-      "capturedAt": "2026-12-08T18:40:34.334Z"
+      "capturedAt": "2026-12-08T18:43:51.440Z"
     },
     {
       "id": "tessdata-hin",
@@ -46,7 +46,7 @@
         "upstreamRevision": "87416418657359cb625c412a48b6e1d6d41c29bd",
         "note": "Hash is of the live projectnaptha 4.0.0 mirror response; it does not independently prove that the mirror bytes equal the pinned GitHub revision."
       },
-      "capturedAt": "2026-12-08T18:40:34.470Z"
+      "capturedAt": "2026-12-08T18:43:51.402Z"
     },
     {
       "id": "tessdata-ara",
@@ -61,7 +61,7 @@
         "upstreamRevision": "87416418657359cb625c412a48b6e1d6d41c29bd",
         "note": "Hash is of the live projectnaptha 4.0.0 mirror response; it does not independently prove that the mirror bytes equal the pinned GitHub revision."
       },
-      "capturedAt": "2026-12-08T18:40:34.618Z"
+      "capturedAt": "2026-12-08T18:43:51.407Z"
     },
     {
       "id": "tessdata-deu",
@@ -76,7 +76,7 @@
         "upstreamRevision": "87416418657359cb625c412a48b6e1d6d41c29bd",
         "note": "Hash is of the live projectnaptha 4.0.0 mirror response; it does not independently prove that the mirror bytes equal the pinned GitHub revision."
       },
-      "capturedAt": "2026-12-08T18:40:34.915Z"
+      "capturedAt": "2026-12-08T18:43:51.477Z"
     },
     {
       "id": "tessdata-spa",
@@ -91,7 +91,7 @@
         "upstreamRevision": "87416418657359cb625c412a48b6e1d6d41c29bd",
         "note": "Hash is of the live projectnaptha 4.0.0 mirror response; it does not independently prove that the mirror bytes equal the pinned GitHub revision."
       },
-      "capturedAt": "2026-12-08T18:40:35.583Z"
+      "capturedAt": "2026-12-08T18:43:51.555Z"
     },
     {
       "id": "accuscan-model",
@@ -105,7 +105,7 @@
         "upstreamRepository": "https://github.com/shashank11yadav/AccuScan",
         "upstreamRevision": "5d554ed5837308c5d5bf3cae22284be3a2b3738a"
       },
-      "capturedAt": "2026-12-08T18:40:36.049Z"
+      "capturedAt": "2026-12-08T18:43:51.635Z"
     },
     {
       "id": "paddle-PP-OCRv6_tiny_det",
@@ -120,7 +120,7 @@
         "releasePath": "paddle3.0.0",
         "note": "Archive hash establishes the exact bytes fetched from this versioned endpoint, not the archive's internal per-file inventory or training provenance."
       },
-      "capturedAt": "2026-12-08T18:40:57.112Z"
+      "capturedAt": "2026-12-08T18:44:06.622Z"
     },
     {
       "id": "paddle-PP-OCRv6_tiny_rec",
@@ -135,7 +135,7 @@
         "releasePath": "paddle3.0.0",
         "note": "Archive hash establishes the exact bytes fetched from this versioned endpoint, not the archive's internal per-file inventory or training provenance."
       },
-      "capturedAt": "2026-12-08T18:41:12.963Z"
+      "capturedAt": "2026-12-08T18:44:01.480Z"
     },
     {
       "id": "paddle-PP-OCRv6_small_det",
@@ -150,7 +150,7 @@
         "releasePath": "paddle3.0.0",
         "note": "Archive hash establishes the exact bytes fetched from this versioned endpoint, not the archive's internal per-file inventory or training provenance."
       },
-      "capturedAt": "2026-12-08T18:41:29.788Z"
+      "capturedAt": "2026-12-08T18:44:09.711Z"
     },
     {
       "id": "paddle-PP-OCRv6_small_rec",
@@ -165,7 +165,7 @@
         "releasePath": "paddle3.0.0",
         "note": "Archive hash establishes the exact bytes fetched from this versioned endpoint, not the archive's internal per-file inventory or training provenance."
       },
-      "capturedAt": "2026-12-08T18:41:48.148Z"
+      "capturedAt": "2026-12-08T18:44:10.748Z"
     },
     {
       "id": "paddleocr-js-esm-entry",
@@ -180,7 +180,7 @@
         "sourceRevision": "5cf92330404ea5860077b488557bdce2268e980e",
         "note": "Entry response only. Transitive import graph and every dependency response are not covered by this hash."
       },
-      "capturedAt": "2026-12-08T18:41:48.187Z"
+      "capturedAt": "2026-12-08T18:44:10.790Z"
     }
   ],
   "limitations": [
