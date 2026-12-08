@@ -26,7 +26,7 @@ jobs:
       - name: Install exact project dependencies and create lockfile
         run: npm install --no-audit --no-fund
 
-      - name: Build PageCraft and collect installed dependency licences
+      - name: Build Docu Blend Studio and collect installed dependency licences
         run: npm run build
 
       - name: Run project checks
