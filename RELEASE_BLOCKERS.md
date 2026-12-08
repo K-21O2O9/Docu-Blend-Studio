@@ -15,7 +15,9 @@
 
 4. **Third-party licence evidence:** K2-X's lockfile has 141 package instances; it contains an undeclared licence for png-js@1.1.0, and compound licence declarations for JSZip and pako. The previous exact-version comparison recorded 106 package notices still missing from the shared archive. No unknown licence has been invented or silently marked cleared. K2-X model weights also require exact repository/conversion provenance checks.
 
-5. **Production security and privacy:** GitHub access does not expose the Render, Supabase, Neon or Backblaze dashboards, secrets or private production policies. The owner must configure and test allowlists, rate limits, RLS, bucket policies, database ownership checks, cleanup schedules, retention/versioning, provider regions, secrets, CORS/CSP and account deletion in the actual services.
+5. **Backblaze key scope — high priority:** A live B2 health response showed the configured application key has account-level capabilities beyond file CRUD, including `deleteBuckets`, `writeKeys` and `bypassGovernance`. Replace it with a key restricted to the `Docu-Blend-Studio-Database` bucket and only `listFiles`, `readFiles`, `writeFiles` and `deleteFiles`. Update Render's `B2_APPLICATION_KEY_ID` and `B2_APPLICATION_KEY`, rerun the B2 self-test, then revoke the old key. Do not paste either key into chat or GitHub.
+
+6. **Production security and privacy:** GitHub access does not expose the Render, Supabase, Neon or Backblaze dashboards, secrets or private production policies. The owner must configure and test allowlists, rate limits, RLS, bucket policies, database ownership checks, cleanup schedules, retention/versioning, provider regions, secrets, CORS/CSP and account deletion in the actual services. The hourly Supabase expiry job's timeout was raised to 120 seconds and the manual normal cleanup test returned HTTP 200 with zero failures; the next scheduled run still needs verification.
 
 ## Code-level improvements in this branch
 
