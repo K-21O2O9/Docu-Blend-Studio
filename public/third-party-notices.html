@@ -1,111 +1,32 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="color-scheme" content="dark light">
-<meta name="description" content="PageCraft third-party software, font, icon and model notices.">
-<title>PageCraft — Third-Party Notices</title>
-<link rel="stylesheet" href="/legal.css">
-</head>
-<body>
-<main>
-<nav class="legal-bar" aria-label="Legal documents">
-<a href="/">← PageCraft</a>
-<a href="/terms.html">Terms</a>
-<a href="/privacy.html">Privacy</a>
-<a href="/third-party-notices.html" aria-current="page">Notices</a>
-<a href="/third-party-licenses.html">Licence texts</a>
-<a href="/license-proof.html">Verification</a>
-</nav>
-
-<h1>Third-Party Software Notices</h1>
-
-<p class="notice"><strong>Verified inventory, not a legal certification.</strong> Every installed npm package now has a licence text: the file shipped in the package, or — where the publisher shipped none — the text recovered from the publisher's own repository, or the canonical SPDX text recorded with its source and hash. Per-package hashes and integrity checks are in the <a href="/license-proof.html">verification register</a>. Verify the exact texts and the non-npm assets listed below for each release.</p>
-
-<ul class="legal-cards">
-<li><a class="legal-card" href="/third-party-licenses.html"><span class="title">Licence Texts</span><span class="desc">Full licence text for all 219 installed dependency instances.</span></a></li>
-<li><a class="legal-card" href="/license-proof.html"><span class="title">Licence Verification</span><span class="desc">SHA-256 per licence file and npm integrity matches.</span></a></li>
-<li><a class="legal-card" href="/terms.html"><span class="title">Terms and Conditions</span><span class="desc">Rules for using the Service.</span></a></li>
-<li><a class="legal-card" href="/privacy.html"><span class="title">Privacy Policy</span><span class="desc">Data handling and external providers.</span></a></li>
-<li><a class="legal-card" href="https://github.com/K-21O2O9/Page-Craft-Pro/blob/main/THIRD_PARTY_NOTICES.md"><span class="title">Full notices (repository)</span><span class="desc">The long-form notices document on GitHub.</span></a></li>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark light"><meta name="description" content="Third-party software, fonts, icons, OCR and model notices for Docu Blend Studio."><title>Third-Party Notices — K210209 Studios</title><link rel="stylesheet" href="/legal.css"></head>
+<body><main>
+<nav class="legal-bar" aria-label="Legal documents"><a href="/">K210209 Studios</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a><a href="/third-party-licenses.html">Collected licence texts</a><a href="/license-proof.html">Verification register</a></nav>
+<h1>Third-Party Software and Asset Notices</h1>
+<p class="meta">Docu Blend Studio · Review date 8 December 2026 · Contact: <a href="mailto:k210209.studios@gmail.com">k210209.studios@gmail.com</a></p>
+<div class="notice"><strong>Inventory, not certification.</strong> This page records third-party components identified in the repository. A package's declared licence, a generated notice or a URL does not by itself prove every runtime asset is licensed for redistribution or rehosting. The exact production build and runtime-fetched assets must be reviewed before public release.</div>
+<h2>Package licence records</h2>
+<p>The current repository report records 219 installed npm package instances with collected licence texts. Re-check the exact build using <code>npm ci</code>, <code>npm run licenses</code>, <code>npm run licenses:verify</code> and <code>npm run build</code>. Review the generated <a href="/third-party-licenses.html">licence texts</a> and <a href="/license-proof.html">verification evidence</a> for every release.</p>
+<h2>Key direct dependencies</h2>
+<ul>
+<li><strong>Font Awesome Free 6.4.0:</strong> MIT code, CC BY 4.0 icons and OFL 1.1 fonts; preserve each applicable attribution and licence notice.</li>
+<li><strong>downloadjs 1.4.7, Fabric.js 5.3.0, pdf-lib 1.17.1, PptxGenJS 4.0.0 and UTIF 3.1.0:</strong> declared MIT licences.</li>
+<li><strong>JSZip 3.10.1:</strong> dual-licensed MIT OR GPL-3.0-or-later; the repository records the MIT option.</li>
+<li><strong>Mammoth 1.8.0:</strong> BSD-2-Clause.</li>
+<li><strong>PDF.js 3.11.174, Tesseract.js 5.1.1 and Tesseract.js Core 5.1.1:</strong> Apache-2.0.</li>
+<li><strong>ONNX Runtime Web 1.31.1:</strong> declared MIT; review notices for code bundled in the shipped output.</li>
+<li><strong>SheetJS xlsx 0.18.5:</strong> the npm release is recorded as Apache-2.0; inspect the exact source/distribution terms.</li>
 </ul>
-
-<h2>Direct dependencies</h2>
-<div class="table-wrap">
-<table>
-<thead><tr><th scope="col">Component</th><th scope="col">Version</th><th scope="col">Licence/status</th><th scope="col">Upstream</th></tr></thead>
-<tbody>
-<tr><td data-label="Component">Font Awesome Free</td><td data-label="Version">6.4.0</td><td data-label="Licence">MIT code; CC-BY-4.0 icons; OFL-1.1 fonts</td><td data-label="Upstream"><a href="https://github.com/FortAwesome/Font-Awesome" rel="noopener noreferrer">Upstream</a></td></tr>
-<tr><td data-label="Component">downloadjs</td><td data-label="Version">1.4.7</td><td data-label="Licence">MIT</td><td data-label="Upstream"><a href="https://github.com/rndme/download" rel="noopener noreferrer">Upstream</a></td></tr>
-<tr><td data-label="Component">fabric</td><td data-label="Version">5.3.0</td><td data-label="Licence">MIT; CDN fallback aligned to 5.3.0</td><td data-label="Upstream"><a href="https://github.com/fabricjs/fabric.js" rel="noopener noreferrer">Upstream</a></td></tr>
-<tr><td data-label="Component">jszip</td><td data-label="Version">3.10.1</td><td data-label="Licence">MIT OR GPL-3.0-or-later</td><td data-label="Upstream"><a href="https://github.com/Stuk/jszip" rel="noopener noreferrer">Upstream</a></td></tr>
-<tr><td data-label="Component">mammoth</td><td data-label="Version">1.8.0</td><td data-label="Licence">BSD-2-Clause</td><td data-label="Upstream"><a href="https://github.com/mwilliamson/mammoth.js" rel="noopener noreferrer">Upstream</a></td></tr>
-<tr><td data-label="Component">onnxruntime-web</td><td data-label="Version">1.31.1</td><td data-label="Licence">MIT; bundle also contains Apache-2.0 code</td><td data-label="Upstream"><a href="https://github.com/microsoft/onnxruntime" rel="noopener noreferrer">Upstream</a></td></tr>
-<tr><td data-label="Component">pdf-lib</td><td data-label="Version">1.17.1</td><td data-label="Licence">MIT</td><td data-label="Upstream"><a href="https://github.com/Hopding/pdf-lib" rel="noopener noreferrer">Upstream</a></td></tr>
-<tr><td data-label="Component">pdfjs-dist</td><td data-label="Version">3.11.174</td><td data-label="Licence">Apache-2.0</td><td data-label="Upstream"><a href="https://github.com/mozilla/pdf.js" rel="noopener noreferrer">Upstream</a></td></tr>
-<tr><td data-label="Component">pptxgenjs</td><td data-label="Version">4.0.0</td><td data-label="Licence">MIT</td><td data-label="Upstream"><a href="https://github.com/gitbrent/PptxGenJS" rel="noopener noreferrer">Upstream</a></td></tr>
-<tr><td data-label="Component">tesseract.js</td><td data-label="Version">5.1.1</td><td data-label="Licence">Apache-2.0</td><td data-label="Upstream"><a href="https://github.com/naptha/tesseract.js" rel="noopener noreferrer">Upstream</a></td></tr>
-<tr><td data-label="Component">tesseract.js-core</td><td data-label="Version">5.1.1</td><td data-label="Licence">Apache-2.0</td><td data-label="Upstream"><a href="https://github.com/naptha/tesseract.js-core" rel="noopener noreferrer">Upstream</a></td></tr>
-<tr><td data-label="Component">utif</td><td data-label="Version">3.1.0</td><td data-label="Licence">MIT</td><td data-label="Upstream"><a href="https://github.com/photopea/UTIF.js" rel="noopener noreferrer">Upstream</a></td></tr>
-<tr><td data-label="Component">xlsx</td><td data-label="Version">0.18.5</td><td data-label="Licence">Apache-2.0 (npm release)</td><td data-label="Upstream"><a href="https://github.com/SheetJS/sheetjs" rel="noopener noreferrer">Upstream</a></td></tr>
-<tr><td data-label="Component">tailwindcss (dev)</td><td data-label="Version">3.4.17</td><td data-label="Licence">MIT</td><td data-label="Upstream"><a href="https://github.com/tailwindlabs/tailwindcss" rel="noopener noreferrer">Upstream</a></td></tr>
-</tbody>
-</table>
-</div>
-
-<h2>Fonts, icons, OCR data and models</h2>
-<p>These assets are not npm packages. Each row states the licence, whether the file is redistributed by PageCraft or fetched at runtime, and the upstream page the licence was verified against. File hashes are recorded in the <a href="/license-proof.html">verification register</a>.</p>
-<div class="table-wrap">
-<table>
-<thead><tr><th scope="col">Asset</th><th scope="col">Licence</th><th scope="col">Distribution</th><th scope="col">Rights holder</th></tr></thead>
-<tbody>
-<tr><td data-label="Asset">Font Awesome Free icons (SVG/webfont glyphs)</td><td data-label="Licence"><a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener noreferrer">CC-BY-4.0</a></td><td data-label="Distribution">Shipped in <code>public/vendor/fontawesome</code></td><td data-label="Rights holder">Fonticons, Inc.</td></tr>
-<tr><td data-label="Asset">Font Awesome Free webfonts (.woff2, .ttf)</td><td data-label="Licence"><a href="https://openfontlicense.org/" rel="noopener noreferrer">OFL-1.1</a></td><td data-label="Distribution">Shipped in <code>public/vendor/fontawesome</code></td><td data-label="Rights holder">Fonticons, Inc.</td></tr>
-<tr><td data-label="Asset">Inter</td><td data-label="Licence">OFL-1.1</td><td data-label="Distribution">Runtime, Google Fonts</td><td data-label="Rights holder">The Inter Project Authors</td></tr>
-<tr><td data-label="Asset">JetBrains Mono</td><td data-label="Licence">OFL-1.1</td><td data-label="Distribution">Runtime, Google Fonts</td><td data-label="Rights holder">The JetBrains Mono Project Authors</td></tr>
-<tr><td data-label="Asset">Space Grotesk</td><td data-label="Licence">OFL-1.1</td><td data-label="Distribution">Runtime, Google Fonts</td><td data-label="Rights holder">The Space Grotesk Project Authors</td></tr>
-<tr><td data-label="Asset">Plus Jakarta Sans</td><td data-label="Licence">OFL-1.1</td><td data-label="Distribution">Runtime, Google Fonts</td><td data-label="Rights holder">The Plus Jakarta Sans Project Authors</td></tr>
-<tr><td data-label="Asset">Dancing Script</td><td data-label="Licence">OFL-1.1</td><td data-label="Distribution">Runtime, Google Fonts</td><td data-label="Rights holder">The Dancing Script Project Authors</td></tr>
-<tr><td data-label="Asset">Caveat</td><td data-label="Licence">OFL-1.1</td><td data-label="Distribution">Runtime, Google Fonts</td><td data-label="Rights holder">The Caveat Project Authors</td></tr>
-<tr><td data-label="Asset">Patrick Hand</td><td data-label="Licence">OFL-1.1</td><td data-label="Distribution">Runtime, Google Fonts</td><td data-label="Rights holder">The Patrick Hand Project Authors</td></tr>
-<tr><td data-label="Asset">Indie Flower</td><td data-label="Licence">OFL-1.1</td><td data-label="Distribution">Runtime, Google Fonts</td><td data-label="Rights holder">The Indie Flower Project Authors</td></tr>
-<tr><td data-label="Asset">Kalam</td><td data-label="Licence">OFL-1.1</td><td data-label="Distribution">Runtime, Google Fonts</td><td data-label="Rights holder">The Kalam Project Authors</td></tr>
-<tr><td data-label="Asset">Tesseract OCR language data (*.traineddata.gz)</td><td data-label="Licence"><a href="https://www.apache.org/licenses/LICENSE-2.0" rel="noopener noreferrer">Apache-2.0</a></td><td data-label="Distribution">Fetched on demand (tessdata.projectnaptha.com)</td><td data-label="Rights holder">Tesseract OCR contributors</td></tr>
-<tr><td data-label="Asset">AccuScan handwriting model (model.onnx)</td><td data-label="Licence"><a href="https://opensource.org/license/mit" rel="noopener noreferrer">MIT</a></td><td data-label="Distribution">Fetched on demand (AccuScan repository)</td><td data-label="Rights holder">Shashank Yadav</td></tr>
-<tr><td data-label="Asset">PaddleOCR.js and PP-OCR inference models</td><td data-label="Licence">Apache-2.0</td><td data-label="Distribution">Fetched on demand (jsDelivr / Paddle model host)</td><td data-label="Rights holder">PaddlePaddle Authors</td></tr>
-<tr><td data-label="Asset">CDN fallback copies (jsDelivr, cdnjs, unpkg)</td><td data-label="Licence">Same as the bundled package</td><td data-label="Distribution">Not redistributed by PageCraft</td><td data-label="Rights holder">Respective package authors</td></tr>
-</tbody>
-</table>
-</div>
-
-<h2>Required attribution</h2>
-<p><strong>Font Awesome Free</strong> — icons by <a href="https://fontawesome.com" rel="noopener noreferrer">Fonticons, Inc.</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener noreferrer">CC BY 4.0</a>; font software under <a href="https://openfontlicense.org/" rel="noopener noreferrer">SIL OFL 1.1</a>; code under MIT. The icons are used unmodified as an icon font.</p>
-<p><strong>CC BY 4.0 notice.</strong> No changes were made to the Font Awesome icon artwork. Attribution is given to Fonticons, Inc. with a link to the licence, as the licence requires.</p>
-<p><strong>Apache-2.0 components</strong> (pdfjs-dist, tesseract.js, tesseract.js-core, xlsx, PaddleOCR and its model weights). The full Apache-2.0 text is reproduced with the installed package notices; where PageCraft modifies a file it will carry a notice stating that it changed the file.</p>
-<p><strong>OFL-1.1 fonts.</strong> The redistributed Font Awesome webfonts and all fonts loaded from Google Fonts are offered under the SIL Open Font License 1.1. They are not sold on their own and no Reserved Font Name is claimed by PageCraft.</p>
-
-<h2>Release requirements</h2>
-<ol>
-<li>Commit <code>package-lock.json</code> and build from it with <code>npm ci</code>.</li>
-<li>Run <code>node scripts/verify-licenses.mjs</code> and confirm 0 packages without a licence text and 0 integrity mismatches.</li>
-<li>Run <code>npm run build</code> to regenerate the licence texts and the verification page.</li>
-<li>Include the complete required licence texts and attributions with any distributed build.</li>
-<li>Re-check Google Fonts, CDN fallbacks, OCR language packs and ONNX models whenever a remote URL or version changes.</li>
-</ol>
-
-<p>References: <a href="https://spdx.org/licenses/" rel="noopener noreferrer">SPDX</a>, <a href="https://www.apache.org/licenses/LICENSE-2.0" rel="noopener noreferrer">Apache-2.0</a>, <a href="https://opensource.org/license/mit" rel="noopener noreferrer">MIT</a>, <a href="https://www.gnu.org/licenses/gpl-3.0.html" rel="noopener noreferrer">GPL-3.0</a>, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener noreferrer">CC-BY-4.0</a>, <a href="https://openfontlicense.org/" rel="noopener noreferrer">OFL-1.1</a>.</p>
-
-<footer class="legal-footer">
-<nav aria-label="Legal footer">
-<a href="/">PageCraft</a>
-<a href="/terms.html">Terms and Conditions</a>
-<a href="/privacy.html">Privacy Policy</a>
-<a href="/third-party-licenses.html">Licence Texts</a>
-<a href="/license-proof.html">Licence Verification</a>
-</nav>
-<p>PageCraft is an independently developed project. Public attribution: K210209.</p>
-</footer>
-</main>
-</body>
-</html>
+<h2>Non-npm assets</h2>
+<ul>
+<li>Font Awesome icons (CC BY 4.0), webfonts (OFL 1.1) and code (MIT).</li>
+<li>Inter, JetBrains Mono, Space Grotesk, Plus Jakarta Sans and handwriting font families, recorded as OFL 1.1 in the asset register.</li>
+<li>Tesseract OCR language data, AccuScan model files, PaddleOCR.js and PP-OCR models. Verify the exact model versions and files; a loader package's licence does not automatically license model weights.</li>
+<li>Google Fonts, jsDelivr, unpkg, cdnjs, GitHub raw content, Paddle model hosting and Hugging Face may be contacted depending on feature and asset selection.</li>
+</ul>
+<h2>Permissions</h2>
+<p>No new individual rights-holder permission has been obtained by this repository update. If an image, model, font, icon or embedded tool is not covered by an adequate licence, pause its use until written permission from the actual rights holder is documented or replace it with a properly licensed asset. Keep the licence text, source URL, version, hash and permission scope.</p>
+<p>See <a href="https://github.com/K-21O2O9/Docu-Blend-Studio/blob/main/THIRD_PARTY_NOTICES.md">the detailed repository notice</a> and <a href="https://spdx.org/licenses/">SPDX licence list</a>.</p>
+<footer class="meta">Third-party materials remain the property of their respective rights holders. This notice is not a blanket grant or legal opinion.</footer>
+</main></body></html>
