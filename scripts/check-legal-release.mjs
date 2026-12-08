@@ -43,6 +43,7 @@ for (const asset of assets) {
   if (asset.distributed && !asset.localSha256) blockers.push('Distributed asset has no recorded licence-text hash: ' + asset.id);
 }
 
+// Release gate distinguishes captured evidence from unresolved runtime-integrity and rights-holder approvals.
 const pendingAssetStatuses = new Set([
   'pending-exact-language-data-and-runtime-hash',
   'pending-immutable-model-revision-and-hash',
