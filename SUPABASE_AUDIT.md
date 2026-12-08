@@ -33,7 +33,7 @@ Post-change privilege checks confirmed these results. RLS remains enabled and ex
 
 The database signup trigger previously accepted only Terms version 2026-12-08-v1, while the revised application uses 2026-12-08-v2. The trigger was updated to record either version when the signup attestation is explicitly present. This preserves older clients while allowing new signups to record v2. The function remains SECURITY DEFINER with an empty search_path, uses fully qualified table/function references, and is not directly executable by anon or authenticated.
 
-The matching SQL is committed as supabase/migrations/20261208170000_harden_studio_file_grants_and_terms_v2.sql.
+The matching SQL is committed as supabase/migrations/20261208155514_harden_studio_file_grants_and_terms_v2.sql.
 
 ## Outstanding issue
 
@@ -41,7 +41,7 @@ Supabase's security advisor reports **Leaked Password Protection Disabled**. The
 
 ## Migration-history drift
 
-The live schema contains the folders/Terms acceptance objects from migration 20261208101500_studio_folders_and_terms_acceptance.sql, but the Supabase migration-history listing returned during this audit did not include that version. The grant/trigger hardening was applied directly through SQL and therefore is not automatically recorded in the remote migration history by that operation. Reconcile the migration history with the committed repository migrations before using automated migration deployment. Do not manually insert migration-history rows without checking the Supabase migration workflow.
+The live schema contains the folders/Terms acceptance objects from migration 20261208101500_studio_folders_and_terms_acceptance.sql, but the Supabase migration-history listing returned during this audit did not include that version. The grant/trigger hardening was applied and then recorded in remote migration history as 20261208155514; the committed migration filename now matches that version. Reconcile the migration history with the committed repository migrations before using automated migration deployment. Do not manually insert migration-history rows without checking the Supabase migration workflow.
 
 ## Edge Function deployment drift
 
