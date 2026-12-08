@@ -22,17 +22,17 @@
   "dependencies": {
     "@fortawesome/fontawesome-free": "6.4.0",
     "downloadjs": "1.4.7",
-    "fabric": "5.3.0",
+    "fabric": "7.4.0",
     "jszip": "3.10.1",
-    "mammoth": "1.8.0",
+    "mammoth": "1.13.1",
     "onnxruntime-web": "1.31.1",
     "pdf-lib": "1.17.1",
-    "pdfjs-dist": "3.11.174",
+    "pdfjs-dist": "4.8.69",
     "pptxgenjs": "4.0.0",
     "tesseract.js": "5.1.1",
     "tesseract.js-core": "5.1.1",
     "utif": "3.1.0",
-    "xlsx": "0.18.5"
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
   },
   "devDependencies": {
     "tailwindcss": "3.4.17"
@@ -42,5 +42,8 @@
     "npm": ">=10.0.0"
   },
   "author": "K210209 (public project attribution)",
-  "license": "SEE LICENSE IN LICENSE"
+  "license": "SEE LICENSE IN LICENSE",
+  "overrides": {
+    "image-size": "2.0.3"
+  }
 }
