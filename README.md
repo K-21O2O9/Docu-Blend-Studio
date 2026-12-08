@@ -118,3 +118,5 @@ Hosting-provider deployment settings are separate from this repository. Review p
 These documents are working notices and engineering records, not a legal opinion, permission from third-party rights holders, security certification or confirmation of every live production setting. The current service model is free, without subscriptions, paid features or advertising. Public release remains blocked until the external legal, licensing and production checks are completed.
 
 Trademark availability has not been verified. See [TRADEMARK_CLEARANCE.md](TRADEMARK_CLEARANCE.md) before adopting or registering the Studio marks.
+
+Data-protection readiness and official Mauritius DPO actions: [DATA_PROTECTION_MAURITIUS.md](DATA_PROTECTION_MAURITIUS.md).
