@@ -206,7 +206,7 @@
     const cloudButton=make("button",{id:"k2id-cloud-open",type:"button",class:"w-full flex items-center gap-3 px-3.5 py-3 rounded-xl bg-neutral-900/90 border border-neutral-800 text-neutral-200 text-xs font-semibold text-left"});
     cloudButton.innerHTML="<span class='k2id-launch-icon' aria-hidden='true'>☁</span><span>Open from cloud</span>";
     cloudButton.addEventListener("click",()=>open("cloud"));
-    accountSection.append(make("div",{class:"text-[10px] font-bold tracking-wider text-red-400/80 uppercase",text:"Account & files"}),cloudButton,launcher);
+    accountSection.append(make("div",{class:"text-[10px] font-bold tracking-wider text-red-400/80 uppercase",text:"Studio"}),cloudButton,launcher);
     menuContent.prepend(accountSection);
   }
   document.body.append(overlay);
