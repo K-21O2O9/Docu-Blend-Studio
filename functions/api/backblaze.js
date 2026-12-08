@@ -10,6 +10,14 @@ const errorMessage = data => data?.message || data?.error_description || data?.c
 
 async function authenticate(request, env) {
   const url = new URL(request.url);
+  if (url.pathname === "/api/cloud/internal-object" && request.method === "DELETE") {
+    const expected = String(env.B2_CLEANUP_SECRET || "");
+    const supplied = String(request.headers.get("X-Cleanup-Secret") || "");
+    if (expected && supplied.length === expected.length && Buffer.from(supplied).equals(Buffer.from(expected))) {
+      return { id: "scheduled-cleanup", email: "scheduled-cleanup@internal" };
+    }
+    throw Object.assign(new Error("Cleanup authorization failed."), { status: 403 });
+  }
   if (url.pathname === "/api/cloud/cleanup" && request.method === "POST") {
     const expected = String(env.B2_CLEANUP_SECRET || "");
     const supplied = String(request.headers.get("X-Cleanup-Secret") || "");
@@ -208,6 +216,16 @@ export async function onRequest({ request, env }) {
         if (files.length < 1000) break;
       } while (startFileName);
       return json({ ok: true, removed });
+    }
+    if (url.pathname === "/api/cloud/internal-object" && request.method === "DELETE") {
+      const rawPath = String(url.searchParams.get("path") || "");
+      const ownerId = rawPath.split("/")[0];
+      if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(ownerId)) {
+        throw Object.assign(new Error("Invalid object owner path."), { status: 400 });
+      }
+      const objectPath = safePath(rawPath, ownerId);
+      await removeFile(auth, objectPath);
+      return json({ ok: true, deleted: true });
     }
     if (url.pathname === "/api/cloud/cleanup" && request.method === "POST") {
       const expected = String(env.B2_CLEANUP_SECRET || "");
