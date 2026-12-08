@@ -12,16 +12,15 @@
 
   <!--
     Pinned Client-Side PDF Processing Dependencies (CDN with Graceful Availability Detection):
-    Note: Standalone HTML requires internet access to fetch CDN libraries and Tesseract OCR language packs.
-    1. PDF.js v3.11.174     — PDF rendering, text extraction, search & encryption inspection
+    When served inside Docu Blend Studio, libraries are loaded from the app's locally bundled, lockfile-pinned vendor files. OCR language data is fetched on demand from the versioned Tesseract data host.
+    1. PDF.js v4.8.69     — PDF rendering, text extraction, search & encryption inspection
     2. pdf-lib v1.17.1      — PDF structural manipulation, merging, splitting, annotations & repair
     3. JSZip v3.10.1        — Client-side ZIP archive packaging for multi-page splits & image exports
-    4. Tesseract.js v5.0.5  — Client-side multi-language Optical Character Recognition (OCR)
+    4. Tesseract.js v5.1.1  — Client-side multi-language Optical Character Recognition (OCR)
   -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.0.5/tesseract.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="/vendor/pdf-lib/pdf-lib.min.js"></script>
+  <script src="/vendor/jszip/jszip.min.js"></script>
+  <script src="/vendor/tesseract/tesseract.min.js"></script>
 
   <style>
     /* ==========================================================================
@@ -1580,7 +1579,9 @@
   <!-- ========================================================================
        APPLICATION JAVASCRIPT — DOCU BLEND STUDIO PDF TOOLKIT
        ======================================================================== -->
-  <script>
+  <script type="module">
+    import * as pdfjsLib from "/vendor/pdfjs/pdf.min.mjs";
+    window.pdfjsLib = pdfjsLib;
     (function () {
       'use strict';
 
@@ -1596,7 +1597,7 @@
 
       if (Deps.pdfjs) {
         window.pdfjsLib.GlobalWorkerOptions.workerSrc =
-          'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+          '/vendor/pdfjs/pdf.worker.min.mjs';
       }
 
       /* ======================================================================
@@ -4606,7 +4607,7 @@
         async executeOcr(lang, scope, rangeStr, outputMode) {
           if (!AppState.pdfJsDoc || !AppState.workingBytes || AppState.isBusy) return;
           if (!Deps.tesseract) {
-            Notify.show('error', 'OCR Engine Unavailable', 'Tesseract.js could not be loaded from CDN. Check internet connectivity.');
+            Notify.show('error', 'OCR Engine Unavailable', 'The locally bundled Tesseract.js runtime could not be loaded. Reload the editor and try again.');
             return;
           }
 
@@ -4636,6 +4637,9 @@
             }, true);
 
             worker = await window.Tesseract.createWorker(lang, 1, {
+              workerPath: '/vendor/tesseract/worker.min.js',
+              corePath: '/vendor/tesseract-core/tesseract-core.wasm.js',
+              langPath: 'https://tessdata.projectnaptha.com/4.0.0',
               logger: (m) => {
                 if (cancelled) return;
                 if (m.status === 'recognizing text' && typeof m.progress === 'number') {
