@@ -71,7 +71,7 @@ async function handleApi(req, res, url) {
     headers: req.headers,
     ...(body ? { body, duplex: "half" } : {})
   });
-  const env = { ASSET_PROXY_ALLOWED_HOSTS: process.env.ASSET_PROXY_ALLOWED_HOSTS || "" };
+  const env = { ASSET_PROXY_ALLOWED_HOSTS: process.env.ASSET_PROXY_ALLOWED_HOSTS || "", ASSET_PROXY_ALLOWED_ORIGINS: process.env.ASSET_PROXY_ALLOWED_ORIGINS || "", TESSDATA_ALLOWED_ORIGINS: process.env.TESSDATA_ALLOWED_ORIGINS || "" };
 
   if (url.pathname.startsWith("/api/cloud/")) {
     const response = await backblazeHandler({ request, env: process.env, params: {} });
