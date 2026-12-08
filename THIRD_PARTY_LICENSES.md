@@ -1,8 +1,8 @@
-# PageCraft — Generated Third-Party JavaScript and Asset Licences
+# Docu Blend Studio — Generated Third-Party JavaScript and Asset Licences
 
 > Generated from the exact installed node_modules tree during the build. Records installed packages, declared licence metadata and copies of the package-provided licence/notice text. Where a publisher shipped no licence file, the text recovered from the publisher repository by `scripts/verify-licenses.mjs` is used and labelled as an upstream copy.
 
-Generated: 2026-12-07T22:37:30.499Z
+Generated: 2026-12-08T16:08:40.522Z
 Installed package instances scanned: 219
 
 ## @alloc/quick-lru@5.3.0
