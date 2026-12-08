@@ -52,6 +52,19 @@ The deployed source was inspected and synchronized into this branch:
 - `studio-expire-files` is live at version 6. Its complete deployed source is now committed as `supabase/functions/studio-expire-files/index.ts`.
 - `supabase/config.toml` records `verify_jwt = false` for these functions. This is intentional because each function performs its own authentication: verified Supabase bearer identity for admin/stats and a Vault-backed hashed cleanup token for expiry. Do not remove the in-function checks.
 
+## Cross-app account deletion — code staged, deployment pending
+
+The live studio-admin version 10 previously removed Backblaze/legacy Storage objects, file metadata and the Supabase Auth identity, but did not remove K2-X Neon documents, revisions or jobs, nor the user's folder/quota/Terms metadata. This could leave account-linked data after an administrator deletes a Studio account.
+
+The release branch now stages a coordinated flow:
+
+- K2-X adds an admin-only endpoint that deletes the target owner's jobs and documents under the transaction-local RLS owner context; revisions cascade.
+- Supabase studio-admin calls that endpoint using the acting administrator's verified bearer token before deleting the shared Auth identity.
+- Supabase cleanup also removes the target's folders, quota row, Terms acceptance and admin allow-list row. The primary administrator account is protected.
+- The account UI reports removed K2-X documents/revisions and warns if B2 cleanup succeeded but the later cross-service deletion failed.
+
+**Deployment order is mandatory:** deploy K2-X first, then the matching Supabase Edge Function, then the Docu Blend account UI. The live Edge Function has not yet been replaced with this new source, and the current production account-delete button must not be treated as complete cross-app deletion until this sequence is deployed and tested with a disposable account. See ACCOUNT_DELETION_RUNBOOK.md.
+
 ## Scheduled expiry cleanup — timeout corrected
 
 The active `studio-expire-files` cron job runs hourly and reads its bearer secret from Supabase Vault. Recent `pg_net` response records showed repeated 5-second HTTP timeouts (13:00–16:00 UTC), despite the cron job itself recording a successful dispatch. One earlier run returned HTTP 200 and a successful Backblaze health check. The default `net.http_post` timeout was therefore too short for the function's B2 health and cleanup work.
