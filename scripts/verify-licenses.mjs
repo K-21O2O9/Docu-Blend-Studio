@@ -496,7 +496,7 @@ for (const record of records) {
     record.noticeSource === 'package' ? record.notices.map((entry) => entry.file).join(', ')
       : record.noticeSource === 'upstream' ? 'upstream copy'
         : '**NONE**';
-  const proof = record.registryUrl ? `[npm](${record.registryUrl})` : '—';
+  const proof = record.registryUrl ? `[npm](${record.registryUrl})` : record.tarball ? `[resolved tarball](${record.tarball})` : '—';
   md.push(
     `| ${record.name} | ${record.version} | ${record.declared} | ${notice} | ${hash} | ${record.integrityMatch ? 'yes' : 'no'} | ${proof} |`
   );
@@ -532,7 +532,7 @@ const rowsHtml = records
       `<span>${record.distributed ? 'shipped to users' : 'build-time only'}</span>` +
       `<span>integrity ${record.integrityMatch ? 'verified' : 'not verified'}</span></p>` +
       details +
-      (record.registryUrl ? `<p><a href="${escapeHtml(record.registryUrl)}" rel="noopener noreferrer">npm package page</a>${record.upstreamNoticeUrl ? ` · <a href="${escapeHtml(record.upstreamNoticeUrl)}" rel="noopener noreferrer">upstream licence text</a>` : ''}</p>` : '') +
+      (record.registryUrl ? `<p>${record.registryUrl ? `<a href="${escapeHtml(record.registryUrl)}" rel="noopener noreferrer">npm package page</a>` : record.tarball ? `<a href="${escapeHtml(record.tarball)}" rel="noopener noreferrer">resolved lockfile tarball</a>` : ''}${record.upstreamNoticeUrl ? ` · <a href="${escapeHtml(record.upstreamNoticeUrl)}" rel="noopener noreferrer">upstream licence text</a>` : ''}</p>` : '') +
       '</section>';
   })
   .join('\n');
@@ -572,7 +572,7 @@ const page = `<!doctype html>
 </nav>
 <h1>License Verification Register</h1>
 <p class="meta">Generated ${escapeHtml(generatedAt)} by <code>scripts/verify-licenses.mjs</code>.</p>
-<p class="notice"><strong>What this page proves.</strong> For every installed npm package it records the exact version, the declared licence, the SHA-256 of the licence text that was collected, and whether the lockfile integrity hash equals the hash npm publishes for that version. Where a publisher shipped no licence file, the text was fetched from the publisher's own repository and is marked “upstream text verified”. A missing row is a real gap, not an implied clearance.</p>
+<p class="notice"><strong>What this page proves.</strong> For every installed npm package it records the exact version, the declared licence, the SHA-256 of the collected licence text, and whether the lockfile integrity hash matches npm registry metadata or the exact resolved tarball URL recorded in the lockfile. Where a publisher shipped no licence file, the text was fetched from the publisher's own repository and is marked as an upstream copy. A missing row is a real gap, not an implied clearance.</p>
 <div class="table-wrap">
 <table>
 <thead><tr><th>Measure</th><th>Count</th></tr></thead>
