@@ -504,4 +504,4 @@ if (!html.includes("const partTextCache=new Map(),slideParts=[]")) {
   throw new Error("Package part text must be cached across the validation pass.");
 }
 
-console.log("PageCraft source checks passed.");
+console.log("Docu Blend Studio source checks passed.");
