@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-05T19:14:22.019Z",
+  "generatedAt": "2026-12-08T16:39:36.074Z",
   "totals": {
-    "packages": 219,
+    "packages": 212,
     "distributed": 13,
-    "integrityVerified": 219,
-    "noticeFromPackage": 208,
-    "noticeFromUpstream": 11,
+    "integrityVerified": 211,
+    "noticeFromPackage": 203,
+    "noticeFromUpstream": 9,
     "noticeMissing": 0,
-    "registryUnavailable": 0
+    "registryUnavailable": 1
   },
   "packages": [
     {
@@ -32,6 +32,144 @@
       "upstreamNoticeUrl": null,
       "distributed": false,
       "lockPath": "node_modules/@alloc/quick-lru"
+    },
+    {
+      "name": "@asamuzakjp/css-color",
+      "version": "3.2.0",
+      "declared": "MIT",
+      "registryLicense": "MIT",
+      "registryUrl": "https://www.npmjs.com/package/@asamuzakjp/css-color/v/3.2.0",
+      "tarball": "https://registry.npmjs.org/@asamuzakjp/css-color/-/css-color-3.2.0.tgz",
+      "lockIntegrity": "sha512-K1A6z8tS3XsmCMM86xoWdn7Fkdn9m6RSVtocUrJYIwZnFVkng/PvkEoWtOWmP+Scc6saYWHWZYbndEEXxl24jw==",
+      "publishedIntegrity": "sha512-K1A6z8tS3XsmCMM86xoWdn7Fkdn9m6RSVtocUrJYIwZnFVkng/PvkEoWtOWmP+Scc6saYWHWZYbndEEXxl24jw==",
+      "integrityMatch": true,
+      "registryError": null,
+      "noticeSource": "package",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "1156c4bf9aa3982ff6157a4a8615906f225e4f46126dc41bf14df9aa7d74601b",
+          "bytes": 1092
+        }
+      ],
+      "upstreamNoticeUrl": null,
+      "distributed": false,
+      "lockPath": "node_modules/@asamuzakjp/css-color"
+    },
+    {
+      "name": "@csstools/color-helpers",
+      "version": "5.1.0",
+      "declared": "MIT-0",
+      "registryLicense": "MIT-0",
+      "registryUrl": "https://www.npmjs.com/package/@csstools/color-helpers/v/5.1.0",
+      "tarball": "https://registry.npmjs.org/@csstools/color-helpers/-/color-helpers-5.1.0.tgz",
+      "lockIntegrity": "sha512-S11EXWJyy0Mz5SYvRmY8nJYTFFd1LCNV+7cXyAgQtOOuzb4EsgfqDufL+9esx72/eLhsRdGZwaldu/h+E4t4BA==",
+      "publishedIntegrity": "sha512-S11EXWJyy0Mz5SYvRmY8nJYTFFd1LCNV+7cXyAgQtOOuzb4EsgfqDufL+9esx72/eLhsRdGZwaldu/h+E4t4BA==",
+      "integrityMatch": true,
+      "registryError": null,
+      "noticeSource": "package",
+      "notices": [
+        {
+          "file": "LICENSE.md",
+          "sha256": "947e32047a166cd05f04e45938d172b412c07cbee0b9735afd14bae30e02c2f6",
+          "bytes": 930
+        }
+      ],
+      "upstreamNoticeUrl": null,
+      "distributed": false,
+      "lockPath": "node_modules/@csstools/color-helpers"
+    },
+    {
+      "name": "@csstools/css-calc",
+      "version": "2.1.4",
+      "declared": "MIT",
+      "registryLicense": "MIT",
+      "registryUrl": "https://www.npmjs.com/package/@csstools/css-calc/v/2.1.4",
+      "tarball": "https://registry.npmjs.org/@csstools/css-calc/-/css-calc-2.1.4.tgz",
+      "lockIntegrity": "sha512-3N8oaj+0juUw/1H3YwmDDJXCgTB1gKU6Hc/bB502u9zR0q2vd786XJH9QfrKIEgFlZmhZiq6epXl4rHqhzsIgQ==",
+      "publishedIntegrity": "sha512-3N8oaj+0juUw/1H3YwmDDJXCgTB1gKU6Hc/bB502u9zR0q2vd786XJH9QfrKIEgFlZmhZiq6epXl4rHqhzsIgQ==",
+      "integrityMatch": true,
+      "registryError": null,
+      "noticeSource": "package",
+      "notices": [
+        {
+          "file": "LICENSE.md",
+          "sha256": "d00d032f517721b45c56c70c46bf904ebb71ad313df4d4db7722266b38069665",
+          "bytes": 1111
+        }
+      ],
+      "upstreamNoticeUrl": null,
+      "distributed": false,
+      "lockPath": "node_modules/@csstools/css-calc"
+    },
+    {
+      "name": "@csstools/css-color-parser",
+      "version": "3.1.0",
+      "declared": "MIT",
+      "registryLicense": "MIT",
+      "registryUrl": "https://www.npmjs.com/package/@csstools/css-color-parser/v/3.1.0",
+      "tarball": "https://registry.npmjs.org/@csstools/css-color-parser/-/css-color-parser-3.1.0.tgz",
+      "lockIntegrity": "sha512-nbtKwh3a6xNVIp/VRuXV64yTKnb1IjTAEEh3irzS+HkKjAOYLTGNb9pmVNntZ8iVBHcWDA2Dof0QtPgFI1BaTA==",
+      "publishedIntegrity": "sha512-nbtKwh3a6xNVIp/VRuXV64yTKnb1IjTAEEh3irzS+HkKjAOYLTGNb9pmVNntZ8iVBHcWDA2Dof0QtPgFI1BaTA==",
+      "integrityMatch": true,
+      "registryError": null,
+      "noticeSource": "package",
+      "notices": [
+        {
+          "file": "LICENSE.md",
+          "sha256": "d00d032f517721b45c56c70c46bf904ebb71ad313df4d4db7722266b38069665",
+          "bytes": 1111
+        }
+      ],
+      "upstreamNoticeUrl": null,
+      "distributed": false,
+      "lockPath": "node_modules/@csstools/css-color-parser"
+    },
+    {
+      "name": "@csstools/css-parser-algorithms",
+      "version": "3.0.5",
+      "declared": "MIT",
+      "registryLicense": "MIT",
+      "registryUrl": "https://www.npmjs.com/package/@csstools/css-parser-algorithms/v/3.0.5",
+      "tarball": "https://registry.npmjs.org/@csstools/css-parser-algorithms/-/css-parser-algorithms-3.0.5.tgz",
+      "lockIntegrity": "sha512-DaDeUkXZKjdGhgYaHNJTV9pV7Y9B3b644jCLs9Upc3VeNGg6LWARAT6O+Q+/COo+2gg/bM5rhpMAtf70WqfBdQ==",
+      "publishedIntegrity": "sha512-DaDeUkXZKjdGhgYaHNJTV9pV7Y9B3b644jCLs9Upc3VeNGg6LWARAT6O+Q+/COo+2gg/bM5rhpMAtf70WqfBdQ==",
+      "integrityMatch": true,
+      "registryError": null,
+      "noticeSource": "package",
+      "notices": [
+        {
+          "file": "LICENSE.md",
+          "sha256": "d00d032f517721b45c56c70c46bf904ebb71ad313df4d4db7722266b38069665",
+          "bytes": 1111
+        }
+      ],
+      "upstreamNoticeUrl": null,
+      "distributed": false,
+      "lockPath": "node_modules/@csstools/css-parser-algorithms"
+    },
+    {
+      "name": "@csstools/css-tokenizer",
+      "version": "3.0.4",
+      "declared": "MIT",
+      "registryLicense": "MIT",
+      "registryUrl": "https://www.npmjs.com/package/@csstools/css-tokenizer/v/3.0.4",
+      "tarball": "https://registry.npmjs.org/@csstools/css-tokenizer/-/css-tokenizer-3.0.4.tgz",
+      "lockIntegrity": "sha512-Vd/9EVDiu6PPJt9yAh6roZP6El1xHrdvIVGjyBsHR0RYwNHgL7FJPyIIW4fANJNG6FtyZfvlRPpFI4ZM/lubvw==",
+      "publishedIntegrity": "sha512-Vd/9EVDiu6PPJt9yAh6roZP6El1xHrdvIVGjyBsHR0RYwNHgL7FJPyIIW4fANJNG6FtyZfvlRPpFI4ZM/lubvw==",
+      "integrityMatch": true,
+      "registryError": null,
+      "noticeSource": "package",
+      "notices": [
+        {
+          "file": "LICENSE.md",
+          "sha256": "d00d032f517721b45c56c70c46bf904ebb71ad313df4d4db7722266b38069665",
+          "bytes": 1111
+        }
+      ],
+      "upstreamNoticeUrl": null,
+      "distributed": false,
+      "lockPath": "node_modules/@csstools/css-tokenizer"
     },
     {
       "name": "@fortawesome/fontawesome-free",
@@ -471,29 +609,6 @@
       "lockPath": "node_modules/@protobufjs/utf8"
     },
     {
-      "name": "@tootallnate/once",
-      "version": "2.0.1",
-      "declared": "MIT",
-      "registryLicense": "MIT",
-      "registryUrl": "https://www.npmjs.com/package/@tootallnate/once/v/2.0.1",
-      "tarball": "https://registry.npmjs.org/@tootallnate/once/-/once-2.0.1.tgz",
-      "lockIntegrity": "sha512-HqmEUIGRJ5fSXchkVgR5F7qn48bDBzv0kWj/Kfu5e6uci4UlEeng4331LnBkWffb++Ei3FOVLxo8JJWMFBDMeQ==",
-      "publishedIntegrity": "sha512-HqmEUIGRJ5fSXchkVgR5F7qn48bDBzv0kWj/Kfu5e6uci4UlEeng4331LnBkWffb++Ei3FOVLxo8JJWMFBDMeQ==",
-      "integrityMatch": true,
-      "registryError": null,
-      "noticeSource": "package",
-      "notices": [
-        {
-          "file": "LICENSE",
-          "sha256": "737a723fe0ef2b0e337e330b9f42f6b9f50d13d9b1087c2b2c6fc2486b68f8c2",
-          "bytes": 1071
-        }
-      ],
-      "upstreamNoticeUrl": null,
-      "distributed": false,
-      "lockPath": "node_modules/@tootallnate/once"
-    },
-    {
       "name": "@types/node",
       "version": "22.20.7",
       "declared": "MIT",
@@ -540,163 +655,25 @@
       "lockPath": "node_modules/@xmldom/xmldom"
     },
     {
-      "name": "abab",
-      "version": "2.0.6",
-      "declared": "BSD-3-Clause",
-      "registryLicense": "BSD-3-Clause",
-      "registryUrl": "https://www.npmjs.com/package/abab/v/2.0.6",
-      "tarball": "https://registry.npmjs.org/abab/-/abab-2.0.6.tgz",
-      "lockIntegrity": "sha512-j2afSsaIENvHZN2B8GOpF566vZ5WVk5opAiMTvWgaQT8DkbOqsTfvNAvHoRGU2zzP8cPoqys+xHTRDWW8L+/BA==",
-      "publishedIntegrity": "sha512-j2afSsaIENvHZN2B8GOpF566vZ5WVk5opAiMTvWgaQT8DkbOqsTfvNAvHoRGU2zzP8cPoqys+xHTRDWW8L+/BA==",
-      "integrityMatch": true,
-      "registryError": null,
-      "noticeSource": "package",
-      "notices": [
-        {
-          "file": "LICENSE.md",
-          "sha256": "c380400f94bb3f1f76ea8d5815000ec1b3bec59d9ee9e5809b0cbe201e4388d0",
-          "bytes": 1687
-        }
-      ],
-      "upstreamNoticeUrl": null,
-      "distributed": false,
-      "lockPath": "node_modules/abab"
-    },
-    {
-      "name": "acorn",
-      "version": "7.4.1",
-      "declared": "MIT",
-      "registryLicense": "MIT",
-      "registryUrl": "https://www.npmjs.com/package/acorn/v/7.4.1",
-      "tarball": "https://registry.npmjs.org/acorn/-/acorn-7.4.1.tgz",
-      "lockIntegrity": "sha512-nQyp0o1/mNdbTO1PO6kHkwSrmgZ0MT/jCCpNiwbUjGoRN4dlBhqJtoQuCnEOKzgTVwg0ZWiCoQy6SxMebQVh8A==",
-      "publishedIntegrity": "sha512-nQyp0o1/mNdbTO1PO6kHkwSrmgZ0MT/jCCpNiwbUjGoRN4dlBhqJtoQuCnEOKzgTVwg0ZWiCoQy6SxMebQVh8A==",
-      "integrityMatch": true,
-      "registryError": null,
-      "noticeSource": "package",
-      "notices": [
-        {
-          "file": "LICENSE",
-          "sha256": "cb3984acf8a000bc42bfbe319b836507bd268ef1d0d53e37363e2d5cac1137e0",
-          "bytes": 1099
-        }
-      ],
-      "upstreamNoticeUrl": null,
-      "distributed": false,
-      "lockPath": "node_modules/acorn-globals/node_modules/acorn"
-    },
-    {
-      "name": "acorn",
-      "version": "8.19.0",
-      "declared": "MIT",
-      "registryLicense": "MIT",
-      "registryUrl": "https://www.npmjs.com/package/acorn/v/8.19.0",
-      "tarball": "https://registry.npmjs.org/acorn/-/acorn-8.19.0.tgz",
-      "lockIntegrity": "sha512-oJlA3XiRm7Cyk6qFD2Jn8ak9B7jSy0qy00ADO3+8dpT0LSjFihQYv4C02LFCSYJV3Q37xYwwRy5m+IpIiUzqWw==",
-      "publishedIntegrity": "sha512-oJlA3XiRm7Cyk6qFD2Jn8ak9B7jSy0qy00ADO3+8dpT0LSjFihQYv4C02LFCSYJV3Q37xYwwRy5m+IpIiUzqWw==",
-      "integrityMatch": true,
-      "registryError": null,
-      "noticeSource": "package",
-      "notices": [
-        {
-          "file": "LICENSE",
-          "sha256": "76a876cf886ff9be2a8b5e2e86514fed06223c8c9f0c1e9ee9606e93841e00b7",
-          "bytes": 1099
-        }
-      ],
-      "upstreamNoticeUrl": null,
-      "distributed": false,
-      "lockPath": "node_modules/acorn"
-    },
-    {
-      "name": "acorn-globals",
-      "version": "6.0.0",
-      "declared": "MIT",
-      "registryLicense": "MIT",
-      "registryUrl": "https://www.npmjs.com/package/acorn-globals/v/6.0.0",
-      "tarball": "https://registry.npmjs.org/acorn-globals/-/acorn-globals-6.0.0.tgz",
-      "lockIntegrity": "sha512-ZQl7LOWaF5ePqqcX4hLuv/bLXYQNfNWw2c0/yX/TsPRKamzHcTGQnlCjHT3TsmkOUVEPS3crCxiPfdzE/Trlhg==",
-      "publishedIntegrity": "sha512-ZQl7LOWaF5ePqqcX4hLuv/bLXYQNfNWw2c0/yX/TsPRKamzHcTGQnlCjHT3TsmkOUVEPS3crCxiPfdzE/Trlhg==",
-      "integrityMatch": true,
-      "registryError": null,
-      "noticeSource": "package",
-      "notices": [
-        {
-          "file": "LICENSE",
-          "sha256": "44191656d296391e0ec97e32f5385f0d02b6f2992694082d22ea04ba0f66f9e4",
-          "bytes": 1058
-        }
-      ],
-      "upstreamNoticeUrl": null,
-      "distributed": false,
-      "lockPath": "node_modules/acorn-globals"
-    },
-    {
-      "name": "acorn-walk",
-      "version": "7.2.0",
-      "declared": "MIT",
-      "registryLicense": "MIT",
-      "registryUrl": "https://www.npmjs.com/package/acorn-walk/v/7.2.0",
-      "tarball": "https://registry.npmjs.org/acorn-walk/-/acorn-walk-7.2.0.tgz",
-      "lockIntegrity": "sha512-OPdCF6GsMIP+Az+aWfAAOEt2/+iVDKE7oy6lJ098aoe59oAmK76qV6Gw60SbZ8jHuG2wH058GF4pLFbYamYrVA==",
-      "publishedIntegrity": "sha512-OPdCF6GsMIP+Az+aWfAAOEt2/+iVDKE7oy6lJ098aoe59oAmK76qV6Gw60SbZ8jHuG2wH058GF4pLFbYamYrVA==",
-      "integrityMatch": true,
-      "registryError": null,
-      "noticeSource": "package",
-      "notices": [
-        {
-          "file": "LICENSE",
-          "sha256": "7cdb44aabddbdd78998119d68a39c87424119b663945c79891fc1b022301824c",
-          "bytes": 1086
-        }
-      ],
-      "upstreamNoticeUrl": null,
-      "distributed": false,
-      "lockPath": "node_modules/acorn-walk"
-    },
-    {
-      "name": "adler-32",
-      "version": "1.3.1",
-      "declared": "Apache-2.0",
-      "registryLicense": "Apache-2.0",
-      "registryUrl": "https://www.npmjs.com/package/adler-32/v/1.3.1",
-      "tarball": "https://registry.npmjs.org/adler-32/-/adler-32-1.3.1.tgz",
-      "lockIntegrity": "sha512-ynZ4w/nUUv5rrsR8UUGoe1VC9hZj6V5hU9Qw1HlMDJGEJw5S7TfTErWTjMys6M7vr0YWcPqs3qAr4ss0nDfP+A==",
-      "publishedIntegrity": "sha512-ynZ4w/nUUv5rrsR8UUGoe1VC9hZj6V5hU9Qw1HlMDJGEJw5S7TfTErWTjMys6M7vr0YWcPqs3qAr4ss0nDfP+A==",
-      "integrityMatch": true,
-      "registryError": null,
-      "noticeSource": "package",
-      "notices": [
-        {
-          "file": "LICENSE",
-          "sha256": "c542ba7851b5d39a5face477e47a27cb7c00a9759e321b66824e79718bffe1ac",
-          "bytes": 11355
-        }
-      ],
-      "upstreamNoticeUrl": null,
-      "distributed": false,
-      "lockPath": "node_modules/adler-32"
-    },
-    {
       "name": "agent-base",
-      "version": "6.0.2",
+      "version": "7.1.4",
       "declared": "MIT",
       "registryLicense": "MIT",
-      "registryUrl": "https://www.npmjs.com/package/agent-base/v/6.0.2",
-      "tarball": "https://registry.npmjs.org/agent-base/-/agent-base-6.0.2.tgz",
-      "lockIntegrity": "sha512-RZNwNclF7+MS/8bDg70amg32dyeZGZxiDuQmZxKLAlQjr3jGyLx+4Kkk58UO7D2QdgFIQCovuSuZESne6RG6XQ==",
-      "publishedIntegrity": "sha512-RZNwNclF7+MS/8bDg70amg32dyeZGZxiDuQmZxKLAlQjr3jGyLx+4Kkk58UO7D2QdgFIQCovuSuZESne6RG6XQ==",
+      "registryUrl": "https://www.npmjs.com/package/agent-base/v/7.1.4",
+      "tarball": "https://registry.npmjs.org/agent-base/-/agent-base-7.1.4.tgz",
+      "lockIntegrity": "sha512-MnA+YT8fwfJPgBx3m60MNqakm30XOkyIoH1y6huTQvC0PwZG7ki8NacLBcrPbNoo8vEZy7Jpuk7+jMO+CUovTQ==",
+      "publishedIntegrity": "sha512-MnA+YT8fwfJPgBx3m60MNqakm30XOkyIoH1y6huTQvC0PwZG7ki8NacLBcrPbNoo8vEZy7Jpuk7+jMO+CUovTQ==",
       "integrityMatch": true,
       "registryError": null,
-      "noticeSource": "upstream",
+      "noticeSource": "package",
       "notices": [
         {
           "file": "LICENSE",
-          "sha256": "9f19e349603e45c2ad22e692176073f08472b8af14f76215529b6d7adc813127",
-          "bytes": 1721
+          "sha256": "8d8c55319c7729d57be811c747452636688d54f19701ee0752b6b15ad3771d9a",
+          "bytes": 1101
         }
       ],
-      "upstreamNoticeUrl": "https://raw.githubusercontent.com/spdx/license-list-data/main/text/MIT.txt",
+      "upstreamNoticeUrl": null,
       "distributed": false,
       "lockPath": "node_modules/agent-base"
     },
@@ -771,49 +748,26 @@
     },
     {
       "name": "argparse",
-      "version": "1.0.10",
-      "declared": "MIT",
-      "registryLicense": "MIT",
-      "registryUrl": "https://www.npmjs.com/package/argparse/v/1.0.10",
-      "tarball": "https://registry.npmjs.org/argparse/-/argparse-1.0.10.tgz",
-      "lockIntegrity": "sha512-o5Roy6tNG4SL/FOkCAN6RzjiakZS25RLYFrcMttJqbdd8BWrnA+fGz57iN5Pb06pvBGvl5gQ0B48dJlslXvoTg==",
-      "publishedIntegrity": "sha512-o5Roy6tNG4SL/FOkCAN6RzjiakZS25RLYFrcMttJqbdd8BWrnA+fGz57iN5Pb06pvBGvl5gQ0B48dJlslXvoTg==",
+      "version": "3.0.4",
+      "declared": "PSF-2.0",
+      "registryLicense": "PSF-2.0",
+      "registryUrl": "https://www.npmjs.com/package/argparse/v/3.0.4",
+      "tarball": "https://registry.npmjs.org/argparse/-/argparse-3.0.4.tgz",
+      "lockIntegrity": "sha512-fwWK3Zq22l4XJJjx5mcBHGikIk+hJqO+32dPm0Jur7+rtG5x1scOjSfdT9ZKeWHPpsya/l0HHK4tDImBkTrtvA==",
+      "publishedIntegrity": "sha512-fwWK3Zq22l4XJJjx5mcBHGikIk+hJqO+32dPm0Jur7+rtG5x1scOjSfdT9ZKeWHPpsya/l0HHK4tDImBkTrtvA==",
       "integrityMatch": true,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
         {
           "file": "LICENSE",
-          "sha256": "c8442419dc614089ea022b3da6bfc089b41a58fb7b9030d1e651f2f36189dce2",
-          "bytes": 1079
+          "sha256": "ab745c5061d1dea43a3885e5b4b6befc7e983954954775c5736debeefcdfd89b",
+          "bytes": 2427
         }
       ],
       "upstreamNoticeUrl": null,
       "distributed": false,
       "lockPath": "node_modules/argparse"
-    },
-    {
-      "name": "asynckit",
-      "version": "0.4.0",
-      "declared": "MIT",
-      "registryLicense": "MIT",
-      "registryUrl": "https://www.npmjs.com/package/asynckit/v/0.4.0",
-      "tarball": "https://registry.npmjs.org/asynckit/-/asynckit-0.4.0.tgz",
-      "lockIntegrity": "sha512-Oei9OH4tRh0YqU3GxhX79dM/mwVgvbZJaSNaRk+bshkj0S5cfHcgYakreBjrHwatXKbz+IoIdYLxrKim2MjW0Q==",
-      "publishedIntegrity": "sha512-Oei9OH4tRh0YqU3GxhX79dM/mwVgvbZJaSNaRk+bshkj0S5cfHcgYakreBjrHwatXKbz+IoIdYLxrKim2MjW0Q==",
-      "integrityMatch": true,
-      "registryError": null,
-      "noticeSource": "package",
-      "notices": [
-        {
-          "file": "LICENSE",
-          "sha256": "1953150d5d4b10c7542cee6f6e0c613b2682545233f069d75cfff1936386ce10",
-          "bytes": 1078
-        }
-      ],
-      "upstreamNoticeUrl": null,
-      "distributed": false,
-      "lockPath": "node_modules/asynckit"
     },
     {
       "name": "base64-js",
@@ -862,27 +816,27 @@
       "lockPath": "node_modules/binary-extensions"
     },
     {
-      "name": "bluebird",
-      "version": "3.4.7",
+      "name": "bl",
+      "version": "4.1.0",
       "declared": "MIT",
       "registryLicense": "MIT",
-      "registryUrl": "https://www.npmjs.com/package/bluebird/v/3.4.7",
-      "tarball": "https://registry.npmjs.org/bluebird/-/bluebird-3.4.7.tgz",
-      "lockIntegrity": "sha512-iD3898SR7sWVRHbiQv+sHUtHnMvC1o3nW5rAcqnq3uOn07DSAppZYUkIGslDz6gXC7HfunPe7YVBgoEJASPcHA==",
-      "publishedIntegrity": "sha512-iD3898SR7sWVRHbiQv+sHUtHnMvC1o3nW5rAcqnq3uOn07DSAppZYUkIGslDz6gXC7HfunPe7YVBgoEJASPcHA==",
+      "registryUrl": "https://www.npmjs.com/package/bl/v/4.1.0",
+      "tarball": "https://registry.npmjs.org/bl/-/bl-4.1.0.tgz",
+      "lockIntegrity": "sha512-1W07cM9gS6DcLperZfFSj+bWLtaPGSOHWhPiGzXmvVJbRLdG82sH/Kn8EtW1VqWVA54AKf2h5k5BbnIbwF3h6w==",
+      "publishedIntegrity": "sha512-1W07cM9gS6DcLperZfFSj+bWLtaPGSOHWhPiGzXmvVJbRLdG82sH/Kn8EtW1VqWVA54AKf2h5k5BbnIbwF3h6w==",
       "integrityMatch": true,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
         {
-          "file": "LICENSE",
-          "sha256": "bd92858f2261ae179cd4c4f56aaa6fa628dee927cc33808044bd7f676198c0fc",
-          "bytes": 1086
+          "file": "LICENSE.md",
+          "sha256": "9377db95383c8befacf05c6e465d969d756edf178487ca1344fdf3ba147c596f",
+          "bytes": 1216
         }
       ],
       "upstreamNoticeUrl": null,
       "distributed": false,
-      "lockPath": "node_modules/bluebird"
+      "lockPath": "node_modules/bl"
     },
     {
       "name": "bmp-js",
@@ -931,50 +885,27 @@
       "lockPath": "node_modules/braces"
     },
     {
-      "name": "browser-process-hrtime",
-      "version": "1.0.0",
-      "declared": "BSD-2-Clause",
-      "registryLicense": "BSD-2-Clause",
-      "registryUrl": "https://www.npmjs.com/package/browser-process-hrtime/v/1.0.0",
-      "tarball": "https://registry.npmjs.org/browser-process-hrtime/-/browser-process-hrtime-1.0.0.tgz",
-      "lockIntegrity": "sha512-9o5UecI3GhkpM6DrXr69PblIuWxPKk9Y0jHBRhdocZ2y7YECBFCsHm79Pr3OyR2AvjhDkabFJaDJMYRazHgsow==",
-      "publishedIntegrity": "sha512-9o5UecI3GhkpM6DrXr69PblIuWxPKk9Y0jHBRhdocZ2y7YECBFCsHm79Pr3OyR2AvjhDkabFJaDJMYRazHgsow==",
-      "integrityMatch": true,
-      "registryError": null,
-      "noticeSource": "package",
-      "notices": [
-        {
-          "file": "LICENSE",
-          "sha256": "2243bd3accba231c98cfffe649d73042fa6d072922cc25f02cc9254aef69662c",
-          "bytes": 1260
-        }
-      ],
-      "upstreamNoticeUrl": null,
-      "distributed": false,
-      "lockPath": "node_modules/browser-process-hrtime"
-    },
-    {
-      "name": "call-bind-apply-helpers",
-      "version": "1.0.2",
+      "name": "buffer",
+      "version": "5.7.1",
       "declared": "MIT",
       "registryLicense": "MIT",
-      "registryUrl": "https://www.npmjs.com/package/call-bind-apply-helpers/v/1.0.2",
-      "tarball": "https://registry.npmjs.org/call-bind-apply-helpers/-/call-bind-apply-helpers-1.0.2.tgz",
-      "lockIntegrity": "sha512-Sp1ablJ0ivDkSzjcaJdxEunN5/XvksFJ2sMBFfq6x0ryhQV/2b/KwFe21cMpmHtPOSij8K99/wSfoEuTObmuMQ==",
-      "publishedIntegrity": "sha512-Sp1ablJ0ivDkSzjcaJdxEunN5/XvksFJ2sMBFfq6x0ryhQV/2b/KwFe21cMpmHtPOSij8K99/wSfoEuTObmuMQ==",
+      "registryUrl": "https://www.npmjs.com/package/buffer/v/5.7.1",
+      "tarball": "https://registry.npmjs.org/buffer/-/buffer-5.7.1.tgz",
+      "lockIntegrity": "sha512-EHcyIPBQ4BSGlvjB16k5KgAJ27CIsHY/2JBmCRReo48y9rQ3MaUzWX3KVlBa4U7MyX02HdVj0K7C3WaB3ju7FQ==",
+      "publishedIntegrity": "sha512-EHcyIPBQ4BSGlvjB16k5KgAJ27CIsHY/2JBmCRReo48y9rQ3MaUzWX3KVlBa4U7MyX02HdVj0K7C3WaB3ju7FQ==",
       "integrityMatch": true,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
         {
           "file": "LICENSE",
-          "sha256": "5e325595b4ea8cfec3802f545b1def5d7b73e4a5b8e9ba63e32a320f67732292",
-          "bytes": 1071
+          "sha256": "06bafa45fdad2579ba0e43b0c9b2c6290287c99c4203c300254a462b38a307f6",
+          "bytes": 1106
         }
       ],
       "upstreamNoticeUrl": null,
       "distributed": false,
-      "lockPath": "node_modules/call-bind-apply-helpers"
+      "lockPath": "node_modules/buffer"
     },
     {
       "name": "camelcase-css",
@@ -1000,27 +931,27 @@
       "lockPath": "node_modules/camelcase-css"
     },
     {
-      "name": "cfb",
-      "version": "1.2.2",
-      "declared": "Apache-2.0",
-      "registryLicense": "Apache-2.0",
-      "registryUrl": "https://www.npmjs.com/package/cfb/v/1.2.2",
-      "tarball": "https://registry.npmjs.org/cfb/-/cfb-1.2.2.tgz",
-      "lockIntegrity": "sha512-KfdUZsSOw19/ObEWasvBP/Ac4reZvAGauZhs6S/gqNhXhI7cKwvlH7ulj+dOEYnca4bm4SGo8C1bTAQvnTjgQA==",
-      "publishedIntegrity": "sha512-KfdUZsSOw19/ObEWasvBP/Ac4reZvAGauZhs6S/gqNhXhI7cKwvlH7ulj+dOEYnca4bm4SGo8C1bTAQvnTjgQA==",
+      "name": "canvas",
+      "version": "3.2.4",
+      "declared": "MIT",
+      "registryLicense": "MIT",
+      "registryUrl": "https://www.npmjs.com/package/canvas/v/3.2.4",
+      "tarball": "https://registry.npmjs.org/canvas/-/canvas-3.2.4.tgz",
+      "lockIntegrity": "sha512-SPB2AJmCd31jaF1VQ0nymJKUPwNAg78LVnkWwCDYsA4jcEHnmo2VCU3isAmhUiurJpW13K3KmJxlLi+K9yvUDA==",
+      "publishedIntegrity": "sha512-SPB2AJmCd31jaF1VQ0nymJKUPwNAg78LVnkWwCDYsA4jcEHnmo2VCU3isAmhUiurJpW13K3KmJxlLi+K9yvUDA==",
       "integrityMatch": true,
       "registryError": null,
-      "noticeSource": "package",
+      "noticeSource": "upstream",
       "notices": [
         {
           "file": "LICENSE",
-          "sha256": "279ce5f639ecd1767f96948f9fbe6f0aa8145cb280cf98473fb366eab5e6de26",
-          "bytes": 11355
+          "sha256": "9015f4bc13f92c5d11869e5d7fbcd0c1fffa1b4d141b961c7b5d09a3a14570c0",
+          "bytes": 25816
         }
       ],
-      "upstreamNoticeUrl": null,
+      "upstreamNoticeUrl": "https://github.com/Automattic/node-canvas/raw/HEAD/README.md",
       "distributed": false,
-      "lockPath": "node_modules/cfb"
+      "lockPath": "node_modules/canvas"
     },
     {
       "name": "chokidar",
@@ -1046,50 +977,27 @@
       "lockPath": "node_modules/chokidar"
     },
     {
-      "name": "codepage",
-      "version": "1.15.0",
-      "declared": "Apache-2.0",
-      "registryLicense": "Apache-2.0",
-      "registryUrl": "https://www.npmjs.com/package/codepage/v/1.15.0",
-      "tarball": "https://registry.npmjs.org/codepage/-/codepage-1.15.0.tgz",
-      "lockIntegrity": "sha512-3g6NUTPd/YtuuGrhMnOMRjFc+LJw/bnMp3+0r/Wcz3IXUuCosKRJvMphm5+Q+bvTVGcJJuRvVLuYba+WojaFaA==",
-      "publishedIntegrity": "sha512-3g6NUTPd/YtuuGrhMnOMRjFc+LJw/bnMp3+0r/Wcz3IXUuCosKRJvMphm5+Q+bvTVGcJJuRvVLuYba+WojaFaA==",
+      "name": "chownr",
+      "version": "1.1.4",
+      "declared": "ISC",
+      "registryLicense": "ISC",
+      "registryUrl": "https://www.npmjs.com/package/chownr/v/1.1.4",
+      "tarball": "https://registry.npmjs.org/chownr/-/chownr-1.1.4.tgz",
+      "lockIntegrity": "sha512-jJ0bqzaylmJtVnNgzTeSOs8DPavpbYgEr/b0YL8/2GO3xJEhInFmhKMUnEJQjZumK7KXGFhUy89PrsJWlakBVg==",
+      "publishedIntegrity": "sha512-jJ0bqzaylmJtVnNgzTeSOs8DPavpbYgEr/b0YL8/2GO3xJEhInFmhKMUnEJQjZumK7KXGFhUy89PrsJWlakBVg==",
       "integrityMatch": true,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
         {
           "file": "LICENSE",
-          "sha256": "279ce5f639ecd1767f96948f9fbe6f0aa8145cb280cf98473fb366eab5e6de26",
-          "bytes": 11355
+          "sha256": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b",
+          "bytes": 765
         }
       ],
       "upstreamNoticeUrl": null,
       "distributed": false,
-      "lockPath": "node_modules/codepage"
-    },
-    {
-      "name": "combined-stream",
-      "version": "1.0.8",
-      "declared": "MIT",
-      "registryLicense": "MIT",
-      "registryUrl": "https://www.npmjs.com/package/combined-stream/v/1.0.8",
-      "tarball": "https://registry.npmjs.org/combined-stream/-/combined-stream-1.0.8.tgz",
-      "lockIntegrity": "sha512-FQN4MRfuJeHf7cBbBMJFXhKSDq+2kAArBlmRBvcvFE5BB1HZKXtSFASDhdlz9zOYwxh8lDdnvmMOe/+5cdoEdg==",
-      "publishedIntegrity": "sha512-FQN4MRfuJeHf7cBbBMJFXhKSDq+2kAArBlmRBvcvFE5BB1HZKXtSFASDhdlz9zOYwxh8lDdnvmMOe/+5cdoEdg==",
-      "integrityMatch": true,
-      "registryError": null,
-      "noticeSource": "package",
-      "notices": [
-        {
-          "file": "License",
-          "sha256": "47eb8ca82c798246774946d1be0f9aa08f025fa8325ced0947aeeb4c05fe5547",
-          "bytes": 1085
-        }
-      ],
-      "upstreamNoticeUrl": null,
-      "distributed": false,
-      "lockPath": "node_modules/combined-stream"
+      "lockPath": "node_modules/chownr"
     },
     {
       "name": "commander",
@@ -1138,83 +1046,14 @@
       "lockPath": "node_modules/core-util-is"
     },
     {
-      "name": "crc-32",
-      "version": "1.2.2",
-      "declared": "Apache-2.0",
-      "registryLicense": "Apache-2.0",
-      "registryUrl": "https://www.npmjs.com/package/crc-32/v/1.2.2",
-      "tarball": "https://registry.npmjs.org/crc-32/-/crc-32-1.2.2.tgz",
-      "lockIntegrity": "sha512-ROmzCKrTnOwybPcJApAA6WBWij23HVfGVNKqqrZpuyZOHqK2CwHSvpGuyt/UNNvaIjEd8X5IFGp4Mh+Ie1IHJQ==",
-      "publishedIntegrity": "sha512-ROmzCKrTnOwybPcJApAA6WBWij23HVfGVNKqqrZpuyZOHqK2CwHSvpGuyt/UNNvaIjEd8X5IFGp4Mh+Ie1IHJQ==",
-      "integrityMatch": true,
-      "registryError": null,
-      "noticeSource": "package",
-      "notices": [
-        {
-          "file": "LICENSE",
-          "sha256": "c542ba7851b5d39a5face477e47a27cb7c00a9759e321b66824e79718bffe1ac",
-          "bytes": 11355
-        }
-      ],
-      "upstreamNoticeUrl": null,
-      "distributed": false,
-      "lockPath": "node_modules/crc-32"
-    },
-    {
-      "name": "cssom",
-      "version": "0.3.8",
-      "declared": "MIT",
-      "registryLicense": "MIT",
-      "registryUrl": "https://www.npmjs.com/package/cssom/v/0.3.8",
-      "tarball": "https://registry.npmjs.org/cssom/-/cssom-0.3.8.tgz",
-      "lockIntegrity": "sha512-b0tGHbfegbhPJpxpiBPU2sCkigAqtM9O121le6bbOlgyV+NyGyCmVfJ6QW9eRjz8CpNfWEOYBIMIGRYkLwsIYg==",
-      "publishedIntegrity": "sha512-b0tGHbfegbhPJpxpiBPU2sCkigAqtM9O121le6bbOlgyV+NyGyCmVfJ6QW9eRjz8CpNfWEOYBIMIGRYkLwsIYg==",
-      "integrityMatch": true,
-      "registryError": null,
-      "noticeSource": "package",
-      "notices": [
-        {
-          "file": "LICENSE.txt",
-          "sha256": "e539937c489c4928ad7461669ec017f4d916fb3565fc26f5b8a0ce816d2ed23c",
-          "bytes": 1054
-        }
-      ],
-      "upstreamNoticeUrl": null,
-      "distributed": false,
-      "lockPath": "node_modules/cssstyle/node_modules/cssom"
-    },
-    {
-      "name": "cssom",
-      "version": "0.5.0",
-      "declared": "MIT",
-      "registryLicense": "MIT",
-      "registryUrl": "https://www.npmjs.com/package/cssom/v/0.5.0",
-      "tarball": "https://registry.npmjs.org/cssom/-/cssom-0.5.0.tgz",
-      "lockIntegrity": "sha512-iKuQcq+NdHqlAcwUY0o/HL69XQrUaQdMjmStJ8JFmUaiiQErlhrmuigkg/CU4E2J0IyUKUrMAgl36TvN67MqTw==",
-      "publishedIntegrity": "sha512-iKuQcq+NdHqlAcwUY0o/HL69XQrUaQdMjmStJ8JFmUaiiQErlhrmuigkg/CU4E2J0IyUKUrMAgl36TvN67MqTw==",
-      "integrityMatch": true,
-      "registryError": null,
-      "noticeSource": "package",
-      "notices": [
-        {
-          "file": "LICENSE.txt",
-          "sha256": "e539937c489c4928ad7461669ec017f4d916fb3565fc26f5b8a0ce816d2ed23c",
-          "bytes": 1054
-        }
-      ],
-      "upstreamNoticeUrl": null,
-      "distributed": false,
-      "lockPath": "node_modules/cssom"
-    },
-    {
       "name": "cssstyle",
-      "version": "2.3.0",
+      "version": "4.6.0",
       "declared": "MIT",
       "registryLicense": "MIT",
-      "registryUrl": "https://www.npmjs.com/package/cssstyle/v/2.3.0",
-      "tarball": "https://registry.npmjs.org/cssstyle/-/cssstyle-2.3.0.tgz",
-      "lockIntegrity": "sha512-AZL67abkUzIuvcHqk7c09cezpGNcxUxU4Ioi/05xHk4DQeTkWmGYftIE6ctU6AEt+Gn4n1lDStOtj7FKycP71A==",
-      "publishedIntegrity": "sha512-AZL67abkUzIuvcHqk7c09cezpGNcxUxU4Ioi/05xHk4DQeTkWmGYftIE6ctU6AEt+Gn4n1lDStOtj7FKycP71A==",
+      "registryUrl": "https://www.npmjs.com/package/cssstyle/v/4.6.0",
+      "tarball": "https://registry.npmjs.org/cssstyle/-/cssstyle-4.6.0.tgz",
+      "lockIntegrity": "sha512-2z+rWdzbbSZv6/rhtvzvqeZQHrBaqgogqt85sqFNbabZOuFbCVFb8kPeEtZjiKkbrm395irpNKiYeFeLiQnFPg==",
+      "publishedIntegrity": "sha512-2z+rWdzbbSZv6/rhtvzvqeZQHrBaqgogqt85sqFNbabZOuFbCVFb8kPeEtZjiKkbrm395irpNKiYeFeLiQnFPg==",
       "integrityMatch": true,
       "registryError": null,
       "noticeSource": "package",
@@ -1231,13 +1070,13 @@
     },
     {
       "name": "data-urls",
-      "version": "3.0.2",
+      "version": "5.0.0",
       "declared": "MIT",
       "registryLicense": "MIT",
-      "registryUrl": "https://www.npmjs.com/package/data-urls/v/3.0.2",
-      "tarball": "https://registry.npmjs.org/data-urls/-/data-urls-3.0.2.tgz",
-      "lockIntegrity": "sha512-Jy/tj3ldjZJo63sVAvg6LHt2mHvl4V6AgRAmNDtLdm7faqtsx+aJG42rsyCo9JCoRVKwPFzKlIPx3DIibwSIaQ==",
-      "publishedIntegrity": "sha512-Jy/tj3ldjZJo63sVAvg6LHt2mHvl4V6AgRAmNDtLdm7faqtsx+aJG42rsyCo9JCoRVKwPFzKlIPx3DIibwSIaQ==",
+      "registryUrl": "https://www.npmjs.com/package/data-urls/v/5.0.0",
+      "tarball": "https://registry.npmjs.org/data-urls/-/data-urls-5.0.0.tgz",
+      "lockIntegrity": "sha512-ZYP5VBHshaDAiVZxjbRVcFJpc+4xGgT0bK3vzy1HLN8jTO975HEbuYzZJcHoQEY5K1a0z8YayJkyVETa08eNTg==",
+      "publishedIntegrity": "sha512-ZYP5VBHshaDAiVZxjbRVcFJpc+4xGgT0bK3vzy1HLN8jTO975HEbuYzZJcHoQEY5K1a0z8YayJkyVETa08eNTg==",
       "integrityMatch": true,
       "registryError": null,
       "noticeSource": "package",
@@ -1299,27 +1138,73 @@
       "lockPath": "node_modules/decimal.js"
     },
     {
-      "name": "delayed-stream",
-      "version": "1.0.0",
+      "name": "decompress-response",
+      "version": "6.0.0",
       "declared": "MIT",
       "registryLicense": "MIT",
-      "registryUrl": "https://www.npmjs.com/package/delayed-stream/v/1.0.0",
-      "tarball": "https://registry.npmjs.org/delayed-stream/-/delayed-stream-1.0.0.tgz",
-      "lockIntegrity": "sha512-ZySD7Nf91aLB0RxL4KGrKHBXl7Eds1DAmEdcoVawXnLD7SDhpNgtuII2aAkg7a7QS41jxPSZ17p4VdGnMHk3MQ==",
-      "publishedIntegrity": "sha512-ZySD7Nf91aLB0RxL4KGrKHBXl7Eds1DAmEdcoVawXnLD7SDhpNgtuII2aAkg7a7QS41jxPSZ17p4VdGnMHk3MQ==",
+      "registryUrl": "https://www.npmjs.com/package/decompress-response/v/6.0.0",
+      "tarball": "https://registry.npmjs.org/decompress-response/-/decompress-response-6.0.0.tgz",
+      "lockIntegrity": "sha512-aW35yZM6Bb/4oJlZncMH2LCoZtJXTRxES17vE3hoRiowU2kWHaJKFkSBDnDR+cm9J+9QhXmREyIfv0pji9ejCQ==",
+      "publishedIntegrity": "sha512-aW35yZM6Bb/4oJlZncMH2LCoZtJXTRxES17vE3hoRiowU2kWHaJKFkSBDnDR+cm9J+9QhXmREyIfv0pji9ejCQ==",
       "integrityMatch": true,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
         {
-          "file": "License",
-          "sha256": "47eb8ca82c798246774946d1be0f9aa08f025fa8325ced0947aeeb4c05fe5547",
-          "bytes": 1085
+          "file": "license",
+          "sha256": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3",
+          "bytes": 1117
         }
       ],
       "upstreamNoticeUrl": null,
       "distributed": false,
-      "lockPath": "node_modules/delayed-stream"
+      "lockPath": "node_modules/decompress-response"
+    },
+    {
+      "name": "deep-extend",
+      "version": "0.6.0",
+      "declared": "MIT",
+      "registryLicense": "MIT",
+      "registryUrl": "https://www.npmjs.com/package/deep-extend/v/0.6.0",
+      "tarball": "https://registry.npmjs.org/deep-extend/-/deep-extend-0.6.0.tgz",
+      "lockIntegrity": "sha512-LOHxIOaPYdHlJRtCQfDIVZtfw/ufM8+rVj649RIHzcm/vGwQRXFt6OPqIFWsm2XEMrNIEtWR64sY1LEKD2vAOA==",
+      "publishedIntegrity": "sha512-LOHxIOaPYdHlJRtCQfDIVZtfw/ufM8+rVj649RIHzcm/vGwQRXFt6OPqIFWsm2XEMrNIEtWR64sY1LEKD2vAOA==",
+      "integrityMatch": true,
+      "registryError": null,
+      "noticeSource": "package",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "e17120ad3deff741c2ca5cbe511971ca33971a1ba6e49694c6498309bb2680b9",
+          "bytes": 1093
+        }
+      ],
+      "upstreamNoticeUrl": null,
+      "distributed": false,
+      "lockPath": "node_modules/deep-extend"
+    },
+    {
+      "name": "detect-libc",
+      "version": "2.1.2",
+      "declared": "Apache-2.0",
+      "registryLicense": "Apache-2.0",
+      "registryUrl": "https://www.npmjs.com/package/detect-libc/v/2.1.2",
+      "tarball": "https://registry.npmjs.org/detect-libc/-/detect-libc-2.1.2.tgz",
+      "lockIntegrity": "sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ==",
+      "publishedIntegrity": "sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ==",
+      "integrityMatch": true,
+      "registryError": null,
+      "noticeSource": "package",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+          "bytes": 11357
+        }
+      ],
+      "upstreamNoticeUrl": null,
+      "distributed": false,
+      "lockPath": "node_modules/detect-libc"
     },
     {
       "name": "didyoumean",
@@ -1391,29 +1276,6 @@
       "lockPath": "node_modules/dlv"
     },
     {
-      "name": "domexception",
-      "version": "4.0.0",
-      "declared": "MIT",
-      "registryLicense": "MIT",
-      "registryUrl": "https://www.npmjs.com/package/domexception/v/4.0.0",
-      "tarball": "https://registry.npmjs.org/domexception/-/domexception-4.0.0.tgz",
-      "lockIntegrity": "sha512-A2is4PLG+eeSfoTMA95/s4pvAoSo2mKtiM5jlHkAVewmiO8ISFTFKZjH7UAM1Atli/OT/7JHOrJRJiMKUZKYBw==",
-      "publishedIntegrity": "sha512-A2is4PLG+eeSfoTMA95/s4pvAoSo2mKtiM5jlHkAVewmiO8ISFTFKZjH7UAM1Atli/OT/7JHOrJRJiMKUZKYBw==",
-      "integrityMatch": true,
-      "registryError": null,
-      "noticeSource": "package",
-      "notices": [
-        {
-          "file": "LICENSE.txt",
-          "sha256": "ed71a70f6fae0f721d7d1ed623e842c442b9625ed74930edff98d22257ca727c",
-          "bytes": 1067
-        }
-      ],
-      "upstreamNoticeUrl": null,
-      "distributed": false,
-      "lockPath": "node_modules/domexception"
-    },
-    {
       "name": "downloadjs",
       "version": "1.4.7",
       "declared": "MIT",
@@ -1460,50 +1322,50 @@
       "lockPath": "node_modules/duck"
     },
     {
-      "name": "dunder-proto",
-      "version": "1.0.1",
+      "name": "end-of-stream",
+      "version": "1.4.5",
       "declared": "MIT",
       "registryLicense": "MIT",
-      "registryUrl": "https://www.npmjs.com/package/dunder-proto/v/1.0.1",
-      "tarball": "https://registry.npmjs.org/dunder-proto/-/dunder-proto-1.0.1.tgz",
-      "lockIntegrity": "sha512-KIN/nDJBQRcXw0MLVhZE9iQHmG68qAVIBg9CqmUYjmQIhgij9U5MFvrqkUL5FbtyyzZuOeOt0zdeRe4UY7ct+A==",
-      "publishedIntegrity": "sha512-KIN/nDJBQRcXw0MLVhZE9iQHmG68qAVIBg9CqmUYjmQIhgij9U5MFvrqkUL5FbtyyzZuOeOt0zdeRe4UY7ct+A==",
+      "registryUrl": "https://www.npmjs.com/package/end-of-stream/v/1.4.5",
+      "tarball": "https://registry.npmjs.org/end-of-stream/-/end-of-stream-1.4.5.tgz",
+      "lockIntegrity": "sha512-ooEGc6HP26xXq/N+GCGOT0JKCLDGrq2bQUZrQ7gyrJiZANJ/8YDTxTpQBXGMn+WbIQXNVpyWymm7KYVICQnyOg==",
+      "publishedIntegrity": "sha512-ooEGc6HP26xXq/N+GCGOT0JKCLDGrq2bQUZrQ7gyrJiZANJ/8YDTxTpQBXGMn+WbIQXNVpyWymm7KYVICQnyOg==",
       "integrityMatch": true,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
         {
           "file": "LICENSE",
-          "sha256": "2b770a704c15de238c3f622b01b0044ddd60b49ee30608ea6991ebf19db7a7a1",
-          "bytes": 1073
+          "sha256": "3fe8d55a98dbf260eace67c00cf9bc53edb46234e840098a0b93df3096b97fb6",
+          "bytes": 1078
         }
       ],
       "upstreamNoticeUrl": null,
       "distributed": false,
-      "lockPath": "node_modules/dunder-proto"
+      "lockPath": "node_modules/end-of-stream"
     },
     {
-      "name": "es-define-property",
-      "version": "1.0.1",
-      "declared": "MIT",
-      "registryLicense": "MIT",
-      "registryUrl": "https://www.npmjs.com/package/es-define-property/v/1.0.1",
-      "tarball": "https://registry.npmjs.org/es-define-property/-/es-define-property-1.0.1.tgz",
-      "lockIntegrity": "sha512-e3nRfgfUZ4rNGL232gUgX06QNyyez04KdjFrF+LTRoOXmrOgFKDg4BCdsjW8EnT69eqdYGmRpJwiPVYNrCaW3g==",
-      "publishedIntegrity": "sha512-e3nRfgfUZ4rNGL232gUgX06QNyyez04KdjFrF+LTRoOXmrOgFKDg4BCdsjW8EnT69eqdYGmRpJwiPVYNrCaW3g==",
+      "name": "entities",
+      "version": "6.0.1",
+      "declared": "BSD-2-Clause",
+      "registryLicense": "BSD-2-Clause",
+      "registryUrl": "https://www.npmjs.com/package/entities/v/6.0.1",
+      "tarball": "https://registry.npmjs.org/entities/-/entities-6.0.1.tgz",
+      "lockIntegrity": "sha512-aN97NXWF6AWBTahfVOIrB/NShkzi5H7F9r1s9mD3cDj4Ko5f2qhhVoYMibXF7GlLveb/D2ioWay8lxI97Ven3g==",
+      "publishedIntegrity": "sha512-aN97NXWF6AWBTahfVOIrB/NShkzi5H7F9r1s9mD3cDj4Ko5f2qhhVoYMibXF7GlLveb/D2ioWay8lxI97Ven3g==",
       "integrityMatch": true,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
         {
           "file": "LICENSE",
-          "sha256": "5e325595b4ea8cfec3802f545b1def5d7b73e4a5b8e9ba63e32a320f67732292",
-          "bytes": 1071
+          "sha256": "cb992345949ccd6e8394b2cd6c465f7b897c864f845937dbf64e8997f389e164",
+          "bytes": 1260
         }
       ],
       "upstreamNoticeUrl": null,
       "distributed": false,
-      "lockPath": "node_modules/es-define-property"
+      "lockPath": "node_modules/entities"
     },
     {
       "name": "es-errors",
@@ -1529,160 +1391,45 @@
       "lockPath": "node_modules/es-errors"
     },
     {
-      "name": "es-object-atoms",
-      "version": "1.1.2",
-      "declared": "MIT",
-      "registryLicense": "MIT",
-      "registryUrl": "https://www.npmjs.com/package/es-object-atoms/v/1.1.2",
-      "tarball": "https://registry.npmjs.org/es-object-atoms/-/es-object-atoms-1.1.2.tgz",
-      "lockIntegrity": "sha512-HWcBoN6NileqtSydK2FqHbS/LoDd2pqrnQHLyJzBj4kOp/ky2MWMN694xOfkK8/SnUsW2DH7EfyVlydKCsm1Zw==",
-      "publishedIntegrity": "sha512-HWcBoN6NileqtSydK2FqHbS/LoDd2pqrnQHLyJzBj4kOp/ky2MWMN694xOfkK8/SnUsW2DH7EfyVlydKCsm1Zw==",
-      "integrityMatch": true,
-      "registryError": null,
-      "noticeSource": "package",
-      "notices": [
-        {
-          "file": "LICENSE",
-          "sha256": "5e325595b4ea8cfec3802f545b1def5d7b73e4a5b8e9ba63e32a320f67732292",
-          "bytes": 1071
-        }
-      ],
-      "upstreamNoticeUrl": null,
-      "distributed": false,
-      "lockPath": "node_modules/es-object-atoms"
-    },
-    {
-      "name": "es-set-tostringtag",
-      "version": "2.1.0",
-      "declared": "MIT",
-      "registryLicense": "MIT",
-      "registryUrl": "https://www.npmjs.com/package/es-set-tostringtag/v/2.1.0",
-      "tarball": "https://registry.npmjs.org/es-set-tostringtag/-/es-set-tostringtag-2.1.0.tgz",
-      "lockIntegrity": "sha512-j6vWzfrGVfyXxge+O0x5sh6cvxAog0a/4Rdd2K36zCMV5eJ+/+tOAngRO8cODMNWbVRdVlmGZQL2YS3yR8bIUA==",
-      "publishedIntegrity": "sha512-j6vWzfrGVfyXxge+O0x5sh6cvxAog0a/4Rdd2K36zCMV5eJ+/+tOAngRO8cODMNWbVRdVlmGZQL2YS3yR8bIUA==",
-      "integrityMatch": true,
-      "registryError": null,
-      "noticeSource": "package",
-      "notices": [
-        {
-          "file": "LICENSE",
-          "sha256": "1a3aeb1f1398bd697d57c3c585faadf59d825aca6e3162cd7eeb72ff76eb2466",
-          "bytes": 1073
-        }
-      ],
-      "upstreamNoticeUrl": null,
-      "distributed": false,
-      "lockPath": "node_modules/es-set-tostringtag"
-    },
-    {
-      "name": "escodegen",
-      "version": "2.1.0",
-      "declared": "BSD-2-Clause",
-      "registryLicense": "BSD-2-Clause",
-      "registryUrl": "https://www.npmjs.com/package/escodegen/v/2.1.0",
-      "tarball": "https://registry.npmjs.org/escodegen/-/escodegen-2.1.0.tgz",
-      "lockIntegrity": "sha512-2NlIDTwUWJN0mRPQOdtQBzbUHvdGY2P1VXSyU83Q3xKxM7WHX2Ql8dKq782Q9TgQUNOLEzEYu9bzLNj1q88I5w==",
-      "publishedIntegrity": "sha512-2NlIDTwUWJN0mRPQOdtQBzbUHvdGY2P1VXSyU83Q3xKxM7WHX2Ql8dKq782Q9TgQUNOLEzEYu9bzLNj1q88I5w==",
-      "integrityMatch": true,
-      "registryError": null,
-      "noticeSource": "package",
-      "notices": [
-        {
-          "file": "LICENSE.BSD",
-          "sha256": "d5d62471a28a9920416c7d37d387a3bf55f32cb768590f605f84990b76aee5de",
-          "bytes": 1315
-        }
-      ],
-      "upstreamNoticeUrl": null,
-      "distributed": false,
-      "lockPath": "node_modules/escodegen"
-    },
-    {
-      "name": "esprima",
-      "version": "4.0.1",
-      "declared": "BSD-2-Clause",
-      "registryLicense": "BSD-2-Clause",
-      "registryUrl": "https://www.npmjs.com/package/esprima/v/4.0.1",
-      "tarball": "https://registry.npmjs.org/esprima/-/esprima-4.0.1.tgz",
-      "lockIntegrity": "sha512-eGuFFw7Upda+g4p+QHvnW0RyTX/SVeJBDM/gCtMARO0cLuT2HcEKnTPvhjV6aGeqrCB/sbNop0Kszm0jsaWU4A==",
-      "publishedIntegrity": "sha512-eGuFFw7Upda+g4p+QHvnW0RyTX/SVeJBDM/gCtMARO0cLuT2HcEKnTPvhjV6aGeqrCB/sbNop0Kszm0jsaWU4A==",
-      "integrityMatch": true,
-      "registryError": null,
-      "noticeSource": "package",
-      "notices": [
-        {
-          "file": "LICENSE.BSD",
-          "sha256": "94bcb9959136723aa4fb36e1a6c4d5c662a2369978cfae344dabfb83ae619e79",
-          "bytes": 1303
-        }
-      ],
-      "upstreamNoticeUrl": null,
-      "distributed": false,
-      "lockPath": "node_modules/esprima"
-    },
-    {
-      "name": "estraverse",
-      "version": "5.3.0",
-      "declared": "BSD-2-Clause",
-      "registryLicense": "BSD-2-Clause",
-      "registryUrl": "https://www.npmjs.com/package/estraverse/v/5.3.0",
-      "tarball": "https://registry.npmjs.org/estraverse/-/estraverse-5.3.0.tgz",
-      "lockIntegrity": "sha512-MMdARuVEQziNTeJD8DgMqmhwR11BRQ/cBP+pLtYdSTnf3MIO8fFeiINEbX36ZdNlfU/7A9f3gUw49B3oQsvwBA==",
-      "publishedIntegrity": "sha512-MMdARuVEQziNTeJD8DgMqmhwR11BRQ/cBP+pLtYdSTnf3MIO8fFeiINEbX36ZdNlfU/7A9f3gUw49B3oQsvwBA==",
-      "integrityMatch": true,
-      "registryError": null,
-      "noticeSource": "package",
-      "notices": [
-        {
-          "file": "LICENSE.BSD",
-          "sha256": "0e74697a68cebdcd61502c30fe80ab7f9e341d995dcd452023654d57133534b1",
-          "bytes": 1231
-        }
-      ],
-      "upstreamNoticeUrl": null,
-      "distributed": false,
-      "lockPath": "node_modules/estraverse"
-    },
-    {
-      "name": "esutils",
+      "name": "expand-template",
       "version": "2.0.3",
-      "declared": "BSD-2-Clause",
-      "registryLicense": "BSD-2-Clause",
-      "registryUrl": "https://www.npmjs.com/package/esutils/v/2.0.3",
-      "tarball": "https://registry.npmjs.org/esutils/-/esutils-2.0.3.tgz",
-      "lockIntegrity": "sha512-kVscqXk4OCp68SZ0dkgEKVi6/8ij300KBWTJq32P/dYeWTSwK41WyTxalN1eRmA5Z9UU/LX9D7FWSmV9SAYx6g==",
-      "publishedIntegrity": "sha512-kVscqXk4OCp68SZ0dkgEKVi6/8ij300KBWTJq32P/dYeWTSwK41WyTxalN1eRmA5Z9UU/LX9D7FWSmV9SAYx6g==",
+      "declared": "(MIT OR WTFPL)",
+      "registryLicense": "(MIT OR WTFPL)",
+      "registryUrl": "https://www.npmjs.com/package/expand-template/v/2.0.3",
+      "tarball": "https://registry.npmjs.org/expand-template/-/expand-template-2.0.3.tgz",
+      "lockIntegrity": "sha512-XYfuKMvj4O35f/pOXLObndIRvyQ+/+6AhODh+OKWj9S9498pHHn/IMszH+gt0fBCRWMNfk1ZSp5x3AifmnI2vg==",
+      "publishedIntegrity": "sha512-XYfuKMvj4O35f/pOXLObndIRvyQ+/+6AhODh+OKWj9S9498pHHn/IMszH+gt0fBCRWMNfk1ZSp5x3AifmnI2vg==",
       "integrityMatch": true,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
         {
-          "file": "LICENSE.BSD",
-          "sha256": "0e74697a68cebdcd61502c30fe80ab7f9e341d995dcd452023654d57133534b1",
-          "bytes": 1231
+          "file": "LICENSE",
+          "sha256": "0967624813244bf47da346449804af853437433cbdeb8c977f1e0d4bd14e0a3b",
+          "bytes": 1082
         }
       ],
       "upstreamNoticeUrl": null,
       "distributed": false,
-      "lockPath": "node_modules/esutils"
+      "lockPath": "node_modules/expand-template"
     },
     {
       "name": "fabric",
-      "version": "5.3.0",
+      "version": "7.4.0",
       "declared": "MIT",
       "registryLicense": "MIT",
-      "registryUrl": "https://www.npmjs.com/package/fabric/v/5.3.0",
-      "tarball": "https://registry.npmjs.org/fabric/-/fabric-5.3.0.tgz",
-      "lockIntegrity": "sha512-AVayKuzWoXM5cTn7iD3yNWBlfEa8r1tHaOe2g8NsZrmWKAHjryTxT/j6f9ncRfOWOF0I1Ci1AId3y78cC+GExQ==",
-      "publishedIntegrity": "sha512-AVayKuzWoXM5cTn7iD3yNWBlfEa8r1tHaOe2g8NsZrmWKAHjryTxT/j6f9ncRfOWOF0I1Ci1AId3y78cC+GExQ==",
+      "registryUrl": "https://www.npmjs.com/package/fabric/v/7.4.0",
+      "tarball": "https://registry.npmjs.org/fabric/-/fabric-7.4.0.tgz",
+      "lockIntegrity": "sha512-NalYDc3eifTl1C33zryQwpH6+XA/2ClxQrH9vkASkZw3tbkRmorpikhYMmxhUTmi7O3e9ODz0vOT8qfaCh9IVA==",
+      "publishedIntegrity": "sha512-NalYDc3eifTl1C33zryQwpH6+XA/2ClxQrH9vkASkZw3tbkRmorpikhYMmxhUTmi7O3e9ODz0vOT8qfaCh9IVA==",
       "integrityMatch": true,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
         {
           "file": "LICENSE",
-          "sha256": "d8f93c5639b2d11680911dff6e91567af4c44dd79a87f8ff2e85d1c8b91f9702",
-          "bytes": 961
+          "sha256": "eda412692b7398293a049ecf913319da26eb8f7fe27f10709821dd187b517e0b",
+          "bytes": 1243
         }
       ],
       "upstreamNoticeUrl": null,
@@ -1805,50 +1552,27 @@
       "lockPath": "node_modules/flatbuffers"
     },
     {
-      "name": "form-data",
-      "version": "4.0.6",
+      "name": "fs-constants",
+      "version": "1.0.0",
       "declared": "MIT",
       "registryLicense": "MIT",
-      "registryUrl": "https://www.npmjs.com/package/form-data/v/4.0.6",
-      "tarball": "https://registry.npmjs.org/form-data/-/form-data-4.0.6.tgz",
-      "lockIntegrity": "sha512-vKatAh4SlVfgbv+YtmhiRjhEMJsYpsG1Y2rMQtR+SVSbytsSD1YGzDIcrAJmdFec88u/+VoGmxnl+80gL1tRCQ==",
-      "publishedIntegrity": "sha512-vKatAh4SlVfgbv+YtmhiRjhEMJsYpsG1Y2rMQtR+SVSbytsSD1YGzDIcrAJmdFec88u/+VoGmxnl+80gL1tRCQ==",
-      "integrityMatch": true,
-      "registryError": null,
-      "noticeSource": "package",
-      "notices": [
-        {
-          "file": "License",
-          "sha256": "e5b780d4f38d1d3328e3e53186c4e62d3fa149ea6f2bacd5de5ad0c30ac85343",
-          "bytes": 1118
-        }
-      ],
-      "upstreamNoticeUrl": null,
-      "distributed": false,
-      "lockPath": "node_modules/form-data"
-    },
-    {
-      "name": "frac",
-      "version": "1.1.2",
-      "declared": "Apache-2.0",
-      "registryLicense": "Apache-2.0",
-      "registryUrl": "https://www.npmjs.com/package/frac/v/1.1.2",
-      "tarball": "https://registry.npmjs.org/frac/-/frac-1.1.2.tgz",
-      "lockIntegrity": "sha512-w/XBfkibaTl3YDqASwfDUqkna4Z2p9cFSr1aHDt0WoMTECnRfBOv2WArlZILlqgWlmdIlALXGpM2AOhEk5W3IA==",
-      "publishedIntegrity": "sha512-w/XBfkibaTl3YDqASwfDUqkna4Z2p9cFSr1aHDt0WoMTECnRfBOv2WArlZILlqgWlmdIlALXGpM2AOhEk5W3IA==",
+      "registryUrl": "https://www.npmjs.com/package/fs-constants/v/1.0.0",
+      "tarball": "https://registry.npmjs.org/fs-constants/-/fs-constants-1.0.0.tgz",
+      "lockIntegrity": "sha512-y6OAwoSIf7FyjMIv94u+b5rdheZEjzR63GTyZJm5qh4Bi+2YgwLCcI/fPFZkL5PSixOt6ZNKm+w+Hfp/Bciwow==",
+      "publishedIntegrity": "sha512-y6OAwoSIf7FyjMIv94u+b5rdheZEjzR63GTyZJm5qh4Bi+2YgwLCcI/fPFZkL5PSixOt6ZNKm+w+Hfp/Bciwow==",
       "integrityMatch": true,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
         {
           "file": "LICENSE",
-          "sha256": "fc4d63efaee49af37d9036d8100a6e6bc311cfb98a08e834ff65b2d57bf5d193",
-          "bytes": 589
+          "sha256": "2281f2db407bdbb54f069eec38128b2dee2c0c952f52b786ef1faecb81767b3c",
+          "bytes": 1079
         }
       ],
       "upstreamNoticeUrl": null,
       "distributed": false,
-      "lockPath": "node_modules/frac"
+      "lockPath": "node_modules/fs-constants"
     },
     {
       "name": "function-bind",
@@ -1874,50 +1598,27 @@
       "lockPath": "node_modules/function-bind"
     },
     {
-      "name": "get-intrinsic",
-      "version": "1.3.0",
+      "name": "github-from-package",
+      "version": "0.0.0",
       "declared": "MIT",
       "registryLicense": "MIT",
-      "registryUrl": "https://www.npmjs.com/package/get-intrinsic/v/1.3.0",
-      "tarball": "https://registry.npmjs.org/get-intrinsic/-/get-intrinsic-1.3.0.tgz",
-      "lockIntegrity": "sha512-9fSjSaos/fRIVIp+xSJlE6lfwhES7LNtKaCBIamHsjr2na1BiABJPo0mOjjz8GJDURarmCPGqaiVg5mfjb98CQ==",
-      "publishedIntegrity": "sha512-9fSjSaos/fRIVIp+xSJlE6lfwhES7LNtKaCBIamHsjr2na1BiABJPo0mOjjz8GJDURarmCPGqaiVg5mfjb98CQ==",
+      "registryUrl": "https://www.npmjs.com/package/github-from-package/v/0.0.0",
+      "tarball": "https://registry.npmjs.org/github-from-package/-/github-from-package-0.0.0.tgz",
+      "lockIntegrity": "sha512-SyHy3T1v2NUXn29OsWdxmK6RwHD+vkj3v8en8AOBZ1wBQ/hCAQ5bAQTD02kW4W9tUp/3Qh6J8r9EvntiyCmOOw==",
+      "publishedIntegrity": "sha512-SyHy3T1v2NUXn29OsWdxmK6RwHD+vkj3v8en8AOBZ1wBQ/hCAQ5bAQTD02kW4W9tUp/3Qh6J8r9EvntiyCmOOw==",
       "integrityMatch": true,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
         {
           "file": "LICENSE",
-          "sha256": "39c5ec504cf6bd5cd782a7c695828e09189df79f5d94840e4f08feb97b9fd416",
-          "bytes": 1071
+          "sha256": "435a6722c786b0a56fbe7387028f1d9d3f3a2d0fb615bb8fee118727c3f59b7b",
+          "bytes": 1073
         }
       ],
       "upstreamNoticeUrl": null,
       "distributed": false,
-      "lockPath": "node_modules/get-intrinsic"
-    },
-    {
-      "name": "get-proto",
-      "version": "1.0.1",
-      "declared": "MIT",
-      "registryLicense": "MIT",
-      "registryUrl": "https://www.npmjs.com/package/get-proto/v/1.0.1",
-      "tarball": "https://registry.npmjs.org/get-proto/-/get-proto-1.0.1.tgz",
-      "lockIntegrity": "sha512-sTSfBjoXBp89JvIKIefqw7U2CCebsc74kiY6awiGogKtoSGbgjYE/G/+l9sF3MWFPNc9IcoOC4ODfKHfxFmp0g==",
-      "publishedIntegrity": "sha512-sTSfBjoXBp89JvIKIefqw7U2CCebsc74kiY6awiGogKtoSGbgjYE/G/+l9sF3MWFPNc9IcoOC4ODfKHfxFmp0g==",
-      "integrityMatch": true,
-      "registryError": null,
-      "noticeSource": "package",
-      "notices": [
-        {
-          "file": "LICENSE",
-          "sha256": "be46ce1e3b0479af9ce82d22b465a6d7d2ff084fca0aaf3d54172da2b5eb5781",
-          "bytes": 1071
-        }
-      ],
-      "upstreamNoticeUrl": null,
-      "distributed": false,
-      "lockPath": "node_modules/get-proto"
+      "lockPath": "node_modules/github-from-package"
     },
     {
       "name": "glob-parent",
@@ -1989,29 +1690,6 @@
       "lockPath": "node_modules/glob-parent"
     },
     {
-      "name": "gopd",
-      "version": "1.2.0",
-      "declared": "MIT",
-      "registryLicense": "MIT",
-      "registryUrl": "https://www.npmjs.com/package/gopd/v/1.2.0",
-      "tarball": "https://registry.npmjs.org/gopd/-/gopd-1.2.0.tgz",
-      "lockIntegrity": "sha512-ZUKRh6/kUFoAiTAtTYPZJ3hw9wNxx+BIBOijnlG9PnrJsCcSjs1wyyD6vJpaYtgnzDrKYRSqf3OO6Rfa93xsRg==",
-      "publishedIntegrity": "sha512-ZUKRh6/kUFoAiTAtTYPZJ3hw9wNxx+BIBOijnlG9PnrJsCcSjs1wyyD6vJpaYtgnzDrKYRSqf3OO6Rfa93xsRg==",
-      "integrityMatch": true,
-      "registryError": null,
-      "noticeSource": "package",
-      "notices": [
-        {
-          "file": "LICENSE",
-          "sha256": "d90bf0a089da4cf43d644ed240a0b3825dcdb705e64e38371d56995a4cc9e4c5",
-          "bytes": 1071
-        }
-      ],
-      "upstreamNoticeUrl": null,
-      "distributed": false,
-      "lockPath": "node_modules/gopd"
-    },
-    {
       "name": "guid-typescript",
       "version": "1.0.9",
       "declared": "ISC",
@@ -2033,52 +1711,6 @@
       "upstreamNoticeUrl": "https://raw.githubusercontent.com/spdx/license-list-data/main/text/ISC.txt",
       "distributed": false,
       "lockPath": "node_modules/guid-typescript"
-    },
-    {
-      "name": "has-symbols",
-      "version": "1.1.0",
-      "declared": "MIT",
-      "registryLicense": "MIT",
-      "registryUrl": "https://www.npmjs.com/package/has-symbols/v/1.1.0",
-      "tarball": "https://registry.npmjs.org/has-symbols/-/has-symbols-1.1.0.tgz",
-      "lockIntegrity": "sha512-1cDNdwJ2Jaohmb3sg4OmKaMBwuC48sYni5HUw2DvsC8LjGTLK9h+eb1X6RyuOHe4hT0ULCW68iomhjUoKUqlPQ==",
-      "publishedIntegrity": "sha512-1cDNdwJ2Jaohmb3sg4OmKaMBwuC48sYni5HUw2DvsC8LjGTLK9h+eb1X6RyuOHe4hT0ULCW68iomhjUoKUqlPQ==",
-      "integrityMatch": true,
-      "registryError": null,
-      "noticeSource": "package",
-      "notices": [
-        {
-          "file": "LICENSE",
-          "sha256": "206c1adcf206dc0031b11232f5b054ec5f1662407ab1ca415247921cab2068ab",
-          "bytes": 1071
-        }
-      ],
-      "upstreamNoticeUrl": null,
-      "distributed": false,
-      "lockPath": "node_modules/has-symbols"
-    },
-    {
-      "name": "has-tostringtag",
-      "version": "1.0.2",
-      "declared": "MIT",
-      "registryLicense": "MIT",
-      "registryUrl": "https://www.npmjs.com/package/has-tostringtag/v/1.0.2",
-      "tarball": "https://registry.npmjs.org/has-tostringtag/-/has-tostringtag-1.0.2.tgz",
-      "lockIntegrity": "sha512-NqADB8VjPFLM2V0VvHUewwwsw0ZWBaIdgo+ieHtK3hasLz4qeCRjYcqfB6AQrBggRKppKF8L52/VqdVsO47Dlw==",
-      "publishedIntegrity": "sha512-NqADB8VjPFLM2V0VvHUewwwsw0ZWBaIdgo+ieHtK3hasLz4qeCRjYcqfB6AQrBggRKppKF8L52/VqdVsO47Dlw==",
-      "integrityMatch": true,
-      "registryError": null,
-      "noticeSource": "package",
-      "notices": [
-        {
-          "file": "LICENSE",
-          "sha256": "e2560e002e13281578c75c850061d9255c33d16d732939e8c2db64c2506642fa",
-          "bytes": 1067
-        }
-      ],
-      "upstreamNoticeUrl": null,
-      "distributed": false,
-      "lockPath": "node_modules/has-tostringtag"
     },
     {
       "name": "hasown",
@@ -2105,13 +1737,13 @@
     },
     {
       "name": "html-encoding-sniffer",
-      "version": "3.0.0",
+      "version": "4.0.0",
       "declared": "MIT",
       "registryLicense": "MIT",
-      "registryUrl": "https://www.npmjs.com/package/html-encoding-sniffer/v/3.0.0",
-      "tarball": "https://registry.npmjs.org/html-encoding-sniffer/-/html-encoding-sniffer-3.0.0.tgz",
-      "lockIntegrity": "sha512-oWv4T4yJ52iKrufjnyZPkrN0CH3QnrUqdB6In1g5Fe1mia8GmF36gnfNySxoZtxD5+NmYw1EElVXiBk93UeskA==",
-      "publishedIntegrity": "sha512-oWv4T4yJ52iKrufjnyZPkrN0CH3QnrUqdB6In1g5Fe1mia8GmF36gnfNySxoZtxD5+NmYw1EElVXiBk93UeskA==",
+      "registryUrl": "https://www.npmjs.com/package/html-encoding-sniffer/v/4.0.0",
+      "tarball": "https://registry.npmjs.org/html-encoding-sniffer/-/html-encoding-sniffer-4.0.0.tgz",
+      "lockIntegrity": "sha512-Y22oTqIU4uuPgEemfz7NDJz6OeKf12Lsu+QC+s3BVpda64lTiMYCyGwg5ki4vFxkMwQdeZDl2adZoqUgdFuTgQ==",
+      "publishedIntegrity": "sha512-Y22oTqIU4uuPgEemfz7NDJz6OeKf12Lsu+QC+s3BVpda64lTiMYCyGwg5ki4vFxkMwQdeZDl2adZoqUgdFuTgQ==",
       "integrityMatch": true,
       "registryError": null,
       "noticeSource": "package",
@@ -2128,24 +1760,24 @@
     },
     {
       "name": "http-proxy-agent",
-      "version": "5.0.0",
+      "version": "7.0.2",
       "declared": "MIT",
       "registryLicense": "MIT",
-      "registryUrl": "https://www.npmjs.com/package/http-proxy-agent/v/5.0.0",
-      "tarball": "https://registry.npmjs.org/http-proxy-agent/-/http-proxy-agent-5.0.0.tgz",
-      "lockIntegrity": "sha512-n2hY8YdoRE1i7r6M0w9DIw5GgZN0G25P8zLCRQ8rjXtTU3vsNFBI/vWK/UIeE6g5MUUz6avwAPXmL6Fy9D/90w==",
-      "publishedIntegrity": "sha512-n2hY8YdoRE1i7r6M0w9DIw5GgZN0G25P8zLCRQ8rjXtTU3vsNFBI/vWK/UIeE6g5MUUz6avwAPXmL6Fy9D/90w==",
+      "registryUrl": "https://www.npmjs.com/package/http-proxy-agent/v/7.0.2",
+      "tarball": "https://registry.npmjs.org/http-proxy-agent/-/http-proxy-agent-7.0.2.tgz",
+      "lockIntegrity": "sha512-T1gkAiYYDWYx3V5Bmyu7HcfcvL7mUrTWiM6yOfa3PIphViJ/gFPbvidQ+veqSOHci/PxBcDabeUNCzpOODJZig==",
+      "publishedIntegrity": "sha512-T1gkAiYYDWYx3V5Bmyu7HcfcvL7mUrTWiM6yOfa3PIphViJ/gFPbvidQ+veqSOHci/PxBcDabeUNCzpOODJZig==",
       "integrityMatch": true,
       "registryError": null,
-      "noticeSource": "upstream",
+      "noticeSource": "package",
       "notices": [
         {
           "file": "LICENSE",
-          "sha256": "47f997156fb26dfb6323770e0f87e3ba2334f2d5a4dba6d7b3030d828e9c5ab1",
-          "bytes": 1727
+          "sha256": "71368fd0f5b4129191e9afcd1e1ef2dc89a9090d3e4d80bbab92dafd032b3bef",
+          "bytes": 1102
         }
       ],
-      "upstreamNoticeUrl": "https://raw.githubusercontent.com/spdx/license-list-data/main/text/MIT.txt",
+      "upstreamNoticeUrl": null,
       "distributed": false,
       "lockPath": "node_modules/http-proxy-agent"
     },
@@ -2174,24 +1806,24 @@
     },
     {
       "name": "https-proxy-agent",
-      "version": "5.0.1",
+      "version": "7.0.6",
       "declared": "MIT",
       "registryLicense": "MIT",
-      "registryUrl": "https://www.npmjs.com/package/https-proxy-agent/v/5.0.1",
-      "tarball": "https://registry.npmjs.org/https-proxy-agent/-/https-proxy-agent-5.0.1.tgz",
-      "lockIntegrity": "sha512-dFcAjpTQFgoLMzC2VwU+C/CbS7uRL0lWmxDITmqm7C+7F0Odmj6s9l6alZc6AELXhrnggM2CeWSXHGOdX2YtwA==",
-      "publishedIntegrity": "sha512-dFcAjpTQFgoLMzC2VwU+C/CbS7uRL0lWmxDITmqm7C+7F0Odmj6s9l6alZc6AELXhrnggM2CeWSXHGOdX2YtwA==",
+      "registryUrl": "https://www.npmjs.com/package/https-proxy-agent/v/7.0.6",
+      "tarball": "https://registry.npmjs.org/https-proxy-agent/-/https-proxy-agent-7.0.6.tgz",
+      "lockIntegrity": "sha512-vK9P5/iUfdl95AI+JVyUuIcVtd4ofvtrOr3HNtM2yxC9bnMbEdp3x01OhQNnjb8IJYi38VlTE3mBXwcfvywuSw==",
+      "publishedIntegrity": "sha512-vK9P5/iUfdl95AI+JVyUuIcVtd4ofvtrOr3HNtM2yxC9bnMbEdp3x01OhQNnjb8IJYi38VlTE3mBXwcfvywuSw==",
       "integrityMatch": true,
       "registryError": null,
-      "noticeSource": "upstream",
+      "noticeSource": "package",
       "notices": [
         {
           "file": "LICENSE",
-          "sha256": "00dd8b361c14a77c0514bf16fb9744507fb770330b80b3bcc6b5543ab0a004b1",
-          "bytes": 1728
+          "sha256": "8d8c55319c7729d57be811c747452636688d54f19701ee0752b6b15ad3771d9a",
+          "bytes": 1101
         }
       ],
-      "upstreamNoticeUrl": "https://raw.githubusercontent.com/spdx/license-list-data/main/text/MIT.txt",
+      "upstreamNoticeUrl": null,
       "distributed": false,
       "lockPath": "node_modules/https-proxy-agent"
     },
@@ -2242,14 +1874,37 @@
       "lockPath": "node_modules/idb-keyval"
     },
     {
-      "name": "image-size",
+      "name": "ieee754",
       "version": "1.2.1",
+      "declared": "BSD-3-Clause",
+      "registryLicense": "BSD-3-Clause",
+      "registryUrl": "https://www.npmjs.com/package/ieee754/v/1.2.1",
+      "tarball": "https://registry.npmjs.org/ieee754/-/ieee754-1.2.1.tgz",
+      "lockIntegrity": "sha512-dcyqhDvX1C46lXZcVqCpK+FtMRQVdIMN6/Df5js2zouUsqG7I6sFxitIC+7KYK29KdXOLHdu9zL4sFnoVQnqaA==",
+      "publishedIntegrity": "sha512-dcyqhDvX1C46lXZcVqCpK+FtMRQVdIMN6/Df5js2zouUsqG7I6sFxitIC+7KYK29KdXOLHdu9zL4sFnoVQnqaA==",
+      "integrityMatch": true,
+      "registryError": null,
+      "noticeSource": "package",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "18d45466ba3253deae04667e267a91ea8de8548f18c1125264d1c9db28194cc1",
+          "bytes": 1465
+        }
+      ],
+      "upstreamNoticeUrl": null,
+      "distributed": false,
+      "lockPath": "node_modules/ieee754"
+    },
+    {
+      "name": "image-size",
+      "version": "2.0.3",
       "declared": "MIT",
       "registryLicense": "MIT",
-      "registryUrl": "https://www.npmjs.com/package/image-size/v/1.2.1",
-      "tarball": "https://registry.npmjs.org/image-size/-/image-size-1.2.1.tgz",
-      "lockIntegrity": "sha512-rH+46sQJ2dlwfjfhCyNx5thzrv+dtmBIhPHk0zgRUukHzZ/kRueTJXoYYsclBaKcSMBWuGbOFXtioLpzTb5euw==",
-      "publishedIntegrity": "sha512-rH+46sQJ2dlwfjfhCyNx5thzrv+dtmBIhPHk0zgRUukHzZ/kRueTJXoYYsclBaKcSMBWuGbOFXtioLpzTb5euw==",
+      "registryUrl": "https://www.npmjs.com/package/image-size/v/2.0.3",
+      "tarball": "https://registry.npmjs.org/image-size/-/image-size-2.0.3.tgz",
+      "lockIntegrity": "sha512-9BJAtVCBth+76NwqnEfWr3PiRnYhbquk6K/USuQ1GQajz5NgLzO7tNsnoNjHfO7LuftgkBf+CCH6j28hjMbIYQ==",
+      "publishedIntegrity": "sha512-9BJAtVCBth+76NwqnEfWr3PiRnYhbquk6K/USuQ1GQajz5NgLzO7tNsnoNjHfO7LuftgkBf+CCH6j28hjMbIYQ==",
       "integrityMatch": true,
       "registryError": null,
       "noticeSource": "package",
@@ -2309,6 +1964,29 @@
       "upstreamNoticeUrl": null,
       "distributed": false,
       "lockPath": "node_modules/inherits"
+    },
+    {
+      "name": "ini",
+      "version": "1.3.8",
+      "declared": "ISC",
+      "registryLicense": "ISC",
+      "registryUrl": "https://www.npmjs.com/package/ini/v/1.3.8",
+      "tarball": "https://registry.npmjs.org/ini/-/ini-1.3.8.tgz",
+      "lockIntegrity": "sha512-JV/yugV2uzW5iMRSiZAyDtQd+nxtUnjeLt0acNdw98kKLrvuRVyB80tsREOE7yvGVgalhZ6RNXCmEHkUKBKxew==",
+      "publishedIntegrity": "sha512-JV/yugV2uzW5iMRSiZAyDtQd+nxtUnjeLt0acNdw98kKLrvuRVyB80tsREOE7yvGVgalhZ6RNXCmEHkUKBKxew==",
+      "integrityMatch": true,
+      "registryError": null,
+      "noticeSource": "package",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b",
+          "bytes": 765
+        }
+      ],
+      "upstreamNoticeUrl": null,
+      "distributed": false,
+      "lockPath": "node_modules/ini"
     },
     {
       "name": "is-binary-path",
@@ -2542,13 +2220,13 @@
     },
     {
       "name": "jsdom",
-      "version": "19.0.0",
+      "version": "26.1.0",
       "declared": "MIT",
       "registryLicense": "MIT",
-      "registryUrl": "https://www.npmjs.com/package/jsdom/v/19.0.0",
-      "tarball": "https://registry.npmjs.org/jsdom/-/jsdom-19.0.0.tgz",
-      "lockIntegrity": "sha512-RYAyjCbxy/vri/CfnjUWJQQtZ3LKlLnDqj+9XLNnJPgEGeirZs3hllKR20re8LUZ6o1b1X4Jat+Qd26zmP41+A==",
-      "publishedIntegrity": "sha512-RYAyjCbxy/vri/CfnjUWJQQtZ3LKlLnDqj+9XLNnJPgEGeirZs3hllKR20re8LUZ6o1b1X4Jat+Qd26zmP41+A==",
+      "registryUrl": "https://www.npmjs.com/package/jsdom/v/26.1.0",
+      "tarball": "https://registry.npmjs.org/jsdom/-/jsdom-26.1.0.tgz",
+      "lockIntegrity": "sha512-Cvc9WUhxSMEo4McES3P7oK3QaXldCfNWp7pl2NNeiIFlCoLr3kfq9kb1fxftiwk1FLV7CvpvDfonxtzUDeSOPg==",
+      "publishedIntegrity": "sha512-Cvc9WUhxSMEo4McES3P7oK3QaXldCfNWp7pl2NNeiIFlCoLr3kfq9kb1fxftiwk1FLV7CvpvDfonxtzUDeSOPg==",
       "integrityMatch": true,
       "registryError": null,
       "noticeSource": "package",
@@ -2702,14 +2380,37 @@
       "lockPath": "node_modules/lop"
     },
     {
+      "name": "lru-cache",
+      "version": "10.4.3",
+      "declared": "ISC",
+      "registryLicense": "ISC",
+      "registryUrl": "https://www.npmjs.com/package/lru-cache/v/10.4.3",
+      "tarball": "https://registry.npmjs.org/lru-cache/-/lru-cache-10.4.3.tgz",
+      "lockIntegrity": "sha512-JNAzZcXrCt42VGLuYz0zfAzDfAvJWW6AfYlDBQyDV5DClI2m5sAmK+OIO7s59XfsRsWHp02jAJrRadPRGTt6SQ==",
+      "publishedIntegrity": "sha512-JNAzZcXrCt42VGLuYz0zfAzDfAvJWW6AfYlDBQyDV5DClI2m5sAmK+OIO7s59XfsRsWHp02jAJrRadPRGTt6SQ==",
+      "integrityMatch": true,
+      "registryError": null,
+      "noticeSource": "package",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "451ec07eeb9c4e1b86de9abdaa426462a8be48f887ec7421cf0bbb9c769555ab",
+          "bytes": 775
+        }
+      ],
+      "upstreamNoticeUrl": null,
+      "distributed": false,
+      "lockPath": "node_modules/lru-cache"
+    },
+    {
       "name": "mammoth",
-      "version": "1.8.0",
+      "version": "1.13.1",
       "declared": "BSD-2-Clause",
       "registryLicense": "BSD-2-Clause",
-      "registryUrl": "https://www.npmjs.com/package/mammoth/v/1.8.0",
-      "tarball": "https://registry.npmjs.org/mammoth/-/mammoth-1.8.0.tgz",
-      "lockIntegrity": "sha512-pJNfxSk9IEGVpau+tsZFz22ofjUsl2mnA5eT8PjPs2n0BP+rhVte4Nez6FdgEuxv3IGI3afiV46ImKqTGDVlbA==",
-      "publishedIntegrity": "sha512-pJNfxSk9IEGVpau+tsZFz22ofjUsl2mnA5eT8PjPs2n0BP+rhVte4Nez6FdgEuxv3IGI3afiV46ImKqTGDVlbA==",
+      "registryUrl": "https://www.npmjs.com/package/mammoth/v/1.13.1",
+      "tarball": "https://registry.npmjs.org/mammoth/-/mammoth-1.13.1.tgz",
+      "lockIntegrity": "sha512-DfEUYgI3VP4nJtY8zcW+0+u1yHC2lthlfLYVPDQHQhISwGIqHZiBqIvdMBNOslADb0PHipJG7IvhFe6snZlAuw==",
+      "publishedIntegrity": "sha512-DfEUYgI3VP4nJtY8zcW+0+u1yHC2lthlfLYVPDQHQhISwGIqHZiBqIvdMBNOslADb0PHipJG7IvhFe6snZlAuw==",
       "integrityMatch": true,
       "registryError": null,
       "noticeSource": "package",
@@ -2723,29 +2424,6 @@
       "upstreamNoticeUrl": null,
       "distributed": true,
       "lockPath": "node_modules/mammoth"
-    },
-    {
-      "name": "math-intrinsics",
-      "version": "1.1.0",
-      "declared": "MIT",
-      "registryLicense": "MIT",
-      "registryUrl": "https://www.npmjs.com/package/math-intrinsics/v/1.1.0",
-      "tarball": "https://registry.npmjs.org/math-intrinsics/-/math-intrinsics-1.1.0.tgz",
-      "lockIntegrity": "sha512-/IXtbwEk5HTPyEwyKX6hGkYXxM9nbj64B+ilVJnC/R6B0pH5G4V3b0pVbL7DBj4tkhBAppbQUlf6F6Xl9LHu1g==",
-      "publishedIntegrity": "sha512-/IXtbwEk5HTPyEwyKX6hGkYXxM9nbj64B+ilVJnC/R6B0pH5G4V3b0pVbL7DBj4tkhBAppbQUlf6F6Xl9LHu1g==",
-      "integrityMatch": true,
-      "registryError": null,
-      "noticeSource": "package",
-      "notices": [
-        {
-          "file": "LICENSE",
-          "sha256": "2b770a704c15de238c3f622b01b0044ddd60b49ee30608ea6991ebf19db7a7a1",
-          "bytes": 1073
-        }
-      ],
-      "upstreamNoticeUrl": null,
-      "distributed": false,
-      "lockPath": "node_modules/math-intrinsics"
     },
     {
       "name": "merge2",
@@ -2794,50 +2472,73 @@
       "lockPath": "node_modules/micromatch"
     },
     {
-      "name": "mime-db",
-      "version": "1.52.0",
+      "name": "mimic-response",
+      "version": "3.1.0",
       "declared": "MIT",
       "registryLicense": "MIT",
-      "registryUrl": "https://www.npmjs.com/package/mime-db/v/1.52.0",
-      "tarball": "https://registry.npmjs.org/mime-db/-/mime-db-1.52.0.tgz",
-      "lockIntegrity": "sha512-sPU4uV7dYlvtWJxwwxHD0PuihVNiE7TyAbQ5SWxDCB9mUYvOgroQOwYQQOKPJ8CIbE+1ETVlOoK1UC2nU3gYvg==",
-      "publishedIntegrity": "sha512-sPU4uV7dYlvtWJxwwxHD0PuihVNiE7TyAbQ5SWxDCB9mUYvOgroQOwYQQOKPJ8CIbE+1ETVlOoK1UC2nU3gYvg==",
+      "registryUrl": "https://www.npmjs.com/package/mimic-response/v/3.1.0",
+      "tarball": "https://registry.npmjs.org/mimic-response/-/mimic-response-3.1.0.tgz",
+      "lockIntegrity": "sha512-z0yWI+4FDrrweS8Zmt4Ej5HdJmky15+L2e6Wgn3+iK5fWzb6T3fhNFq2+MeTRb064c6Wr4N/wv0DzQTjNzHNGQ==",
+      "publishedIntegrity": "sha512-z0yWI+4FDrrweS8Zmt4Ej5HdJmky15+L2e6Wgn3+iK5fWzb6T3fhNFq2+MeTRb064c6Wr4N/wv0DzQTjNzHNGQ==",
       "integrityMatch": true,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
         {
-          "file": "LICENSE",
-          "sha256": "cc1dfd4dafa27271e8212cd3b274eeb3f262e40a6fdab36ddc3f9696f706f58b",
-          "bytes": 1172
+          "file": "license",
+          "sha256": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3",
+          "bytes": 1117
         }
       ],
       "upstreamNoticeUrl": null,
       "distributed": false,
-      "lockPath": "node_modules/mime-db"
+      "lockPath": "node_modules/mimic-response"
     },
     {
-      "name": "mime-types",
-      "version": "2.1.35",
+      "name": "minimist",
+      "version": "1.2.8",
       "declared": "MIT",
       "registryLicense": "MIT",
-      "registryUrl": "https://www.npmjs.com/package/mime-types/v/2.1.35",
-      "tarball": "https://registry.npmjs.org/mime-types/-/mime-types-2.1.35.tgz",
-      "lockIntegrity": "sha512-ZDY+bPm5zTTF+YpCrAU9nK0UgICYPT0QtT1NZWFv4s++TNkcgVaT0g6+4R2uI4MjQjzysHB1zxuWL50hzaeXiw==",
-      "publishedIntegrity": "sha512-ZDY+bPm5zTTF+YpCrAU9nK0UgICYPT0QtT1NZWFv4s++TNkcgVaT0g6+4R2uI4MjQjzysHB1zxuWL50hzaeXiw==",
+      "registryUrl": "https://www.npmjs.com/package/minimist/v/1.2.8",
+      "tarball": "https://registry.npmjs.org/minimist/-/minimist-1.2.8.tgz",
+      "lockIntegrity": "sha512-2yyAR8qBkN3YuheJanUpWC5U3bb5osDywNB8RzDVlDwDHbocAJveqqj1u8+SVD7jkWT4yvsHCpWqqWqAxb0zCA==",
+      "publishedIntegrity": "sha512-2yyAR8qBkN3YuheJanUpWC5U3bb5osDywNB8RzDVlDwDHbocAJveqqj1u8+SVD7jkWT4yvsHCpWqqWqAxb0zCA==",
       "integrityMatch": true,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
         {
           "file": "LICENSE",
-          "sha256": "71f83c4c0621102a56d9853812777b85751bce7e9726f686f5b056c1f8a4b0e6",
-          "bytes": 1167
+          "sha256": "435a6722c786b0a56fbe7387028f1d9d3f3a2d0fb615bb8fee118727c3f59b7b",
+          "bytes": 1073
         }
       ],
       "upstreamNoticeUrl": null,
       "distributed": false,
-      "lockPath": "node_modules/mime-types"
+      "lockPath": "node_modules/minimist"
+    },
+    {
+      "name": "mkdirp-classic",
+      "version": "0.5.3",
+      "declared": "MIT",
+      "registryLicense": "MIT",
+      "registryUrl": "https://www.npmjs.com/package/mkdirp-classic/v/0.5.3",
+      "tarball": "https://registry.npmjs.org/mkdirp-classic/-/mkdirp-classic-0.5.3.tgz",
+      "lockIntegrity": "sha512-gKLcREMhtuZRwRAfqP3RFW+TK4JqApVBtOIftVgjuABpAtpxhPGaDcfvbhNvD0B8iD1oUr/txX35NjcaY6Ns/A==",
+      "publishedIntegrity": "sha512-gKLcREMhtuZRwRAfqP3RFW+TK4JqApVBtOIftVgjuABpAtpxhPGaDcfvbhNvD0B8iD1oUr/txX35NjcaY6Ns/A==",
+      "integrityMatch": true,
+      "registryError": null,
+      "noticeSource": "package",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "a255b85c1a510ecfe660c4d442ecdbc1e9d07f4b4d3d7f90443f7e5570591e0a",
+          "bytes": 1118
+        }
+      ],
+      "upstreamNoticeUrl": null,
+      "distributed": false,
+      "lockPath": "node_modules/mkdirp-classic"
     },
     {
       "name": "ms",
@@ -2907,6 +2608,75 @@
       "upstreamNoticeUrl": null,
       "distributed": false,
       "lockPath": "node_modules/nanoid"
+    },
+    {
+      "name": "napi-build-utils",
+      "version": "2.0.0",
+      "declared": "MIT",
+      "registryLicense": "MIT",
+      "registryUrl": "https://www.npmjs.com/package/napi-build-utils/v/2.0.0",
+      "tarball": "https://registry.npmjs.org/napi-build-utils/-/napi-build-utils-2.0.0.tgz",
+      "lockIntegrity": "sha512-GEbrYkbfF7MoNaoh2iGG84Mnf/WZfB0GdGEsM8wz7Expx/LlWf5U8t9nvJKXSp3qr5IsEbK04cBGhol/KwOsWA==",
+      "publishedIntegrity": "sha512-GEbrYkbfF7MoNaoh2iGG84Mnf/WZfB0GdGEsM8wz7Expx/LlWf5U8t9nvJKXSp3qr5IsEbK04cBGhol/KwOsWA==",
+      "integrityMatch": true,
+      "registryError": null,
+      "noticeSource": "package",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "9c6a91d2847bd9bfd493c1ca87b9c3f96302cfd069667e6dd4a6278e69a33a31",
+          "bytes": 1069
+        }
+      ],
+      "upstreamNoticeUrl": null,
+      "distributed": false,
+      "lockPath": "node_modules/napi-build-utils"
+    },
+    {
+      "name": "node-abi",
+      "version": "3.104.0",
+      "declared": "MIT",
+      "registryLicense": "MIT",
+      "registryUrl": "https://www.npmjs.com/package/node-abi/v/3.104.0",
+      "tarball": "https://registry.npmjs.org/node-abi/-/node-abi-3.104.0.tgz",
+      "lockIntegrity": "sha512-J2lVAHTQ8v1J7hl2k1eX70d/Fm+HE1EyUes2dOew59JgBlAW6NB7DABI8kdrgRPehhepJd18p1ivekA8BF7AOg==",
+      "publishedIntegrity": "sha512-J2lVAHTQ8v1J7hl2k1eX70d/Fm+HE1EyUes2dOew59JgBlAW6NB7DABI8kdrgRPehhepJd18p1ivekA8BF7AOg==",
+      "integrityMatch": true,
+      "registryError": null,
+      "noticeSource": "package",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "9a508cd4122f2dc1cc39f8ab0b6950efbc49fb087a581c7177a4b8c9d5d0d6a1",
+          "bytes": 1069
+        }
+      ],
+      "upstreamNoticeUrl": null,
+      "distributed": false,
+      "lockPath": "node_modules/node-abi"
+    },
+    {
+      "name": "node-addon-api",
+      "version": "7.1.1",
+      "declared": "MIT",
+      "registryLicense": "MIT",
+      "registryUrl": "https://www.npmjs.com/package/node-addon-api/v/7.1.1",
+      "tarball": "https://registry.npmjs.org/node-addon-api/-/node-addon-api-7.1.1.tgz",
+      "lockIntegrity": "sha512-5m3bsyrjFWE1xf7nz7YXdN4udnVtXK6/Yfgn5qnahL6bCkf2yKt4k3nuTKAtT4r3IG8JNR2ncsIMdZuAzJjHQQ==",
+      "publishedIntegrity": "sha512-5m3bsyrjFWE1xf7nz7YXdN4udnVtXK6/Yfgn5qnahL6bCkf2yKt4k3nuTKAtT4r3IG8JNR2ncsIMdZuAzJjHQQ==",
+      "integrityMatch": true,
+      "registryError": null,
+      "noticeSource": "package",
+      "notices": [
+        {
+          "file": "LICENSE.md",
+          "sha256": "89024017b88a9f2b763f79b941a4f2db3b4428edfcacdc0b23866b2da633ad0c",
+          "bytes": 1150
+        }
+      ],
+      "upstreamNoticeUrl": null,
+      "distributed": false,
+      "lockPath": "node_modules/node-addon-api"
     },
     {
       "name": "node-fetch",
@@ -3022,6 +2792,29 @@
       "upstreamNoticeUrl": null,
       "distributed": false,
       "lockPath": "node_modules/object-hash"
+    },
+    {
+      "name": "once",
+      "version": "1.4.0",
+      "declared": "ISC",
+      "registryLicense": "ISC",
+      "registryUrl": "https://www.npmjs.com/package/once/v/1.4.0",
+      "tarball": "https://registry.npmjs.org/once/-/once-1.4.0.tgz",
+      "lockIntegrity": "sha512-lNaJgI+2Q5URQBkccEKHTQOPaXdUxnZZElQTZY0MFUAuaEqe1E+Nyvgdz/aIyNi6Z9MzO5dv1H8n58/GELp3+w==",
+      "publishedIntegrity": "sha512-lNaJgI+2Q5URQBkccEKHTQOPaXdUxnZZElQTZY0MFUAuaEqe1E+Nyvgdz/aIyNi6Z9MzO5dv1H8n58/GELp3+w==",
+      "integrityMatch": true,
+      "registryError": null,
+      "noticeSource": "package",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b",
+          "bytes": 765
+        }
+      ],
+      "upstreamNoticeUrl": null,
+      "distributed": false,
+      "lockPath": "node_modules/once"
     },
     {
       "name": "onnxruntime-common",
@@ -3140,13 +2933,13 @@
     },
     {
       "name": "parse5",
-      "version": "6.0.1",
+      "version": "7.3.0",
       "declared": "MIT",
       "registryLicense": "MIT",
-      "registryUrl": "https://www.npmjs.com/package/parse5/v/6.0.1",
-      "tarball": "https://registry.npmjs.org/parse5/-/parse5-6.0.1.tgz",
-      "lockIntegrity": "sha512-Ofn/CTFzRGTTxwpNEs9PP93gXShHcTq255nzRYSKe8AkVpZY7e1fpmTfOyoIvjP5HG7Z2ZM7VS9PPhQGW2pOpw==",
-      "publishedIntegrity": "sha512-Ofn/CTFzRGTTxwpNEs9PP93gXShHcTq255nzRYSKe8AkVpZY7e1fpmTfOyoIvjP5HG7Z2ZM7VS9PPhQGW2pOpw==",
+      "registryUrl": "https://www.npmjs.com/package/parse5/v/7.3.0",
+      "tarball": "https://registry.npmjs.org/parse5/-/parse5-7.3.0.tgz",
+      "lockIntegrity": "sha512-IInvU7fabl34qmi9gY8XOVxhYyMyuH2xUNpb2q8/Y+7552KlejkRvqvD19nMoUW/uQGGbqNpA6Tufu5FL5BZgw==",
+      "publishedIntegrity": "sha512-IInvU7fabl34qmi9gY8XOVxhYyMyuH2xUNpb2q8/Y+7552KlejkRvqvD19nMoUW/uQGGbqNpA6Tufu5FL5BZgw==",
       "integrityMatch": true,
       "registryError": null,
       "noticeSource": "package",
@@ -3160,29 +2953,6 @@
       "upstreamNoticeUrl": null,
       "distributed": false,
       "lockPath": "node_modules/parse5"
-    },
-    {
-      "name": "path-is-absolute",
-      "version": "1.0.1",
-      "declared": "MIT",
-      "registryLicense": "MIT",
-      "registryUrl": "https://www.npmjs.com/package/path-is-absolute/v/1.0.1",
-      "tarball": "https://registry.npmjs.org/path-is-absolute/-/path-is-absolute-1.0.1.tgz",
-      "lockIntegrity": "sha512-AVbw3UJ2e9bq64vSaS9Am0fje1Pa8pbGqTTsmXfaIiMpnr5DlDhfJOuLj9Sf95ZPVDAUerDfEk88MPmPe7UCQg==",
-      "publishedIntegrity": "sha512-AVbw3UJ2e9bq64vSaS9Am0fje1Pa8pbGqTTsmXfaIiMpnr5DlDhfJOuLj9Sf95ZPVDAUerDfEk88MPmPe7UCQg==",
-      "integrityMatch": true,
-      "registryError": null,
-      "noticeSource": "package",
-      "notices": [
-        {
-          "file": "license",
-          "sha256": "6fb9754611c20f6649f68805e8c990e83261f29316e29de9e6cedae607b8634c",
-          "bytes": 1119
-        }
-      ],
-      "upstreamNoticeUrl": null,
-      "distributed": false,
-      "lockPath": "node_modules/path-is-absolute"
     },
     {
       "name": "path-parse",
@@ -3208,14 +2978,14 @@
       "lockPath": "node_modules/path-parse"
     },
     {
-      "name": "path2d-polyfill",
-      "version": "2.0.1",
+      "name": "path2d",
+      "version": "0.2.2",
       "declared": "MIT",
       "registryLicense": "MIT",
-      "registryUrl": "https://www.npmjs.com/package/path2d-polyfill/v/2.0.1",
-      "tarball": "https://registry.npmjs.org/path2d-polyfill/-/path2d-polyfill-2.0.1.tgz",
-      "lockIntegrity": "sha512-ad/3bsalbbWhmBo0D6FZ4RNMwsLsPpL6gnvhuSaU5Vm7b06Kr5ubSltQQ0T7YKsiJQO+g22zJ4dJKNTXIyOXtA==",
-      "publishedIntegrity": "sha512-ad/3bsalbbWhmBo0D6FZ4RNMwsLsPpL6gnvhuSaU5Vm7b06Kr5ubSltQQ0T7YKsiJQO+g22zJ4dJKNTXIyOXtA==",
+      "registryUrl": "https://www.npmjs.com/package/path2d/v/0.2.2",
+      "tarball": "https://registry.npmjs.org/path2d/-/path2d-0.2.2.tgz",
+      "lockIntegrity": "sha512-+vnG6S4dYcYxZd+CZxzXCNKdELYZSKfohrk98yajCo1PtRoDgCTrrwOvK1GT0UoAdVszagDVllQc0U1vaX4NUQ==",
+      "publishedIntegrity": "sha512-+vnG6S4dYcYxZd+CZxzXCNKdELYZSKfohrk98yajCo1PtRoDgCTrrwOvK1GT0UoAdVszagDVllQc0U1vaX4NUQ==",
       "integrityMatch": true,
       "registryError": null,
       "noticeSource": "package",
@@ -3228,7 +2998,7 @@
       ],
       "upstreamNoticeUrl": null,
       "distributed": false,
-      "lockPath": "node_modules/path2d-polyfill"
+      "lockPath": "node_modules/path2d"
     },
     {
       "name": "pdf-lib",
@@ -3255,13 +3025,13 @@
     },
     {
       "name": "pdfjs-dist",
-      "version": "3.11.174",
+      "version": "4.8.69",
       "declared": "Apache-2.0",
       "registryLicense": "Apache-2.0",
-      "registryUrl": "https://www.npmjs.com/package/pdfjs-dist/v/3.11.174",
-      "tarball": "https://registry.npmjs.org/pdfjs-dist/-/pdfjs-dist-3.11.174.tgz",
-      "lockIntegrity": "sha512-TdTZPf1trZ8/UFu5Cx/GXB7GZM30LT+wWUNfsi6Bq8ePLnb+woNKtDymI2mxZYBpMbonNFqKmiz684DIfnd8dA==",
-      "publishedIntegrity": "sha512-TdTZPf1trZ8/UFu5Cx/GXB7GZM30LT+wWUNfsi6Bq8ePLnb+woNKtDymI2mxZYBpMbonNFqKmiz684DIfnd8dA==",
+      "registryUrl": "https://www.npmjs.com/package/pdfjs-dist/v/4.8.69",
+      "tarball": "https://registry.npmjs.org/pdfjs-dist/-/pdfjs-dist-4.8.69.tgz",
+      "lockIntegrity": "sha512-IHZsA4T7YElCKNNXtiLgqScw4zPd3pG9do8UrznC757gMd7UPeHSL2qwNNMJo4r79fl8oj1Xx+1nh2YkzdMpLQ==",
+      "publishedIntegrity": "sha512-IHZsA4T7YElCKNNXtiLgqScw4zPd3pG9do8UrznC757gMd7UPeHSL2qwNNMJo4r79fl8oj1Xx+1nh2YkzdMpLQ==",
       "integrityMatch": true,
       "registryError": null,
       "noticeSource": "package",
@@ -3576,6 +3346,29 @@
       "lockPath": "node_modules/pptxgenjs"
     },
     {
+      "name": "prebuild-install",
+      "version": "7.1.3",
+      "declared": "MIT",
+      "registryLicense": "MIT",
+      "registryUrl": "https://www.npmjs.com/package/prebuild-install/v/7.1.3",
+      "tarball": "https://registry.npmjs.org/prebuild-install/-/prebuild-install-7.1.3.tgz",
+      "lockIntegrity": "sha512-8Mf2cbV7x1cXPUILADGI3wuhfqWvtiLA1iclTDbFRZkgRQS0NqsPZphna9V+HyTEadheuPmjaJMsbzKQFOzLug==",
+      "publishedIntegrity": "sha512-8Mf2cbV7x1cXPUILADGI3wuhfqWvtiLA1iclTDbFRZkgRQS0NqsPZphna9V+HyTEadheuPmjaJMsbzKQFOzLug==",
+      "integrityMatch": true,
+      "registryError": null,
+      "noticeSource": "package",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "0aa9add6a9158efad3e6649e3affd607c7e2629f6677af19f9988c8fbb0757b0",
+          "bytes": 1079
+        }
+      ],
+      "upstreamNoticeUrl": null,
+      "distributed": false,
+      "lockPath": "node_modules/prebuild-install"
+    },
+    {
       "name": "process-nextick-args",
       "version": "2.0.1",
       "declared": "MIT",
@@ -3622,27 +3415,27 @@
       "lockPath": "node_modules/protobufjs"
     },
     {
-      "name": "psl",
-      "version": "1.15.0",
+      "name": "pump",
+      "version": "3.0.4",
       "declared": "MIT",
       "registryLicense": "MIT",
-      "registryUrl": "https://www.npmjs.com/package/psl/v/1.15.0",
-      "tarball": "https://registry.npmjs.org/psl/-/psl-1.15.0.tgz",
-      "lockIntegrity": "sha512-JZd3gMVBAVQkSs6HdNZo9Sdo0LNcQeMNP3CozBJb3JYC/QUYZTnKxP+f8oWRX4rHP5EurWxqAHTSwUCjlNKa1w==",
-      "publishedIntegrity": "sha512-JZd3gMVBAVQkSs6HdNZo9Sdo0LNcQeMNP3CozBJb3JYC/QUYZTnKxP+f8oWRX4rHP5EurWxqAHTSwUCjlNKa1w==",
+      "registryUrl": "https://www.npmjs.com/package/pump/v/3.0.4",
+      "tarball": "https://registry.npmjs.org/pump/-/pump-3.0.4.tgz",
+      "lockIntegrity": "sha512-VS7sjc6KR7e1ukRFhQSY5LM2uBWAUPiOPa/A3mkKmiMwSmRFUITt0xuj+/lesgnCv+dPIEYlkzrcyXgquIHMcA==",
+      "publishedIntegrity": "sha512-VS7sjc6KR7e1ukRFhQSY5LM2uBWAUPiOPa/A3mkKmiMwSmRFUITt0xuj+/lesgnCv+dPIEYlkzrcyXgquIHMcA==",
       "integrityMatch": true,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
         {
           "file": "LICENSE",
-          "sha256": "ae8c4a3b09681bc30ecbc984d58c4dc2c21b56d320fc02f558d12e86995c26c8",
-          "bytes": 1101
+          "sha256": "3fe8d55a98dbf260eace67c00cf9bc53edb46234e840098a0b93df3096b97fb6",
+          "bytes": 1078
         }
       ],
       "upstreamNoticeUrl": null,
       "distributed": false,
-      "lockPath": "node_modules/psl"
+      "lockPath": "node_modules/pump"
     },
     {
       "name": "punycode",
@@ -3668,52 +3461,6 @@
       "lockPath": "node_modules/punycode"
     },
     {
-      "name": "querystringify",
-      "version": "2.2.0",
-      "declared": "MIT",
-      "registryLicense": "MIT",
-      "registryUrl": "https://www.npmjs.com/package/querystringify/v/2.2.0",
-      "tarball": "https://registry.npmjs.org/querystringify/-/querystringify-2.2.0.tgz",
-      "lockIntegrity": "sha512-FIqgj2EUvTa7R50u0rGsyTftzjYmv/a3hO345bZNrqabNqjtgiDMgmo4mkUjd+nzU5oF3dClKqFIPUKybUyqoQ==",
-      "publishedIntegrity": "sha512-FIqgj2EUvTa7R50u0rGsyTftzjYmv/a3hO345bZNrqabNqjtgiDMgmo4mkUjd+nzU5oF3dClKqFIPUKybUyqoQ==",
-      "integrityMatch": true,
-      "registryError": null,
-      "noticeSource": "package",
-      "notices": [
-        {
-          "file": "LICENSE",
-          "sha256": "3b2a6a268aa815dec121d614245e03b5c68db1f044d5b525e36db7d5dc7fb9c3",
-          "bytes": 1115
-        }
-      ],
-      "upstreamNoticeUrl": null,
-      "distributed": false,
-      "lockPath": "node_modules/querystringify"
-    },
-    {
-      "name": "queue",
-      "version": "6.0.2",
-      "declared": "MIT",
-      "registryLicense": "MIT",
-      "registryUrl": "https://www.npmjs.com/package/queue/v/6.0.2",
-      "tarball": "https://registry.npmjs.org/queue/-/queue-6.0.2.tgz",
-      "lockIntegrity": "sha512-iHZWu+q3IdFZFX36ro/lKBkSvfkztY5Y7HMiPlOUjhupPcG2JMfst2KKEpu5XndviX/3UhFbRngUPNKtgvtZiA==",
-      "publishedIntegrity": "sha512-iHZWu+q3IdFZFX36ro/lKBkSvfkztY5Y7HMiPlOUjhupPcG2JMfst2KKEpu5XndviX/3UhFbRngUPNKtgvtZiA==",
-      "integrityMatch": true,
-      "registryError": null,
-      "noticeSource": "package",
-      "notices": [
-        {
-          "file": "LICENSE",
-          "sha256": "38d7c4d8410c68eeae9ce24a8b4ee2380199d6df4abb1d9c15dc70b135935fe8",
-          "bytes": 1099
-        }
-      ],
-      "upstreamNoticeUrl": null,
-      "distributed": false,
-      "lockPath": "node_modules/queue"
-    },
-    {
       "name": "queue-microtask",
       "version": "1.2.3",
       "declared": "MIT",
@@ -3735,6 +3482,39 @@
       "upstreamNoticeUrl": null,
       "distributed": false,
       "lockPath": "node_modules/queue-microtask"
+    },
+    {
+      "name": "rc",
+      "version": "1.2.8",
+      "declared": "(BSD-2-Clause OR MIT OR Apache-2.0)",
+      "registryLicense": "(BSD-2-Clause OR MIT OR Apache-2.0)",
+      "registryUrl": "https://www.npmjs.com/package/rc/v/1.2.8",
+      "tarball": "https://registry.npmjs.org/rc/-/rc-1.2.8.tgz",
+      "lockIntegrity": "sha512-y3bGgqKj3QBdxLbLkomlohkvsA8gdAiUQlSBJnBhfn+BPxg4bc62d8TcBW15wavDfgexCgccckhcZvywyQYPOw==",
+      "publishedIntegrity": "sha512-y3bGgqKj3QBdxLbLkomlohkvsA8gdAiUQlSBJnBhfn+BPxg4bc62d8TcBW15wavDfgexCgccckhcZvywyQYPOw==",
+      "integrityMatch": true,
+      "registryError": null,
+      "noticeSource": "package",
+      "notices": [
+        {
+          "file": "LICENSE.APACHE2",
+          "sha256": "e8734448285a2dd773d40136ed5d5e8163a70701dd540cdc796cfca232f67d55",
+          "bytes": 586
+        },
+        {
+          "file": "LICENSE.BSD",
+          "sha256": "65e7e4d223688c601f42959defde380f8c4aa677fa4706da3b4a53f129bd78a3",
+          "bytes": 1516
+        },
+        {
+          "file": "LICENSE.MIT",
+          "sha256": "d72dea1a8cdf3f4dfa2f594253d0c5b37baefc76e806f5ecb0e426393edcd505",
+          "bytes": 1088
+        }
+      ],
+      "upstreamNoticeUrl": null,
+      "distributed": false,
+      "lockPath": "node_modules/rc"
     },
     {
       "name": "read-cache",
@@ -3783,6 +3563,52 @@
       "lockPath": "node_modules/readable-stream"
     },
     {
+      "name": "readable-stream",
+      "version": "3.6.2",
+      "declared": "MIT",
+      "registryLicense": "MIT",
+      "registryUrl": "https://www.npmjs.com/package/readable-stream/v/3.6.2",
+      "tarball": "https://registry.npmjs.org/readable-stream/-/readable-stream-3.6.2.tgz",
+      "lockIntegrity": "sha512-9u/sniCrY3D5WdsERHzHE4G2YCXqoG5FTHUiCC4SIbr6XcLZBY05ya9EKjYek9O5xOAwjGq+1JdGBAS7Q9ScoA==",
+      "publishedIntegrity": "sha512-9u/sniCrY3D5WdsERHzHE4G2YCXqoG5FTHUiCC4SIbr6XcLZBY05ya9EKjYek9O5xOAwjGq+1JdGBAS7Q9ScoA==",
+      "integrityMatch": true,
+      "registryError": null,
+      "noticeSource": "package",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "ec62dc96da0099b87f4511736c87309335527fb7031639493e06c95728dc8c54",
+          "bytes": 2337
+        }
+      ],
+      "upstreamNoticeUrl": null,
+      "distributed": false,
+      "lockPath": "node_modules/bl/node_modules/readable-stream"
+    },
+    {
+      "name": "readable-stream",
+      "version": "3.6.2",
+      "declared": "MIT",
+      "registryLicense": "MIT",
+      "registryUrl": "https://www.npmjs.com/package/readable-stream/v/3.6.2",
+      "tarball": "https://registry.npmjs.org/readable-stream/-/readable-stream-3.6.2.tgz",
+      "lockIntegrity": "sha512-9u/sniCrY3D5WdsERHzHE4G2YCXqoG5FTHUiCC4SIbr6XcLZBY05ya9EKjYek9O5xOAwjGq+1JdGBAS7Q9ScoA==",
+      "publishedIntegrity": "sha512-9u/sniCrY3D5WdsERHzHE4G2YCXqoG5FTHUiCC4SIbr6XcLZBY05ya9EKjYek9O5xOAwjGq+1JdGBAS7Q9ScoA==",
+      "integrityMatch": true,
+      "registryError": null,
+      "noticeSource": "package",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "ec62dc96da0099b87f4511736c87309335527fb7031639493e06c95728dc8c54",
+          "bytes": 2337
+        }
+      ],
+      "upstreamNoticeUrl": null,
+      "distributed": false,
+      "lockPath": "node_modules/tar-stream/node_modules/readable-stream"
+    },
+    {
       "name": "readdirp",
       "version": "3.6.0",
       "declared": "MIT",
@@ -3829,29 +3655,6 @@
       "lockPath": "node_modules/regenerator-runtime"
     },
     {
-      "name": "requires-port",
-      "version": "1.0.0",
-      "declared": "MIT",
-      "registryLicense": "MIT",
-      "registryUrl": "https://www.npmjs.com/package/requires-port/v/1.0.0",
-      "tarball": "https://registry.npmjs.org/requires-port/-/requires-port-1.0.0.tgz",
-      "lockIntegrity": "sha512-KigOCHcocU3XODJxsu8i/j8T9tzT4adHiecwORRQ0ZZFcp7ahwXuRU1m+yuO90C5ZUyGeGfocHDI14M3L3yDAQ==",
-      "publishedIntegrity": "sha512-KigOCHcocU3XODJxsu8i/j8T9tzT4adHiecwORRQ0ZZFcp7ahwXuRU1m+yuO90C5ZUyGeGfocHDI14M3L3yDAQ==",
-      "integrityMatch": true,
-      "registryError": null,
-      "noticeSource": "package",
-      "notices": [
-        {
-          "file": "LICENSE",
-          "sha256": "3b2a6a268aa815dec121d614245e03b5c68db1f044d5b525e36db7d5dc7fb9c3",
-          "bytes": 1115
-        }
-      ],
-      "upstreamNoticeUrl": null,
-      "distributed": false,
-      "lockPath": "node_modules/requires-port"
-    },
-    {
       "name": "resolve",
       "version": "1.22.14",
       "declared": "MIT",
@@ -3896,6 +3699,29 @@
       "upstreamNoticeUrl": null,
       "distributed": false,
       "lockPath": "node_modules/reusify"
+    },
+    {
+      "name": "rrweb-cssom",
+      "version": "0.8.0",
+      "declared": "MIT",
+      "registryLicense": "MIT",
+      "registryUrl": "https://www.npmjs.com/package/rrweb-cssom/v/0.8.0",
+      "tarball": "https://registry.npmjs.org/rrweb-cssom/-/rrweb-cssom-0.8.0.tgz",
+      "lockIntegrity": "sha512-guoltQEx+9aMf2gDZ0s62EcV8lsXR+0w8915TC3ITdn2YueuNjdAYh/levpU9nFaoChh9RUS5ZdQMrKfVEN9tw==",
+      "publishedIntegrity": "sha512-guoltQEx+9aMf2gDZ0s62EcV8lsXR+0w8915TC3ITdn2YueuNjdAYh/levpU9nFaoChh9RUS5ZdQMrKfVEN9tw==",
+      "integrityMatch": true,
+      "registryError": null,
+      "noticeSource": "package",
+      "notices": [
+        {
+          "file": "LICENSE.txt",
+          "sha256": "e539937c489c4928ad7461669ec017f4d916fb3565fc26f5b8a0ce816d2ed23c",
+          "bytes": 1054
+        }
+      ],
+      "upstreamNoticeUrl": null,
+      "distributed": false,
+      "lockPath": "node_modules/rrweb-cssom"
     },
     {
       "name": "run-parallel",
@@ -3968,13 +3794,13 @@
     },
     {
       "name": "saxes",
-      "version": "5.0.1",
+      "version": "6.0.0",
       "declared": "ISC",
       "registryLicense": "ISC",
-      "registryUrl": "https://www.npmjs.com/package/saxes/v/5.0.1",
-      "tarball": "https://registry.npmjs.org/saxes/-/saxes-5.0.1.tgz",
-      "lockIntegrity": "sha512-5LBh1Tls8c9xgGjw3QrMwETmTMVk0oFgvrFSvWx62llR2hcEInrKNZ2GZCCuuy2lvWrdl5jhbpeqc5hRYKFOcw==",
-      "publishedIntegrity": "sha512-5LBh1Tls8c9xgGjw3QrMwETmTMVk0oFgvrFSvWx62llR2hcEInrKNZ2GZCCuuy2lvWrdl5jhbpeqc5hRYKFOcw==",
+      "registryUrl": "https://www.npmjs.com/package/saxes/v/6.0.0",
+      "tarball": "https://registry.npmjs.org/saxes/-/saxes-6.0.0.tgz",
+      "lockIntegrity": "sha512-xAg7SOnEhrm5zI3puOOKyy1OMcMlIJZYNJY7xLBwSze0UjhPLnWfj2GF2EpT0jmzaJKIWKHLsaSSajf35bcYnA==",
+      "publishedIntegrity": "sha512-xAg7SOnEhrm5zI3puOOKyy1OMcMlIJZYNJY7xLBwSze0UjhPLnWfj2GF2EpT0jmzaJKIWKHLsaSSajf35bcYnA==",
       "integrityMatch": true,
       "registryError": null,
       "noticeSource": "upstream",
@@ -3988,6 +3814,29 @@
       "upstreamNoticeUrl": "https://github.com/lddubeau/saxes/raw/HEAD/LICENSE",
       "distributed": false,
       "lockPath": "node_modules/saxes"
+    },
+    {
+      "name": "semver",
+      "version": "7.8.6",
+      "declared": "ISC",
+      "registryLicense": "ISC",
+      "registryUrl": "https://www.npmjs.com/package/semver/v/7.8.6",
+      "tarball": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
+      "lockIntegrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+      "publishedIntegrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+      "integrityMatch": true,
+      "registryError": null,
+      "noticeSource": "package",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b",
+          "bytes": 765
+        }
+      ],
+      "upstreamNoticeUrl": null,
+      "distributed": false,
+      "lockPath": "node_modules/semver"
     },
     {
       "name": "setimmediate",
@@ -4013,27 +3862,50 @@
       "lockPath": "node_modules/setimmediate"
     },
     {
-      "name": "source-map",
-      "version": "0.6.1",
-      "declared": "BSD-3-Clause",
-      "registryLicense": "BSD-3-Clause",
-      "registryUrl": "https://www.npmjs.com/package/source-map/v/0.6.1",
-      "tarball": "https://registry.npmjs.org/source-map/-/source-map-0.6.1.tgz",
-      "lockIntegrity": "sha512-UjgapumWlbMhkBgzT7Ykc5YXUT46F0iKu8SGXq0bcwP5dz/h0Plj6enJqjz1Zbq2l5WaqYnrVbwWOWMyF3F47g==",
-      "publishedIntegrity": "sha512-UjgapumWlbMhkBgzT7Ykc5YXUT46F0iKu8SGXq0bcwP5dz/h0Plj6enJqjz1Zbq2l5WaqYnrVbwWOWMyF3F47g==",
+      "name": "simple-concat",
+      "version": "1.0.1",
+      "declared": "MIT",
+      "registryLicense": "MIT",
+      "registryUrl": "https://www.npmjs.com/package/simple-concat/v/1.0.1",
+      "tarball": "https://registry.npmjs.org/simple-concat/-/simple-concat-1.0.1.tgz",
+      "lockIntegrity": "sha512-cSFtAPtRhljv69IK0hTVZQ+OfE9nePi/rtJmw5UjHeVyVroEqJXP1sFztKUy1qU+xvz3u/sfYJLa947b7nAN2Q==",
+      "publishedIntegrity": "sha512-cSFtAPtRhljv69IK0hTVZQ+OfE9nePi/rtJmw5UjHeVyVroEqJXP1sFztKUy1qU+xvz3u/sfYJLa947b7nAN2Q==",
       "integrityMatch": true,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
         {
           "file": "LICENSE",
-          "sha256": "6cb0631f71c7749763fd3dd1d5bee52dd1070ec17f2edc1710079ad070bd2fbd",
-          "bytes": 1526
+          "sha256": "d4c2065e2b936e62a4eb400efb4576edec9ca1388a9f78aa288e147275e7bc8b",
+          "bytes": 1081
         }
       ],
       "upstreamNoticeUrl": null,
       "distributed": false,
-      "lockPath": "node_modules/source-map"
+      "lockPath": "node_modules/simple-concat"
+    },
+    {
+      "name": "simple-get",
+      "version": "4.0.1",
+      "declared": "MIT",
+      "registryLicense": "MIT",
+      "registryUrl": "https://www.npmjs.com/package/simple-get/v/4.0.1",
+      "tarball": "https://registry.npmjs.org/simple-get/-/simple-get-4.0.1.tgz",
+      "lockIntegrity": "sha512-brv7p5WgH0jmQJr1ZDDfKDOSeWWg+OVypG99A/5vYGPqJ6pxiaHLy8nxtFjBA7oMa01ebA9gfh1uMCFqOuXxvA==",
+      "publishedIntegrity": "sha512-brv7p5WgH0jmQJr1ZDDfKDOSeWWg+OVypG99A/5vYGPqJ6pxiaHLy8nxtFjBA7oMa01ebA9gfh1uMCFqOuXxvA==",
+      "integrityMatch": true,
+      "registryError": null,
+      "noticeSource": "package",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "d4c2065e2b936e62a4eb400efb4576edec9ca1388a9f78aa288e147275e7bc8b",
+          "bytes": 1081
+        }
+      ],
+      "upstreamNoticeUrl": null,
+      "distributed": false,
+      "lockPath": "node_modules/simple-get"
     },
     {
       "name": "source-map-js",
@@ -4059,52 +3931,6 @@
       "lockPath": "node_modules/source-map-js"
     },
     {
-      "name": "sprintf-js",
-      "version": "1.0.3",
-      "declared": "BSD-3-Clause",
-      "registryLicense": "BSD-3-Clause",
-      "registryUrl": "https://www.npmjs.com/package/sprintf-js/v/1.0.3",
-      "tarball": "https://registry.npmjs.org/sprintf-js/-/sprintf-js-1.0.3.tgz",
-      "lockIntegrity": "sha512-D9cPgkvLlV3t3IzL0D0YLvGA9Ahk4PcvVwUbN0dSGr1aP0Nrt4AEnTUbuGvquEC0mA64Gqt1fzirlRs5ibXx8g==",
-      "publishedIntegrity": "sha512-D9cPgkvLlV3t3IzL0D0YLvGA9Ahk4PcvVwUbN0dSGr1aP0Nrt4AEnTUbuGvquEC0mA64Gqt1fzirlRs5ibXx8g==",
-      "integrityMatch": true,
-      "registryError": null,
-      "noticeSource": "package",
-      "notices": [
-        {
-          "file": "LICENSE",
-          "sha256": "a4cdda44b5adea4731d53dcae78fb5124f8fd853e994f01e25d8c33a7daf818b",
-          "bytes": 1518
-        }
-      ],
-      "upstreamNoticeUrl": null,
-      "distributed": false,
-      "lockPath": "node_modules/sprintf-js"
-    },
-    {
-      "name": "ssf",
-      "version": "0.11.2",
-      "declared": "Apache-2.0",
-      "registryLicense": "Apache-2.0",
-      "registryUrl": "https://www.npmjs.com/package/ssf/v/0.11.2",
-      "tarball": "https://registry.npmjs.org/ssf/-/ssf-0.11.2.tgz",
-      "lockIntegrity": "sha512-+idbmIXoYET47hH+d7dfm2epdOMUDjqcB4648sTZ+t2JwoyBFL/insLfB/racrDmsKB3diwsDA696pZMieAC5g==",
-      "publishedIntegrity": "sha512-+idbmIXoYET47hH+d7dfm2epdOMUDjqcB4648sTZ+t2JwoyBFL/insLfB/racrDmsKB3diwsDA696pZMieAC5g==",
-      "integrityMatch": true,
-      "registryError": null,
-      "noticeSource": "package",
-      "notices": [
-        {
-          "file": "LICENSE",
-          "sha256": "279ce5f639ecd1767f96948f9fbe6f0aa8145cb280cf98473fb366eab5e6de26",
-          "bytes": 11355
-        }
-      ],
-      "upstreamNoticeUrl": null,
-      "distributed": false,
-      "lockPath": "node_modules/ssf"
-    },
-    {
       "name": "string_decoder",
       "version": "1.1.1",
       "declared": "MIT",
@@ -4126,6 +3952,29 @@
       "upstreamNoticeUrl": null,
       "distributed": false,
       "lockPath": "node_modules/string_decoder"
+    },
+    {
+      "name": "strip-json-comments",
+      "version": "2.0.1",
+      "declared": "MIT",
+      "registryLicense": "MIT",
+      "registryUrl": "https://www.npmjs.com/package/strip-json-comments/v/2.0.1",
+      "tarball": "https://registry.npmjs.org/strip-json-comments/-/strip-json-comments-2.0.1.tgz",
+      "lockIntegrity": "sha512-4gB8na07fecVVkOI6Rs4e7T6NOTki5EmL7TUduTs6bu3EdnSycntVJ4re8kgZA+wx9IueI2Y11bfbgwtzuE0KQ==",
+      "publishedIntegrity": "sha512-4gB8na07fecVVkOI6Rs4e7T6NOTki5EmL7TUduTs6bu3EdnSycntVJ4re8kgZA+wx9IueI2Y11bfbgwtzuE0KQ==",
+      "integrityMatch": true,
+      "registryError": null,
+      "noticeSource": "package",
+      "notices": [
+        {
+          "file": "license",
+          "sha256": "6fb9754611c20f6649f68805e8c990e83261f29316e29de9e6cedae607b8634c",
+          "bytes": 1119
+        }
+      ],
+      "upstreamNoticeUrl": null,
+      "distributed": false,
+      "lockPath": "node_modules/strip-json-comments"
     },
     {
       "name": "sucrase",
@@ -4218,6 +4067,52 @@
       "upstreamNoticeUrl": null,
       "distributed": false,
       "lockPath": "node_modules/tailwindcss"
+    },
+    {
+      "name": "tar-fs",
+      "version": "2.1.6",
+      "declared": "MIT",
+      "registryLicense": "MIT",
+      "registryUrl": "https://www.npmjs.com/package/tar-fs/v/2.1.6",
+      "tarball": "https://registry.npmjs.org/tar-fs/-/tar-fs-2.1.6.tgz",
+      "lockIntegrity": "sha512-vsdruOmnweDIXJXWpfc5aszWMVOj6qFI+dXxNuprh6Kt+WrGJh1MQL/2xYUEzI3EX86o9b2Rop8ziIF5Ol/UoQ==",
+      "publishedIntegrity": "sha512-vsdruOmnweDIXJXWpfc5aszWMVOj6qFI+dXxNuprh6Kt+WrGJh1MQL/2xYUEzI3EX86o9b2Rop8ziIF5Ol/UoQ==",
+      "integrityMatch": true,
+      "registryError": null,
+      "noticeSource": "package",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "3fe8d55a98dbf260eace67c00cf9bc53edb46234e840098a0b93df3096b97fb6",
+          "bytes": 1078
+        }
+      ],
+      "upstreamNoticeUrl": null,
+      "distributed": false,
+      "lockPath": "node_modules/tar-fs"
+    },
+    {
+      "name": "tar-stream",
+      "version": "2.2.0",
+      "declared": "MIT",
+      "registryLicense": "MIT",
+      "registryUrl": "https://www.npmjs.com/package/tar-stream/v/2.2.0",
+      "tarball": "https://registry.npmjs.org/tar-stream/-/tar-stream-2.2.0.tgz",
+      "lockIntegrity": "sha512-ujeqbceABgwMZxEJnk2HDY2DlnUZ+9oEcb1KzTVfYHio0UE6dG71n60d8D2I4qNvleWrrXpmjpt7vZeF1LnMZQ==",
+      "publishedIntegrity": "sha512-ujeqbceABgwMZxEJnk2HDY2DlnUZ+9oEcb1KzTVfYHio0UE6dG71n60d8D2I4qNvleWrrXpmjpt7vZeF1LnMZQ==",
+      "integrityMatch": true,
+      "registryError": null,
+      "noticeSource": "package",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "3fe8d55a98dbf260eace67c00cf9bc53edb46234e840098a0b93df3096b97fb6",
+          "bytes": 1078
+        }
+      ],
+      "upstreamNoticeUrl": null,
+      "distributed": false,
+      "lockPath": "node_modules/tar-stream"
     },
     {
       "name": "tesseract.js",
@@ -4335,6 +4230,52 @@
       "lockPath": "node_modules/tinyglobby"
     },
     {
+      "name": "tldts",
+      "version": "6.1.86",
+      "declared": "MIT",
+      "registryLicense": "MIT",
+      "registryUrl": "https://www.npmjs.com/package/tldts/v/6.1.86",
+      "tarball": "https://registry.npmjs.org/tldts/-/tldts-6.1.86.tgz",
+      "lockIntegrity": "sha512-WMi/OQ2axVTf/ykqCQgXiIct+mSQDFdH2fkwhPwgEwvJ1kSzZRiinb0zF2Xb8u4+OqPChmyI6MEu4EezNJz+FQ==",
+      "publishedIntegrity": "sha512-WMi/OQ2axVTf/ykqCQgXiIct+mSQDFdH2fkwhPwgEwvJ1kSzZRiinb0zF2Xb8u4+OqPChmyI6MEu4EezNJz+FQ==",
+      "integrityMatch": true,
+      "registryError": null,
+      "noticeSource": "package",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "c64182d48160db948b6aa97a984f1a32974ce4d2053900361264cd33853796cb",
+          "bytes": 1078
+        }
+      ],
+      "upstreamNoticeUrl": null,
+      "distributed": false,
+      "lockPath": "node_modules/tldts"
+    },
+    {
+      "name": "tldts-core",
+      "version": "6.1.86",
+      "declared": "MIT",
+      "registryLicense": "MIT",
+      "registryUrl": "https://www.npmjs.com/package/tldts-core/v/6.1.86",
+      "tarball": "https://registry.npmjs.org/tldts-core/-/tldts-core-6.1.86.tgz",
+      "lockIntegrity": "sha512-Je6p7pkk+KMzMv2XXKmAE3McmolOQFdxkKw0R8EYNr7sELW46JqnNeTX8ybPiQgvg1ymCoF8LXs5fzFaZvJPTA==",
+      "publishedIntegrity": "sha512-Je6p7pkk+KMzMv2XXKmAE3McmolOQFdxkKw0R8EYNr7sELW46JqnNeTX8ybPiQgvg1ymCoF8LXs5fzFaZvJPTA==",
+      "integrityMatch": true,
+      "registryError": null,
+      "noticeSource": "package",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "c64182d48160db948b6aa97a984f1a32974ce4d2053900361264cd33853796cb",
+          "bytes": 1078
+        }
+      ],
+      "upstreamNoticeUrl": null,
+      "distributed": false,
+      "lockPath": "node_modules/tldts-core"
+    },
+    {
       "name": "to-regex-range",
       "version": "5.0.1",
       "declared": "MIT",
@@ -4359,13 +4300,13 @@
     },
     {
       "name": "tough-cookie",
-      "version": "4.1.4",
+      "version": "5.1.2",
       "declared": "BSD-3-Clause",
       "registryLicense": "BSD-3-Clause",
-      "registryUrl": "https://www.npmjs.com/package/tough-cookie/v/4.1.4",
-      "tarball": "https://registry.npmjs.org/tough-cookie/-/tough-cookie-4.1.4.tgz",
-      "lockIntegrity": "sha512-Loo5UUvLD9ScZ6jh8beX1T6sO1w2/MpCRpEP7V280GKMVUQ0Jzar2U3UJPsrdbziLEMMhu3Ujnq//rhiFuIeag==",
-      "publishedIntegrity": "sha512-Loo5UUvLD9ScZ6jh8beX1T6sO1w2/MpCRpEP7V280GKMVUQ0Jzar2U3UJPsrdbziLEMMhu3Ujnq//rhiFuIeag==",
+      "registryUrl": "https://www.npmjs.com/package/tough-cookie/v/5.1.2",
+      "tarball": "https://registry.npmjs.org/tough-cookie/-/tough-cookie-5.1.2.tgz",
+      "lockIntegrity": "sha512-FVDYdxtnj0G6Qm/DhNPSb8Ju59ULcup3tuJxkFb5K8Bv2pUXILbf0xZWU8PX8Ov19OXljbUyveOFwRMwkXzO+A==",
+      "publishedIntegrity": "sha512-FVDYdxtnj0G6Qm/DhNPSb8Ju59ULcup3tuJxkFb5K8Bv2pUXILbf0xZWU8PX8Ov19OXljbUyveOFwRMwkXzO+A==",
       "integrityMatch": true,
       "registryError": null,
       "noticeSource": "package",
@@ -4405,13 +4346,13 @@
     },
     {
       "name": "tr46",
-      "version": "3.0.0",
+      "version": "5.1.1",
       "declared": "MIT",
       "registryLicense": "MIT",
-      "registryUrl": "https://www.npmjs.com/package/tr46/v/3.0.0",
-      "tarball": "https://registry.npmjs.org/tr46/-/tr46-3.0.0.tgz",
-      "lockIntegrity": "sha512-l7FvfAHlcmulp8kr+flpQZmVwtu7nfRV7NZujtN0OqES8EL4O4e0qqzL0DC5gAvx/ZC/9lk6rhcUwYvkBnBnYA==",
-      "publishedIntegrity": "sha512-l7FvfAHlcmulp8kr+flpQZmVwtu7nfRV7NZujtN0OqES8EL4O4e0qqzL0DC5gAvx/ZC/9lk6rhcUwYvkBnBnYA==",
+      "registryUrl": "https://www.npmjs.com/package/tr46/v/5.1.1",
+      "tarball": "https://registry.npmjs.org/tr46/-/tr46-5.1.1.tgz",
+      "lockIntegrity": "sha512-hdF5ZgjTqgAntKkklYw0R03MG2x/bSzTtkxmIRw/sTNV8YXsCJ1tfLAX23lhxhHJlEf3CRCOCGGWw3vI3GaSPw==",
+      "publishedIntegrity": "sha512-hdF5ZgjTqgAntKkklYw0R03MG2x/bSzTtkxmIRw/sTNV8YXsCJ1tfLAX23lhxhHJlEf3CRCOCGGWw3vI3GaSPw==",
       "integrityMatch": true,
       "registryError": null,
       "noticeSource": "package",
@@ -4473,6 +4414,29 @@
       "lockPath": "node_modules/tslib"
     },
     {
+      "name": "tunnel-agent",
+      "version": "0.6.0",
+      "declared": "Apache-2.0",
+      "registryLicense": "Apache-2.0",
+      "registryUrl": "https://www.npmjs.com/package/tunnel-agent/v/0.6.0",
+      "tarball": "https://registry.npmjs.org/tunnel-agent/-/tunnel-agent-0.6.0.tgz",
+      "lockIntegrity": "sha512-McnNiV1l8RYeY8tBgEpuodCC1mLUdbSN+CYBL7kJsJNInOP8UjDDEwdk6Mw60vdLLrr5NHKZhMAOSrR2NZuQ+w==",
+      "publishedIntegrity": "sha512-McnNiV1l8RYeY8tBgEpuodCC1mLUdbSN+CYBL7kJsJNInOP8UjDDEwdk6Mw60vdLLrr5NHKZhMAOSrR2NZuQ+w==",
+      "integrityMatch": true,
+      "registryError": null,
+      "noticeSource": "package",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "d446a8c73d7bbe4872d6524b15ae206f9a2d7eb53f8c9cb6e6c893a43acc5276",
+          "bytes": 9140
+        }
+      ],
+      "upstreamNoticeUrl": null,
+      "distributed": false,
+      "lockPath": "node_modules/tunnel-agent"
+    },
+    {
       "name": "underscore",
       "version": "1.13.8",
       "declared": "MIT",
@@ -4517,52 +4481,6 @@
       "upstreamNoticeUrl": null,
       "distributed": false,
       "lockPath": "node_modules/undici-types"
-    },
-    {
-      "name": "universalify",
-      "version": "0.2.0",
-      "declared": "MIT",
-      "registryLicense": "MIT",
-      "registryUrl": "https://www.npmjs.com/package/universalify/v/0.2.0",
-      "tarball": "https://registry.npmjs.org/universalify/-/universalify-0.2.0.tgz",
-      "lockIntegrity": "sha512-CJ1QgKmNg3CwvAv/kOFmtnEN05f0D/cn9QntgNOQlQF9dgvVTHj3t+8JPdjqawCHk7V/KA+fbUqzZ9XWhcqPUg==",
-      "publishedIntegrity": "sha512-CJ1QgKmNg3CwvAv/kOFmtnEN05f0D/cn9QntgNOQlQF9dgvVTHj3t+8JPdjqawCHk7V/KA+fbUqzZ9XWhcqPUg==",
-      "integrityMatch": true,
-      "registryError": null,
-      "noticeSource": "package",
-      "notices": [
-        {
-          "file": "LICENSE",
-          "sha256": "3fda5977c0904e226190b4e21d64340c1731e2142d6fe5f3dee0090a216b8b63",
-          "bytes": 1100
-        }
-      ],
-      "upstreamNoticeUrl": null,
-      "distributed": false,
-      "lockPath": "node_modules/universalify"
-    },
-    {
-      "name": "url-parse",
-      "version": "1.5.10",
-      "declared": "MIT",
-      "registryLicense": "MIT",
-      "registryUrl": "https://www.npmjs.com/package/url-parse/v/1.5.10",
-      "tarball": "https://registry.npmjs.org/url-parse/-/url-parse-1.5.10.tgz",
-      "lockIntegrity": "sha512-WypcfiRhfeUP9vvF0j6rw0J3hrWrw6iZv3+22h6iRMJ/8z1Tj6XfLP4DsUix5MhMPnXpiHDoKyoZ/bdCkwBCiQ==",
-      "publishedIntegrity": "sha512-WypcfiRhfeUP9vvF0j6rw0J3hrWrw6iZv3+22h6iRMJ/8z1Tj6XfLP4DsUix5MhMPnXpiHDoKyoZ/bdCkwBCiQ==",
-      "integrityMatch": true,
-      "registryError": null,
-      "noticeSource": "package",
-      "notices": [
-        {
-          "file": "LICENSE",
-          "sha256": "3b2a6a268aa815dec121d614245e03b5c68db1f044d5b525e36db7d5dc7fb9c3",
-          "bytes": 1115
-        }
-      ],
-      "upstreamNoticeUrl": null,
-      "distributed": false,
-      "lockPath": "node_modules/url-parse"
     },
     {
       "name": "utif",
@@ -4611,37 +4529,14 @@
       "lockPath": "node_modules/util-deprecate"
     },
     {
-      "name": "w3c-hr-time",
-      "version": "1.0.2",
-      "declared": "MIT",
-      "registryLicense": "MIT",
-      "registryUrl": "https://www.npmjs.com/package/w3c-hr-time/v/1.0.2",
-      "tarball": "https://registry.npmjs.org/w3c-hr-time/-/w3c-hr-time-1.0.2.tgz",
-      "lockIntegrity": "sha512-z8P5DvDNjKDoFIHK7q8r8lackT6l+jo/Ye3HOle7l9nICP9lf1Ci25fy9vHd0JOWewkIFzXIEig3TdKT7JQ5fQ==",
-      "publishedIntegrity": "sha512-z8P5DvDNjKDoFIHK7q8r8lackT6l+jo/Ye3HOle7l9nICP9lf1Ci25fy9vHd0JOWewkIFzXIEig3TdKT7JQ5fQ==",
-      "integrityMatch": true,
-      "registryError": null,
-      "noticeSource": "package",
-      "notices": [
-        {
-          "file": "LICENSE.md",
-          "sha256": "1c84703a8ea05b5a470bd69a0cfd104809e85a3b633e06261c3d24a76f0a8d1c",
-          "bytes": 1114
-        }
-      ],
-      "upstreamNoticeUrl": null,
-      "distributed": false,
-      "lockPath": "node_modules/w3c-hr-time"
-    },
-    {
       "name": "w3c-xmlserializer",
-      "version": "3.0.0",
+      "version": "5.0.0",
       "declared": "MIT",
       "registryLicense": "MIT",
-      "registryUrl": "https://www.npmjs.com/package/w3c-xmlserializer/v/3.0.0",
-      "tarball": "https://registry.npmjs.org/w3c-xmlserializer/-/w3c-xmlserializer-3.0.0.tgz",
-      "lockIntegrity": "sha512-3WFqGEgSXIyGhOmAFtlicJNMjEps8b1MG31NCA0/vOF9+nKMUW1ckhi9cnNHmf88Rzw5V+dwIwsm2C7X8k9aQg==",
-      "publishedIntegrity": "sha512-3WFqGEgSXIyGhOmAFtlicJNMjEps8b1MG31NCA0/vOF9+nKMUW1ckhi9cnNHmf88Rzw5V+dwIwsm2C7X8k9aQg==",
+      "registryUrl": "https://www.npmjs.com/package/w3c-xmlserializer/v/5.0.0",
+      "tarball": "https://registry.npmjs.org/w3c-xmlserializer/-/w3c-xmlserializer-5.0.0.tgz",
+      "lockIntegrity": "sha512-o8qghlI8NZHU1lLPrpi2+Uq7abh4GGPpYANlalzWxyWteJOCsr/P+oPBA49TOLu5FTZO4d3F9MnWJfiMo4BkmA==",
+      "publishedIntegrity": "sha512-o8qghlI8NZHU1lLPrpi2+Uq7abh4GGPpYANlalzWxyWteJOCsr/P+oPBA49TOLu5FTZO4d3F9MnWJfiMo4BkmA==",
       "integrityMatch": true,
       "registryError": null,
       "noticeSource": "package",
@@ -4727,13 +4622,13 @@
     },
     {
       "name": "whatwg-encoding",
-      "version": "2.0.0",
+      "version": "3.1.1",
       "declared": "MIT",
       "registryLicense": "MIT",
-      "registryUrl": "https://www.npmjs.com/package/whatwg-encoding/v/2.0.0",
-      "tarball": "https://registry.npmjs.org/whatwg-encoding/-/whatwg-encoding-2.0.0.tgz",
-      "lockIntegrity": "sha512-p41ogyeMUrw3jWclHWTQg1k05DSVXPLcVxRTYsXUk+ZooOCZLcoYgPZ/HL/D/N+uQPOtcp1me1WhBEaX02mhWg==",
-      "publishedIntegrity": "sha512-p41ogyeMUrw3jWclHWTQg1k05DSVXPLcVxRTYsXUk+ZooOCZLcoYgPZ/HL/D/N+uQPOtcp1me1WhBEaX02mhWg==",
+      "registryUrl": "https://www.npmjs.com/package/whatwg-encoding/v/3.1.1",
+      "tarball": "https://registry.npmjs.org/whatwg-encoding/-/whatwg-encoding-3.1.1.tgz",
+      "lockIntegrity": "sha512-6qN4hJdMwfYBtE3YBTTHhoeuUrDBPZmbQaxWAqSALV/MeEnR5z1xd8UKud2RAkFoPkmB+hli1TZSnyi84xz1vQ==",
+      "publishedIntegrity": "sha512-6qN4hJdMwfYBtE3YBTTHhoeuUrDBPZmbQaxWAqSALV/MeEnR5z1xd8UKud2RAkFoPkmB+hli1TZSnyi84xz1vQ==",
       "integrityMatch": true,
       "registryError": null,
       "noticeSource": "package",
@@ -4750,13 +4645,13 @@
     },
     {
       "name": "whatwg-mimetype",
-      "version": "3.0.0",
+      "version": "4.0.0",
       "declared": "MIT",
       "registryLicense": "MIT",
-      "registryUrl": "https://www.npmjs.com/package/whatwg-mimetype/v/3.0.0",
-      "tarball": "https://registry.npmjs.org/whatwg-mimetype/-/whatwg-mimetype-3.0.0.tgz",
-      "lockIntegrity": "sha512-nt+N2dzIutVRxARx1nghPKGv1xHikU7HKdfafKkLNLindmPU/ch3U31NOCGGA/dmPcmb1VlofO0vnKAcsm0o/Q==",
-      "publishedIntegrity": "sha512-nt+N2dzIutVRxARx1nghPKGv1xHikU7HKdfafKkLNLindmPU/ch3U31NOCGGA/dmPcmb1VlofO0vnKAcsm0o/Q==",
+      "registryUrl": "https://www.npmjs.com/package/whatwg-mimetype/v/4.0.0",
+      "tarball": "https://registry.npmjs.org/whatwg-mimetype/-/whatwg-mimetype-4.0.0.tgz",
+      "lockIntegrity": "sha512-QaKxh0eNIi2mE9p2vEdzfagOKHCcj1pJ56EEHGQOVxp8r9/iszLUUV7v89x9O1p/T+NlTM5W7jW6+cz4Fq1YVg==",
+      "publishedIntegrity": "sha512-QaKxh0eNIi2mE9p2vEdzfagOKHCcj1pJ56EEHGQOVxp8r9/iszLUUV7v89x9O1p/T+NlTM5W7jW6+cz4Fq1YVg==",
       "integrityMatch": true,
       "registryError": null,
       "noticeSource": "package",
@@ -4773,13 +4668,13 @@
     },
     {
       "name": "whatwg-url",
-      "version": "10.0.0",
+      "version": "14.2.0",
       "declared": "MIT",
       "registryLicense": "MIT",
-      "registryUrl": "https://www.npmjs.com/package/whatwg-url/v/10.0.0",
-      "tarball": "https://registry.npmjs.org/whatwg-url/-/whatwg-url-10.0.0.tgz",
-      "lockIntegrity": "sha512-CLxxCmdUby142H5FZzn4D8ikO1cmypvXVQktsgosNy4a4BHrDHeciBBGZhb0bNoR5/MltoCatso+vFjjGx8t0w==",
-      "publishedIntegrity": "sha512-CLxxCmdUby142H5FZzn4D8ikO1cmypvXVQktsgosNy4a4BHrDHeciBBGZhb0bNoR5/MltoCatso+vFjjGx8t0w==",
+      "registryUrl": "https://www.npmjs.com/package/whatwg-url/v/14.2.0",
+      "tarball": "https://registry.npmjs.org/whatwg-url/-/whatwg-url-14.2.0.tgz",
+      "lockIntegrity": "sha512-De72GdQZzNTUBBChsXueQUnPKDkg/5A5zp7pFDuQAj5UFoENpiACU0wlCvzpAGnTkj++ihpKwKyYewn/XNUbKw==",
+      "publishedIntegrity": "sha512-De72GdQZzNTUBBChsXueQUnPKDkg/5A5zp7pFDuQAj5UFoENpiACU0wlCvzpAGnTkj++ihpKwKyYewn/XNUbKw==",
       "integrityMatch": true,
       "registryError": null,
       "noticeSource": "package",
@@ -4793,29 +4688,6 @@
       "upstreamNoticeUrl": null,
       "distributed": false,
       "lockPath": "node_modules/whatwg-url"
-    },
-    {
-      "name": "whatwg-url",
-      "version": "11.0.0",
-      "declared": "MIT",
-      "registryLicense": "MIT",
-      "registryUrl": "https://www.npmjs.com/package/whatwg-url/v/11.0.0",
-      "tarball": "https://registry.npmjs.org/whatwg-url/-/whatwg-url-11.0.0.tgz",
-      "lockIntegrity": "sha512-RKT8HExMpoYx4igMiVMY83lN6UeITKJlBQ+vR/8ZJ8OCdSiN3RwCq+9gH0+Xzj0+5IrM6i4j/6LuvzbZIQgEcQ==",
-      "publishedIntegrity": "sha512-RKT8HExMpoYx4igMiVMY83lN6UeITKJlBQ+vR/8ZJ8OCdSiN3RwCq+9gH0+Xzj0+5IrM6i4j/6LuvzbZIQgEcQ==",
-      "integrityMatch": true,
-      "registryError": null,
-      "noticeSource": "package",
-      "notices": [
-        {
-          "file": "LICENSE.txt",
-          "sha256": "db480f236292a093e77a83c35431a8496624e1e664a3547768a9ce2bdde39877",
-          "bytes": 1076
-        }
-      ],
-      "upstreamNoticeUrl": null,
-      "distributed": false,
-      "lockPath": "node_modules/data-urls/node_modules/whatwg-url"
     },
     {
       "name": "whatwg-url",
@@ -4841,50 +4713,27 @@
       "lockPath": "node_modules/node-fetch/node_modules/whatwg-url"
     },
     {
-      "name": "wmf",
+      "name": "wrappy",
       "version": "1.0.2",
-      "declared": "Apache-2.0",
-      "registryLicense": "Apache-2.0",
-      "registryUrl": "https://www.npmjs.com/package/wmf/v/1.0.2",
-      "tarball": "https://registry.npmjs.org/wmf/-/wmf-1.0.2.tgz",
-      "lockIntegrity": "sha512-/p9K7bEh0Dj6WbXg4JG0xvLQmIadrner1bi45VMJTfnbVHsc7yIajZyoSoK60/dtVBs12Fm6WkUI5/3WAVsNMw==",
-      "publishedIntegrity": "sha512-/p9K7bEh0Dj6WbXg4JG0xvLQmIadrner1bi45VMJTfnbVHsc7yIajZyoSoK60/dtVBs12Fm6WkUI5/3WAVsNMw==",
+      "declared": "ISC",
+      "registryLicense": "ISC",
+      "registryUrl": "https://www.npmjs.com/package/wrappy/v/1.0.2",
+      "tarball": "https://registry.npmjs.org/wrappy/-/wrappy-1.0.2.tgz",
+      "lockIntegrity": "sha512-l4Sp/DRseor9wL6EvV2+TuQn63dMkPjZ/sp9XkghTEbV9KlPS1xUsZ3u7/IQO4wxtcFB4bgpQPRcR3QCvezPcQ==",
+      "publishedIntegrity": "sha512-l4Sp/DRseor9wL6EvV2+TuQn63dMkPjZ/sp9XkghTEbV9KlPS1xUsZ3u7/IQO4wxtcFB4bgpQPRcR3QCvezPcQ==",
       "integrityMatch": true,
       "registryError": null,
       "noticeSource": "package",
       "notices": [
         {
           "file": "LICENSE",
-          "sha256": "f0342702eaacd07db999b0f3d581128cdae6469d728c0cbabb6882382c65133f",
-          "bytes": 11355
+          "sha256": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b",
+          "bytes": 765
         }
       ],
       "upstreamNoticeUrl": null,
       "distributed": false,
-      "lockPath": "node_modules/wmf"
-    },
-    {
-      "name": "word",
-      "version": "0.3.0",
-      "declared": "Apache-2.0",
-      "registryLicense": "Apache-2.0",
-      "registryUrl": "https://www.npmjs.com/package/word/v/0.3.0",
-      "tarball": "https://registry.npmjs.org/word/-/word-0.3.0.tgz",
-      "lockIntegrity": "sha512-OELeY0Q61OXpdUfTp+oweA/vtLVg5VDOXh+3he3PNzLGG/y0oylSOC1xRVj0+l4vQ3tj/bB1HVHv1ocXkQceFA==",
-      "publishedIntegrity": "sha512-OELeY0Q61OXpdUfTp+oweA/vtLVg5VDOXh+3he3PNzLGG/y0oylSOC1xRVj0+l4vQ3tj/bB1HVHv1ocXkQceFA==",
-      "integrityMatch": true,
-      "registryError": null,
-      "noticeSource": "package",
-      "notices": [
-        {
-          "file": "LICENSE",
-          "sha256": "f0342702eaacd07db999b0f3d581128cdae6469d728c0cbabb6882382c65133f",
-          "bytes": 11355
-        }
-      ],
-      "upstreamNoticeUrl": null,
-      "distributed": false,
-      "lockPath": "node_modules/word"
+      "lockPath": "node_modules/wrappy"
     },
     {
       "name": "ws",
@@ -4911,15 +4760,15 @@
     },
     {
       "name": "xlsx",
-      "version": "0.18.5",
+      "version": "0.20.3",
       "declared": "Apache-2.0",
-      "registryLicense": "Apache-2.0",
-      "registryUrl": "https://www.npmjs.com/package/xlsx/v/0.18.5",
-      "tarball": "https://registry.npmjs.org/xlsx/-/xlsx-0.18.5.tgz",
-      "lockIntegrity": "sha512-dmg3LCjBPHZnQp5/F/+nnTa+miPJxUXB6vtk42YjBBKayDNagxGEeIdWApkYPOf3Z3pm3k62Knjzp7lMeTEtFQ==",
-      "publishedIntegrity": "sha512-dmg3LCjBPHZnQp5/F/+nnTa+miPJxUXB6vtk42YjBBKayDNagxGEeIdWApkYPOf3Z3pm3k62Knjzp7lMeTEtFQ==",
-      "integrityMatch": true,
-      "registryError": null,
+      "registryLicense": null,
+      "registryUrl": null,
+      "tarball": null,
+      "lockIntegrity": "sha512-oLDq3jw7AcLqKWH2AhCpVTZl8mf6X2YReP+Neh0SJUzV/BdZYjth94tG5toiMB1PPrYtxOCfaoUCkvtuH+3AJA==",
+      "publishedIntegrity": null,
+      "integrityMatch": false,
+      "registryError": "HTTP 404",
       "noticeSource": "package",
       "notices": [
         {
@@ -4934,13 +4783,13 @@
     },
     {
       "name": "xml-name-validator",
-      "version": "4.0.0",
+      "version": "5.0.0",
       "declared": "Apache-2.0",
       "registryLicense": "Apache-2.0",
-      "registryUrl": "https://www.npmjs.com/package/xml-name-validator/v/4.0.0",
-      "tarball": "https://registry.npmjs.org/xml-name-validator/-/xml-name-validator-4.0.0.tgz",
-      "lockIntegrity": "sha512-ICP2e+jsHvAj2E2lIHxa5tjXRlKDJo4IdvPvCXbXQGdzSfmSpNVyIKMvoZHjDY9DP0zV17iI85o90vRFXNccRw==",
-      "publishedIntegrity": "sha512-ICP2e+jsHvAj2E2lIHxa5tjXRlKDJo4IdvPvCXbXQGdzSfmSpNVyIKMvoZHjDY9DP0zV17iI85o90vRFXNccRw==",
+      "registryUrl": "https://www.npmjs.com/package/xml-name-validator/v/5.0.0",
+      "tarball": "https://registry.npmjs.org/xml-name-validator/-/xml-name-validator-5.0.0.tgz",
+      "lockIntegrity": "sha512-EvGK8EJ3DhaHfbRlETOWAS5pO9MZITeauHKJyb8wyajUfQUenkIg2MvLDTZ4T/TgIcm3HU0TFBgWWboAZ30UHg==",
+      "publishedIntegrity": "sha512-EvGK8EJ3DhaHfbRlETOWAS5pO9MZITeauHKJyb8wyajUfQUenkIg2MvLDTZ4T/TgIcm3HU0TFBgWWboAZ30UHg==",
       "integrityMatch": true,
       "registryError": null,
       "noticeSource": "package",
