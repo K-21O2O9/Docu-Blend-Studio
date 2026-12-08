@@ -25,7 +25,8 @@ This is a release control list, not a legal opinion or certification. It applies
 - [x] Record the exact versioned jsDelivr +esm entry-response SHA-256 for PaddleOCR.js 0.4.2 (`licenses/runtime-asset-hashes.json`).
 - [ ] Capture and hash the complete resolved jsDelivr +esm transitive dependency graph for PaddleOCR.js 0.4.2.
 - [x] Record SHA-256 hashes and byte sizes for the four versioned PP-OCRv6 tiny/small detection and recognition archives (`licenses/runtime-asset-hashes.json`).
-- [ ] Extract and review each Paddle archive's internal file manifest, metadata and model provenance.
+- [x] Extract and hash the non-empty files inside all four Paddle model archives; record per-archive member counts and aggregate file-manifest hashes (`licenses/runtime-asset-hashes.json`).
+- [ ] Review the extracted model metadata, training provenance and applicable licence/NOTICE for each PP-OCRv6 model.
 - [x] Replace embedded PDF Editor CDN library tags with local vendor files matching the current package-lock versions.
 - [ ] Review generated licence texts, package versions, registry integrity, SPDX expressions and all bundled/transitive packages.
 - [ ] Review the non-npm asset register against every file actually shipped or fetched at runtime: Font Awesome, fonts, Tesseract data, AccuScan model, PaddleOCR package/models, ONNX runtime and embedded tools.
