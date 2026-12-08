@@ -6,6 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { onRequest as proxyHandler } from "./functions/api/proxy.js";
 import { onRequest as tessdataHandler } from "./functions/api/tessdata/[lang].js";
+import { onRequest as backblazeHandler } from "./functions/api/backblaze.js";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const publicDir = path.join(root, "public");
@@ -54,11 +55,28 @@ async function sendApiResponse(response, res) {
 }
 
 async function handleApi(req, res, url) {
+  let body;
+  if (req.method !== "GET" && req.method !== "HEAD") {
+    const chunks = [];
+    let size = 0;
+    for await (const chunk of req) {
+      size += chunk.length;
+      if (size > 55 * 1024 * 1024) throw new Error("Request body exceeds the 55 MiB server limit.");
+      chunks.push(chunk);
+    }
+    body = Buffer.concat(chunks);
+  }
   const request = new Request(url, {
     method: req.method,
-    headers: req.headers
+    headers: req.headers,
+    ...(body ? { body, duplex: "half" } : {})
   });
   const env = { ASSET_PROXY_ALLOWED_HOSTS: process.env.ASSET_PROXY_ALLOWED_HOSTS || "" };
+
+  if (url.pathname.startsWith("/api/cloud/")) {
+    const response = await backblazeHandler({ request, env: process.env, params: {} });
+    return sendApiResponse(response, res);
+  }
 
   if (url.pathname === "/api/proxy") {
     const response = await proxyHandler({ request, env, params: {} });
