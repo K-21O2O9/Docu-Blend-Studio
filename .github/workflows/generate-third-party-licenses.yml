@@ -1,4 +1,4 @@
-name: Generate and verify third-party licences
+name: Generate and verify Docu Blend Studio third-party licences
 
 on:
   workflow_dispatch:
@@ -23,10 +23,10 @@ jobs:
         with:
           node-version: 22
 
-      - name: Install exact project dependencies and create lockfile
-        run: npm install --no-audit --no-fund
+      - name: Install exact dependencies from the committed lockfile
+        run: npm ci --no-audit --no-fund
 
-      - name: Build PageCraft and collect installed dependency licences
+      - name: Build Docu Blend Studio and collect installed dependency licences
         run: npm run build
 
       - name: Run project checks
