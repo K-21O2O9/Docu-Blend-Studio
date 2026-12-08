@@ -9,7 +9,7 @@ try {
   });
   const imageResponse = await onRequest({
     request: new Request("https://pagecraft.test/api/proxy-image?url=" + encodeURIComponent("https://cdn.example.com/image.png")),
-    env: {}
+    env: { ASSET_PROXY_ALLOWED_HOSTS: "cdn.example.com" }
   });
   assert.equal(imageResponse.status, 200, "image-only proxy should allow a public image");
   assert.match(imageResponse.headers.get("content-type") || "", /^image\/png/i);
@@ -21,13 +21,13 @@ try {
   });
   const fontResponse = await onRequest({
     request: new Request("https://pagecraft.test/api/proxy-image?url=" + encodeURIComponent("https://cdn.example.com/font.woff2")),
-    env: {}
+    env: { ASSET_PROXY_ALLOWED_HOSTS: "cdn.example.com" }
   });
   assert.equal(fontResponse.status, 415, "image-only proxy must reject font files");
 
   const privateResponse = await onRequest({
     request: new Request("https://pagecraft.test/api/proxy-image?url=" + encodeURIComponent("http://127.0.0.1/private.png")),
-    env: {}
+    env: { ASSET_PROXY_ALLOWED_HOSTS: "cdn.example.com" }
   });
   assert.equal(privateResponse.status, 403, "image-only proxy must reject private-network targets");
 
