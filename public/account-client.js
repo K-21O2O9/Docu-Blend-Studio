@@ -5,6 +5,7 @@
   const SUPABASE_URL = String(script.dataset.supabaseUrl || "").replace(/\/+$/, "");
   const SUPABASE_KEY = String(script.dataset.supabaseKey || "");
   const BUCKET = "studio-shared";
+  const TERMS_VERSION = "2026-12-08-v1";
   const APP = script.dataset.app === "docu-blend" ? "docu-blend" : "k2-x";
   if (!SUPABASE_URL || !SUPABASE_KEY) return;
   const KEY = "k210209_studio_supabase_session_v1";
@@ -83,13 +84,19 @@
     const headers = new Headers(opts.headers || {});
     headers.set("apikey",SUPABASE_KEY);
     headers.set("Authorization","Bearer "+session.access_token);
+    const rawResponse = opts.rawResponse === true;
     if (opts.json !== undefined) { headers.set("Content-Type","application/json"); opts = {...opts,body:JSON.stringify(opts.json)}; delete opts.json; }
+    if (opts.rawResponse !== undefined) { opts = {...opts}; delete opts.rawResponse; }
     const response = await fetch(SUPABASE_URL+path,{...opts,headers,cache:"no-store"});
-    const data = await responseData(response);
     if (response.status===401 && !retried && session.refresh_token) {
       await refreshSession();
-      return api(path,opts,true);
+      return api(path,{...opts,rawResponse},true);
     }
+    if (rawResponse) {
+      if (!response.ok) throw fail(await responseData(response.clone()),response);
+      return {response,data:null};
+    }
+    const data = await responseData(response);
     if (!response.ok) throw fail(data,response);
     return {response,data};
   };
@@ -171,61 +178,245 @@
     "</section>",
     "<section class='k2id-account' data-view='account' hidden><div class='k2id-profile'><div class='k2id-avatar'>♤</div><div class='k2id-profile-copy'><strong data-email></strong><span>Verified Studio account</span></div><button class='k2id-quiet' type='button' data-action='logout'>Sign out</button></div>",
     "<section class='k2id-storage-card k2id-admin' data-admin hidden><div class='k2id-files-head'><div><span class='k2id-kicker'>STUDIO ADMINISTRATION</span><h3>Account management</h3></div><button type='button' class='k2id-quiet' data-admin-refresh>Refresh</button></div><label class='k2id-admin-search-label'>Find an account<input type='search' data-admin-search placeholder='Search by email' autocomplete='off'></label><button type='button' class='k2id-quiet' data-admin-search-button>Search accounts</button><div class='k2id-file-list' data-admin-users><div class='k2id-empty'>Loading administrator tools…</div></div><div class='k2id-admin-audit'><strong>Recent administrator activity</strong><div class='k2id-file-list' data-admin-audit></div></div></section>",
-    "<div class='k2id-storage-card'><div class='k2id-section-heading'><div><span class='k2id-kicker'>SHARED STORAGE</span><h3>Your 50 MiB allocation</h3></div><strong data-usage>0 MB / 50 MB</strong></div><div class='k2id-meter' role='progressbar' aria-label='Shared storage used' aria-valuemin='0' aria-valuemax='100' aria-valuenow='0'><span data-bar></span></div><div class='k2id-storage-foot'><span data-remaining>50 MB available</span><span>Shared by both apps</span></div><p class='k2id-storage-note'>Files are kept for seven days. Files approaching expiry are flagged here; quota is released only after storage confirms removal.</p></div>",
-    "<div class='k2id-files-head'><div><span class='k2id-kicker'>YOUR FILES</span><h3>Shared file library</h3></div><button type='button' class='k2id-quiet' data-action='refresh'>Refresh</button></div>",
+    "<div class='k2id-storage-card'><div class='k2id-section-heading'><div><span class='k2id-kicker'>SHARED STORAGE</span><h3>Your 50 MiB allocation</h3></div><strong data-usage>0 MB / 50 MB</strong></div><div class='k2id-meter' role='progressbar' aria-label='Shared storage used' aria-valuemin='0' aria-valuemax='100' aria-valuenow='0'><span data-bar></span></div><div class='k2id-storage-foot'><span data-remaining>50 MB available</span><span>Shared by both apps</span></div><p class='k2id-storage-note'>Files expire seven days after upload. Folders remain in your account until you remove them.</p></div>",
+    "<div class='k2id-files-head'><div><span class='k2id-kicker'>YOUR FILES</span><h3>Cloud library</h3></div><div class='k2id-library-actions'><button type='button' class='k2id-quiet' data-folder-create>New folder</button><button type='button' class='k2id-quiet' data-action='refresh'>Refresh</button></div></div>",
+    "<div class='k2id-library-tools'><label class='k2id-search-label'><span>Search files</span><input type='search' data-file-search placeholder='Find a document by name' autocomplete='off'></label><label class='k2id-folder-label'><span>Save uploads to</span><select data-upload-folder><option value=''>No folder</option></select></label><label class='k2id-folder-label'><span>Show</span><select data-folder-filter><option value='all'>All files</option><option value='unfiled'>Unfiled</option></select></label></div>",
     "<label class='k2id-file-label'><span class='k2id-plus'>＋</span><span><strong>Upload a file</strong><small>PDF, Office, text, CSV, JSON, PNG, JPG, WebP or GIF · max 50 MiB</small></span><input type='file' data-upload accept='.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.md,.csv,.json,.png,.jpg,.jpeg,.webp,.gif'></label>",
-    "<div class='k2id-file-list' data-files><div class='k2id-empty'>Loading your files…</div></div><div class='k2id-account-foot'>Your library is private to your account. Both Studio apps share the same allowance.</div></section></div>",
+    "<div class='k2id-file-list' data-files><div class='k2id-empty'>Loading your files…</div></div><div class='k2id-account-foot'>Private to your account · Folders do not expire · Files inside expire after seven days</div></section></div>",
     "<footer class='k2id-footer'><span>Secure account services</span><span>K210209♤ Studios</span></footer></section>"
   ].join("");
   const menuContent = document.querySelector("#left-drawer-panel > .flex-1");
   if (menuContent) {
     const accountSection = make("section",{id:"k2id-menu-section",class:"space-y-2 mt-5"});
-    accountSection.append(make("div",{class:"text-[10px] font-bold tracking-wider text-red-400/80 uppercase",text:"Account"}),launcher);
+    const cloudButton=make("button",{id:"k2id-cloud-open",type:"button",class:"w-full flex items-center gap-3 px-3.5 py-3 rounded-xl bg-neutral-900/90 border border-neutral-800 text-neutral-200 text-xs font-semibold text-left"});
+    cloudButton.innerHTML="<span class='k2id-launch-icon' aria-hidden='true'>☁</span><span>Open from cloud</span>";
+    cloudButton.addEventListener("click",()=>open(true));
+    accountSection.append(make("div",{class:"text-[10px] font-bold tracking-wider text-red-400/80 uppercase",text:"Account & files"}),cloudButton,launcher);
     menuContent.prepend(accountSection);
   }
   document.body.append(overlay);
+  const termsGate=make("div",{id:"k2id-terms-gate",class:"k2id-terms-overlay",hidden:"",role:"presentation"});
+  termsGate.innerHTML="<section class='k2id-terms-dialog' role='dialog' aria-modal='true' aria-labelledby='k2id-terms-title'><header class='k2id-terms-header'><span class='k2id-brand'>K210209 STUDIOS</span><h2 id='k2id-terms-title'>Terms and Conditions</h2><p>Review the Studio terms before accessing your account. Your decision is saved to your account and applies across Docu Blend Studio and K2-X.</p></header><iframe class='k2id-terms-frame' src='/terms.html' title='Studio Terms and Conditions'></iframe><div class='k2id-terms-error' data-terms-error role='alert' hidden></div><label class='k2id-terms-check'><input type='checkbox' data-terms-check><span>I have read and agree to the Terms and Conditions.</span></label><footer class='k2id-terms-actions'><button type='button' class='k2id-quiet danger' data-terms-decline>I do not agree</button><button type='button' class='k2id-primary' data-terms-accept disabled>I agree and continue</button></footer></section>";
+  document.body.append(termsGate);
   const notice=overlay.querySelector(".k2id-notice"), auth=overlay.querySelector("[data-view=auth]"), account=overlay.querySelector("[data-view=account]");
   let busy=false;
   let adminLiveTimer=null;
+  let folderItems=[];
+  let storedFiles=[];
+  let currentUserId="";
+  let termsMode="";
+  let termsPayload=null;
+  let termsResolver=null;
+  let termsPendingPromise=null;
+  let termsBusy=false;
   function say(msg,kind){notice.textContent=msg;notice.dataset.kind=kind||"info";notice.hidden=!msg;}
+  function showTermsGate(mode,payload){
+    if(termsPendingPromise)return termsPendingPromise;
+    termsMode=mode;termsPayload=payload||{};
+    const checkbox=termsGate.querySelector("[data-terms-check]");
+    const accept=termsGate.querySelector("[data-terms-accept]");
+    const error=termsGate.querySelector("[data-terms-error]");
+    checkbox.checked=false;accept.disabled=true;error.hidden=true;error.textContent="";
+    accept.textContent=mode==="signup"?"Agree and create account":"I agree and continue";
+    termsGate.querySelector("[data-terms-decline]").textContent=mode==="signup"?"Cancel account creation":"Decline and sign out";
+    termsGate.hidden=false;document.body.classList.add("k2id-terms-lock");
+    termsPendingPromise=new Promise(resolve=>{termsResolver=resolve;});
+    return termsPendingPromise;
+  }
+  function finishTermsGate(result){
+    termsGate.hidden=true;document.body.classList.remove("k2id-terms-lock");
+    const resolve=termsResolver;termsResolver=null;termsPendingPromise=null;termsPayload=null;termsBusy=false;
+    if(resolve)resolve(result);
+  }
+  async function acceptTermsFromGate(){
+    if(termsBusy||!termsGate.querySelector("[data-terms-check]").checked)return;
+    termsBusy=true;
+    const accept=termsGate.querySelector("[data-terms-accept]");
+    const decline=termsGate.querySelector("[data-terms-decline]");
+    const error=termsGate.querySelector("[data-terms-error]");
+    accept.disabled=true;decline.disabled=true;accept.textContent="Saving acceptance…";error.hidden=true;
+    try{
+      if(termsMode==="signup"){
+        const redirect=encodeURIComponent(location.origin);
+        const result=await authRequest("/auth/v1/signup?redirect_to="+redirect,{
+          email:termsPayload.email,
+          password:termsPayload.password,
+          data:{studio_terms_accepted:true,studio_terms_version:TERMS_VERSION}
+        });
+        finishTermsGate({accepted:true,data:result.data});
+      }else{
+        const me=termsPayload.user||(await api("/auth/v1/user")).data;
+        await api("/rest/v1/studio_terms_acceptances",{method:"POST",headers:{"Prefer":"return=minimal"},json:{
+          user_id:me.id,terms_version:TERMS_VERSION,source:"existing_account"
+        }});
+        finishTermsGate({accepted:true,user:me});
+      }
+    }catch(e){
+      termsBusy=false;accept.disabled=false;decline.disabled=false;
+      accept.textContent=termsMode==="signup"?"Agree and create account":"I agree and continue";
+      error.textContent=e.message||"Your acceptance could not be saved. Please try again.";
+      error.hidden=false;
+    }
+  }
+  async function declineTermsFromGate(){
+    if(termsBusy)return;
+    const mode=termsMode;
+    if(mode==="existing"){
+      termsBusy=true;
+      try{await api("/auth/v1/logout",{method:"POST"});}catch{}
+      clearToken();
+    }
+    finishTermsGate({accepted:false});
+    if(mode==="signup"){
+      overlay.querySelector("[data-form=register]")?.reset();
+      formShow("login");
+      say("An account cannot be created unless you accept the Terms and Conditions.","error");
+    }else{
+      showAuth("login");
+      say("You have been signed out. You must accept the Terms and Conditions to use this account.","error");
+    }
+  }
+  async function hasAcceptedTerms(userId){
+    const path="/rest/v1/studio_terms_acceptances?select=terms_version&user_id=eq."+encodeURIComponent(userId)+"&terms_version=eq."+encodeURIComponent(TERMS_VERSION);
+    const rows=(await api(path)).data||[];
+    return rows.some(row=>row.terms_version===TERMS_VERSION);
+  }
+  async function ensureTermsAccepted(user){
+    if(await hasAcceptedTerms(user.id))return true;
+    const result=await showTermsGate("existing",{user});
+    return !!result?.accepted;
+  }
+  termsGate.querySelector("[data-terms-check]").addEventListener("change",e=>{
+    termsGate.querySelector("[data-terms-accept]").disabled=!e.target.checked||termsBusy;
+  });
+  termsGate.querySelector("[data-terms-accept]").addEventListener("click",acceptTermsFromGate);
+  termsGate.querySelector("[data-terms-decline]").addEventListener("click",declineTermsFromGate);
   function formShow(name){overlay.querySelectorAll("[data-form]").forEach(f=>f.hidden=f.dataset.form!==name);overlay.querySelectorAll("[data-tab]").forEach(b=>{const on=b.dataset.tab===name;b.classList.toggle("active",on);b.setAttribute("aria-selected",String(on));});say("");}
   function showAuth(name){auth.hidden=false;account.hidden=true;formShow(name||"login");launcher.dataset.signedIn="false";}
   function busySet(value){busy=value;overlay.querySelectorAll("button[type=submit],[data-upload]").forEach(b=>b.disabled=value);}
+  function updateFolderControls(){
+    const upload=overlay.querySelector("[data-upload-folder]");
+    const filter=overlay.querySelector("[data-folder-filter]");
+    const previousUpload=upload.value,previousFilter=filter.value;
+    upload.replaceChildren(new Option("No folder",""));
+    filter.replaceChildren(new Option("All files","all"),new Option("Unfiled","unfiled"));
+    folderItems.forEach(folder=>{
+      upload.add(new Option(folder.folder_name,folder.id));
+      filter.add(new Option(folder.folder_name,folder.id));
+    });
+    upload.value=folderItems.some(folder=>folder.id===previousUpload)?previousUpload:"";
+    filter.value=previousFilter==="all"||previousFilter==="unfiled"||folderItems.some(folder=>folder.id===previousFilter)?previousFilter:"all";
+  }
   function fileList(files){
     const target=overlay.querySelector("[data-files]");target.replaceChildren();
-    if(!files.length){target.append(make("div",{class:"k2id-empty",text:"No files stored yet. Upload a file to access it from either Studio app."}));return;}
-    files.forEach(file=>{
+    const search=(overlay.querySelector("[data-file-search]")?.value||"").trim().toLowerCase();
+    const folderFilter=overlay.querySelector("[data-folder-filter]")?.value||"all";
+    const visible=files.filter(file=>{
+      const nameMatches=!search||String(file.file_name||"").toLowerCase().includes(search);
+      const folderMatches=folderFilter==="all"||(folderFilter==="unfiled"?!file.folder_id:file.folder_id===folderFilter);
+      return nameMatches&&folderMatches;
+    });
+    if(!visible.length){
+      const msg=files.length?"No files match your search or selected folder.":"No files stored yet. Upload a file or create a folder to organise your library.";
+      target.append(make("div",{class:"k2id-empty",text:msg}));return;
+    }
+    visible.forEach(file=>{
       const soon=days(file.expires_at)<=1;
       const card=make("article",{class:"k2id-file"});
       const info=make("div",{class:"k2id-file-info"});
-      info.append(make("strong",{class:"k2id-file-name",text:file.file_name}),make("span",{class:"k2id-file-meta",text:(file.app_id==="docu-blend"?"Docu Blend Studio":"K2-X")+" · "+bytes(file.size_bytes)}),make("span",{class:"k2id-expiry"+(soon?" soon":""),text:soon?"Expires within 24 hours":"Expires "+date(file.expires_at)}));
+      const folder=folderItems.find(item=>item.id===file.folder_id);
+      info.append(
+        make("strong",{class:"k2id-file-name",text:file.file_name}),
+        make("span",{class:"k2id-file-meta",text:(file.app_id==="docu-blend"?"Docu Blend Studio":"K2-X")+" · "+bytes(file.size_bytes)}),
+        make("span",{class:"k2id-file-meta",text:"Folder: "+(folder?.folder_name||"Unfiled")}),
+        make("span",{class:"k2id-expiry"+(soon?" soon":""),text:soon?"Expires within 24 hours":"Expires "+date(file.expires_at)})
+      );
+      const move=make("select",{class:"k2id-file-folder","aria-label":"Move "+file.file_name+" to a folder"});
+      move.add(new Option("Unfiled",""));
+      folderItems.forEach(item=>move.add(new Option(item.folder_name,item.id)));
+      move.value=file.folder_id||"";
+      move.addEventListener("change",()=>moveFile(file,move));
       const actions=make("div",{class:"k2id-file-actions"});
+      const openFile=make("button",{type:"button",class:"k2id-quiet",text:"Open in editor"});
+      openFile.addEventListener("click",()=>openCloudFile(file,openFile));
       const down=make("button",{type:"button",class:"k2id-quiet",text:"Download"});
       down.addEventListener("click",()=>downloadFile(file,down));
       const del=make("button",{type:"button",class:"k2id-quiet danger",text:"Delete"});
       del.addEventListener("click",()=>deleteFile(file,del));
-      actions.append(down,del);card.append(info,actions);target.append(card);
+      actions.append(openFile,down,del);card.append(info,move,actions);target.append(card);
     });
   }
   async function refresh(){
     const me=(await api("/auth/v1/user")).data;
-    const files=(await api("/rest/v1/studio_files?select=id,app_id,file_name,size_bytes,created_at,expires_at,object_path,mime_type&order=created_at.desc")).data||[];
-    const limits=(await api("/rest/v1/studio_storage_limits?select=quota_bytes&user_id=eq."+encodeURIComponent(me.id))).data||[];
-    const used=files.reduce((sum,file)=>sum+Number(file.size_bytes||0),0),quota=Number(limits[0]?.quota_bytes||52428800),percent=Math.min(100,used/quota*100);
+    currentUserId=me.id;
+    const [fileResult,limitResult,folderResult]=await Promise.all([
+      api("/rest/v1/studio_files?select=id,app_id,file_name,size_bytes,created_at,expires_at,object_path,mime_type,folder_id&order=created_at.desc"),
+      api("/rest/v1/studio_storage_limits?select=quota_bytes&user_id=eq."+encodeURIComponent(me.id)),
+      api("/rest/v1/studio_folders?select=id,folder_name,created_at&order=folder_name.asc")
+    ]);
+    storedFiles=fileResult.data||[];
+    const limits=limitResult.data||[];
+    folderItems=folderResult.data||[];
+    updateFolderControls();
+    const used=storedFiles.reduce((sum,file)=>sum+Number(file.size_bytes||0),0),quota=Number(limits[0]?.quota_bytes||52428800),percent=Math.min(100,used/quota*100);
     overlay.querySelector("[data-email]").textContent=me.email||"Signed-in account";
     const adminPanel=overlay.querySelector("[data-admin]");
-    if(adminPanel){adminPanel.hidden=(me.email||"").toLowerCase()!=="k210209.studios@gmail.com";if(!adminPanel.hidden)loadAdmin().catch(e=>say(e.message,"error"));}
+    if(adminPanel){
+      adminPanel.hidden=(me.email||"").toLowerCase()!=="k210209.studios@gmail.com";
+      if(!adminPanel.hidden){try{await loadAdmin();}catch(e){const box=overlay.querySelector("[data-admin-users]");box.replaceChildren(make("div",{class:"k2id-empty",text:"Could not refresh accounts: "+e.message}));}}
+    }
     overlay.querySelector("[data-usage]").textContent=bytes(used)+" / "+bytes(quota);
     overlay.querySelector("[data-remaining]").textContent=bytes(Math.max(0,quota-used))+" available";
     overlay.querySelector("[data-bar]").style.width=percent+"%";
     overlay.querySelector(".k2id-meter").setAttribute("aria-valuenow",String(Math.round(percent)));
-    fileList(files);auth.hidden=true;account.hidden=false;launcher.dataset.signedIn="true";
+    fileList(storedFiles);auth.hidden=true;account.hidden=false;launcher.dataset.signedIn="true";
+  }
+  async function moveFile(file,select){
+    const nextFolder=select.value||null,previous=file.folder_id||"";
+    if(previous===(nextFolder||""))return;
+    select.disabled=true;
+    try{
+      await api("/rest/v1/studio_files?id=eq."+encodeURIComponent(file.id),{method:"PATCH",json:{folder_id:nextFolder}});
+      file.folder_id=nextFolder;fileList(storedFiles);say("File moved to the selected folder.","success");
+    }catch(e){select.value=previous;say(e.message,"error");}
+    finally{select.disabled=false;}
+  }
+  async function createFolder(button){
+    const raw=prompt("Name your new folder (up to 64 characters). Folders do not expire.");
+    if(raw===null)return;
+    const name=raw.trim();
+    if(!name||name.length>64||/[\\u0000-\\u001f\\u007f]/.test(name)){say("Enter a folder name between 1 and 64 characters without control characters.","error");return;}
+    button.disabled=true;
+    try{
+      const me=(await api("/auth/v1/user")).data;
+      const result=await api("/rest/v1/studio_folders",{method:"POST",headers:{"Prefer":"return=representation"},json:{user_id:me.id,folder_name:name}});
+      await refresh();
+      const created=(result.data||[])[0];
+      if(created?.id){
+        overlay.querySelector("[data-upload-folder]").value=created.id;
+        overlay.querySelector("[data-folder-filter]").value=created.id;
+        fileList(storedFiles);
+      }
+      say("Folder created. It will remain in your account; files inside still expire after seven days.","success");
+    }catch(e){say(e.message,"error");}
+    finally{button.disabled=false;}
+  }
+  async function openCloudFile(file,button){
+    button.disabled=true;
+    try{
+      const result=await api("/storage/v1/object/authenticated/"+BUCKET+"/"+storagePath(file.object_path),{rawResponse:true});
+      const blob=await result.response.blob();
+      const cloudFile=new File([blob],file.file_name,{type:file.mime_type||blob.type||"application/octet-stream",lastModified:Date.parse(file.created_at)||Date.now()});
+      close();
+      window.dispatchEvent(new CustomEvent("docu-blend:open-cloud-file",{detail:{file:cloudFile}}));
+    }catch(e){say(e.message,"error");}
+    finally{button.disabled=false;}
   }
   const storagePath = path => path.split("/").map(encodeURIComponent).join("/");
   async function downloadFile(file,button){
     button.disabled=true;
     try{
-      const result=await api("/storage/v1/object/authenticated/"+BUCKET+"/"+storagePath(file.object_path));
+      const result=await api("/storage/v1/object/authenticated/"+BUCKET+"/"+storagePath(file.object_path),{rawResponse:true});
       const blob=await result.response.blob(),url=URL.createObjectURL(blob),a=make("a",{href:url,download:file.file_name});
       document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
     }catch(e){say(e.message,"error");}finally{button.disabled=false;}
@@ -245,24 +436,34 @@
     try{
       if(type==="register"){
         if(v.password!==v.confirm)throw new Error("The passwords do not match.");
-        const redirect=encodeURIComponent(location.origin);
-        const result=await authRequest("/auth/v1/signup?redirect_to="+redirect,{email:v.email,password:v.password});
+        const decision=await showTermsGate("signup",{email:v.email,password:v.password});
+        if(!decision?.accepted){form.reset();return;}
+        const result={data:decision.data};
         form.reset();
         if(result.data.access_token){
-          setToken(result.data);await refresh();say("Your account is ready. You are signed in.","success");
+          setToken(result.data);
+          const user=result.data.user||(await api("/auth/v1/user")).data;
+          if(!await ensureTermsAccepted(user))return;
+          await refresh();say("Your account is ready. You are signed in.","success");
         }else{
           formShow("login");say("Account created. Check your inbox for the verification link, then sign in.","success");
         }
       }else if(type==="login"){
         const data=(await authRequest("/auth/v1/token?grant_type=password",{email:v.email,password:v.password})).data;
-        setToken(data);form.reset();await refresh();say("You are signed in. Your storage is shared across both apps.","success");
+        setToken(data);form.reset();
+        const user=data.user||(await api("/auth/v1/user")).data;
+        if(!await ensureTermsAccepted(user))return;
+        await refresh();say("You are signed in. Your storage is shared across both apps.","success");
       }else if(type==="forgot"){
         await authRequest("/auth/v1/recover?redirect_to="+encodeURIComponent(location.origin),{email:v.email});
         form.reset();say("If an eligible account exists, a password-reset link will be sent.","success");
       }else if(type==="reset"){
         if(v.password!==v.confirm)throw new Error("The passwords do not match.");
         await api("/auth/v1/user",{method:"PUT",json:{password:v.password}});
-        form.reset();await refresh();say("Your password has been updated successfully.","success");
+        form.reset();
+        const user=(await api("/auth/v1/user")).data;
+        if(!await ensureTermsAccepted(user))return;
+        await refresh();say("Your password has been updated successfully.","success");
       }else if(type==="resend"){
         await authRequest("/auth/v1/resend?redirect_to="+encodeURIComponent(location.origin),{type:"signup",email:v.email});
         form.reset();say("If an unverified account exists, a new verification email will be sent.","success");
@@ -326,7 +527,8 @@
       objectPath=me.id+"/"+APP+"/"+id;
       await api("/rest/v1/studio_files",{method:"POST",headers:{"Prefer":"return=representation"},json:{
         id,user_id:me.id,app_id:APP,file_name:file.name,size_bytes:file.size,
-        mime_type:file.type||"application/octet-stream",object_path:objectPath
+        mime_type:file.type||"application/octet-stream",object_path:objectPath,
+        folder_id:overlay.querySelector("[data-upload-folder]")?.value||null
       }});
       if(file.size>6*1024*1024){
         await uploadTus(file,objectPath);
@@ -348,12 +550,20 @@
       overlay.querySelector("[data-upload]").value="";
     }
   }
-  function open(){
+  async function open(scrollToFiles=false){
     document.getElementById("btn-close-left-drawer")?.click();
     if(adminLiveTimer)clearInterval(adminLiveTimer);
     adminLiveTimer=setInterval(()=>{if(!overlay.hidden&&getToken())refresh().catch(()=>{});},15000);
     overlay.hidden=false;document.body.classList.add("k2id-lock-scroll");launcher.setAttribute("aria-expanded","true");
-    if(getToken())refresh().catch(()=>{clearToken();showAuth("login");});else showAuth("login");
+    if(getToken()){
+      try{
+        const me=(await api("/auth/v1/user")).data;
+        if(await ensureTermsAccepted(me)){
+          await refresh();
+          if(scrollToFiles)overlay.querySelector("[data-files]")?.scrollIntoView({behavior:"smooth",block:"start"});
+        }
+      }catch(e){clearToken();showAuth("login");say(e.message,"error");}
+    }else showAuth("login");
     overlay.querySelector(".k2id-close").focus({preventScroll:true});
   }
   function close(){overlay.hidden=true;if(adminLiveTimer){clearInterval(adminLiveTimer);adminLiveTimer=null;}document.body.classList.remove("k2id-lock-scroll");launcher.setAttribute("aria-expanded","false");if(launcher.isConnected)launcher.focus({preventScroll:true});}
@@ -370,8 +580,14 @@
     else if(a==="refresh"){b.disabled=true;try{await refresh();say("Your file list is up to date.","success");}catch(e){say(e.message,"error");}finally{b.disabled=false;}}
   }));
   overlay.querySelector("[data-upload]").addEventListener("change",e=>upload(e.target.files&&e.target.files[0]));
-  overlay.querySelector("[data-admin-refresh]")?.addEventListener("click",()=>loadAdmin().catch(e=>say(e.message,"error")));
-  overlay.querySelector("[data-admin-search-button]")?.addEventListener("click",()=>loadAdmin().catch(e=>say(e.message,"error")));
+  overlay.querySelector("[data-folder-create]")?.addEventListener("click",e=>createFolder(e.currentTarget));
+  overlay.querySelector("[data-file-search]")?.addEventListener("input",()=>fileList(storedFiles));
+  overlay.querySelector("[data-folder-filter]")?.addEventListener("change",()=>fileList(storedFiles));
+  overlay.querySelector("[data-admin-refresh]")?.addEventListener("click",e=>{
+    e.currentTarget.disabled=true;
+    refresh().then(()=>say("Account and file data refreshed.","success")).catch(error=>say(error.message,"error")).finally(()=>{e.currentTarget.disabled=false;});
+  });
+  overlay.querySelector("[data-admin-search-button]")?.addEventListener("click",()=>loadAdmin().then(()=>say("Account search updated.","success")).catch(e=>say(e.message,"error")));
   overlay.querySelector("[data-admin-search]")?.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();loadAdmin().catch(error=>say(error.message,"error"));}});
 
   // Consume Supabase email-link credentials once and remove them from browser history.
@@ -393,8 +609,13 @@
       showAuth("reset");
       say("Your reset link is ready. Choose a new password to continue.", "success");
     } else {
-      refresh().then(() => say("Your email has been verified. Your Studio account is ready.", "success"))
-        .catch(error => { clearToken(); showAuth("login"); say(error.message, "error"); });
+      (async()=>{
+        const me=(await api("/auth/v1/user")).data;
+        if(await ensureTermsAccepted(me)){
+          await refresh();
+          say("Your email has been verified. Your Studio account is ready.", "success");
+        }
+      })().catch(error=>{clearToken();showAuth("login");say(error.message,"error");});
     }
   } else if (redirectError) {
     history.replaceState(null, "", location.pathname + location.search);
@@ -403,5 +624,12 @@
     launcher.setAttribute("aria-expanded","true");
     showAuth("login");
     say(redirectError.replace(/\+/g, " "), "error");
+  } else if(getToken()) {
+    document.body.classList.add("k2id-lock-scroll");
+    (async()=>{
+      const me=(await api("/auth/v1/user")).data;
+      await ensureTermsAccepted(me);
+    })().catch(error=>{clearToken();showAuth("login");say(error.message,"error");})
+      .finally(()=>document.body.classList.remove("k2id-lock-scroll"));
   }
 })();
