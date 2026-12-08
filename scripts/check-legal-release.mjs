@@ -62,6 +62,8 @@ const pendingAssetStatuses = new Set([
 ]);
 for (const asset of assets) {
   if (pendingAssetStatuses.has(asset.status)) blockers.push('Runtime asset provenance remains incomplete: ' + asset.id + ' (' + asset.status + ')');
+  if (asset.file && !fs.existsSync(path.join(root, 'licenses', 'assets', asset.file))) blockers.push('Runtime asset licence text file is missing: ' + asset.id + ' (' + asset.file + ').');
+  if (asset.noticeFile && !fs.existsSync(path.join(root, 'licenses', 'assets', asset.noticeFile))) blockers.push('Runtime asset third-party notice file is missing: ' + asset.id + ' (' + asset.noticeFile + ').');
   if (asset.id === 'accuscan-model' && !/^[a-f0-9]{64}$/i.test(asset.runtimeSha256 || '')) {
     blockers.push('AccuScan runtime model SHA-256 evidence is missing.');
   }
