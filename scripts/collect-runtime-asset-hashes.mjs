@@ -2,7 +2,6 @@
 import { createHash } from "node:crypto";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
-import { gunzipSync } from "node:zlib";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import os from "node:os";
@@ -148,24 +147,17 @@ async function collectModuleGraph(rootUrl) {
 }
 
 const assets = [];
-const tesseractRevision = "b893ed3917f4eb4f3f08a79b1b58fe95097a7473";
+const tesseractRevision = "806cd9adc8c6e8abc11c782db1818c990576bebc";
 const tessdataAssets = await Promise.all(["eng", "fra", "hin", "ara", "deu", "spa"].map(async (lang) => {
   const mirrorUrl = `https://tessdata.projectnaptha.com/4.0.0/${lang}.traineddata.gz`;
-  const sourceUrl = `https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/${tesseractRevision}/${lang}.traineddata`;
+  const sourceUrl = `https://raw.githubusercontent.com/naptha/tessdata/${tesseractRevision}/4.0.0/${lang}.traineddata.gz`;
   const [mirror, source] = await Promise.all([
     fetchBytes(mirrorUrl, 45 * 1024 * 1024),
     fetchBytes(sourceUrl, 45 * 1024 * 1024)
   ]);
-  let decompressedSha256 = null;
-  let sourceMatchesMirror = false;
-  let decompressionError = null;
-  try {
-    const decompressed = gunzipSync(mirror.bytes);
-    decompressedSha256 = sha256(decompressed);
-    sourceMatchesMirror = decompressedSha256 === sha256(source.bytes);
-  } catch (error) {
-    decompressionError = error.message;
-  }
+  const decompressedSha256 = null;
+  const sourceMatchesMirror = sha256(mirror.bytes) === sha256(source.bytes);
+  const decompressionError = null;
   return {
     id: `tessdata-${lang}`,
     requestedUrl: mirrorUrl,
@@ -182,9 +174,9 @@ const tessdataAssets = await Promise.all(["eng", "fra", "hin", "ara", "deu", "sp
     decompressionError,
     licenceEvidence: {
       licence: "Apache-2.0",
-      upstreamRepository: "https://github.com/tesseract-ocr/tessdata_fast",
+      upstreamRepository: "https://github.com/naptha/tessdata",
       upstreamRevision: tesseractRevision,
-      note: "The mirror's gzip payload is decompressed and compared byte-for-byte by SHA-256 with the exact traineddata file at the pinned upstream Git revision."
+      note: "The exact gzip mirror bytes are compared byte-for-byte by SHA-256 with the corresponding gzip file at the pinned naptha/tessdata 4.0.0 Git revision."
     },
     capturedAt: new Date().toISOString()
   };
