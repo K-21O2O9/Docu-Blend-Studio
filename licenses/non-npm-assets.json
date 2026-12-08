@@ -220,21 +220,21 @@
     "proofUrl": null,
     "file": null,
     "distributed": false,
-    "note": "The previous inventory mentioned a Fabric 5.3.1 CDN fallback against a 5.3.0 lockfile pin. The current lockfile pins Fabric 7.4.0, and a source scan did not find a corresponding Fabric 5.3.1 CDN URL. Treat that earlier entry as historical until the actual deployed URLs are verified; remove unused fallback references rather than assuming they remain active.",
-    "status": "pending-exact-cdn-fallback-version-inventory"
+    "note": "The previous Fabric 5.3.1 CDN entry was not found in the current source scan. The standalone PDF Editor's PDF.js, pdf-lib, JSZip and Tesseract.js CDN script tags have been replaced with local vendor files copied from the exact package-lock versions. Re-scan all source files before release; do not infer that no other remote fallbacks exist.",
+    "status": "historical-reference-not-confirmed-in-active-source"
   },
   {
-    "id": "pdf-editor-embedded-cdn-libraries",
-    "name": "Standalone PDF Editor CDN libraries",
-    "version": "PDF.js 3.11.174; pdf-lib 1.17.1; JSZip 3.10.1; Tesseract.js 5.0.5",
+    "id": "pdf-editor-vendored-libraries",
+    "name": "PDF Editor locally vendored libraries",
+    "version": "PDF.js 4.8.69; pdf-lib 1.17.1; JSZip 3.10.1; Tesseract.js 5.1.1; Tesseract.js-core 5.1.1",
     "kind": "runtime-library-set",
-    "licence": "Mixed: Apache-2.0; MIT; MIT OR GPL-3.0-or-later",
+    "licence": "Apache-2.0; MIT; MIT; MIT; Apache-2.0 (verify exact core package metadata)",
     "copyright": "Respective upstream authors",
-    "source": "https://cdnjs.cloudflare.com",
-    "proofUrl": null,
+    "source": "package-lock.json and scripts/copy-vendor-dependencies.mjs",
+    "proofUrl": "https://github.com/K-21O2O9/Docu-Blend-Studio/blob/main/scripts/copy-vendor-dependencies.mjs",
     "file": null,
-    "distributed": false,
-    "note": "public/pdf-editor.html and its PDF.js worker load these exact versions from cdnjs at runtime. PDF.js 3.11.174 and Tesseract.js 5.0.5 do not match the current package.json/lockfile versions (pdfjs-dist 4.8.69 and tesseract.js 5.1.1). Confirm the actual CDN artifact licences, retain their exact notices and decide whether to align the HTML versions with the lockfile.",
-    "status": "pending-exact-cdn-fallback-version-inventory"
+    "distributed": true,
+    "note": "public/pdf-editor.html now loads PDF.js, pdf-lib, JSZip and Tesseract.js from /vendor paths generated from the exact package-lock versions by scripts/copy-vendor-dependencies.mjs. Their package licence texts are handled by the generated npm third-party notice inventory. Tesseract language packs remain a separate on-demand model-data asset and still require exact per-language hashes and provenance.",
+    "status": "versions-matched-to-lockfile-and-local-vendor-copy"
   }
 ]
