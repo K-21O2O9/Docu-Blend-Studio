@@ -52,7 +52,13 @@ This is a release control list, not a legal opinion or certification. It applies
 - [ ] Configure the exact-host proxy allowlist and provider-level rate limits/WAF.
 - [ ] Perform a production SSRF assessment. The current exact-host allowlist does not prove protection against DNS rebinding because DNS answers are not pinned to the socket.
 - [ ] Verify private Backblaze bucket settings, bucket-restricted application key, scheduled expiry and object deletion.
-- [ ] Verify Supabase Auth, metadata row-level policies, Edge Functions, service-role key handling and account deletion.
+- [x] Inspect Supabase public-table RLS, owner policies, private bucket state, storage-object policies and Edge Function authentication paths (8 Dec 2026); see SUPABASE_AUDIT.md.
+- [x] Remove excessive anon privileges from studio_files, preserve authenticated SELECT/INSERT/DELETE and folder-only UPDATE, and verify the grants.
+- [x] Update the signup Terms trigger to accept both v1 and v2; verify the deployed function definition.
+- [ ] Enable Supabase leaked-password protection; the security advisor currently reports it disabled.
+- [ ] Reconcile remote Supabase migration history with committed migrations; 20261208101500 was not present in the remote history listing.
+- [ ] Reconcile the live studio-admin Edge Function source with GitHub while preserving legacy Supabase Storage cleanup; verify the deployed version after deployment.
+- [ ] Verify Supabase Auth MFA/email settings, service-role key handling and end-to-end account deletion.
 - [ ] Verify Neon network/role permissions, backups, retention and owner-scoped document access.
 - [ ] Review Render logs, environment variables, deployment settings and transport security.
 - [ ] Verify K2-X AI-provider routing and ensure users receive a clear notice before sending document content to cloud AI.
