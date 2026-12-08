@@ -41,7 +41,7 @@ Supabase's security advisor reports **Leaked Password Protection Disabled**. Cur
 
 ## Migration-history drift
 
-The live schema contains the folders/Terms acceptance objects from migration 20261208101500_studio_folders_and_terms_acceptance.sql, but the Supabase migration-history listing returned during this audit did not include that version. The grant/trigger hardening was applied and then recorded in remote migration history as 20261208155514; the committed migration filename now matches that version. Reconcile the migration history with the committed repository migrations before using automated migration deployment. Do not manually insert migration-history rows without checking the Supabase migration workflow.
+The live schema contained the folders/Terms acceptance objects from migration 20261208101500_studio_folders_and_terms_acceptance.sql, but that original version was absent from the remote migration-history listing. To reconcile safely, the idempotent migration was re-applied with the v2-compatible Terms trigger and recorded as 20261208161753_reconcile_studio_folders_terms_v2; that exact migration is now committed in the repository. The grant/trigger hardening is recorded as 20261208155514_harden_studio_file_grants_and_terms_v2. The original 20261208101500 version remains absent, but its current schema/policy state is represented by the new reconciliation migration. Keep migration files and remote history aligned on future changes.
 
 ## Edge Function deployment drift
 
