@@ -187,8 +187,7 @@ Deno.serve(async (request: Request) => {
 
       // K2-X stores document content separately in Neon. Require that cleanup to
       // succeed before deleting the shared Studio identity.
-      const k2xBase = String(Deno.env.get("K2X_ACCOUNT_DELETE_URL") || "https://k2-x.onrender.com/api/admin/users").replace(/\\/+$/, "");
-      const k2xResponse = await fetch(k2xBase + "/" + encodeURIComponent(targetId) + "/data", {
+      const k2xResponse = await fetch("https://k2-x.onrender.com/api/admin/users/" + encodeURIComponent(targetId) + "/data", {
         method: "DELETE",
         headers: { Authorization: "Bearer " + token, Accept: "application/json" },
         signal: AbortSignal.timeout(30000),
@@ -199,9 +198,15 @@ Deno.serve(async (request: Request) => {
         throw new Error("K2-X data cleanup failed; the Studio account was not deleted. Retry after K2-X is available.");
       }
 
-      const { data: rows, error: listError } = await admin.from("studio_files").select("id,object_path").eq("user_id", targetId);
-      if (listError) throw listError;
-      const paths = (rows || []).map(row => row.object_path);
+      const rows: { id: string; object_path: string }[] = [];
+      for (let offset = 0; offset < 100000; offset += 1000) {
+        const { data, error } = await admin.from("studio_files")
+          .select("id,object_path").eq("user_id", targetId).range(offset, offset + 999);
+        if (error) throw error;
+        rows.push(...(data || []));
+        if (!data || data.length < 1000) break;
+      }
+      const paths = rows.map(row => row.object_path);
 
       // The account UI first removes private Backblaze B2 objects through the
       // authenticated Docu Blend server. Keep legacy Supabase Storage cleanup too.
@@ -217,10 +222,10 @@ Deno.serve(async (request: Request) => {
       }
 
       const [folderDelete, quotaDelete, termsDelete, adminAllowlistDelete] = await Promise.all([
-        admin.from("studio_folders").delete().eq("user_id", targetId),
-        admin.from("studio_storage_limits").delete().eq("user_id", targetId),
-        admin.from("studio_terms_acceptances").delete().eq("user_id", targetId),
-        targetEmail ? admin.from("studio_admins").delete().eq("email", targetEmail) : Promise.resolve({ error: null })
+        admin.from("studio_folders").delete().eq("user_id", targetId).select("id"),
+        admin.from("studio_storage_limits").delete().eq("user_id", targetId).select("user_id"),
+        admin.from("studio_terms_acceptances").delete().eq("user_id", targetId).select("terms_version"),
+        targetEmail ? admin.from("studio_admins").delete().eq("email", targetEmail).select("email") : Promise.resolve({ data: [], error: null })
       ]);
       for (const result of [folderDelete, quotaDelete, termsDelete, adminAllowlistDelete]) {
         if (result.error) throw result.error;
@@ -230,9 +235,10 @@ Deno.serve(async (request: Request) => {
       if (deleteError) throw deleteError;
       await audit("user_deleted", targetId, {
         removed_files: paths.length,
-        removed_folders: folderDelete.count ?? null,
-        removed_storage_limits: quotaDelete.count ?? null,
-        removed_terms_acceptances: termsDelete.count ?? null,
+        removed_folders: folderDelete.data?.length || 0,
+        removed_storage_limits: quotaDelete.data?.length || 0,
+        removed_terms_acceptances: termsDelete.data?.length || 0,
+        removed_admin_allowlist: adminAllowlistDelete.data?.length || 0,
         removed_k2x_documents: Number(k2xResult.documents_deleted || 0),
         removed_k2x_revisions: Number(k2xResult.revisions_deleted || 0),
         removed_k2x_jobs: Number(k2xResult.jobs_deleted || 0)
@@ -242,7 +248,10 @@ Deno.serve(async (request: Request) => {
         removed_files: paths.length,
         removed_k2x_documents: Number(k2xResult.documents_deleted || 0),
         removed_k2x_revisions: Number(k2xResult.revisions_deleted || 0),
-        removed_k2x_jobs: Number(k2xResult.jobs_deleted || 0)
+        removed_k2x_jobs: Number(k2xResult.jobs_deleted || 0),
+        removed_folders: folderDelete.data?.length || 0,
+        removed_storage_limits: quotaDelete.data?.length || 0,
+        removed_terms_acceptances: termsDelete.data?.length || 0
       }, 200, cors);
     }
     if (request.method === "GET" && resource === "audit") {
