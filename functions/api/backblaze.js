@@ -3,6 +3,7 @@ const SUPABASE_URL = (process.env.SUPABASE_URL || "https://qfkbvwtpbjqodaqlhixu.
 const SUPABASE_KEY = process.env.SUPABASE_ANON_KEY || "sb_publishable_vkfzBl6G_SCY62baatQ1ig_qb1IDnXF";
 const MAX_FILE_BYTES = 50 * 1024 * 1024;
 let authCache = null;
+let usageCache = null;
 
 const json = (data, status = 200) => new Response(JSON.stringify(data), {
   status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" }
@@ -166,17 +167,46 @@ async function removeFile(auth, path) {
 }
 
 async function listBucketUsage(auth) {
-  let startFileName, used = 0, count = 0;
-  do {
-    const result = await b2Post(auth, "b2_list_file_names", {
-      bucketId: auth.config.bucketId, maxFileCount: 1000, ...(startFileName ? { startFileName } : {})
+  // Backblaze B2 v2 returns contentLength (not size) for uploaded objects.
+  // List versions rather than only current names so hidden/older uploaded
+  // versions are included in the real bucket storage total.
+  if (usageCache && usageCache.expiresAt > Date.now()) return { ...usageCache.value };
+
+  let startFileName, startFileId, used = 0, count = 0;
+  while (true) {
+    const result = await b2Post(auth, "b2_list_file_versions", {
+      bucketId: auth.config.bucketId,
+      maxFileCount: 1000,
+      ...(startFileName ? { startFileName } : {}),
+      ...(startFileId ? { startFileId } : {})
     });
     const files = result.files || [];
-    for (const file of files) { used += Number(file.size || 0); count++; }
-    startFileName = result.nextFileName || null;
-    if (files.length < 1000) break;
-  } while (startFileName);
-  return { storage_used_bytes: used, file_count: count, updated_at: new Date().toISOString() };
+    for (const file of files) {
+      if (file.action !== "upload") continue;
+      const size = Number(file.contentLength ?? file.size ?? 0);
+      if (!Number.isFinite(size) || size < 0) continue;
+      used += size;
+      count++;
+    }
+
+    const nextFileName = result.nextFileName || null;
+    const nextFileId = result.nextFileId || null;
+    if (!nextFileName || !nextFileId) break;
+    if (nextFileName === startFileName && nextFileId === startFileId) {
+      throw Object.assign(new Error("Backblaze returned a repeated storage-list cursor."), { status: 502 });
+    }
+    startFileName = nextFileName;
+    startFileId = nextFileId;
+  }
+
+  const value = {
+    storage_used_bytes: used,
+    file_count: count,
+    stored_versions: count,
+    updated_at: new Date().toISOString()
+  };
+  usageCache = { value, expiresAt: Date.now() + 5000 };
+  return { ...value };
 }
 
 export async function onRequest({ request, env }) {
