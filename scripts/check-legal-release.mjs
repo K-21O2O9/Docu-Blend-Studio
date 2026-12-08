@@ -54,6 +54,8 @@ const pendingAssetStatuses = new Set([
   'entry-response-hash-recorded; transitive-integrity-pending',
   'archive-hashes-recorded; internal-manifest-and-metadata-review-pending',
   'archive-hashes-and-file-manifests-recorded; model-metadata-and-licence-review-pending',
+  'mirror-language-hashes-recorded; equivalence-to-pinned-source-revision-pending',
+  'entry-and-module-graph-hashes-recorded; transitive-licence-review-pending',
   'pending-paddle-esm-transitive-integrity',
   'pending-paddle-model-file-hashes'
 ]);
@@ -70,6 +72,9 @@ for (const asset of assets) {
   }
   if (asset.id === 'paddleocr-js' && !/^[a-f0-9]{64}$/i.test(asset.entryResponseSha256 || '')) {
     blockers.push('PaddleOCR.js exact ESM entry-response SHA-256 evidence is missing.');
+  }
+  if (asset.id === 'paddleocr-js' && asset.moduleGraphComplete !== true) {
+    blockers.push('PaddleOCR.js transitive ESM module graph is incomplete.');
   }
   if (asset.id === 'paddle-models') {
     for (const model of ['PP-OCRv6_tiny_det', 'PP-OCRv6_tiny_rec', 'PP-OCRv6_small_det', 'PP-OCRv6_small_rec']) {
