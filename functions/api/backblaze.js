@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 const SUPABASE_URL = (process.env.SUPABASE_URL || "https://qfkbvwtpbjqodaqlhixu.supabase.co").replace(/\/+$/, "");
 const SUPABASE_KEY = process.env.SUPABASE_ANON_KEY || "sb_publishable_vkfzBl6G_SCY62baatQ1ig_qb1IDnXF";
 const MAX_FILE_BYTES = 50 * 1024 * 1024;
@@ -10,7 +11,7 @@ const errorMessage = data => data?.message || data?.error_description || data?.c
 
 async function authenticate(request, env) {
   const url = new URL(request.url);
-  if ((url.pathname === "/api/cloud/internal-object" && request.method === "DELETE") || (url.pathname === "/api/cloud/internal-health" && request.method === "GET")) {
+  if ((url.pathname === "/api/cloud/internal-object" && request.method === "DELETE") || (url.pathname === "/api/cloud/internal-health" && request.method === "GET") || (url.pathname === "/api/cloud/internal-self-test" && request.method === "POST")) {
     const expected = String(env.B2_CLEANUP_SECRET || "");
     const supplied = String(request.headers.get("X-Cleanup-Secret") || "");
     if (expected && supplied.length === expected.length && Buffer.from(supplied).equals(Buffer.from(expected))) {
@@ -216,6 +217,32 @@ export async function onRequest({ request, env }) {
         if (files.length < 1000) break;
       } while (startFileName);
       return json({ ok: true, removed });
+    }
+    if (url.pathname === "/api/cloud/internal-self-test" && request.method === "POST") {
+      const ownerId = "00000000-0000-4000-8000-000000000000";
+      const objectPath = ownerId + "/__system_health__/" + randomUUID() + ".txt";
+      const expected = Buffer.from("K210209 Backblaze B2 connectivity self-test");
+      let uploaded = false;
+      try {
+        await upload(auth, objectPath, new Request("https://internal.invalid/upload", {
+          method: "POST",
+          headers: { "Content-Type": "text/plain; charset=utf-8", "Content-Length": String(expected.length) },
+          body: expected
+        }));
+        uploaded = true;
+        const downloadUrl = auth.downloadUrl + "/file/" + encodeURIComponent(auth.config.bucketName) + "/" +
+          objectPath.split("/").map(encodeURIComponent).join("/");
+        const downloaded = await fetch(downloadUrl, { headers: { Authorization: auth.authorizationToken }, cache: "no-store" });
+        if (!downloaded.ok) throw Object.assign(new Error("Temporary test object could not be downloaded."), { status: 502 });
+        const actual = Buffer.from(await downloaded.arrayBuffer());
+        if (!actual.equals(expected)) throw Object.assign(new Error("Downloaded test object did not match the uploaded content."), { status: 502 });
+        await removeFile(auth, objectPath);
+        uploaded = false;
+        return json({ ok: true, upload: true, private_download: true, version_deletion: true, test_object_removed: true });
+      } catch (error) {
+        if (uploaded) await removeFile(auth, objectPath).catch(cleanupError => console.error("[B2 self-test] Cleanup failed", cleanupError));
+        throw error;
+      }
     }
     if (url.pathname === "/api/cloud/internal-health" && request.method === "GET") {
       const probe = await b2Post(auth, "b2_list_file_names", { bucketId: auth.config.bucketId, maxFileCount: 1 });
