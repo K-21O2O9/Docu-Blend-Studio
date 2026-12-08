@@ -304,7 +304,7 @@
     "proofUrl": "https://raw.githubusercontent.com/PaddlePaddle/PaddleOCR/5cf92330404ea5860077b488557bdce2268e980e/LICENSE",
     "file": "paddle-models-Apache-2.0.txt",
     "distributed": false,
-    "note": "The application downloads PP-OCRv6_tiny_det, PP-OCRv6_tiny_rec, PP-OCRv6_small_det and PP-OCRv6_small_rec archives from the versioned paddle3.0.0 official inference-model path. The unpinned Hugging Face main-branch fallback has been removed. Exact archive SHA-256 values and per-model manifest/metadata are still required before the model files can be marked verified. The proof-register SHA-256 is only the retained Apache-2.0 licence-text hash, not a model archive hash. SHA-256 and byte sizes for all four downloaded versioned PP-OCRv6 archives are recorded in runtimeArchiveHashes and licenses/runtime-asset-hashes.json. Archive-internal file manifests and metadata remain to be inspected.",
+    "note": "The official PaddleOCR project repository states that the project is released under Apache-2.0. The four exact PP-OCRv6 hosted archives contain the ONNX model and inference.yml files, but no separate LICENSE or NOTICE file; the project-level licence statement alone does not conclusively establish the licence grant for these separately hosted weights. All four archive SHA-256 values, per-file manifests and exact inference.yml metadata hashes/text are recorded in runtimeArchiveHashes and licenses/runtime-asset-hashes.json. The training/conversion provenance and explicit model-weight licence grant must be confirmed with the rights holder before release. The unpinned Hugging Face main-branch fallback has been removed.",
     "status": "archive-hashes-and-file-manifests-and-model-metadata-recorded; training-provenance-and-licence-review-pending",
     "runtimeArchiveHashes": {
       "PP-OCRv6_tiny_det": {
@@ -347,7 +347,8 @@
         "metadataFile": "PP-OCRv6_small_rec_onnx_infer/inference.yml",
         "metadataSha256": "ab078671bb49f06228eadccd34f1bb501e157f7a047095ffb943ba81512c77d1"
       }
-    }
+    },
+    "licenceEvidenceScope": "PaddleOCR project-level Apache-2.0 only; the four hosted model-weight archives do not contain a separate model-specific LICENSE/NOTICE, and an artifact-specific grant has not been independently confirmed."
   },
   {
     "id": "pdf-editor-vendored-libraries",
