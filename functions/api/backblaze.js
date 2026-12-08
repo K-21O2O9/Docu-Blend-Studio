@@ -62,10 +62,19 @@ async function authorize(env) {
     throw Object.assign(new Error("The Backblaze application key is restricted to a different bucket. Check B2_BUCKET_ID."), { status: 403 });
   }
   const capabilities = new Set(data.allowed?.capabilities || []);
-  const required = ["listFiles", "readFiles", "writeFiles", "deleteFiles"];
+  const required = ["listBuckets", "listFiles", "readFiles", "writeFiles", "deleteFiles"];
   const missing = required.filter(capability => !capabilities.has(capability));
   if (missing.length) {
-    throw Object.assign(new Error("Backblaze application key is missing required capabilities: " + missing.join(", ") + ". Create a bucket-restricted key with listFiles, readFiles, writeFiles and deleteFiles."), { status: 403 });
+    throw Object.assign(new Error("Backblaze application key is missing required capabilities: " + missing.join(", ") + ". Create a bucket-restricted key with listBuckets, listFiles, readFiles, writeFiles and deleteFiles."), { status: 403 });
+  }
+  const elevatedCapabilities = [...capabilities].filter(capability =>
+    /^(writeKeys|deleteKeys|writeBuckets|deleteBuckets|bypassGovernance|writeBucket|deleteBucket|writeFileRetention|writeFileLegalHold|shareFiles)/i.test(capability)
+  );
+  const securityWarnings = [];
+  if (!data.allowed?.bucketId) securityWarnings.push("The configured Backblaze key is account-wide; restrict it to the configured bucket.");
+  if (elevatedCapabilities.length) securityWarnings.push("The configured Backblaze key has elevated capabilities: " + elevatedCapabilities.join(", "));
+  if (String(env.B2_REQUIRE_BUCKET_SCOPED_KEY || "").toLowerCase() === "true" && data.allowed?.bucketId !== c.bucketId) {
+    throw Object.assign(new Error("B2_REQUIRE_BUCKET_SCOPED_KEY is enabled, but the application key is not restricted to the configured bucket."), { status: 403 });
   }
   const baseAuth = { apiUrl: data.apiUrl, downloadUrl: data.downloadUrl, authorizationToken: data.authorizationToken };
   const bucketList = await b2Post(baseAuth, "b2_list_buckets", { accountId: data.accountId, bucketId: c.bucketId });
@@ -79,6 +88,8 @@ async function authorize(env) {
   authCache = {
     ...baseAuth,
     capabilities: data.allowed?.capabilities || [],
+    securityWarnings,
+    keyScope: data.allowed?.bucketId === c.bucketId ? "bucket" : "account",
     expiresAt: Date.now() + 20 * 60 * 60 * 1000,
     config: { ...c, bucketName: bucket.bucketName }
   };
@@ -302,6 +313,8 @@ export async function onRequest({ request, env }) {
         ok: true,
         bucket_name: auth.config.bucketName,
         capabilities: auth.capabilities || [],
+        key_scope: auth.keyScope || "unknown",
+        security_warnings: auth.securityWarnings || [],
         api_reachable: true,
         list_permission: Array.isArray(probe.files)
       });
