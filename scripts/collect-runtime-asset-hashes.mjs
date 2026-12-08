@@ -51,7 +51,7 @@ async function collectPaddleArchive(model) {
       const bytes = Buffer.isBuffer(extracted.stdout) ? extracted.stdout : Buffer.from(extracted.stdout);
       if (!bytes.length) continue;
       const fileRecord = { path: member, bytes: bytes.length, sha256: sha256(bytes) };
-      if (/\\.(yml|yaml)$/i.test(member)) fileRecord.metadataText = bytes.toString("utf8");
+      if (/\.(yml|yaml)$/i.test(member)) fileRecord.metadataText = bytes.toString("utf8");
       files.push(fileRecord);
     }
     const sorted = files.slice().sort((a,b) => a.path.localeCompare(b.path));
@@ -258,6 +258,23 @@ if (paddleJs && paddleEntryEvidence) {
   paddleJs.status = paddleGraph?.complete === true
     ? "entry-and-module-graph-hashes-recorded; transitive-licence-evidence-recorded; operator-review-pending"
     : "entry-response-hash-recorded; transitive-integrity-pending";
+}
+const paddleDependencyIds = ["paddleocr-opencv-js", "paddleocr-clipper-lib", "paddleocr-js-yaml", "paddleocr-onnxruntime-web"];
+for (const dependencyId of paddleDependencyIds) {
+  const dependency = registry.find((asset) => asset.id === dependencyId);
+  const module = paddleGraph?.modules?.find((item) => item.resolvedUrl === dependency?.runtimeUrl);
+  if (dependency && module) {
+    dependency.runtimeSha256 = module.sha256;
+    dependency.runtimeBytes = module.bytes;
+    dependency.status = "runtime-module-hash-and-upstream-licence-text-recorded";
+  }
+}
+if (paddleJs) {
+  paddleJs.transitiveDependencies = registry.filter((asset) => paddleDependencyIds.includes(asset.id))
+    .map((asset) => ({
+      id: asset.id, name: asset.name, version: asset.version, licence: asset.licence,
+      runtimeSha256: asset.runtimeSha256, licenceFile: asset.file
+    }));
 }
 const paddleModels = registry.find((asset) => asset.id === "paddle-models");
 if (paddleModels) {
