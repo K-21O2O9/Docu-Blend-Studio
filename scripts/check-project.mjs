@@ -258,8 +258,8 @@ for (const token of pptxImageChecks) {
 }
 
 
-if (!html.includes("const deltaImage=actualImages.find(o=>/^PageCraft Edited Elements - Slide /i.test(String(o.name||'')))") ||
-    !html.includes("PageCraft visual edit layer by name") ||
+if (!html.includes("const deltaImage=actualImages.find(o=>/^Docu Blend Studio Edited Elements - Slide /i.test(String(o.name||'')))") ||
+    !html.includes("Docu Blend Studio visual edit layer by name") ||
     !html.includes("if(!hasVisualDelta){")) {
   throw new Error("PPTX round-trip validation must identify composed visual edit layers while keeping importer-only mismatches non-fatal.");
 }
