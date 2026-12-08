@@ -89,7 +89,7 @@ function validateTarget(raw, allowlist) {
   try { target = new URL(raw); }
   catch { throw proxyError('Invalid target URL.'); }
 
-  if (!['http:', 'https:'].includes(target.protocol)) throw proxyError('Only HTTP and HTTPS asset URLs are supported.', 403);
+  if (target.protocol !== 'https:') throw proxyError('Only HTTPS asset URLs are supported.', 403);
   if (target.username || target.password) throw proxyError('URLs containing credentials are blocked.', 403);
   if (target.port && !((target.protocol === 'http:' && target.port === '80') || (target.protocol === 'https:' && target.port === '443'))) {
     throw proxyError('Non-standard destination ports are blocked.', 403);
