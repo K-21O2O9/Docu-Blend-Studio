@@ -145,6 +145,29 @@ export async function onRequest({ request, env }) {
       await removeFile(auth, path);
       return json({ ok: true });
     }
+    if (url.pathname === "/api/cloud/admin-user" && request.method === "DELETE") {
+      if (String(user.email || "").toLowerCase() !== "k210209.studios@gmail.com") {
+        throw Object.assign(new Error("Administrator access required."), { status: 403 });
+      }
+      const targetId = String(url.searchParams.get("user_id") || "");
+      if (!/^[0-9a-f-]{20,64}$/i.test(targetId)) throw Object.assign(new Error("Invalid account ID."), { status: 400 });
+      let startFileName;
+      let removed = 0;
+      do {
+        const result = await b2Post(auth, "b2_list_file_names", {
+          bucketId: auth.config.bucketId, prefix: targetId + "/", maxFileCount: 1000,
+          ...(startFileName ? { startFileName } : {})
+        });
+        const files = result.files || [];
+        for (const file of files) {
+          await b2Post(auth, "b2_delete_file_version", { fileId: file.fileId, fileName: file.fileName });
+          removed++;
+        }
+        startFileName = result.nextFileName || null;
+        if (files.length < 1000) break;
+      } while (startFileName);
+      return json({ ok: true, removed });
+    }
     if (url.pathname === "/api/cloud/stats" && request.method === "GET") {
       const usage = await listBucketUsage(auth);
       return json({ ...usage, total_storage_bytes: env.B2_TOTAL_CAPACITY_BYTES ? Number(env.B2_TOTAL_CAPACITY_BYTES) : null });
