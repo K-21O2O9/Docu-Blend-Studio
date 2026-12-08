@@ -104,7 +104,7 @@ for (const token of progressPanelChecks) {
 const pptxRecoveryChecks = [
   "const isPptxBlob=String(blob.type||'').split(';')[0].toLowerCase()",
   "if(!isPptxBlob)",
-  "const approved=confirm('PageCraft could not complete the source-preserving PowerPoint export:",
+  "const approved=confirm('Docu Blend Studio could not complete the source-preserving PowerPoint export:",
   "const rebuilt=await makePPTX(c.slides||[],c.slideSettings||{})",
   "mergePptxSlidesPreservingSource(c.pptxBuffer,rebuilt)",
   "A standalone compatibility deck was generated.",
@@ -504,4 +504,4 @@ if (!html.includes("const partTextCache=new Map(),slideParts=[]")) {
   throw new Error("Package part text must be cached across the validation pass.");
 }
 
-console.log("PageCraft source checks passed.");
+console.log("Docu Blend Studio source checks passed.");
