@@ -224,16 +224,20 @@ export async function onRequest({ request, env }) {
       const expected = Buffer.from("K210209 Backblaze B2 connectivity self-test");
       let uploaded = false;
       try {
-        await upload(auth, objectPath, new Request("https://internal.invalid/upload", {
+        const uploadResult = await upload(auth, objectPath, new Request("https://internal.invalid/upload", {
           method: "POST",
           headers: { "Content-Type": "text/plain; charset=utf-8", "Content-Length": String(expected.length) },
           body: expected
         }));
         uploaded = true;
+        const storedName = uploadResult.fileName || objectPath;
         const downloadUrl = auth.downloadUrl + "/file/" + encodeURIComponent(auth.config.bucketName) + "/" +
-          objectPath.split("/").map(encodeURIComponent).join("/");
+          storedName.split("/").map(encodeURIComponent).join("/");
         const downloaded = await fetch(downloadUrl, { headers: { Authorization: auth.authorizationToken }, cache: "no-store" });
-        if (!downloaded.ok) throw Object.assign(new Error("Temporary test object could not be downloaded."), { status: 502 });
+        if (!downloaded.ok) {
+          const detail = (await downloaded.text().catch(() => "")).slice(0, 240);
+          throw Object.assign(new Error("Temporary test download failed with HTTP " + downloaded.status + (detail ? ": " + detail : "")), { status: 502 });
+        }
         const actual = Buffer.from(await downloaded.arrayBuffer());
         if (!actual.equals(expected)) throw Object.assign(new Error("Downloaded test object did not match the uploaded content."), { status: 502 });
         await removeFile(auth, objectPath);
