@@ -73,7 +73,7 @@ A migration was applied and committed as `supabase/migrations/20261208163930_ext
 
 ## Backblaze key scope finding
 
-The successful live B2 health response reported capabilities beyond the minimum needed for file operations, including account/bucket/key management and governance-bypass capabilities (`deleteBuckets`, `writeKeys`, `bypassGovernance`). This indicates the configured application key is over-privileged for the service. Replace it in Render with a bucket-restricted key scoped to `Docu-Blend-Studio-Database` and only `listFiles`, `readFiles`, `writeFiles`, `deleteFiles`; verify health and the upload/private-download/version-delete self-test with the new key, then revoke the old key. The actual key value is not included here.
+The successful live B2 health response reported capabilities beyond the minimum needed for file operations, including account/bucket/key management and governance-bypass capabilities (`deleteBuckets`, `writeKeys`, `bypassGovernance`). This indicates the configured application key is over-privileged for the service. Replace it in Render with a bucket-restricted key scoped to `Docu-Blend-Studio-Database` and only the file-operation capabilities the code requires (`listBuckets`, `listFiles`, `readFiles`, `writeFiles`, `deleteFiles`); do not grant bucket/key management or governance-bypass permissions; verify health and the upload/private-download/version-delete self-test with the new key, then revoke the old key. The actual key value is not included here.
 
 ## Verified after timeout change
 
