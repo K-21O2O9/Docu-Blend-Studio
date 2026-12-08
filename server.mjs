@@ -71,7 +71,7 @@ async function handleApi(req, res, url) {
     headers: req.headers,
     ...(body ? { body, duplex: "half" } : {})
   });
-  const env = { ASSET_PROXY_ALLOWED_HOSTS: process.env.ASSET_PROXY_ALLOWED_HOSTS || "" };
+  const env = { ASSET_PROXY_ALLOWED_HOSTS: process.env.ASSET_PROXY_ALLOWED_HOSTS || "", ASSET_PROXY_ALLOWED_ORIGINS: process.env.ASSET_PROXY_ALLOWED_ORIGINS || "", TESSDATA_ALLOWED_ORIGINS: process.env.TESSDATA_ALLOWED_ORIGINS || "" };
 
   if (url.pathname.startsWith("/api/cloud/")) {
     const response = await backblazeHandler({ request, env: process.env, params: {} });
@@ -113,7 +113,7 @@ const server = createServer(async (req, res) => {
         "Cache-Control": "no-store",
         "X-Content-Type-Options": "nosniff"
       });
-      return res.end(JSON.stringify({ status: ready ? "ok" : "degraded", service: "pagecraft", staticAssets: ready }));
+      return res.end(JSON.stringify({ status: ready ? "ok" : "degraded", service: "docu-blend-studio", staticAssets: ready }));
     }
 
     if (url.pathname.startsWith("/api/")) {
@@ -136,13 +136,16 @@ const server = createServer(async (req, res) => {
 
     const headers = {
       "Content-Type": mimeTypes[path.extname(filePath).toLowerCase()] || "application/octet-stream",
-      "X-Content-Type-Options": "nosniff"
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+      "Permissions-Policy": "camera=(), microphone=(), geolocation=()"
     };
+    if (req.headers["x-forwarded-proto"] === "https") headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains";
     res.writeHead(200, headers);
     if (req.method === "HEAD") return res.end();
     createReadStream(filePath).pipe(res);
   } catch (error) {
-    console.error("PageCraft request failed:", error);
+    console.error("Docu Blend Studio request failed:", error);
     if (!res.headersSent) res.writeHead(500, { "Content-Type": "text/plain; charset=utf-8" });
     res.end("Internal server error");
   }
@@ -151,5 +154,5 @@ const server = createServer(async (req, res) => {
 server.listen(port, host, () => {
   const address = server.address();
   const activePort = typeof address === "object" && address ? address.port : port;
-  console.log(`PageCraft is running at http://${host}:${activePort}`);
+  console.log(`Docu Blend Studio is running at http://${host}:${activePort}`);
 });
