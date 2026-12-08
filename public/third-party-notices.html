@@ -12,26 +12,22 @@
 <p class="meta">Docu Blend Studio · Review date 8 December 2026 · Contact: <a href="mailto:k210209.studios@gmail.com">k210209.studios@gmail.com</a></p>
 <div class="notice"><strong>Inventory, not certification.</strong> This page records third-party components identified in the repository. A package's declared licence, a generated notice or a URL does not by itself prove every runtime asset is licensed for redistribution or rehosting. The exact production build and runtime-fetched assets must be reviewed before public release.</div>
 <h2>Package licence records</h2>
-<p>The current repository report records 219 installed npm package instances with collected licence texts. Re-check the exact build using <code>npm ci</code>, <code>npm run licenses</code>, <code>npm run licenses:verify</code> and <code>npm run build</code>. Review the generated <a href="/third-party-licenses.html">licence texts</a> and <a href="/license-proof.html">verification evidence</a> for every release.</p>
-<h2>Key direct dependencies</h2>
-<ul>
-<li><strong>Font Awesome Free 6.4.0:</strong> MIT code, CC BY 4.0 icons and OFL 1.1 fonts; preserve each applicable attribution and licence notice.</li>
-<li><strong>downloadjs 1.4.7, Fabric.js 5.3.0, pdf-lib 1.17.1, PptxGenJS 4.0.0 and UTIF 3.1.0:</strong> declared MIT licences.</li>
-<li><strong>JSZip 3.10.1:</strong> dual-licensed MIT OR GPL-3.0-or-later; the repository records the MIT option.</li>
-<li><strong>Mammoth 1.8.0:</strong> BSD-2-Clause.</li>
-<li><strong>PDF.js 3.11.174, Tesseract.js 5.1.1 and Tesseract.js Core 5.1.1:</strong> Apache-2.0.</li>
-<li><strong>ONNX Runtime Web 1.31.1:</strong> declared MIT; review notices for code bundled in the shipped output.</li>
-<li><strong>SheetJS xlsx 0.18.5:</strong> the npm release is recorded as Apache-2.0; inspect the exact source/distribution terms.</li>
-</ul>
+<p>Use the generated <a href="/third-party-licenses.html">licence texts</a> and <a href="/license-proof.html">verification register</a> as the source of truth for the exact build. Hand-maintained package counts and version lists have intentionally been removed because they became stale relative to the lockfile. The register is regenerated during the build from the installed package tree and lockfile.</p>
+<h2>Key direct dependencies and source of truth</h2>
+<p>Exact versions are maintained in <code>package.json</code> and <code>package-lock.json</code>, not duplicated in this page. The generated verification register lists the exact installed version, declared licence, notice-file hash and integrity evidence for each package instance. For JSZip, review the selected MIT option of its dual-licence expression and preserve the applicable notice.</p>
 <h2>Non-npm assets</h2>
 <ul>
-<li>Font Awesome icons (CC BY 4.0), webfonts (OFL 1.1) and code (MIT).</li>
-<li>Inter, JetBrains Mono, Space Grotesk, Plus Jakarta Sans and handwriting font families, recorded as OFL 1.1 in the asset register.</li>
-<li>Tesseract OCR language data, AccuScan model files, PaddleOCR.js and PP-OCR models. Verify the exact model versions and files; a loader package's licence does not automatically license model weights.</li>
-<li>Google Fonts, jsDelivr, unpkg, cdnjs, GitHub raw content, Paddle model hosting and Hugging Face may be contacted depending on feature and asset selection.</li>
+<li><strong>Font Awesome Free icons:</strong> CC BY 4.0. Attribution to Fonticons, Inc. and a link to the licence must remain visible.</li>
+<li><strong>Font Awesome Free webfonts:</strong> SIL OFL 1.1. Preserve the OFL text and reserved-font-name conditions. Font Awesome source code is separately MIT-licensed.</li>
+<li><strong>Google Fonts:</strong> the listed families are recorded under OFL 1.1. Exact runtime-served font bytes may vary by request and should not be represented as a pinned local binary.</li>
+<li><strong>Tesseract OCR language data:</strong> recorded as Apache-2.0. Pin and hash each runtime language pack and verify its actual source.</li>
+<li><strong>AccuScan model:</strong> upstream project claims MIT, but the application currently references a mutable branch. Exact model revision and hash remain unverified.</li>
+<li><strong>PaddleOCR.js and PP-OCR models:</strong> upstream project records Apache-2.0. Verify the exact package artifact and each model/checkpoint revision separately.</li>
+<li><strong>CDN fallbacks:</strong> each fallback must use the exact version and licence of the referenced component.</li>
 </ul>
-<h2>Permissions</h2>
-<p>No new individual rights-holder permission has been obtained by this repository update. If an image, model, font, icon or embedded tool is not covered by an adequate licence, pause its use until written permission from the actual rights holder is documented or replace it with a properly licensed asset. Keep the licence text, source URL, version, hash and permission scope.</p>
+<p>Depending on features used, the application may contact Google Fonts, jsDelivr, unpkg, cdnjs, GitHub raw content, Paddle model hosting and Hugging Face. A loader's licence does not automatically license the model weights it downloads.</p>
+<h2>Permissions and unresolved evidence</h2>
+<p>No new individual rights-holder permission has been obtained by this repository update. If an image, model, font, icon or embedded tool is not covered by an adequate licence, pause its use until written permission from the actual rights holder is documented or replace it with a properly licensed asset. Keep the exact source URL, version, immutable revision, hash and permission scope.</p>
 <p>See <a href="https://github.com/K-21O2O9/Docu-Blend-Studio/blob/main/THIRD_PARTY_NOTICES.md">the detailed repository notice</a> and <a href="https://spdx.org/licenses/">SPDX licence list</a>.</p>
 <footer class="meta">Third-party materials remain the property of their respective rights holders. This notice is not a blanket grant or legal opinion.</footer>
 </main></body></html>
