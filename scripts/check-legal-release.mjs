@@ -42,7 +42,10 @@ const pendingAssetStatuses = new Set([
   'pending-immutable-model-revision-and-hash',
   'pending-exact-package-artifact-licence-and-integrity',
   'pending-exact-model-checkpoint-revision-and-hash',
-  'pending-exact-cdn-fallback-version-inventory'
+  'pending-exact-cdn-fallback-version-inventory',
+  'pending-model-file-sha256',
+  'pending-paddle-esm-transitive-integrity',
+  'pending-paddle-model-file-hashes'
 ]);
 for (const asset of assets) {
   if (pendingAssetStatuses.has(asset.status)) blockers.push('Runtime asset provenance remains incomplete: ' + asset.id + ' (' + asset.status + ')');
