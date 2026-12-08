@@ -57,7 +57,6 @@ const pendingAssetStatuses = new Set([
   'archive-hashes-and-file-manifests-and-model-metadata-recorded; training-provenance-and-licence-review-pending',
   'mirror-language-hashes-recorded; equivalence-to-pinned-source-revision-pending',
   'entry-and-module-graph-hashes-recorded; transitive-licence-review-pending',
-  'entry-and-module-graph-hashes-recorded; transitive-licence-evidence-recorded; operator-review-pending',
   'pending-paddle-esm-transitive-integrity',
   'pending-paddle-model-file-hashes'
 ]);
