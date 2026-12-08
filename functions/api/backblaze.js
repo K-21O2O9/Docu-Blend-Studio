@@ -1,0 +1,156 @@
+const SUPABASE_URL = (process.env.SUPABASE_URL || "https://qfkbvwtpbjqodaqlhixu.supabase.co").replace(/\/+$/, "");
+const SUPABASE_KEY = process.env.SUPABASE_ANON_KEY || "sb_publishable_vkfzBl6G_SCY62baatQ1ig_qb1IDnXF";
+const MAX_FILE_BYTES = 50 * 1024 * 1024;
+let authCache = null;
+
+const json = (data, status = 200) => new Response(JSON.stringify(data), {
+  status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" }
+});
+const errorMessage = data => data?.message || data?.error_description || data?.code || "Backblaze request failed";
+
+async function authenticate(request) {
+  const token = (request.headers.get("Authorization") || "").match(/^Bearer\s+(.+)$/i)?.[1];
+  if (!token) throw Object.assign(new Error("Sign in is required."), { status: 401 });
+  const response = await fetch(SUPABASE_URL + "/auth/v1/user", {
+    headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + token }, cache: "no-store"
+  });
+  const user = await response.json().catch(() => ({}));
+  if (!response.ok || !user.id) throw Object.assign(new Error("Your Studio session is invalid or expired. Please sign in again."), { status: 401 });
+  return user;
+}
+
+function config(env) {
+  const keyId = env.B2_KEY_ID, applicationKey = env.B2_APPLICATION_KEY;
+  const bucketId = env.B2_BUCKET_ID || "67e85abad9265641af200813";
+  const bucketName = env.B2_BUCKET_NAME || "Docu-Blend-Studio-Database";
+  if (!keyId || !applicationKey || !bucketId || !bucketName) {
+    throw Object.assign(new Error("Backblaze is not fully configured. Check B2_KEY_ID, B2_APPLICATION_KEY, B2_BUCKET_ID and B2_BUCKET_NAME in Render."), { status: 503 });
+  }
+  return { keyId, applicationKey, bucketId, bucketName };
+}
+
+async function authorize(env) {
+  const c = config(env);
+  if (authCache && authCache.expiresAt > Date.now() + 60000) return { ...authCache, config: c };
+  const basic = Buffer.from(c.keyId + ":" + c.applicationKey).toString("base64");
+  const response = await fetch("https://api.backblazeb2.com/b2api/v2/b2_authorize_account", {
+    headers: { Authorization: "Basic " + basic }, cache: "no-store"
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw Object.assign(new Error(errorMessage(data)), { status: response.status });
+  if (data.allowed?.bucketId && data.allowed.bucketId !== c.bucketId) {
+    throw Object.assign(new Error("The Backblaze application key is restricted to a different bucket. Check B2_BUCKET_ID."), { status: 403 });
+  }
+  authCache = { apiUrl: data.apiUrl, downloadUrl: data.downloadUrl, authorizationToken: data.authorizationToken, expiresAt: Date.now() + 20 * 60 * 60 * 1000, config: c };
+  return authCache;
+}
+
+async function b2Post(auth, action, payload) {
+  const response = await fetch(auth.apiUrl + "/b2api/v2/" + action, {
+    method: "POST", headers: { Authorization: auth.authorizationToken, "Content-Type": "application/json" },
+    body: JSON.stringify(payload), cache: "no-store"
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw Object.assign(new Error(errorMessage(data)), { status: response.status });
+  return data;
+}
+
+function safePath(value, userId) {
+  const path = String(value || "");
+  if (!path || path.length > 1024 || path.startsWith("/") || path.includes("\\") ||
+      path.split("/").some(part => !part || part === "." || part === "..") ||
+      !path.startsWith(userId + "/")) {
+    throw Object.assign(new Error("Invalid file path or access denied."), { status: 403 });
+  }
+  return path;
+}
+
+async function upload(auth, path, request) {
+  const length = Number(request.headers.get("content-length") || 0);
+  if (length > MAX_FILE_BYTES) throw Object.assign(new Error("Files are limited to 50 MiB."), { status: 413 });
+  const data = await b2Post(auth, "b2_get_upload_url", { bucketId: auth.config.bucketId });
+  const bytes = Buffer.from(await request.arrayBuffer());
+  if (!bytes.length || bytes.length > MAX_FILE_BYTES) throw Object.assign(new Error("The file is empty or exceeds 50 MiB."), { status: 413 });
+  const mime = request.headers.get("Content-Type") || "application/octet-stream";
+  const response = await fetch(data.uploadUrl, {
+    method: "POST",
+    headers: {
+      Authorization: data.authorizationToken,
+      "X-Bz-File-Name": encodeURIComponent(path),
+      "Content-Type": mime,
+      "X-Bz-Content-Sha1": "do_not_verify",
+      "X-Bz-Info-src_last_modified_millis": String(Date.now())
+    },
+    body: bytes
+  });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok) throw Object.assign(new Error(errorMessage(result)), { status: response.status });
+  return { fileId: result.fileId, fileName: result.fileName, size: bytes.length };
+}
+
+async function findFile(auth, path) {
+  const result = await b2Post(auth, "b2_list_file_names", { bucketId: auth.config.bucketId, prefix: path, maxFileCount: 100 });
+  return (result.files || []).find(file => file.fileName === path) || null;
+}
+
+async function removeFile(auth, path) {
+  let file = await findFile(auth, path);
+  while (file) {
+    await b2Post(auth, "b2_delete_file_version", { fileId: file.fileId, fileName: file.fileName });
+    file = await findFile(auth, path);
+  }
+}
+
+async function listBucketUsage(auth) {
+  let startFileName, used = 0, count = 0;
+  do {
+    const result = await b2Post(auth, "b2_list_file_names", {
+      bucketId: auth.config.bucketId, maxFileCount: 1000, ...(startFileName ? { startFileName } : {})
+    });
+    const files = result.files || [];
+    for (const file of files) { used += Number(file.size || 0); count++; }
+    startFileName = result.nextFileName || null;
+    if (files.length < 1000) break;
+  } while (startFileName);
+  return { storage_used_bytes: used, file_count: count, updated_at: new Date().toISOString() };
+}
+
+export async function onRequest({ request, env }) {
+  try {
+    const user = await authenticate(request);
+    const url = new URL(request.url);
+    const auth = await authorize(env);
+    if (url.pathname === "/api/cloud/upload" && request.method === "POST") {
+      const path = safePath(url.searchParams.get("path"), user.id);
+      const result = await upload(auth, path, request);
+      return json({ ok: true, ...result });
+    }
+    if (url.pathname === "/api/cloud/object" && request.method === "GET") {
+      const path = safePath(url.searchParams.get("path"), user.id);
+      const download = auth.downloadUrl + "/file/" + encodeURIComponent(auth.config.bucketName) + "/" + path.split("/").map(encodeURIComponent).join("/");
+      const response = await fetch(download, { headers: { Authorization: auth.authorizationToken }, cache: "no-store" });
+      if (!response.ok) {
+        const body = await response.json().catch(() => ({}));
+        throw Object.assign(new Error(errorMessage(body)), { status: response.status });
+      }
+      return new Response(response.body, { status: 200, headers: {
+        "Content-Type": response.headers.get("Content-Type") || "application/octet-stream",
+        "Content-Length": response.headers.get("Content-Length") || "",
+        "Cache-Control": "private, no-store",
+        "Content-Disposition": "attachment"
+      }});
+    }
+    if (url.pathname === "/api/cloud/object" && request.method === "DELETE") {
+      const path = safePath(url.searchParams.get("path"), user.id);
+      await removeFile(auth, path);
+      return json({ ok: true });
+    }
+    if (url.pathname === "/api/cloud/stats" && request.method === "GET") {
+      const usage = await listBucketUsage(auth);
+      return json({ ...usage, total_storage_bytes: env.B2_TOTAL_CAPACITY_BYTES ? Number(env.B2_TOTAL_CAPACITY_BYTES) : null });
+    }
+    return json({ error: "Not found" }, 404);
+  } catch (error) {
+    return json({ error: error.message || "Cloud storage request failed." }, error.status || 500);
+  }
+}
