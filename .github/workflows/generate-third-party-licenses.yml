@@ -3,9 +3,16 @@ name: Generate and verify third-party licences
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - 'package.json'
       - 'scripts/collect-third-party-licenses.mjs'
+      - 'scripts/verify-licenses.mjs'
+      - 'scripts/copy-vendor-dependencies.mjs'
+      - 'scripts/check-legal-release.mjs'
+      - 'licenses/non-npm-assets.json'
+      - 'public/index.html'
+      - 'public/pdf-editor.html'
       - '.github/workflows/generate-third-party-licenses.yml'
 
 permissions:
@@ -23,11 +30,14 @@ jobs:
         with:
           node-version: 22
 
-      - name: Install exact project dependencies and create lockfile
-        run: npm install --no-audit --no-fund
+      - name: Install exact project dependencies from lockfile
+        run: npm ci --no-audit --no-fund
 
       - name: Build Docu Blend Studio and collect installed dependency licences
         run: npm run build
+
+      - name: Generate package integrity and runtime asset proof register
+        run: npm run licenses:verify
 
       - name: Run project checks
         run: npm run check
@@ -36,7 +46,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add package-lock.json THIRD_PARTY_LICENSES.md public/third-party-licenses.html public/third-party-licenses/
+          git add THIRD_PARTY_LICENSES.md public/third-party-licenses.html public/third-party-licenses/ LICENSES_VERIFIED.md licenses/proof-manifest.json public/license-proof.html
           if git diff --cached --quiet; then
             echo "No generated licence or lockfile changes to commit."
           else

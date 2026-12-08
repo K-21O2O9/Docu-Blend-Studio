@@ -10,7 +10,8 @@
     "proofUrl": "https://raw.githubusercontent.com/FortAwesome/Font-Awesome/6.4.0/LICENSE.txt",
     "file": "fontawesome-LICENSE.txt",
     "distributed": true,
-    "note": "Icon glyphs distributed as an icon font. CC-BY-4.0 requires attribution to Fonticons, Inc. and a link to the licence. Keep the attribution sentence visible on the third-party notices page."
+    "note": "Icon glyphs distributed as an icon font. CC-BY-4.0 requires attribution to Fonticons, Inc. and a link to the licence. Keep the attribution sentence visible on the third-party notices page.",
+    "status": "upstream-licence-text-hash-recorded"
   },
   {
     "id": "fontawesome-fonts",
@@ -23,7 +24,8 @@
     "proofUrl": "https://raw.githubusercontent.com/FortAwesome/Font-Awesome/6.4.0/LICENSE.txt",
     "file": "fontawesome-OFL.txt",
     "distributed": true,
-    "note": "The .woff2 and .ttf files under public/vendor/fontawesome/webfonts are redistributed copies of the Font Awesome font software. OFL-1.1 allows this with the licence text and reserved font name rules preserved; the fonts must not be sold on their own."
+    "note": "The .woff2 and .ttf files under public/vendor/fontawesome/webfonts are redistributed copies of the Font Awesome font software. OFL-1.1 allows this with the licence text and reserved font name rules preserved; the fonts must not be sold on their own.",
+    "status": "upstream-licence-text-hash-recorded"
   },
   {
     "id": "google-fonts-dancing-script",
@@ -36,7 +38,8 @@
     "proofUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/dancingscript/OFL.txt",
     "file": "font-dancing-script-OFL.txt",
     "distributed": false,
-    "note": "Requested at runtime from fonts.googleapis.com through the asset proxy; the font files are not stored in this repository. OFL-1.1 attribution is published here so the offer that appears in the app is documented."
+    "note": "Requested at runtime from fonts.googleapis.com through the asset proxy; the font files are not stored in this repository. OFL-1.1 attribution is published here so the offer that appears in the app is documented.",
+    "status": "runtime-family-licence-recorded"
   },
   {
     "id": "google-fonts-caveat",
@@ -49,7 +52,8 @@
     "proofUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/caveat/OFL.txt",
     "file": "font-caveat-OFL.txt",
     "distributed": false,
-    "note": "Requested at runtime from fonts.googleapis.com through the asset proxy."
+    "note": "Requested at runtime from fonts.googleapis.com through the asset proxy.",
+    "status": "runtime-family-licence-recorded"
   },
   {
     "id": "google-fonts-patrick-hand",
@@ -62,7 +66,8 @@
     "proofUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/patrickhand/OFL.txt",
     "file": "font-patrick-hand-OFL.txt",
     "distributed": false,
-    "note": "Requested at runtime from fonts.googleapis.com through the asset proxy."
+    "note": "Requested at runtime from fonts.googleapis.com through the asset proxy.",
+    "status": "runtime-family-licence-recorded"
   },
   {
     "id": "google-fonts-indie-flower",
@@ -75,7 +80,8 @@
     "proofUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/indieflower/OFL.txt",
     "file": "font-indie-flower-OFL.txt",
     "distributed": false,
-    "note": "Requested at runtime from fonts.googleapis.com through the asset proxy."
+    "note": "Requested at runtime from fonts.googleapis.com through the asset proxy.",
+    "status": "runtime-family-licence-recorded"
   },
   {
     "id": "google-fonts-kalam",
@@ -88,7 +94,8 @@
     "proofUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/kalam/OFL.txt",
     "file": "font-kalam-OFL.txt",
     "distributed": false,
-    "note": "Requested at runtime from fonts.googleapis.com through the asset proxy."
+    "note": "Requested at runtime from fonts.googleapis.com through the asset proxy.",
+    "status": "runtime-family-licence-recorded"
   },
   {
     "id": "google-fonts-inter",
@@ -101,7 +108,8 @@
     "proofUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/inter/OFL.txt",
     "file": "font-inter-OFL.txt",
     "distributed": false,
-    "note": "The interface font family, requested at runtime from fonts.googleapis.com; every use falls back to the system UI font stack if the request fails."
+    "note": "The interface font family, requested at runtime from fonts.googleapis.com; every use falls back to the system UI font stack if the request fails.",
+    "status": "runtime-family-licence-recorded"
   },
   {
     "id": "google-fonts-jetbrains-mono",
@@ -114,7 +122,8 @@
     "proofUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/jetbrainsmono/OFL.txt",
     "file": "font-jetbrains-mono-OFL.txt",
     "distributed": false,
-    "note": "Code editor font, requested at runtime from fonts.googleapis.com."
+    "note": "Code editor font, requested at runtime from fonts.googleapis.com.",
+    "status": "runtime-family-licence-recorded"
   },
   {
     "id": "google-fonts-space-grotesk",
@@ -127,7 +136,8 @@
     "proofUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/spacegrotesk/OFL.txt",
     "file": "font-space-grotesk-OFL.txt",
     "distributed": false,
-    "note": "Requested at runtime from fonts.googleapis.com through the asset proxy."
+    "note": "Requested at runtime from fonts.googleapis.com through the asset proxy.",
+    "status": "runtime-family-licence-recorded"
   },
   {
     "id": "google-fonts-plus-jakarta-sans",
@@ -140,71 +150,82 @@
     "proofUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/plusjakartasans/OFL.txt",
     "file": "font-plus-jakarta-sans-OFL.txt",
     "distributed": false,
-    "note": "Requested at runtime from fonts.googleapis.com through the asset proxy."
+    "note": "Requested at runtime from fonts.googleapis.com through the asset proxy.",
+    "status": "runtime-family-licence-recorded"
   },
   {
     "id": "tessdata-ocr",
     "name": "Tesseract OCR language data (*.traineddata.gz)",
-    "version": "tessdata 4.0.0 (projectnaptha mirror)",
+    "version": "tessdata 4.0.0 (versioned projectnaptha endpoint)",
     "kind": "model",
     "licence": "Apache-2.0",
     "copyright": "Tesseract OCR project contributors",
-    "source": "https://github.com/tesseract-ocr/tessdata_fast",
-    "proofUrl": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/main/LICENSE",
+    "source": "https://tessdata.projectnaptha.com/4.0.0/",
+    "proofUrl": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/LICENSE",
     "file": "tessdata-Apache-2.0.txt",
     "distributed": false,
-    "note": "Downloaded on demand by the OCR endpoint from tessdata.projectnaptha.com/4.0.0/, not stored in the repository. Language packs originate from the Apache-2.0 licensed tessdata_fast repository."
+    "note": "The application fetches `${lang}.traineddata.gz` through /api/tessdata and the server endpoint pins the projectnaptha 4.0.0 path. The Apache-2.0 licence text is pinned to tessdata_fast commit 87416418657359cb625c412a48b6e1d6d41c29bd. Each language pack is a separate data artifact; exact per-language SHA-256 values and proof that each mirror file corresponds to the declared upstream data revision are still required.",
+    "status": "pending-exact-language-data-and-runtime-hash"
   },
   {
     "id": "accuscan-model",
     "name": "AccuScan handwriting recognition model (model.onnx)",
-    "version": "main branch, model.onnx",
+    "version": "AccuScan commit 5d554ed5837308c5d5bf3cae22284be3a2b3738a · web/public/models/model.onnx · 4,812,573 bytes",
     "kind": "model",
     "licence": "MIT",
     "copyright": "Shashank Yadav (2026)",
-    "source": "https://github.com/shashank11yadav/AccuScan",
-    "proofUrl": "https://raw.githubusercontent.com/shashank11yadav/AccuScan/main/LICENSE",
+    "source": "https://raw.githubusercontent.com/shashank11yadav/AccuScan/5d554ed5837308c5d5bf3cae22284be3a2b3738a/web/public/models/model.onnx",
+    "proofUrl": "https://raw.githubusercontent.com/shashank11yadav/AccuScan/5d554ed5837308c5d5bf3cae22284be3a2b3738a/LICENSE",
     "file": "accuscan-MIT.txt",
     "distributed": false,
-    "note": "The ONNX weights are fetched from the AccuScan repository at runtime and are not redistributed in this repository. The upstream project is MIT licensed; attribution is reproduced on the notices page."
+    "note": "The application URL is pinned to this immutable AccuScan commit. Git tree metadata identifies model.onnx as 4,812,573 bytes with Git blob SHA-1 46ff2419f5263d0d2905af5f9ad24a3eae8bce3b. The upstream repository metadata declares MIT and its LICENSE is pinned to the same commit. The SHA-256 of the exact ONNX bytes has not yet been independently recomputed; the earlier main-branch hash is not reused as proof for this pinned revision.",
+    "status": "pending-model-file-sha256",
+    "gitBlobSha": "46ff2419f5263d0d2905af5f9ad24a3eae8bce3b",
+    "repositoryRevision": "5d554ed5837308c5d5bf3cae22284be3a2b3738a"
   },
   {
     "id": "paddleocr-js",
     "name": "PaddleOCR.js (@paddleocr/paddleocr-js)",
-    "version": "0.4.2 (loaded from jsDelivr on demand)",
+    "version": "0.4.2 · source commit 5cf92330404ea5860077b488557bdce2268e980e",
     "kind": "library",
     "licence": "Apache-2.0",
     "copyright": "PaddlePaddle Authors",
-    "source": "https://github.com/PaddlePaddle/PaddleOCR",
-    "proofUrl": "https://raw.githubusercontent.com/PaddlePaddle/PaddleOCR/main/LICENSE",
+    "source": "https://cdn.jsdelivr.net/npm/@paddleocr/paddleocr-js@0.4.2/+esm",
+    "proofUrl": "https://raw.githubusercontent.com/PaddlePaddle/PaddleOCR/5cf92330404ea5860077b488557bdce2268e980e/LICENSE",
     "file": "paddleocr-Apache-2.0.txt",
     "distributed": false,
-    "note": "Optional OCR engine loaded from cdn.jsdelivr.net at runtime, not bundled here. Apache-2.0 requires the licence text and retention of notices when redistributed."
+    "note": "The official package manifest at the pinned PaddleOCR source commit identifies @paddleocr/paddleocr-js version 0.4.2 and Apache-2.0. The browser imports the exact version through jsDelivr +esm. Its manifest declares @techstark/opencv-js ^4.10.0-release.1, clipper-lib ^6.4.2, js-yaml ^4.1.0 and onnxruntime-web ^1.22.0; the +esm resolver may resolve transitive dependencies independently of this repository lockfile. Exact transformed module/dependency URLs and content hashes still need a captured dependency manifest.",
+    "status": "pending-paddle-esm-transitive-integrity",
+    "sourceRevision": "5cf92330404ea5860077b488557bdce2268e980e",
+    "packageJsonBlobSha": "cbd416dc951a04d0a9425071bf82d828e4a8a0ea",
+    "licenceBlobSha": "430edfa0cfcb59f15b7aa5457427d0faf2e40dac"
   },
   {
     "id": "paddle-models",
     "name": "PaddleOCR PP-OCR inference models",
-    "version": "paddle3.0.0 ONNX inference models",
+    "version": "PP-OCRv6_tiny_det/rec and PP-OCRv6_small_det/rec · Paddle model release path paddle3.0.0",
     "kind": "model",
     "licence": "Apache-2.0",
     "copyright": "PaddlePaddle Authors",
-    "source": "https://github.com/PaddlePaddle/PaddleOCR",
-    "proofUrl": "https://raw.githubusercontent.com/PaddlePaddle/PaddleOCR/main/LICENSE",
+    "source": "https://paddle-model-ecology.bj.bcebos.com/paddlex/official_inference_model/paddle3.0.0/",
+    "proofUrl": "https://raw.githubusercontent.com/PaddlePaddle/PaddleOCR/5cf92330404ea5860077b488557bdce2268e980e/LICENSE",
     "file": "paddle-models-Apache-2.0.txt",
     "distributed": false,
-    "note": "Model archives are fetched on demand from paddle-model-ecology.bj.bcebos.com. The PaddleOCR project and its published model weights are Apache-2.0; the project documentation lists the weights as covered by the same licence."
+    "note": "The application downloads PP-OCRv6_tiny_det, PP-OCRv6_tiny_rec, PP-OCRv6_small_det and PP-OCRv6_small_rec archives from the versioned paddle3.0.0 official inference-model path. The unpinned Hugging Face main-branch fallback has been removed. Exact archive SHA-256 values and per-model manifest/metadata are still required before the model files can be marked verified.",
+    "status": "pending-paddle-model-file-hashes"
   },
   {
-    "id": "cdn-fallbacks",
-    "name": "CDN fallback copies (jsDelivr, cdnjs, unpkg)",
-    "version": "same versions as the bundled packages",
-    "kind": "distribution",
-    "licence": "Identical to the bundled package licences",
-    "copyright": "Respective package authors",
-    "source": "https://cdn.jsdelivr.net",
-    "proofUrl": null,
+    "id": "pdf-editor-vendored-libraries",
+    "name": "PDF Editor locally vendored libraries",
+    "version": "PDF.js 4.8.69; pdf-lib 1.17.1; JSZip 3.10.1; Tesseract.js 5.1.1; Tesseract.js-core 5.1.1",
+    "kind": "runtime-library-set",
+    "licence": "Apache-2.0; MIT; MIT OR GPL-3.0-or-later; Apache-2.0; Apache-2.0",
+    "copyright": "Respective upstream authors",
+    "source": "package-lock.json and scripts/copy-vendor-dependencies.mjs",
+    "proofUrl": "https://github.com/K-21O2O9/Docu-Blend-Studio/blob/main/scripts/copy-vendor-dependencies.mjs",
     "file": null,
-    "distributed": false,
-    "note": "Fallback script tags load the same libraries from jsDelivr, cdnjs and unpkg. They are not redistributed by PageCraft, but the licence record for each library applies to those copies as well. cdnjs serves fabric 5.3.1 where the repository pins 5.3.0; both are MIT."
+    "distributed": true,
+    "note": "public/pdf-editor.html now loads PDF.js, pdf-lib, JSZip and Tesseract.js from /vendor paths generated from the exact package-lock versions by scripts/copy-vendor-dependencies.mjs. Their package licence texts are handled by the generated npm third-party notice inventory. Tesseract language packs remain a separate on-demand model-data asset and still require exact per-language hashes and provenance.",
+    "status": "versions-matched-to-lockfile-and-local-vendor-copy"
   }
 ]

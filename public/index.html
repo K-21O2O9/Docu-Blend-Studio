@@ -37,9 +37,9 @@
   <link href="/api/proxy?url=https%3A%2F%2Ffonts.googleapis.com%2Fcss2%3Ffamily%3DDancing%2BScript%3Awght%40400%3B500%3B600%3B700%26family%3DCaveat%3Awght%40400%3B500%3B600%3B700%26family%3DPatrick%2BHand%26family%3DIndie%2BFlower%26family%3DKalam%3Awght%40300%3B400%3B700%26family%3DInter%3Awght%40400%3B500%3B600%3B700%26family%3DJetBrains%2BMono%3Awght%40400%3B500%3B700%26family%3DSpace%2BGrotesk%3Awght%40400%3B500%3B600%3B700%26family%3DPlus%2BJakarta%2BSans%3Awght%40400%3B500%3B600%3B700%26display%3Dswap" rel="stylesheet" crossorigin="anonymous">
   
   <!-- Core Engines -->
-  <script src="/vendor/fabric/fabric.min.js" onload="window.PageCraftConfigureFabric&&window.PageCraftConfigureFabric()" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/fabric@7.4.0/dist/index.min.js'"></script>
-  <script src="/vendor/pdf-lib/pdf-lib.min.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js'"></script>
-  <script src="/vendor/downloadjs/download.min.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/downloadjs@1.4.7/download.min.js'"></script>
+  <script src="/vendor/fabric/fabric.min.js" onload="window.PageCraftConfigureFabric&&window.PageCraftConfigureFabric()"></script>
+  <script src="/vendor/pdf-lib/pdf-lib.min.js"></script>
+  <script src="/vendor/downloadjs/download.min.js"></script>
   
   <script>
     // Load a known library from its primary or alternate CDN only when needed.
@@ -70,7 +70,7 @@
         return Promise.resolve(window.pdfjsLib);
       }
       if (window.__pageCraftPdfJsLoad) return window.__pageCraftPdfJsLoad;
-      const sources = ['/vendor/pdfjs/pdf.min.mjs','https://cdn.jsdelivr.net/npm/pdfjs-dist@4.8.69/build/pdf.min.mjs','https://unpkg.com/pdfjs-dist@4.8.69/build/pdf.min.mjs'];
+      const sources = ['/vendor/pdfjs/pdf.min.mjs'];
       let index = 0;
       const attempt = async () => {
         let lastError = null;
@@ -103,7 +103,7 @@
       return engine;
     };
     window.PageCraftLoadFabric = async function() {
-      const engine = window.fabric || await window.PageCraftLoadGlobal('fabric', ['/vendor/fabric/fabric.min.js','https://cdn.jsdelivr.net/npm/fabric@7.4.0/dist/index.min.js']);
+      const engine = window.fabric || await window.PageCraftLoadGlobal('fabric', ['/vendor/fabric/fabric.min.js']);
       return window.PageCraftConfigureFabric() || engine;
     };
     window.PageCraftEnlivenObjects = function(objects, callback) {
@@ -4154,7 +4154,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
      * Low-confidence or unavailable recognition never replaces the user's ink.
      */
     const SmartHandwritingEngine = (() => {
-      const MODEL_SOURCE_URL = 'https://raw.githubusercontent.com/shashank11yadav/AccuScan/main/web/public/models/model.onnx';
+      const MODEL_SOURCE_URL = 'https://raw.githubusercontent.com/shashank11yadav/AccuScan/5d554ed5837308c5d5bf3cae22284be3a2b3738a/web/public/models/model.onnx';
       const MODEL_URL = new URL('/api/proxy?url=' + encodeURIComponent(MODEL_SOURCE_URL), self.location.origin).href;
       const MODEL_CACHE = 'pagecraft-htr-model-v1';
       const SETTINGS_KEY = 'pagecraft-smart-handwriting-settings-v3';
@@ -4192,7 +4192,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
       const WORKER_SOURCE = String.raw`
         let session = null;
         let initPromise = null;
-        const MODEL_SOURCE_URL = 'https://raw.githubusercontent.com/shashank11yadav/AccuScan/main/web/public/models/model.onnx';
+        const MODEL_SOURCE_URL = 'https://raw.githubusercontent.com/shashank11yadav/AccuScan/5d554ed5837308c5d5bf3cae22284be3a2b3738a/web/public/models/model.onnx';
         const MODEL_URL = new URL('/api/proxy?url=' + encodeURIComponent(MODEL_SOURCE_URL), self.location.origin).href;
         const MODEL_CACHE = 'pagecraft-htr-model-v1';
         const ORT_SCRIPT_URL = new URL('/vendor/onnxruntime/ort.min.js', self.location.origin).href;
@@ -7347,7 +7347,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
         // writing directly through a browser-specific file picker.
         try {
           // Load required engines only after the Save As picker has received the user's gesture.
-          if (!window.PDFLib) await window.PageCraftLoadGlobal('PDFLib', ['/vendor/pdf-lib/pdf-lib.min.js','https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js','https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js']);
+          if (!window.PDFLib) await window.PageCraftLoadGlobal('PDFLib', ['/vendor/pdf-lib/pdf-lib.min.js']);
           await window.PageCraftLoadFabric();
         } catch (dependencyError) { this.isExporting=false; alert('PDF export dependencies are unavailable: '+dependencyError.message); return; }
         DrawerController.showLoading("Generating High-Quality PDF...");
@@ -7715,11 +7715,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
         S.libs[key]=new Promise((resolve,reject)=>{let i=0;const next=()=>{if(globalName&&window[globalName]){resolve(window[globalName]);return;}if(i>=urls.length){reject(new Error('Could not load '+(globalName||'the required format engine')+'. Check your connection or browser content-blocking settings.'));return;}const script=document.createElement('script');script.src=urls[i++];script.async=true;script.onload=()=>globalName&&!window[globalName]?(script.remove(),next()):resolve(globalName?window[globalName]:true);script.onerror=()=>{script.remove();next();};document.head.appendChild(script);};next();});
         return S.libs[key];
       }
-      const needZip=()=>loadScript(['/vendor/jszip/jszip.min.js','https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js','https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js'],'JSZip');
+      const needZip=()=>loadScript(['/vendor/jszip/jszip.min.js'],'JSZip');
       const needXLSX=()=>loadScript(['/vendor/xlsx/xlsx.full.min.js','https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js'],'XLSX');
-      const needMammoth=()=>loadScript(['/vendor/mammoth/mammoth.browser.min.js','https://cdn.jsdelivr.net/npm/mammoth@1.13.1/mammoth.browser.min.js','https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.13.1/mammoth.browser.min.js'],'mammoth');
-      const needPptxGen=()=>loadScript(['/vendor/pptxgenjs/pptxgen.bundle.js','https://cdn.jsdelivr.net/npm/pptxgenjs@4.0.0/dist/pptxgen.bundle.js','https://unpkg.com/pptxgenjs@4.0.0/dist/pptxgen.bundle.js'],'PptxGenJS');
-      const needUTIF=()=>loadScript(['/vendor/utif/UTIF.min.js','https://cdn.jsdelivr.net/npm/utif@3.1.0/UTIF.min.js','https://unpkg.com/utif@3.1.0/UTIF.min.js'],'UTIF');
+      const needMammoth=()=>loadScript(['/vendor/mammoth/mammoth.browser.min.js'],'mammoth');
+      const needPptxGen=()=>loadScript(['/vendor/pptxgenjs/pptxgen.bundle.js'],'PptxGenJS');
+      const needUTIF=()=>loadScript(['/vendor/utif/UTIF.min.js'],'UTIF');
 
       /**
        * Docu Blend Studio Export Reliability Engine
@@ -9937,7 +9937,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
         showLoading(pdf?'Building PDF from all slides…':zipMode?'Packaging slide images…':'Rendering slide image…');
         try{
           if(pdf){
-            const PDFLib=window.PDFLib || await PageCraftLoadGlobal('PDFLib',['/vendor/pdf-lib/pdf-lib.min.js','https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js','https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js']);
+            const PDFLib=window.PDFLib || await PageCraftLoadGlobal('PDFLib',['/vendor/pdf-lib/pdf-lib.min.js']);
             const doc=await PDFLib.PDFDocument.create();
             for(let i=0;i<c.slides.length;i++){
               const render=await slideToSvg(c.slides[i],(navigator.deviceMemory||4)<=3?1280:1920);const png=await svgToPngBlob(render.svg,render.width,render.height,{context:'slide '+(i+1)});const bytes=await png.arrayBuffer();const image=await doc.embedPng(bytes);const pageWidth=960,pageHeight=pageWidth*render.height/render.width;const page=doc.addPage([pageWidth,pageHeight]);page.drawImage(image,{x:0,y:0,width:pageWidth,height:pageHeight});
@@ -10465,7 +10465,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
           if(!signature.startsWith('%PDF-'))throw new Error('The prepared PDF is missing its PDF signature.');
           const tail=new TextDecoder().decode(await verifiedBlob.slice(Math.max(0,verifiedBlob.size-2048)).arrayBuffer());
           if(!/%%EOF\s*$/.test(tail))throw new Error('The prepared PDF is missing its final end-of-file marker.');
-          if(!window.PDFLib)await window.PageCraftLoadGlobal('PDFLib',['/vendor/pdf-lib/pdf-lib.min.js','https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js','https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js']);
+          if(!window.PDFLib)await window.PageCraftLoadGlobal('PDFLib',['/vendor/pdf-lib/pdf-lib.min.js']);
           const parsedPdf=await window.PDFLib.PDFDocument.load(await verifiedBlob.arrayBuffer());
           if(!parsedPdf.getPageCount())throw new Error('The prepared PDF contains no pages.');
         }
@@ -12079,35 +12079,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
           if(bytes.byteLength>45*1024*1024)throw new Error('An OCR model exceeded the 45 MB safety limit.');
           return bytes;
         }
-        function buildPaddleModelTar(entries){
-          const encoder=new TextEncoder(),chunks=[];
-          const field=(header,offset,length,value)=>{
-            const bytes=encoder.encode(String(value));
-            header.set(bytes.subarray(0,length),offset);
-          };
-          const octal=(value,width)=>Number(value).toString(8).padStart(width-1,'0')+'\0';
-          for(const entry of entries){
-            const bytes=entry.bytes instanceof Uint8Array?entry.bytes:new Uint8Array(entry.bytes);
-            const header=new Uint8Array(512);
-            field(header,0,100,entry.name);
-            field(header,100,8,octal(0o644,8));
-            field(header,108,8,octal(0,8));
-            field(header,116,8,octal(0,8));
-            field(header,124,12,octal(bytes.byteLength,12));
-            field(header,136,12,octal(0,12));
-            header.fill(32,148,156);
-            field(header,156,1,'0');
-            field(header,257,6,'ustar\0');
-            field(header,263,2,'00');
-            const checksum=header.reduce((sum,value)=>sum+value,0);
-            field(header,148,8,checksum.toString(8).padStart(6,'0')+'\0 ');
-            chunks.push(header,bytes);
-            const padding=(512-(bytes.byteLength%512))%512;
-            if(padding)chunks.push(new Uint8Array(padding));
-          }
-          chunks.push(new Uint8Array(1024));
-          return new Blob(chunks,{type:'application/x-tar'});
-        }
         async function getPaddleModelBlob(modelName){
           const cacheKey=new URL('/__pagecraft_ocr_models_v1/'+encodeURIComponent(modelName)+'.tar',location.origin).href;
           if(typeof caches!=='undefined'){
@@ -12120,26 +12091,16 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
               }
             }catch(error){console.info('Docu Blend Studio OCR model cache unavailable; downloading a fresh model.',error);}
           }
-          let blob=null,failures=[];
+          let blob=null;
           for(const query of ['?source=pagecraft','?retry='+Date.now()]){
             try{
               const bytes=await fetchPaddleModelBytes(PADDLE_MODEL_BASE+modelName+'_onnx_infer.tar'+query);
               blob=new Blob([bytes],{type:'application/x-tar'});
               break;
-            }catch(error){failures.push(error?.message||String(error));}
+            }catch(error){console.warn('PaddleOCR versioned model archive request failed:',error);}
           }
           if(!blob){
-            try{
-              const base='https://huggingface.co/PaddlePaddle/'+modelName+'_onnx/resolve/main/';
-              const [onnx,yml]=await Promise.all([
-                fetchPaddleModelBytes(base+'inference.onnx'),
-                fetchPaddleModelBytes(base+'inference.yml')
-              ]);
-              blob=buildPaddleModelTar([{name:'inference.onnx',bytes:onnx},{name:'inference.yml',bytes:yml}]);
-            }catch(error){
-              failures.push(error?.message||String(error));
-              throw new Error('The OCR model could not be downloaded from the official Paddle CDN or its Hugging Face mirror. '+failures.join(' | '));
-            }
+            throw new Error('The versioned Paddle model archive is unavailable. Tesseract fallback will be used; an unpinned Hugging Face model branch is not downloaded.');
           }
           if(!blob||blob.size<1024)throw new Error('The OCR model archive is empty.');
           if(typeof caches!=='undefined'){
@@ -12244,7 +12205,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
               textDetectionModelName:detName,textDetectionModelAsset:{url:detUrl},
               textRecognitionModelName:recName,textRecognitionModelAsset:{url:recUrl},
               textDetectionBatchSize:1,textRecognitionBatchSize:1,
-              ortOptions:{backend:'wasm',wasmPaths:'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.24.3/dist/',numThreads:1,simd:true}
+              ortOptions:{backend:'wasm',wasmPaths:'/vendor/onnxruntime/',numThreads:1,simd:true}
             });
             paddleEnginePromise=creation;
             paddleEngine=await creation;
@@ -12279,7 +12240,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
         async function getWorker(lang,logger){
           activeWorkerLogger=typeof logger==='function'?logger:null;
           const dynamicLogger=message=>{if(typeof activeWorkerLogger==='function')activeWorkerLogger(message);};
-          const Tesseract=await loadScript(['/vendor/tesseract/tesseract.min.js','https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js','https://unpkg.com/tesseract.js@5/dist/tesseract.min.js'],'Tesseract');
+          const Tesseract=await loadScript(['/vendor/tesseract/tesseract.min.js'],'Tesseract');
           if(worker&&workerLanguage!==lang){try{await worker.terminate();}catch(_){}worker=null;workerLanguage='';}
           if(!worker){
             if(typeof Tesseract.createWorker!=='function')return {recognize:canvas=>Tesseract.recognize(canvas,lang,{logger:dynamicLogger}),terminate:async()=>{},setParameters:async()=>{}};

@@ -4910,6 +4910,7 @@
       "file": "fontawesome-LICENSE.txt",
       "distributed": true,
       "note": "Icon glyphs distributed as an icon font. CC-BY-4.0 requires attribution to Fonticons, Inc. and a link to the licence. Keep the attribution sentence visible on the third-party notices page.",
+      "status": "upstream-licence-text-hash-recorded",
       "localSha256": "0aa8f86525273b2efa4f40f4272a188e187704252170e979dc06879adf68d43c",
       "localPath": "licenses/assets/fontawesome-LICENSE.txt"
     },
@@ -4925,6 +4926,7 @@
       "file": "fontawesome-OFL.txt",
       "distributed": true,
       "note": "The .woff2 and .ttf files under public/vendor/fontawesome/webfonts are redistributed copies of the Font Awesome font software. OFL-1.1 allows this with the licence text and reserved font name rules preserved; the fonts must not be sold on their own.",
+      "status": "upstream-licence-text-hash-recorded",
       "localSha256": "0aa8f86525273b2efa4f40f4272a188e187704252170e979dc06879adf68d43c",
       "localPath": "licenses/assets/fontawesome-OFL.txt"
     },
@@ -4940,6 +4942,7 @@
       "file": "font-dancing-script-OFL.txt",
       "distributed": false,
       "note": "Requested at runtime from fonts.googleapis.com through the asset proxy; the font files are not stored in this repository. OFL-1.1 attribution is published here so the offer that appears in the app is documented.",
+      "status": "runtime-family-licence-recorded",
       "localSha256": "6f090277c00af96651ce6dbcc38ff1591047a3bffef486e80b6a32e8276a8201",
       "localPath": "licenses/assets/font-dancing-script-OFL.txt"
     },
@@ -4955,6 +4958,7 @@
       "file": "font-caveat-OFL.txt",
       "distributed": false,
       "note": "Requested at runtime from fonts.googleapis.com through the asset proxy.",
+      "status": "runtime-family-licence-recorded",
       "localSha256": "1f9d81d094273d82f3898a1ee8b598a717d050ecbf5ff7bede105b704880157b",
       "localPath": "licenses/assets/font-caveat-OFL.txt"
     },
@@ -4970,6 +4974,7 @@
       "file": "font-patrick-hand-OFL.txt",
       "distributed": false,
       "note": "Requested at runtime from fonts.googleapis.com through the asset proxy.",
+      "status": "runtime-family-licence-recorded",
       "localSha256": "377f4f9c19e935228552478eb68cc2ed82910988a60ba60e2ac73b09f32d02d1",
       "localPath": "licenses/assets/font-patrick-hand-OFL.txt"
     },
@@ -4985,6 +4990,7 @@
       "file": "font-indie-flower-OFL.txt",
       "distributed": false,
       "note": "Requested at runtime from fonts.googleapis.com through the asset proxy.",
+      "status": "runtime-family-licence-recorded",
       "localSha256": "d9cdb075679d15a99bab2a8541b9c4fdc71347502111fbe9affd1d462219d96b",
       "localPath": "licenses/assets/font-indie-flower-OFL.txt"
     },
@@ -5000,6 +5006,7 @@
       "file": "font-kalam-OFL.txt",
       "distributed": false,
       "note": "Requested at runtime from fonts.googleapis.com through the asset proxy.",
+      "status": "runtime-family-licence-recorded",
       "localSha256": "f62ef357d3a1c3d27edd35a6e1ba350e8a8d13499797964eeadefbf0b3b15d1f",
       "localPath": "licenses/assets/font-kalam-OFL.txt"
     },
@@ -5015,6 +5022,7 @@
       "file": "font-inter-OFL.txt",
       "distributed": false,
       "note": "The interface font family, requested at runtime from fonts.googleapis.com; every use falls back to the system UI font stack if the request fails.",
+      "status": "runtime-family-licence-recorded",
       "localSha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57",
       "localPath": "licenses/assets/font-inter-OFL.txt"
     },
@@ -5030,6 +5038,7 @@
       "file": "font-jetbrains-mono-OFL.txt",
       "distributed": false,
       "note": "Code editor font, requested at runtime from fonts.googleapis.com.",
+      "status": "runtime-family-licence-recorded",
       "localSha256": "b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d",
       "localPath": "licenses/assets/font-jetbrains-mono-OFL.txt"
     },
@@ -5045,6 +5054,7 @@
       "file": "font-space-grotesk-OFL.txt",
       "distributed": false,
       "note": "Requested at runtime from fonts.googleapis.com through the asset proxy.",
+      "status": "runtime-family-licence-recorded",
       "localSha256": "564ce565c371c5e5bbf286006565a7c9aa55a9f56e7ca58d56e05d649dd61a72",
       "localPath": "licenses/assets/font-space-grotesk-OFL.txt"
     },
@@ -5060,6 +5070,7 @@
       "file": "font-plus-jakarta-sans-OFL.txt",
       "distributed": false,
       "note": "Requested at runtime from fonts.googleapis.com through the asset proxy.",
+      "status": "runtime-family-licence-recorded",
       "localSha256": "995c7199cab65954f545996326755daee7b63cc6b42b06c13da1f9502ab08a99",
       "localPath": "licenses/assets/font-plus-jakarta-sans-OFL.txt"
     },
@@ -5075,6 +5086,7 @@
       "file": "tessdata-Apache-2.0.txt",
       "distributed": false,
       "note": "Downloaded on demand by the OCR endpoint from tessdata.projectnaptha.com/4.0.0/, not stored in the repository. Language packs originate from the Apache-2.0 licensed tessdata_fast repository.",
+      "status": "pending-exact-language-data-and-runtime-hash",
       "localSha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
       "localPath": "licenses/assets/tessdata-Apache-2.0.txt"
     },
@@ -5090,6 +5102,7 @@
       "file": "accuscan-MIT.txt",
       "distributed": false,
       "note": "The ONNX weights are fetched from the AccuScan repository at runtime and are not redistributed in this repository. The upstream project is MIT licensed; attribution is reproduced on the notices page.",
+      "status": "pending-immutable-model-revision-and-hash",
       "localSha256": "25c4e0ffa628fd593cd08cdc4bbe07183b1a766a9e07bd5a1ab642d37b545c06",
       "localPath": "licenses/assets/accuscan-MIT.txt"
     },
@@ -5105,6 +5118,7 @@
       "file": "paddleocr-Apache-2.0.txt",
       "distributed": false,
       "note": "Optional OCR engine loaded from cdn.jsdelivr.net at runtime, not bundled here. Apache-2.0 requires the licence text and retention of notices when redistributed.",
+      "status": "pending-exact-package-artifact-licence-and-integrity",
       "localSha256": "3840c5c0c61c294264d2dd77b8777be6ddd90121ef4e0e64abcd22edea581d6e",
       "localPath": "licenses/assets/paddleocr-Apache-2.0.txt"
     },
@@ -5120,6 +5134,7 @@
       "file": "paddle-models-Apache-2.0.txt",
       "distributed": false,
       "note": "Model archives are fetched on demand from paddle-model-ecology.bj.bcebos.com. The PaddleOCR project and its published model weights are Apache-2.0; the project documentation lists the weights as covered by the same licence.",
+      "status": "pending-exact-model-checkpoint-revision-and-hash",
       "localSha256": "3840c5c0c61c294264d2dd77b8777be6ddd90121ef4e0e64abcd22edea581d6e",
       "localPath": "licenses/assets/paddle-models-Apache-2.0.txt"
     },
@@ -5134,9 +5149,27 @@
       "proofUrl": null,
       "file": null,
       "distributed": false,
-      "note": "Fallback script tags load the same libraries from jsDelivr, cdnjs and unpkg. They are not redistributed by PageCraft, but the licence record for each library applies to those copies as well. cdnjs serves fabric 5.3.1 where the repository pins 5.3.0; both are MIT.",
+      "note": "The previous inventory mentioned a Fabric 5.3.1 CDN fallback against a 5.3.0 lockfile pin. The current lockfile pins Fabric 7.4.0, and a source scan did not find a corresponding Fabric 5.3.1 CDN URL. Treat that earlier entry as historical until the actual deployed URLs are verified; remove unused fallback references rather than assuming they remain active.",
+      "status": "pending-exact-cdn-fallback-version-inventory",
+      "localSha256": null,
+      "localPath": null
+    },
+    {
+      "id": "pdf-editor-embedded-cdn-libraries",
+      "name": "Standalone PDF Editor CDN libraries",
+      "version": "PDF.js 3.11.174; pdf-lib 1.17.1; JSZip 3.10.1; Tesseract.js 5.0.5",
+      "kind": "runtime-library-set",
+      "licence": "Mixed: Apache-2.0; MIT; MIT OR GPL-3.0-or-later",
+      "copyright": "Respective upstream authors",
+      "source": "https://cdnjs.cloudflare.com",
+      "proofUrl": null,
+      "file": null,
+      "distributed": false,
+      "note": "public/pdf-editor.html and its PDF.js worker load these exact versions from cdnjs at runtime. PDF.js 3.11.174 and Tesseract.js 5.0.5 do not match the current package.json/lockfile versions (pdfjs-dist 4.8.69 and tesseract.js 5.1.1). Confirm the actual CDN artifact licences, retain their exact notices and decide whether to align the HTML versions with the lockfile.",
+      "status": "pending-exact-cdn-fallback-version-inventory",
       "localSha256": null,
       "localPath": null
     }
-  ]
+  ],
+  "assetRegisterUpdatedAt": "2026-12-08"
 }
