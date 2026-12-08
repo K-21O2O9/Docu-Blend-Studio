@@ -177,24 +177,73 @@ Deno.serve(async (request: Request) => {
     }
     if (request.method === "DELETE" && resource === "users" && targetId && uuidPattern.test(targetId)) {
       if (targetId === identity.user.id) return respond({ error: "You cannot delete your own administrator account" }, 400, cors);
+
+      const { data: targetData, error: targetLookupError } = await admin.auth.admin.getUserById(targetId);
+      if (targetLookupError || !targetData.user) return respond({ error: "The target account was not found" }, 404, cors);
+      const targetEmail = String(targetData.user.email || "").trim().toLowerCase();
+      if (targetEmail === "k210209.studios@gmail.com") {
+        return respond({ error: "The primary K210209 Studios administrator account cannot be deleted from this interface" }, 403, cors);
+      }
+
+      // K2-X stores document content separately in Neon. Require that cleanup to
+      // succeed before deleting the shared Studio identity.
+      const k2xBase = String(Deno.env.get("K2X_ACCOUNT_DELETE_URL") || "https://k2-x.onrender.com/api/admin/users").replace(/\\/+$/, "");
+      const k2xResponse = await fetch(k2xBase + "/" + encodeURIComponent(targetId) + "/data", {
+        method: "DELETE",
+        headers: { Authorization: "Bearer " + token, Accept: "application/json" },
+        signal: AbortSignal.timeout(30000),
+        cache: "no-store"
+      });
+      const k2xResult = await k2xResponse.json().catch(() => ({}));
+      if (!k2xResponse.ok || k2xResult.success !== true) {
+        throw new Error("K2-X data cleanup failed; the Studio account was not deleted. Retry after K2-X is available.");
+      }
+
       const { data: rows, error: listError } = await admin.from("studio_files").select("id,object_path").eq("user_id", targetId);
       if (listError) throw listError;
       const paths = (rows || []).map(row => row.object_path);
-      // The account UI first removes private Backblaze B2 objects through the authenticated
-      // Docu Blend server. This is additional legacy Supabase Storage cleanup only.
+
+      // The account UI first removes private Backblaze B2 objects through the
+      // authenticated Docu Blend server. Keep legacy Supabase Storage cleanup too.
       for (let offset = 0; offset < paths.length; offset += 100) {
         const { error } = await admin.storage.from("studio-shared").remove(paths.slice(offset, offset + 100));
-        if (error) throw new Error("Storage cleanup failed; account was not deleted: " + error.message);
+        if (error) throw new Error("Legacy Storage cleanup failed; account was not deleted: " + error.message);
       }
+
       const ids = (rows || []).map(row => row.id);
       for (let offset = 0; offset < ids.length; offset += 100) {
         const { error } = await admin.from("studio_files").delete().in("id", ids.slice(offset, offset + 100));
         if (error) throw error;
       }
+
+      const [folderDelete, quotaDelete, termsDelete, adminAllowlistDelete] = await Promise.all([
+        admin.from("studio_folders").delete().eq("user_id", targetId),
+        admin.from("studio_storage_limits").delete().eq("user_id", targetId),
+        admin.from("studio_terms_acceptances").delete().eq("user_id", targetId),
+        targetEmail ? admin.from("studio_admins").delete().eq("email", targetEmail) : Promise.resolve({ error: null })
+      ]);
+      for (const result of [folderDelete, quotaDelete, termsDelete, adminAllowlistDelete]) {
+        if (result.error) throw result.error;
+      }
+
       const { error: deleteError } = await admin.auth.admin.deleteUser(targetId);
       if (deleteError) throw deleteError;
-      await audit("user_deleted", targetId, { removed_files: paths.length });
-      return respond({ success: true, removed_files: paths.length }, 200, cors);
+      await audit("user_deleted", targetId, {
+        removed_files: paths.length,
+        removed_folders: folderDelete.count ?? null,
+        removed_storage_limits: quotaDelete.count ?? null,
+        removed_terms_acceptances: termsDelete.count ?? null,
+        removed_k2x_documents: Number(k2xResult.documents_deleted || 0),
+        removed_k2x_revisions: Number(k2xResult.revisions_deleted || 0),
+        removed_k2x_jobs: Number(k2xResult.jobs_deleted || 0)
+      });
+      return respond({
+        success: true,
+        removed_files: paths.length,
+        removed_k2x_documents: Number(k2xResult.documents_deleted || 0),
+        removed_k2x_revisions: Number(k2xResult.revisions_deleted || 0),
+        removed_k2x_jobs: Number(k2xResult.jobs_deleted || 0)
+      }, 200, cors);
     }
     if (request.method === "GET" && resource === "audit") {
       const { data, error } = await admin.from("studio_admin_audit").select("id,actor_email,action,target_user_id,details,created_at")
