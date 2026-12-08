@@ -3,8 +3,7 @@ name: Refresh dependency lockfile
 on:
   push:
     branches: [legal-security-hardening-2026-12-08]
-    paths:
-      - package.json
+  workflow_dispatch:
 
 permissions:
   contents: write
