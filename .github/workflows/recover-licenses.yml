@@ -3,10 +3,19 @@ name: Recover third-party licence notices
 on:
   push:
     branches: [legal-security-hardening-2026-12-08]
+    paths:
+      - package.json
+      - package-lock.json
+      - scripts/verify-licenses.mjs
+      - licenses/**
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: legal-security-hardening-branch-updates
+  cancel-in-progress: false
 
 jobs:
   recover:
@@ -44,4 +53,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Recover third-party licence evidence"
+          git pull --rebase origin legal-security-hardening-2026-12-08
           git push
