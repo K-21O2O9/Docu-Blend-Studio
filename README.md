@@ -102,3 +102,17 @@ Public project attribution: **K210209 Studios**. Public contact: **k210209.studi
 ## Hosting and limitations
 
 Hosting-provider deployment settings are separate from this repository. Review provider logging, regions, backups, access controls, retention, security and data-processing terms. Large documents, OCR and exports also depend on browser support, device memory, available storage and network conditions. Keep originals and verify important exports.
+
+
+## Legal, privacy and release status
+
+- [Terms and Conditions](public/terms.html)
+- [Privacy Policy](public/privacy.html)
+- [Third-party software and asset notices](public/third-party-notices.html)
+- [Security Policy](SECURITY.md)
+- [Deployment security configuration](DEPLOYMENT_SECURITY.md)
+- [Supabase production security audit](SUPABASE_AUDIT.md)
+- [Public release checklist](LEGAL_RELEASE_CHECKLIST.md)
+- [Outstanding release blockers](RELEASE_BLOCKERS.md)
+
+These documents are working notices and engineering records, not a legal opinion, permission from third-party rights holders, security certification or confirmation of every live production setting. The current service model is free, without subscriptions, paid features or advertising. Public release remains blocked until the external legal, licensing and production checks are completed.
