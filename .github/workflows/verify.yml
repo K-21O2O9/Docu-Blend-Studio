@@ -26,5 +26,7 @@ jobs:
           node -e "const a=require('./npm-audit.json'); console.log('npm audit summary:', JSON.stringify(a.metadata?.vulnerabilities||{})); for (const [name,v] of Object.entries(a.vulnerabilities||{})) { console.log(name + ': severity=' + v.severity + ', range=' + v.range + ', fix=' + JSON.stringify(v.fixAvailable)); for (const item of (v.via||[])) if (typeof item === 'object') console.log('  advisory: ' + item.title + ' | ' + item.url); }"
       - name: Sync vendored browser assets
         run: npm run vendor:copy
+      - name: Smoke-test patched browser and server libraries
+        run: npm run test:vendor
       - name: Run source and export regression checks
         run: npm run check
