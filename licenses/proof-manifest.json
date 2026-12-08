@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T19:07:49.395Z",
+  "generatedAt": "2026-12-08T19:13:10.251Z",
   "totals": {
     "packages": 212,
     "distributed": 13,
@@ -5512,55 +5512,55 @@
       "file": "tessdata-Apache-2.0.txt",
       "distributed": false,
       "note": "The projectnaptha 4.0.0 mirror is compared byte-for-byte with the same gzip language files at the immutable naptha/tessdata commit recorded in source. The upstream repository README identifies the 4.0.0 data set and its source; exact mirror/source SHA-256 comparison results are recorded in licenses/runtime-asset-hashes.json.",
-      "status": "mirror-language-hashes-recorded; equivalence-to-pinned-source-revision-pending",
+      "status": "source-equivalence-verified",
       "runtimeLanguageHashes": {
         "eng": {
           "sha256": "ed350f3752f81ee8f38769edc14d92d997dababe23b565c59879372cc46a2468",
           "bytes": 10923060,
-          "sourceSha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
-          "decompressedSha256": "daa0c97d651c19fba3b25e81317cd697e9908c8208090c94c3905381c23fc047",
-          "sourceMatchesMirror": false,
-          "sourceUrl": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/b893ed3917f4eb4f3f08a79b1b58fe95097a7473/eng.traineddata"
+          "sourceSha256": "ed350f3752f81ee8f38769edc14d92d997dababe23b565c59879372cc46a2468",
+          "decompressedSha256": null,
+          "sourceMatchesMirror": true,
+          "sourceUrl": "https://raw.githubusercontent.com/naptha/tessdata/806cd9adc8c6e8abc11c782db1818c990576bebc/4.0.0/eng.traineddata.gz"
         },
         "fra": {
           "sha256": "1c0916fac2dbd6f121ca8a57a92f08e4a119227602c7c984da986222eab6cd3b",
           "bytes": 6279601,
-          "sourceSha256": "ced037562e8c80c13122dece28dd477d399af80911a28791a66a63ac1e3445ca",
-          "decompressedSha256": "eac01c1d72540d6090facb7b2f42dd0a2ee8fc57c5be1b20548ae668e2761913",
-          "sourceMatchesMirror": false,
-          "sourceUrl": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/b893ed3917f4eb4f3f08a79b1b58fe95097a7473/fra.traineddata"
+          "sourceSha256": "1c0916fac2dbd6f121ca8a57a92f08e4a119227602c7c984da986222eab6cd3b",
+          "decompressedSha256": null,
+          "sourceMatchesMirror": true,
+          "sourceUrl": "https://raw.githubusercontent.com/naptha/tessdata/806cd9adc8c6e8abc11c782db1818c990576bebc/4.0.0/fra.traineddata.gz"
         },
         "hin": {
           "sha256": "1efb54e2f03bf8bebb695f4ce7d83d1b746f5c20d900792625da291472d14b22",
           "bytes": 1401691,
-          "sourceSha256": "4c73ffc59d497c186b19d1e90f5d721d678ea6b2e277b719bee4e2af12271825",
-          "decompressedSha256": "cc76d09fa4fed1c7a4674046e25e63760d0c9bfdce390a52113462c34a556ee6",
-          "sourceMatchesMirror": false,
-          "sourceUrl": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/b893ed3917f4eb4f3f08a79b1b58fe95097a7473/hin.traineddata"
+          "sourceSha256": "1efb54e2f03bf8bebb695f4ce7d83d1b746f5c20d900792625da291472d14b22",
+          "decompressedSha256": null,
+          "sourceMatchesMirror": true,
+          "sourceUrl": "https://raw.githubusercontent.com/naptha/tessdata/806cd9adc8c6e8abc11c782db1818c990576bebc/4.0.0/hin.traineddata.gz"
         },
         "ara": {
           "sha256": "400ab30fe4f4c4a03feeabe0779a7122cee6aa4fffb1629bb5b1671942859c9e",
           "bytes": 1673749,
-          "sourceSha256": "e3206d3dc87fd50c24a0fb9f01838615911d25168f4e64415244b67d2bb3e729",
-          "decompressedSha256": "2005976778bbc14fc56a4ea8d43c6080847aeee72fcc2201488f240daca15c5b",
-          "sourceMatchesMirror": false,
-          "sourceUrl": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/b893ed3917f4eb4f3f08a79b1b58fe95097a7473/ara.traineddata"
+          "sourceSha256": "400ab30fe4f4c4a03feeabe0779a7122cee6aa4fffb1629bb5b1671942859c9e",
+          "decompressedSha256": null,
+          "sourceMatchesMirror": true,
+          "sourceUrl": "https://raw.githubusercontent.com/naptha/tessdata/806cd9adc8c6e8abc11c782db1818c990576bebc/4.0.0/ara.traineddata.gz"
         },
         "deu": {
           "sha256": "f5618a8b8d07f6c7a633ce243bf075bb90f4145bb15c9264734c7cc63aa33205",
           "bytes": 7101284,
-          "sourceSha256": "19d219bbb6672c869d20a9636c6816a81eb9a71796cb93ebe0cb1530e2cdb22d",
-          "decompressedSha256": "896b3b4956503ab9daa10285db330881b2d74b70d889b79262cc534b9ec699a4",
-          "sourceMatchesMirror": false,
-          "sourceUrl": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/b893ed3917f4eb4f3f08a79b1b58fe95097a7473/deu.traineddata"
+          "sourceSha256": "f5618a8b8d07f6c7a633ce243bf075bb90f4145bb15c9264734c7cc63aa33205",
+          "decompressedSha256": null,
+          "sourceMatchesMirror": true,
+          "sourceUrl": "https://raw.githubusercontent.com/naptha/tessdata/806cd9adc8c6e8abc11c782db1818c990576bebc/4.0.0/deu.traineddata.gz"
         },
         "spa": {
           "sha256": "6cd52c545bceeacb2e43fad64fc0703a711c482ba20d1ca4b6915c09de9973e6",
           "bytes": 8362819,
-          "sourceSha256": "6f2e04d02774a18f01bed44b1111f2cd7f3ba7ac9dc4373cd3f898a40ea6b464",
-          "decompressedSha256": "0b0fcbb4665189e01ab8019e591f014dd7260460de072543edd4b2cb4ede7c96",
-          "sourceMatchesMirror": false,
-          "sourceUrl": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/b893ed3917f4eb4f3f08a79b1b58fe95097a7473/spa.traineddata"
+          "sourceSha256": "6cd52c545bceeacb2e43fad64fc0703a711c482ba20d1ca4b6915c09de9973e6",
+          "decompressedSha256": null,
+          "sourceMatchesMirror": true,
+          "sourceUrl": "https://raw.githubusercontent.com/naptha/tessdata/806cd9adc8c6e8abc11c782db1818c990576bebc/4.0.0/spa.traineddata.gz"
         }
       },
       "localSha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
@@ -5605,8 +5605,8 @@
       "licenceBlobSha": "430edfa0cfcb59f15b7aa5457427d0faf2e40dac",
       "entryResponseSha256": "8ecc529f050337d4245096ce45a24f75df18f562168452bc21488d0657d5960e",
       "entryResponseBytes": 40902,
-      "moduleGraphComplete": false,
-      "moduleGraphSha256": "ee24df6ed368bbfcdfd8a2159c0f2e6b9fe715c216dae517c654cea22c73037f",
+      "moduleGraphComplete": true,
+      "moduleGraphSha256": "62a41d4a4e53f6b1ae6d5d15f19e5245c6366c9d31ebbecf9135960f7a2b282b",
       "moduleGraphFileCount": 5,
       "runtimeEvidencePath": "licenses/runtime-asset-hashes.json",
       "transitiveDependencies": [
@@ -5615,7 +5615,7 @@
           "name": "@techstark/opencv-js",
           "version": "4.10.0-release.1",
           "licence": "Apache-2.0",
-          "runtimeSha256": "aaf40699fa2417af74d3b399fa78349928141f3c9a94300827e671f0b5b4eed8",
+          "runtimeSha256": "19b787834b1390fa39806e2e93ef1d47a31ca8e57ab5a1900e78dc7252ca0df3",
           "licenceFile": "paddleocr-opencvjs-Apache-2.0.txt"
         },
         {
@@ -5664,7 +5664,7 @@
           "sha256": "ff6ab415b0a6e0c488550f2fb5d5046f1719848df220b2dc21b56402a65bc05d",
           "bytes": 1792000,
           "url": "https://paddle-model-ecology.bj.bcebos.com/paddlex/official_inference_model/paddle3.0.0/PP-OCRv6_tiny_det_onnx_infer.tar",
-          "fileManifestSha256": "1cf78a5cf9ab772b6607eda7104b954ed0e6fa995a5675d134f283028e42bfb0",
+          "fileManifestSha256": "aa2a8d5fc6eaeb465a2999610c421ad51eaaab22ba938415b1027e119a9d70cb",
           "fileCount": 2,
           "uncompressedBytes": 1781473
         },
@@ -5672,7 +5672,7 @@
           "sha256": "1e13b22717b1edd89d4cde4fda272b6c17d5b505c97c2baea99da1a3a2d54b29",
           "bytes": 4526080,
           "url": "https://paddle-model-ecology.bj.bcebos.com/paddlex/official_inference_model/paddle3.0.0/PP-OCRv6_tiny_rec_onnx_infer.tar",
-          "fileManifestSha256": "d7649bb9c1cb859cdf0072b36492a43e1f9d6461fff99ed8ac61d5d61d30cd3e",
+          "fileManifestSha256": "1341042f224f063ea9c5c95fe60880a0dbfd2d97571096c16bec14bf3f64be24",
           "fileCount": 2,
           "uncompressedBytes": 4518210
         },
@@ -5680,7 +5680,7 @@
           "sha256": "d218f6fbf0f1c23d2161bd6ac7f5eaa6104fa89955c09290497e31008e2618e4",
           "bytes": 9891840,
           "url": "https://paddle-model-ecology.bj.bcebos.com/paddlex/official_inference_model/paddle3.0.0/PP-OCRv6_small_det_onnx_infer.tar",
-          "fileManifestSha256": "b47e5f38dfba3b953536cc627cd8c71d24422450bdac4d1f2ee7be84a5a9beb4",
+          "fileManifestSha256": "5bd7e57ef9efccfcc85b914fb2be7c21180df6249ce20a62931a9ba99d4c29b5",
           "fileCount": 2,
           "uncompressedBytes": 9881397
         },
@@ -5688,7 +5688,7 @@
           "sha256": "d267ab077a44a0eedb1ea8f8c542d263f211de8e9d7a029bf9fcfff7e5a88fb1",
           "bytes": 21319680,
           "url": "https://paddle-model-ecology.bj.bcebos.com/paddlex/official_inference_model/paddle3.0.0/PP-OCRv6_small_rec_onnx_infer.tar",
-          "fileManifestSha256": "b613a1dca7dcfafb3a96b2e8067d39109f23d831f357dead7910367d1be63f4b",
+          "fileManifestSha256": "81fffb08aee39e0f47c5afddf4eec91fb20db55b54984d30fc625688e69be39e",
           "fileCount": 2,
           "uncompressedBytes": 21309957
         }
@@ -5728,8 +5728,8 @@
       "licenceBlobSha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
       "note": "Resolved transitive runtime module of PaddleOCR.js 0.4.2. The module is fetched from a versioned jsDelivr +esm URL; its exact transformed response hash is in licenses/runtime-asset-hashes.json.",
       "status": "runtime-module-hash-and-upstream-licence-text-recorded",
-      "runtimeSha256": "aaf40699fa2417af74d3b399fa78349928141f3c9a94300827e671f0b5b4eed8",
-      "runtimeBytes": 11807882,
+      "runtimeSha256": "19b787834b1390fa39806e2e93ef1d47a31ca8e57ab5a1900e78dc7252ca0df3",
+      "runtimeBytes": 11805197,
       "localSha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
       "localPath": "licenses/assets/paddleocr-opencvjs-Apache-2.0.txt"
     },
