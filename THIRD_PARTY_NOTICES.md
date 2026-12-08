@@ -41,7 +41,7 @@ The authoritative asset inventory is `licenses/non-npm-assets.json`; its local l
 | AccuScan handwriting model | MIT claimed by upstream project | Runtime model URL uses a mutable branch. Exact model revision and hash are not yet pinned; do not rehost until verified. |
 | PaddleOCR.js 0.4.2 | Apache-2.0 as recorded | Exact CDN package artifact and package-specific licence must be verified. |
 | PaddleOCR PP-OCR models | Apache-2.0 as recorded by upstream project | Exact model/checkpoint revisions and hashes must be recorded; project-level licence alone is not artifact provenance. |
-| CDN fallbacks | Same terms as the exact referenced component | Verify every fallback URL and version against the shipped dependency inventory. |
+| CDN fallbacks | Same terms as the exact referenced component | Verify every fallback URL and version against the shipped dependency inventory. The standalone `public/pdf-editor.html` currently loads PDF.js 3.11.174, pdf-lib 1.17.1, JSZip 3.10.1 and Tesseract.js 5.0.5 from cdnjs; PDF.js and Tesseract.js do not match the current lockfile versions. This is an explicit release blocker until the exact artifacts/notices are verified or the HTML is aligned. |
 
 The application may contact Google Fonts, jsDelivr, unpkg, cdnjs, GitHub raw content, Paddle model hosting and Hugging Face depending on feature selection. A runtime URL is not itself proof of permission to redistribute or rehost the response.
 
