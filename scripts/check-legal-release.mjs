@@ -53,6 +53,7 @@ const pendingAssetStatuses = new Set([
   'mirror-language-hashes-recorded; equivalence-to-pinned-source-revision-pending',
   'entry-response-hash-recorded; transitive-integrity-pending',
   'archive-hashes-recorded; internal-manifest-and-metadata-review-pending',
+  'archive-hashes-and-file-manifests-recorded; model-metadata-and-licence-review-pending',
   'pending-paddle-esm-transitive-integrity',
   'pending-paddle-model-file-hashes'
 ]);
@@ -73,6 +74,9 @@ for (const asset of assets) {
   if (asset.id === 'paddle-models') {
     for (const model of ['PP-OCRv6_tiny_det', 'PP-OCRv6_tiny_rec', 'PP-OCRv6_small_det', 'PP-OCRv6_small_rec']) {
       if (!/^[a-f0-9]{64}$/i.test(asset.runtimeArchiveHashes?.[model]?.sha256 || '')) blockers.push('Paddle model archive SHA-256 is missing for ' + model + '.');
+      if (!/^[a-f0-9]{64}$/i.test(asset.runtimeArchiveHashes?.[model]?.fileManifestSha256 || '') || !(asset.runtimeArchiveHashes?.[model]?.fileCount > 0)) {
+        blockers.push('Paddle model archive internal file manifest is missing for ' + model + '.');
+      }
     }
   }
 }
