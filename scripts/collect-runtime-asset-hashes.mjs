@@ -285,13 +285,22 @@ if (paddleModels) {
       sha256: item.sha256, bytes: item.bytes, url: item.requestedUrl,
       fileManifestSha256: item.archiveFileManifestSha256,
       fileCount: item.archiveFileCount,
-      uncompressedBytes: item.archiveUncompressedBytes
+      uncompressedBytes: item.archiveUncompressedBytes,
+      metadataFile: item.archiveFiles?.find((file) => file.path.endsWith("inference.yml") && file.metadataText)?.path || null,
+      metadataSha256: item.archiveFiles?.find((file) => file.path.endsWith("inference.yml") && file.metadataText)?.sha256 || null
     };
   }
-  const complete = ["PP-OCRv6_tiny_det", "PP-OCRv6_tiny_rec", "PP-OCRv6_small_det", "PP-OCRv6_small_rec"]
-    .every((model) => /^[a-f0-9]{64}$/i.test(paddleModels.runtimeArchiveHashes[model]?.fileManifestSha256 || "") && paddleModels.runtimeArchiveHashes[model]?.fileCount > 0);
-  paddleModels.status = complete
-    ? "archive-hashes-and-file-manifests-recorded; model-metadata-and-licence-review-pending"
+  const modelIds = ["PP-OCRv6_tiny_det", "PP-OCRv6_tiny_rec", "PP-OCRv6_small_det", "PP-OCRv6_small_rec"];
+  const complete = modelIds.every((model) =>
+    /^[a-f0-9]{64}$/i.test(paddleModels.runtimeArchiveHashes[model]?.fileManifestSha256 || "") &&
+    paddleModels.runtimeArchiveHashes[model]?.fileCount > 0
+  );
+  const metadataComplete = modelIds.every((model) =>
+    /^[a-f0-9]{64}$/i.test(paddleModels.runtimeArchiveHashes[model]?.metadataSha256 || "") &&
+    Boolean(paddleModels.runtimeArchiveHashes[model]?.metadataFile)
+  );
+  paddleModels.status = complete && metadataComplete
+    ? "archive-hashes-and-file-manifests-and-model-metadata-recorded; training-provenance-and-licence-review-pending"
     : "archive-hashes-recorded; internal-manifest-and-metadata-review-pending";
 }
 await writeFile(path.join(root, "licenses/runtime-asset-hashes.json"), JSON.stringify(output, null, 2) + "\n");
