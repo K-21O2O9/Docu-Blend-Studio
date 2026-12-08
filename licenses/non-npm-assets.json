@@ -299,7 +299,7 @@
     "name": "PaddleOCR PP-OCR inference models",
     "version": "PP-OCRv6_tiny_det/rec and PP-OCRv6_small_det/rec · Paddle model release path paddle3.0.0",
     "kind": "model",
-    "licence": "Apache-2.0",
+    "licence": "not independently verified",
     "copyright": "PaddlePaddle Authors",
     "source": "https://paddle-model-ecology.bj.bcebos.com/paddlex/official_inference_model/paddle3.0.0/",
     "proofUrl": "https://raw.githubusercontent.com/PaddlePaddle/PaddleOCR/5cf92330404ea5860077b488557bdce2268e980e/LICENSE",
@@ -349,7 +349,8 @@
         "metadataSha256": "ab078671bb49f06228eadccd34f1bb501e157f7a047095ffb943ba81512c77d1"
       }
     },
-    "licenceEvidenceScope": "PaddleOCR project-level Apache-2.0 only; the four hosted model-weight archives do not contain a separate model-specific LICENSE/NOTICE, and an artifact-specific grant has not been independently confirmed."
+    "licenceEvidenceScope": "PaddleOCR project-level Apache-2.0 only; the four hosted model-weight archives do not contain a separate model-specific LICENSE/NOTICE, and an artifact-specific grant has not been independently confirmed.",
+    "projectLicence": "Apache-2.0 (PaddleOCR project-level licence)"
   },
   {
     "id": "pdf-editor-vendored-libraries",
