@@ -36,7 +36,7 @@ try {
 
   const app = await fetch(base + "/");
   assert.equal(app.status, 200, "the app entry point must be served");
-  assert.match(await app.text(), /PageCraft/i);
+  assert.match(await app.text(), /Docu Blend Studio/i, "the current product name must be present in the app entry page");
 
   const helper = await fetch(base + "/src/utils/assetProxy.js");
   assert.equal(helper.status, 200, "the browser asset helper must be served from the same origin");
