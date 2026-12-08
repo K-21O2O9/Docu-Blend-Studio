@@ -5285,7 +5285,7 @@
       "proofUrl": null,
       "file": null,
       "distributed": false,
-      "note": "Fallback script tags load the same libraries from jsDelivr, cdnjs and unpkg. They are not redistributed by PageCraft, but the licence record for each library applies to those copies as well. cdnjs serves fabric 5.3.1 where the repository pins 5.3.0; both are MIT.",
+      "note": "Fallback script tags load the same libraries from jsDelivr, cdnjs and unpkg. They are not redistributed by Docu Blend Studio, but the licence record for each library applies to those copies as well. cdnjs serves fabric 5.3.1 where the repository pins 5.3.0; both are MIT.",
       "localSha256": null,
       "localPath": null
     }
