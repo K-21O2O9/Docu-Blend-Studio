@@ -8,6 +8,7 @@
     "build": "node ./scripts/check-inline-scripts.mjs && node ./scripts/prepare-public.mjs && tailwindcss -c tailwind.config.cjs -i ./src/tailwind.css -o ./public/vendor/tailwind.css --minify && node ./scripts/copy-vendor-dependencies.mjs && node ./scripts/collect-third-party-licenses.mjs",
     "dev": "npm run build && node server.mjs",
     "start": "node server.mjs",
+    "cleanup:expired": "node ./scripts/expire-backblaze.mjs",
     "check": "node ./scripts/check-inline-scripts.mjs && node --check ./public/account-client.js && node ./scripts/check-project.mjs && node ./scripts/test-document-integrity.mjs && node ./scripts/test-pptx-native-text.mjs && node ./scripts/test-pptx-export.mjs && node ./scripts/test-pptx-content-fidelity.mjs && node ./scripts/test-pptx-resource-guard.mjs && node ./scripts/test-server-integration.mjs && node ./scripts/test-pptx-assets.mjs",
     "test:pptx": "node ./scripts/test-pptx-export.mjs",
     "test:pptx:content": "node ./scripts/test-pptx-content-fidelity.mjs",
