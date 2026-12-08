@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-08T18:41:48.187Z",
+  "method": "SHA-256 computed from complete HTTP response bytes, following redirects; requested and final URLs are retained.",
+  "assets": [
+    {
+      "id": "tessdata-eng",
+      "requestedUrl": "https://tessdata.projectnaptha.com/4.0.0/eng.traineddata.gz",
+      "resolvedUrl": "https://tessdata.projectnaptha.com/4.0.0/eng.traineddata.gz",
+      "contentType": "application/gzip",
+      "bytes": 10923060,
+      "sha256": "ed350f3752f81ee8f38769edc14d92d997dababe23b565c59879372cc46a2468",
+      "licenceEvidence": {
+        "licence": "Apache-2.0",
+        "upstreamRepository": "https://github.com/tesseract-ocr/tessdata_fast",
+        "upstreamRevision": "87416418657359cb625c412a48b6e1d6d41c29bd",
+        "note": "Hash is of the live projectnaptha 4.0.0 mirror response; it does not independently prove that the mirror bytes equal the pinned GitHub revision."
+      },
+      "capturedAt": "2026-12-08T18:40:33.972Z"
+    },
+    {
+      "id": "tessdata-fra",
+      "requestedUrl": "https://tessdata.projectnaptha.com/4.0.0/fra.traineddata.gz",
+      "resolvedUrl": "https://tessdata.projectnaptha.com/4.0.0/fra.traineddata.gz",
+      "contentType": "application/gzip",
+      "bytes": 6279601,
+      "sha256": "1c0916fac2dbd6f121ca8a57a92f08e4a119227602c7c984da986222eab6cd3b",
+      "licenceEvidence": {
+        "licence": "Apache-2.0",
+        "upstreamRepository": "https://github.com/tesseract-ocr/tessdata_fast",
+        "upstreamRevision": "87416418657359cb625c412a48b6e1d6d41c29bd",
+        "note": "Hash is of the live projectnaptha 4.0.0 mirror response; it does not independently prove that the mirror bytes equal the pinned GitHub revision."
+      },
+      "capturedAt": "2026-12-08T18:40:34.334Z"
+    },
+    {
+      "id": "tessdata-hin",
+      "requestedUrl": "https://tessdata.projectnaptha.com/4.0.0/hin.traineddata.gz",
+      "resolvedUrl": "https://tessdata.projectnaptha.com/4.0.0/hin.traineddata.gz",
+      "contentType": "application/gzip",
+      "bytes": 1401691,
+      "sha256": "1efb54e2f03bf8bebb695f4ce7d83d1b746f5c20d900792625da291472d14b22",
+      "licenceEvidence": {
+        "licence": "Apache-2.0",
+        "upstreamRepository": "https://github.com/tesseract-ocr/tessdata_fast",
+        "upstreamRevision": "87416418657359cb625c412a48b6e1d6d41c29bd",
+        "note": "Hash is of the live projectnaptha 4.0.0 mirror response; it does not independently prove that the mirror bytes equal the pinned GitHub revision."
+      },
+      "capturedAt": "2026-12-08T18:40:34.470Z"
+    },
+    {
+      "id": "tessdata-ara",
+      "requestedUrl": "https://tessdata.projectnaptha.com/4.0.0/ara.traineddata.gz",
+      "resolvedUrl": "https://tessdata.projectnaptha.com/4.0.0/ara.traineddata.gz",
+      "contentType": "application/gzip",
+      "bytes": 1673749,
+      "sha256": "400ab30fe4f4c4a03feeabe0779a7122cee6aa4fffb1629bb5b1671942859c9e",
+      "licenceEvidence": {
+        "licence": "Apache-2.0",
+        "upstreamRepository": "https://github.com/tesseract-ocr/tessdata_fast",
+        "upstreamRevision": "87416418657359cb625c412a48b6e1d6d41c29bd",
+        "note": "Hash is of the live projectnaptha 4.0.0 mirror response; it does not independently prove that the mirror bytes equal the pinned GitHub revision."
+      },
+      "capturedAt": "2026-12-08T18:40:34.618Z"
+    },
+    {
+      "id": "tessdata-deu",
+      "requestedUrl": "https://tessdata.projectnaptha.com/4.0.0/deu.traineddata.gz",
+      "resolvedUrl": "https://tessdata.projectnaptha.com/4.0.0/deu.traineddata.gz",
+      "contentType": "application/gzip",
+      "bytes": 7101284,
+      "sha256": "f5618a8b8d07f6c7a633ce243bf075bb90f4145bb15c9264734c7cc63aa33205",
+      "licenceEvidence": {
+        "licence": "Apache-2.0",
+        "upstreamRepository": "https://github.com/tesseract-ocr/tessdata_fast",
+        "upstreamRevision": "87416418657359cb625c412a48b6e1d6d41c29bd",
+        "note": "Hash is of the live projectnaptha 4.0.0 mirror response; it does not independently prove that the mirror bytes equal the pinned GitHub revision."
+      },
+      "capturedAt": "2026-12-08T18:40:34.915Z"
+    },
+    {
+      "id": "tessdata-spa",
+      "requestedUrl": "https://tessdata.projectnaptha.com/4.0.0/spa.traineddata.gz",
+      "resolvedUrl": "https://tessdata.projectnaptha.com/4.0.0/spa.traineddata.gz",
+      "contentType": "application/gzip",
+      "bytes": 8362819,
+      "sha256": "6cd52c545bceeacb2e43fad64fc0703a711c482ba20d1ca4b6915c09de9973e6",
+      "licenceEvidence": {
+        "licence": "Apache-2.0",
+        "upstreamRepository": "https://github.com/tesseract-ocr/tessdata_fast",
+        "upstreamRevision": "87416418657359cb625c412a48b6e1d6d41c29bd",
+        "note": "Hash is of the live projectnaptha 4.0.0 mirror response; it does not independently prove that the mirror bytes equal the pinned GitHub revision."
+      },
+      "capturedAt": "2026-12-08T18:40:35.583Z"
+    },
+    {
+      "id": "accuscan-model",
+      "requestedUrl": "https://raw.githubusercontent.com/shashank11yadav/AccuScan/5d554ed5837308c5d5bf3cae22284be3a2b3738a/web/public/models/model.onnx",
+      "resolvedUrl": "https://raw.githubusercontent.com/shashank11yadav/AccuScan/5d554ed5837308c5d5bf3cae22284be3a2b3738a/web/public/models/model.onnx",
+      "contentType": "application/octet-stream",
+      "bytes": 4812573,
+      "sha256": "7ecd20c5721f8ee3b16ac89f252915a0d219d348e9f3747230debf661a1386f0",
+      "licenceEvidence": {
+        "licence": "MIT",
+        "upstreamRepository": "https://github.com/shashank11yadav/AccuScan",
+        "upstreamRevision": "5d554ed5837308c5d5bf3cae22284be3a2b3738a"
+      },
+      "capturedAt": "2026-12-08T18:40:36.049Z"
+    },
+    {
+      "id": "paddle-PP-OCRv6_tiny_det",
+      "requestedUrl": "https://paddle-model-ecology.bj.bcebos.com/paddlex/official_inference_model/paddle3.0.0/PP-OCRv6_tiny_det_onnx_infer.tar",
+      "resolvedUrl": "https://paddle-model-ecology.bj.bcebos.com/paddlex/official_inference_model/paddle3.0.0/PP-OCRv6_tiny_det_onnx_infer.tar",
+      "contentType": "application/octet-stream",
+      "bytes": 1792000,
+      "sha256": "ff6ab415b0a6e0c488550f2fb5d5046f1719848df220b2dc21b56402a65bc05d",
+      "licenceEvidence": {
+        "licence": "Apache-2.0",
+        "upstreamProject": "PaddleOCR",
+        "releasePath": "paddle3.0.0",
+        "note": "Archive hash establishes the exact bytes fetched from this versioned endpoint, not the archive's internal per-file inventory or training provenance."
+      },
+      "capturedAt": "2026-12-08T18:40:57.112Z"
+    },
+    {
+      "id": "paddle-PP-OCRv6_tiny_rec",
+      "requestedUrl": "https://paddle-model-ecology.bj.bcebos.com/paddlex/official_inference_model/paddle3.0.0/PP-OCRv6_tiny_rec_onnx_infer.tar",
+      "resolvedUrl": "https://paddle-model-ecology.bj.bcebos.com/paddlex/official_inference_model/paddle3.0.0/PP-OCRv6_tiny_rec_onnx_infer.tar",
+      "contentType": "application/octet-stream",
+      "bytes": 4526080,
+      "sha256": "1e13b22717b1edd89d4cde4fda272b6c17d5b505c97c2baea99da1a3a2d54b29",
+      "licenceEvidence": {
+        "licence": "Apache-2.0",
+        "upstreamProject": "PaddleOCR",
+        "releasePath": "paddle3.0.0",
+        "note": "Archive hash establishes the exact bytes fetched from this versioned endpoint, not the archive's internal per-file inventory or training provenance."
+      },
+      "capturedAt": "2026-12-08T18:41:12.963Z"
+    },
+    {
+      "id": "paddle-PP-OCRv6_small_det",
+      "requestedUrl": "https://paddle-model-ecology.bj.bcebos.com/paddlex/official_inference_model/paddle3.0.0/PP-OCRv6_small_det_onnx_infer.tar",
+      "resolvedUrl": "https://paddle-model-ecology.bj.bcebos.com/paddlex/official_inference_model/paddle3.0.0/PP-OCRv6_small_det_onnx_infer.tar",
+      "contentType": "application/octet-stream",
+      "bytes": 9891840,
+      "sha256": "d218f6fbf0f1c23d2161bd6ac7f5eaa6104fa89955c09290497e31008e2618e4",
+      "licenceEvidence": {
+        "licence": "Apache-2.0",
+        "upstreamProject": "PaddleOCR",
+        "releasePath": "paddle3.0.0",
+        "note": "Archive hash establishes the exact bytes fetched from this versioned endpoint, not the archive's internal per-file inventory or training provenance."
+      },
+      "capturedAt": "2026-12-08T18:41:29.788Z"
+    },
+    {
+      "id": "paddle-PP-OCRv6_small_rec",
+      "requestedUrl": "https://paddle-model-ecology.bj.bcebos.com/paddlex/official_inference_model/paddle3.0.0/PP-OCRv6_small_rec_onnx_infer.tar",
+      "resolvedUrl": "https://paddle-model-ecology.bj.bcebos.com/paddlex/official_inference_model/paddle3.0.0/PP-OCRv6_small_rec_onnx_infer.tar",
+      "contentType": "application/octet-stream",
+      "bytes": 21319680,
+      "sha256": "d267ab077a44a0eedb1ea8f8c542d263f211de8e9d7a029bf9fcfff7e5a88fb1",
+      "licenceEvidence": {
+        "licence": "Apache-2.0",
+        "upstreamProject": "PaddleOCR",
+        "releasePath": "paddle3.0.0",
+        "note": "Archive hash establishes the exact bytes fetched from this versioned endpoint, not the archive's internal per-file inventory or training provenance."
+      },
+      "capturedAt": "2026-12-08T18:41:48.148Z"
+    },
+    {
+      "id": "paddleocr-js-esm-entry",
+      "requestedUrl": "https://cdn.jsdelivr.net/npm/@paddleocr/paddleocr-js@0.4.2/+esm",
+      "resolvedUrl": "https://cdn.jsdelivr.net/npm/@paddleocr/paddleocr-js@0.4.2/+esm",
+      "contentType": "application/javascript; charset=utf-8",
+      "bytes": 40902,
+      "sha256": "8ecc529f050337d4245096ce45a24f75df18f562168452bc21488d0657d5960e",
+      "licenceEvidence": {
+        "licence": "Apache-2.0",
+        "upstreamProject": "PaddleOCR",
+        "sourceRevision": "5cf92330404ea5860077b488557bdce2268e980e",
+        "note": "Entry response only. Transitive import graph and every dependency response are not covered by this hash."
+      },
+      "capturedAt": "2026-12-08T18:41:48.187Z"
+    }
+  ],
+  "limitations": [
+    "Hashes prove the captured bytes only. They do not establish legal permission, authorship, model training provenance, or all applicable licence conditions.",
+    "Tesseract mirror hashes are not proof of equivalence to the separately pinned GitHub source revision until compared against the source files.",
+    "PaddleOCR.js transitive ESM dependencies are not included in the entry-response hash.",
+    "Paddle model archive internal file manifests and metadata still require extraction and review."
+  ]
+}
