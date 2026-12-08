@@ -34,7 +34,8 @@ This is a release control list, not a legal opinion or certification. It applies
 
 ## C. Mauritius data protection — outstanding
 
-- [ ] Map every production data flow, endpoint, cookie, local-storage/IndexedDB value, log, backup and external request for both apps.
+- [x] Create an initial technical data-flow and transfer register from verified repository and account metadata (`DATA_FLOW_REGISTER.md`).
+- [ ] Complete the detailed inventory of every endpoint, cookie, local-storage/IndexedDB value, log, backup and external request; confirm active provider settings and exact retention/transfer terms.
 - [ ] Confirm controller/processor status and registration obligations with the Mauritius Data Protection Office. Section 14 of the Data Protection Act 2017 is subject to section 44; do not assume a free service or small operation is exempt.
 - [ ] Confirm whether the project needs registration as a controller, processor or both, and which person/entity must apply.
 - [ ] Ask the DPO about the Data Protection (Designation, Tasks and Position of Data Protection Officers) Regulations 2026, which come into operation on 1 January 2027, and any case-specific arrangements for an individual/sole operator.
