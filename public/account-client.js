@@ -412,7 +412,8 @@
       adminPanel.hidden=(me.email||"").toLowerCase()!=="k210209.studios@gmail.com";
       if(!adminPanel.hidden){try{await loadAdmin();}catch(e){const box=overlay.querySelector("[data-admin-users]");box.replaceChildren(make("div",{class:"k2id-empty",text:"Could not refresh accounts: "+e.message}));}}
     }
-    overlay.querySelector("[data-quota-label]").textContent="Your private storage allowance · "+bytes(quota);\n    overlay.querySelector("[data-usage]").textContent=bytes(used)+" / "+bytes(quota);
+    overlay.querySelector("[data-quota-label]").textContent="Your private storage allowance · "+bytes(quota);
+    overlay.querySelector("[data-usage]").textContent=bytes(used)+" / "+bytes(quota);
     overlay.querySelector("[data-remaining]").textContent=bytes(Math.max(0,quota-used))+" available";
     overlay.querySelector("[data-bar]").style.width=percent+"%";
     overlay.querySelector(".k2id-meter").setAttribute("aria-valuenow",String(Math.round(percent)));
