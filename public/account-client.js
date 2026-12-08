@@ -100,6 +100,19 @@
     if (!response.ok) throw fail(data,response);
     return {response,data};
   };
+  async function cloudApi(path,options={}) {
+    const session=await ensureSession();
+    const headers=new Headers(options.headers||{});
+    headers.set("Authorization","Bearer "+session.access_token);
+    const response=await fetch(path,{...options,headers,cache:"no-store"});
+    if(response.status===401&&session.refresh_token){
+      await refreshSession();
+      const renewed=await ensureSession();headers.set("Authorization","Bearer "+renewed.access_token);
+      return fetch(path,{...options,headers,cache:"no-store"});
+    }
+    if(!response.ok){const data=await responseData(response.clone());throw fail(data,response);}
+    return response;
+  }
   async function adminRequest(path,options={}){
     const session=await ensureSession();
     const headers=new Headers({"apikey":SUPABASE_KEY,"Authorization":"Bearer "+session.access_token});
@@ -396,11 +409,11 @@
     try {
       // This endpoint returns aggregate platform figures only; no other user's
       // identity, files, quota, or individual usage is exposed.
-      const platform=(await api("/functions/v1/studio-stats")).data;
+      const [platform,b2stats]=await Promise.all([api("/functions/v1/studio-stats").then(r=>r.data),cloudApi("/api/cloud/stats").then(r=>r.json())]);
       overlay.querySelector("[data-platform-users]").textContent=Number(platform.total_users||0).toLocaleString();
-      overlay.querySelector("[data-platform-total]").textContent=bytes(platform.total_storage_bytes||0);
-      overlay.querySelector("[data-platform-used]").textContent=bytes(platform.storage_used_bytes||0);
-      overlay.querySelector("[data-platform-remaining]").textContent=bytes(platform.storage_remaining_bytes||0);
+      overlay.querySelector("[data-platform-total]").textContent=b2stats.total_storage_bytes?bytes(b2stats.total_storage_bytes):"Not set";
+      overlay.querySelector("[data-platform-used]").textContent=bytes(b2stats.storage_used_bytes||0);
+      overlay.querySelector("[data-platform-remaining]").textContent=b2stats.total_storage_bytes?bytes(Math.max(0,b2stats.total_storage_bytes-b2stats.storage_used_bytes)):"Capacity not reported";
       overlay.querySelector("[data-platform-updated]").textContent="Live · updated "+date(platform.updated_at);
       overlay.querySelector("[data-platform-updated]").title="Refreshes automatically while this panel is open.";
     } catch(error) {
@@ -462,23 +475,23 @@
     }catch(e){say(e.message,"error");}
     finally{button.disabled=false;}
   }
+  const cloudPath = path => "/api/cloud/object?path="+encodeURIComponent(path);
   async function openCloudFile(file,button){
     button.disabled=true;
     try{
-      const result=await api("/storage/v1/object/authenticated/"+BUCKET+"/"+storagePath(file.object_path),{rawResponse:true});
-      const blob=await result.response.blob();
+      const response=await cloudApi(cloudPath(file.object_path));
+      const blob=await response.blob();
       const cloudFile=new File([blob],file.file_name,{type:file.mime_type||blob.type||"application/octet-stream",lastModified:Date.parse(file.created_at)||Date.now()});
       close();
       window.dispatchEvent(new CustomEvent("docu-blend:open-cloud-file",{detail:{file:cloudFile}}));
     }catch(e){say(e.message,"error");}
     finally{button.disabled=false;}
   }
-  const storagePath = path => path.split("/").map(encodeURIComponent).join("/");
   async function downloadFile(file,button){
     button.disabled=true;
     try{
-      const result=await api("/storage/v1/object/authenticated/"+BUCKET+"/"+storagePath(file.object_path),{rawResponse:true});
-      const blob=await result.response.blob(),url=URL.createObjectURL(blob),a=make("a",{href:url,download:file.file_name});
+      const response=await cloudApi(cloudPath(file.object_path));
+      const blob=await response.blob(),url=URL.createObjectURL(blob),a=make("a",{href:url,download:file.file_name});
       document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
     }catch(e){say(e.message,"error");}finally{button.disabled=false;}
   }
@@ -486,7 +499,7 @@
     if(!confirm("Delete "+file.file_name+" from shared storage?"))return;
     button.disabled=true;
     try{
-      await api("/storage/v1/object/"+BUCKET,{method:"DELETE",json:{prefixes:[file.object_path]}});
+      await cloudApi(cloudPath(file.object_path),{method:"DELETE"});
       await api("/rest/v1/studio_files?id=eq."+encodeURIComponent(file.id),{method:"DELETE"});
       say("File deleted. Your shared allowance has been updated.","success");await refresh();
     }catch(e){say(e.message,"error");button.disabled=false;}
@@ -535,48 +548,6 @@
   const deleteReservation = async id => {
     await api("/rest/v1/studio_files?id=eq."+encodeURIComponent(id),{method:"DELETE"}).catch(()=>{});
   };
-  const base64 = value => btoa(unescape(encodeURIComponent(value)));
-  async function uploadTus(file,path){
-    const session=await ensureSession();
-    const endpoint=SUPABASE_URL.replace(".supabase.co",".storage.supabase.co")+"/storage/v1/upload/resumable";
-    const metadata=[
-      "bucketName "+base64(BUCKET),
-      "objectName "+base64(path),
-      "contentType "+base64(file.type||"application/octet-stream"),
-      "cacheControl "+base64("3600")
-    ].join(",");
-    const created=await fetch(endpoint,{method:"POST",headers:{
-      "apikey":SUPABASE_KEY,"Authorization":"Bearer "+session.access_token,
-      "Tus-Resumable":"1.0.0","Upload-Length":String(file.size),
-      "Upload-Metadata":metadata,"x-upsert":"false"
-    }});
-    if(!created.ok)throw fail(await responseData(created),created);
-    const locationHeader=created.headers.get("Location");
-    if(!locationHeader)throw new Error("The storage service did not return a resumable upload URL.");
-    const uploadUrl=new URL(locationHeader,endpoint).href;
-    const chunkSize=6*1024*1024;
-    let offset=0;
-    while(offset<file.size){
-      const chunk=file.slice(offset,Math.min(file.size,offset+chunkSize));
-      let current=await ensureSession();
-      let response=await fetch(uploadUrl,{method:"PATCH",headers:{
-        "apikey":SUPABASE_KEY,"Authorization":"Bearer "+current.access_token,
-        "Tus-Resumable":"1.0.0","Upload-Offset":String(offset),
-        "Content-Type":"application/offset+octet-stream"
-      },body:chunk});
-      if(response.status===401){
-        current=await refreshSession();
-        response=await fetch(uploadUrl,{method:"PATCH",headers:{
-          "apikey":SUPABASE_KEY,"Authorization":"Bearer "+current.access_token,
-          "Tus-Resumable":"1.0.0","Upload-Offset":String(offset),
-          "Content-Type":"application/offset+octet-stream"
-        },body:chunk});
-      }
-      if(!response.ok)throw fail(await responseData(response),response);
-      offset=Number(response.headers.get("Upload-Offset")||offset+chunk.size);
-      say("Uploading "+file.name+" · "+Math.round(offset/file.size*100)+"%");
-    }
-  }
   async function upload(file){
     if(!file||busy)return;
     if(file.size>52428800){say("This file exceeds the 50 MiB account allowance.","error");return;}
@@ -591,18 +562,14 @@
         mime_type:file.type||"application/octet-stream",object_path:objectPath,
         folder_id:overlay.querySelector("[data-upload-folder]")?.value||null
       }});
-      if(file.size>6*1024*1024){
-        await uploadTus(file,objectPath);
-      }else{
-        await api("/storage/v1/object/"+BUCKET+"/"+storagePath(objectPath),{method:"POST",headers:{
-          "Content-Type":file.type||"application/octet-stream","x-upsert":"false"
-        },body:file});
-      }
-      say("Upload complete. The file is shared by both apps and expires in seven days.","success");
+      await cloudApi("/api/cloud/upload?path="+encodeURIComponent(objectPath),{
+        method:"POST",headers:{"Content-Type":file.type||"application/octet-stream"},body:file
+      });
+      say("Upload complete. The file is stored privately in Backblaze and expires in seven days.","success");
       await refresh();
     }catch(e){
       if(objectPath){
-        await api("/storage/v1/object/"+BUCKET,{method:"DELETE",json:{prefixes:[objectPath]}}).catch(()=>{});
+        await cloudApi(cloudPath(objectPath),{method:"DELETE"}).catch(()=>{});
         await deleteReservation(id);
       }
       say(e.message,"error");
