@@ -85,6 +85,7 @@ async function collectModuleGraph(rootUrl) {
   const seen = new Set();
   const modules = [];
   const unresolvedImports = [];
+  const ignoredInlineSpecifiers = [];
   let totalBytes = 0;
   while (queue.length && modules.length < 100) {
     const requestedUrl = queue.shift();
@@ -114,7 +115,14 @@ async function collectModuleGraph(rootUrl) {
       // Some ESM bundles embed worker source as a quoted URL-like string.
       // It is part of the parent response hash, not a fetchable module import.
       const inlineWorkerTypes = new Set(["int8", "uint8", "int16", "uint16", "int32", "uint32", "int64", "uint64", "float16", "float32", "float64", "bfloat16", "bool", "string", "complex64", "complex128"]);
-      if (specifier.length > 300 || /[{}]/.test(specifier) || /%7b|%7d/i.test(specifier) || specifier.includes(":%") || inlineWorkerTypes.has(specifier)) continue;
+      if (specifier.length > 300 || /[{}]/.test(specifier) || /%7b|%7d/i.test(specifier) || specifier.includes(":%") || inlineWorkerTypes.has(specifier) || /^[A-Z][A-Za-z0-9]*$/.test(specifier)) {
+        ignoredInlineSpecifiers.push(specifier);
+        continue;
+      }
+      if (!/^(https?:\/\/|\.\/|\.\.\/|\/)/.test(specifier)) {
+        unresolvedImports.push({ from: result.finalUrl, specifier, reason: "bare-import-not-resolved" });
+        continue;
+      }
       let resolved;
       try { resolved = new URL(specifier, result.finalUrl); }
       catch { unresolvedImports.push({ from: result.finalUrl, specifier, reason: "unresolvable-specifier" }); continue; }
@@ -134,7 +142,8 @@ async function collectModuleGraph(rootUrl) {
     totalBytes,
     graphSha256: sha256(JSON.stringify(sorted.map(({resolvedUrl,bytes,sha256}) => ({resolvedUrl,bytes,sha256})))),
     modules: sorted,
-    unresolvedImports
+    unresolvedImports,
+    ignoredInlineSpecifiers: [...new Set(ignoredInlineSpecifiers)].sort()
   };
 }
 
