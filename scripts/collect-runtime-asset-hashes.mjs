@@ -256,8 +256,13 @@ if (paddleJs && paddleEntryEvidence) {
   paddleJs.moduleGraphFileCount = paddleGraph?.moduleCount || 0;
   paddleJs.runtimeEvidencePath = "licenses/runtime-asset-hashes.json";
   paddleJs.status = paddleGraph?.complete === true
-    ? "entry-and-module-graph-hashes-recorded; transitive-licence-evidence-recorded"
+    ? "entry-and-module-graph-hashes-recorded; transitive-licence-evidence-recorded; immutable-runtime-delivery-pending"
     : "entry-response-hash-recorded; transitive-integrity-pending";
+  const graphNote = "The resolved runtime graph contains four transitive modules with exact upstream licence texts and ONNX Runtime third-party notices retained under licenses/assets/.";
+  const integrityNote = "The jsDelivr +esm transformed response hash varied between separate captures despite the same versioned package URL; the stored hash is a capture snapshot, not an immutable content-addressed guarantee. Local vendoring or end-to-end integrity verification is required before claiming immutable runtime delivery.";
+  if (!String(paddleJs.note || "").includes(graphNote)) paddleJs.note = (paddleJs.note || "") + " " + graphNote;
+  if (!String(paddleJs.note || "").includes(integrityNote)) paddleJs.note += " " + integrityNote;
+  paddleJs.runtimeDeliveryStatus = "pending-local-vendoring-or-end-to-end-integrity-verification";
 }
 const paddleDependencyIds = ["paddleocr-opencv-js", "paddleocr-clipper-lib", "paddleocr-js-yaml", "paddleocr-onnxruntime-web"];
 for (const dependencyId of paddleDependencyIds) {
