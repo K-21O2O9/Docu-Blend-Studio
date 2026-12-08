@@ -40,8 +40,8 @@ async function authenticate(request, env) {
 function config(env) {
   const keyId = env.B2_KEY_ID, applicationKey = env.B2_APPLICATION_KEY;
   const bucketId = env.B2_BUCKET_ID || "67e85abad9265641af200813";
-  const bucketName = env.B2_BUCKET_NAME || "Docu-Blend-Studio-Database";
-  if (!keyId || !applicationKey || !bucketId || !bucketName) {
+  const bucketName = String(env.B2_BUCKET_NAME || "").trim();
+  if (!keyId || !applicationKey || !bucketId) {
     throw Object.assign(new Error("Backblaze is not fully configured. Check B2_KEY_ID, B2_APPLICATION_KEY, B2_BUCKET_ID and B2_BUCKET_NAME in Render."), { status: 503 });
   }
   return { keyId, applicationKey, bucketId, bucketName };
@@ -65,7 +65,20 @@ async function authorize(env) {
   if (missing.length) {
     throw Object.assign(new Error("Backblaze application key is missing required capabilities: " + missing.join(", ") + ". Create a bucket-restricted key with listFiles, readFiles, writeFiles and deleteFiles."), { status: 403 });
   }
-  authCache = { apiUrl: data.apiUrl, downloadUrl: data.downloadUrl, authorizationToken: data.authorizationToken, capabilities: data.allowed?.capabilities || [], expiresAt: Date.now() + 20 * 60 * 60 * 1000, config: c };
+  const baseAuth = { apiUrl: data.apiUrl, downloadUrl: data.downloadUrl, authorizationToken: data.authorizationToken };
+  const bucket = await b2Post(baseAuth, "b2_get_bucket", { bucketId: c.bucketId });
+  if (!bucket.bucketName || bucket.bucketId !== c.bucketId) {
+    throw Object.assign(new Error("Backblaze could not confirm the configured bucket name."), { status: 502 });
+  }
+  if (c.bucketName && c.bucketName !== bucket.bucketName) {
+    console.warn("[B2] B2_BUCKET_NAME did not match Backblaze's bucket record; using the verified bucket name.");
+  }
+  authCache = {
+    ...baseAuth,
+    capabilities: data.allowed?.capabilities || [],
+    expiresAt: Date.now() + 20 * 60 * 60 * 1000,
+    config: { ...c, bucketName: bucket.bucketName }
+  };
   return authCache;
 }
 
