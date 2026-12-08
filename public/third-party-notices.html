@@ -23,7 +23,7 @@
 <li><strong>Tesseract OCR language data:</strong> recorded as Apache-2.0. Pin and hash each runtime language pack and verify its actual source.</li>
 <li><strong>AccuScan model:</strong> upstream project claims MIT, but the application currently references a mutable branch. Exact model revision and hash remain unverified.</li>
 <li><strong>PaddleOCR.js and PP-OCR models:</strong> upstream project records Apache-2.0. Verify the exact package artifact and each model/checkpoint revision separately.</li>
-<li><strong>CDN fallbacks:</strong> each fallback must use the exact version and licence of the referenced component.</li>
+<li><strong>CDN fallbacks:</strong> each fallback must use the exact version and licence of the referenced component. The standalone PDF Editor currently loads PDF.js 3.11.174, pdf-lib 1.17.1, JSZip 3.10.1 and Tesseract.js 5.0.5 from cdnjs; PDF.js and Tesseract.js differ from the current package-lock versions and remain unverified as exact CDN artifacts.</li>
 </ul>
 <p>Depending on features used, the application may contact Google Fonts, jsDelivr, unpkg, cdnjs, GitHub raw content, Paddle model hosting and Hugging Face. A loader's licence does not automatically license the model weights it downloads.</p>
 <h2>Permissions and unresolved evidence</h2>
