@@ -24,6 +24,7 @@ This is a release control list, not a legal opinion or certification. It applies
 - [x] Compare all six Tesseract 4.0.0 gzip mirror files byte-for-byte with the immutable `naptha/tessdata` source commit `806cd9adc8c6e8abc11c782db1818c990576bebc`; all six SHA-256 comparisons match.
 - [x] Record the exact versioned jsDelivr +esm entry-response SHA-256 for PaddleOCR.js 0.4.2 (`licenses/runtime-asset-hashes.json`).
 - [x] Capture and hash the complete five-module jsDelivr +esm graph for PaddleOCR.js 0.4.2; record Apache-2.0, BSL-1.0 and MIT licence texts for all four transitive packages, plus ONNX Runtime third-party notices.
+- [x] Verify the resolved transitive packages' licence declarations and retain all required copyright, licence and bundled third-party notices.
 - [x] Record SHA-256 hashes and byte sizes for the four versioned PP-OCRv6 tiny/small detection and recognition archives (`licenses/runtime-asset-hashes.json`).
 - [x] Extract and hash the non-empty files inside all four Paddle model archives; record per-archive member counts and aggregate file-manifest hashes (`licenses/runtime-asset-hashes.json`).
 - [x] Extract and retain each archive's exact `inference.yml` metadata and SHA-256.
