@@ -503,7 +503,7 @@ for (const record of records) {
 }
 md.push('');
 md.push('## Non-npm assets', '');
-md.push('| Asset | Version | Licence | Distributed | Provenance status | SHA-256 (first 16) | Proof |');
+md.push('| Asset | Version | Licence | Distributed | Provenance status | Licence-text SHA-256 (first 16) | Proof |');
 md.push('| --- | --- | --- | --- | --- | --- | --- |');
 for (const asset of assets) {
   md.push(
@@ -546,7 +546,7 @@ const assetsHtml = assets
       `<span>licence: ${escapeHtml(asset.licence)}</span>` +
       (asset.copyright ? `<span>© ${escapeHtml(asset.copyright)}</span>` : '') + '</p>' +
       `<p class="meta">${escapeHtml(asset.note || '')}</p>` +
-      `<p class="meta">SHA-256: ${hash}</p>` +
+      `<p class="meta">Licence-text SHA-256: ${hash}. This hashes the retained local licence/notice text, not the remote runtime asset.</p>` +
       (asset.proofUrl ? `<p><a href="${escapeHtml(asset.proofUrl)}" rel="noopener noreferrer">Upstream licence text</a>${asset.source ? ` · <a href="${escapeHtml(asset.source)}" rel="noopener noreferrer">Project page</a>` : ''}</p>` : '') +
       '</section>';
   })
