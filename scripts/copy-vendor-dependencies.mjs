@@ -40,7 +40,7 @@ const copyDir = async (from, to) => {
   await cp(path.join(root, from), path.join(root, to), {
     recursive: true,
     force: true,
-    // PageCraft uses ort.min.js with the WASM execution provider only.
+    // Docu Blend Studio uses ort.min.js with the WASM execution provider only.
     // Asyncify is the larger WebGPU/WebNN runtime variant and is not selected
     // by this app; omitting it keeps every deployed asset below Workers limits.
     filter: (source) => !source.endsWith('.asyncify.wasm')
@@ -77,4 +77,4 @@ await copyDir('node_modules/@fortawesome/fontawesome-free/webfonts', 'public/ven
 await ensureDir('public/src/utils');
 await copy('src/utils/assetProxy.js', 'public/src/utils/assetProxy.js');
 
-console.log('PageCraft browser dependencies copied to public/vendor.');
+console.log('Docu Blend Studio browser dependencies copied to public/vendor.');
