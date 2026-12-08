@@ -165,7 +165,7 @@
     "file": "tessdata-Apache-2.0.txt",
     "distributed": false,
     "note": "The projectnaptha 4.0.0 mirror is compared byte-for-byte with the same gzip language files at the immutable naptha/tessdata commit recorded in source. The upstream repository README identifies the 4.0.0 data set and its source; exact mirror/source SHA-256 comparison results are recorded in licenses/runtime-asset-hashes.json.",
-    "status": "mirror-language-hashes-recorded; exact-source-comparison-pending",
+    "status": "mirror-language-hashes-recorded; equivalence-to-pinned-source-revision-pending",
     "runtimeLanguageHashes": {
       "eng": {
         "sha256": "ed350f3752f81ee8f38769edc14d92d997dababe23b565c59879372cc46a2468",

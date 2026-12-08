@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-08T19:02:41.833Z",
+  "generatedAt": "2026-12-08T19:04:13.697Z",
   "method": "SHA-256 computed from complete HTTP response bytes, following redirects; requested and final URLs are retained.",
   "assets": [
     {
@@ -23,7 +23,7 @@
         "upstreamRevision": "b893ed3917f4eb4f3f08a79b1b58fe95097a7473",
         "note": "The mirror's gzip payload is decompressed and compared byte-for-byte by SHA-256 with the exact traineddata file at the pinned upstream Git revision."
       },
-      "capturedAt": "2026-12-08T19:02:23.095Z"
+      "capturedAt": "2026-12-08T19:03:54.185Z"
     },
     {
       "id": "tessdata-fra",
@@ -45,7 +45,7 @@
         "upstreamRevision": "b893ed3917f4eb4f3f08a79b1b58fe95097a7473",
         "note": "The mirror's gzip payload is decompressed and compared byte-for-byte by SHA-256 with the exact traineddata file at the pinned upstream Git revision."
       },
-      "capturedAt": "2026-12-08T19:02:23.402Z"
+      "capturedAt": "2026-12-08T19:03:54.048Z"
     },
     {
       "id": "tessdata-hin",
@@ -67,7 +67,7 @@
         "upstreamRevision": "b893ed3917f4eb4f3f08a79b1b58fe95097a7473",
         "note": "The mirror's gzip payload is decompressed and compared byte-for-byte by SHA-256 with the exact traineddata file at the pinned upstream Git revision."
       },
-      "capturedAt": "2026-12-08T19:02:22.901Z"
+      "capturedAt": "2026-12-08T19:03:54.201Z"
     },
     {
       "id": "tessdata-ara",
@@ -89,7 +89,7 @@
         "upstreamRevision": "b893ed3917f4eb4f3f08a79b1b58fe95097a7473",
         "note": "The mirror's gzip payload is decompressed and compared byte-for-byte by SHA-256 with the exact traineddata file at the pinned upstream Git revision."
       },
-      "capturedAt": "2026-12-08T19:02:22.952Z"
+      "capturedAt": "2026-12-08T19:03:53.834Z"
     },
     {
       "id": "tessdata-deu",
@@ -111,7 +111,7 @@
         "upstreamRevision": "b893ed3917f4eb4f3f08a79b1b58fe95097a7473",
         "note": "The mirror's gzip payload is decompressed and compared byte-for-byte by SHA-256 with the exact traineddata file at the pinned upstream Git revision."
       },
-      "capturedAt": "2026-12-08T19:02:23.201Z"
+      "capturedAt": "2026-12-08T19:03:53.805Z"
     },
     {
       "id": "tessdata-spa",
@@ -133,7 +133,7 @@
         "upstreamRevision": "b893ed3917f4eb4f3f08a79b1b58fe95097a7473",
         "note": "The mirror's gzip payload is decompressed and compared byte-for-byte by SHA-256 with the exact traineddata file at the pinned upstream Git revision."
       },
-      "capturedAt": "2026-12-08T19:02:23.315Z"
+      "capturedAt": "2026-12-08T19:03:53.966Z"
     },
     {
       "id": "accuscan-model",
@@ -147,7 +147,7 @@
         "upstreamRepository": "https://github.com/shashank11yadav/AccuScan",
         "upstreamRevision": "5d554ed5837308c5d5bf3cae22284be3a2b3738a"
       },
-      "capturedAt": "2026-12-08T19:02:23.444Z"
+      "capturedAt": "2026-12-08T19:03:54.433Z"
     },
     {
       "id": "paddle-PP-OCRv6_tiny_det",
@@ -178,7 +178,7 @@
         "releasePath": "paddle3.0.0",
         "note": "Archive bytes and every non-empty regular member are hashed. This does not replace review of model metadata, training provenance or applicable terms."
       },
-      "capturedAt": "2026-12-08T19:02:26.541Z"
+      "capturedAt": "2026-12-08T19:04:01.727Z"
     },
     {
       "id": "paddle-PP-OCRv6_tiny_rec",
@@ -209,7 +209,7 @@
         "releasePath": "paddle3.0.0",
         "note": "Archive bytes and every non-empty regular member are hashed. This does not replace review of model metadata, training provenance or applicable terms."
       },
-      "capturedAt": "2026-12-08T19:02:39.789Z"
+      "capturedAt": "2026-12-08T19:04:10.375Z"
     },
     {
       "id": "paddle-PP-OCRv6_small_det",
@@ -240,7 +240,7 @@
         "releasePath": "paddle3.0.0",
         "note": "Archive bytes and every non-empty regular member are hashed. This does not replace review of model metadata, training provenance or applicable terms."
       },
-      "capturedAt": "2026-12-08T19:02:41.555Z"
+      "capturedAt": "2026-12-08T19:04:11.944Z"
     },
     {
       "id": "paddle-PP-OCRv6_small_rec",
@@ -271,7 +271,7 @@
         "releasePath": "paddle3.0.0",
         "note": "Archive bytes and every non-empty regular member are hashed. This does not replace review of model metadata, training provenance or applicable terms."
       },
-      "capturedAt": "2026-12-08T19:02:41.618Z"
+      "capturedAt": "2026-12-08T19:04:13.424Z"
     },
     {
       "id": "paddleocr-js-esm-entry",
@@ -286,7 +286,7 @@
         "sourceRevision": "5cf92330404ea5860077b488557bdce2268e980e",
         "note": "Exact versioned entry response is hashed; transitive module graph is recorded separately below."
       },
-      "capturedAt": "2026-12-08T19:02:41.658Z"
+      "capturedAt": "2026-12-08T19:04:13.468Z"
     }
   ],
   "moduleGraphs": {
