@@ -54,6 +54,7 @@ const pendingAssetStatuses = new Set([
   'entry-response-hash-recorded; transitive-integrity-pending',
   'archive-hashes-recorded; internal-manifest-and-metadata-review-pending',
   'archive-hashes-and-file-manifests-recorded; model-metadata-and-licence-review-pending',
+  'archive-hashes-and-file-manifests-and-model-metadata-recorded; training-provenance-and-licence-review-pending',
   'mirror-language-hashes-recorded; equivalence-to-pinned-source-revision-pending',
   'entry-and-module-graph-hashes-recorded; transitive-licence-review-pending',
   'entry-and-module-graph-hashes-recorded; transitive-licence-evidence-recorded; operator-review-pending',
@@ -88,6 +89,9 @@ for (const asset of assets) {
       if (!/^[a-f0-9]{64}$/i.test(asset.runtimeArchiveHashes?.[model]?.sha256 || '')) blockers.push('Paddle model archive SHA-256 is missing for ' + model + '.');
       if (!/^[a-f0-9]{64}$/i.test(asset.runtimeArchiveHashes?.[model]?.fileManifestSha256 || '') || !(asset.runtimeArchiveHashes?.[model]?.fileCount > 0)) {
         blockers.push('Paddle model archive internal file manifest is missing for ' + model + '.');
+      }
+      if (!/^[a-f0-9]{64}$/i.test(asset.runtimeArchiveHashes?.[model]?.metadataSha256 || '') || !asset.runtimeArchiveHashes?.[model]?.metadataFile) {
+        blockers.push('Paddle model inference metadata hash is missing for ' + model + '.');
       }
     }
   }
