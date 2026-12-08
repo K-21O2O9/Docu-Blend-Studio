@@ -503,11 +503,11 @@ for (const record of records) {
 }
 md.push('');
 md.push('## Non-npm assets', '');
-md.push('| Asset | Version | Licence | Distributed | SHA-256 (first 16) | Proof |');
-md.push('| --- | --- | --- | --- | --- | --- |');
+md.push('| Asset | Version | Licence | Distributed | Provenance status | SHA-256 (first 16) | Proof |');
+md.push('| --- | --- | --- | --- | --- | --- | --- |');
 for (const asset of assets) {
   md.push(
-    `| ${asset.name} | ${asset.version} | ${asset.licence} | ${asset.distributed ? 'yes' : 'no'} | ${asset.localSha256 ? asset.localSha256.slice(0, 16) : '—'} | ${asset.proofUrl ? `[source](${asset.proofUrl})` : '—'} |`
+    `| ${asset.name} | ${asset.version} | ${asset.licence} | ${asset.distributed ? 'yes' : 'no'} | ${asset.status || 'review required'} | ${asset.localSha256 ? asset.localSha256.slice(0, 16) : '—'} | ${asset.proofUrl ? `[source](${asset.proofUrl})` : '—'} |`
   );
 }
 md.push('');
@@ -542,6 +542,7 @@ const assetsHtml = assets
     const hash = asset.localSha256 ? `<span class="hash">${escapeHtml(asset.localSha256)}</span>` : 'not downloaded';
     return `<section class="pkg"><h2>${escapeHtml(asset.name)} <small>${escapeHtml(asset.version || '')}</small></h2>` +
       `<p class="summary-meta"><span class="badge ${asset.distributed ? 'ok' : ''}">${asset.distributed ? 'shipped to users' : 'remote only'}</span>` +
+      `<span class="badge ${String(asset.status || '').startsWith('pending-') ? 'missing' : 'ok'}">${escapeHtml(asset.status || 'review required')}</span>` +
       `<span>licence: ${escapeHtml(asset.licence)}</span>` +
       (asset.copyright ? `<span>© ${escapeHtml(asset.copyright)}</span>` : '') + '</p>' +
       `<p class="meta">${escapeHtml(asset.note || '')}</p>` +
