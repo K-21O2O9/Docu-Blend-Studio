@@ -1,3 +1,4 @@
+// Evidence collector: immutable source comparisons, per-file archive hashes, and resolved ESM graph.
 import { createHash } from "node:crypto";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
