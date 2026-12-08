@@ -5,7 +5,7 @@
   "type": "module",
   "description": "PageCraft document editor source code and local Node.js runtime.",
   "scripts": {
-    "build": "node ./scripts/prepare-public.mjs && tailwindcss -c tailwind.config.cjs -i ./src/tailwind.css -o ./public/vendor/tailwind.css --minify && node ./scripts/copy-vendor-dependencies.mjs && node ./scripts/collect-third-party-licenses.mjs",
+    "build": "node ./scripts/prepare-public.mjs && tailwindcss -c tailwind.config.cjs -i ./src/tailwind.css -o ./public/vendor/tailwind.css --minify && node ./scripts/copy-vendor-dependencies.mjs && node ./scripts/collect-third-party-licenses.mjs && node ./scripts/check-project.mjs",
     "dev": "npm run build && node server.mjs",
     "start": "node server.mjs",
     "check": "node --check ./public/account-client.js && node ./scripts/check-project.mjs && node ./scripts/test-document-integrity.mjs && node ./scripts/test-pptx-native-text.mjs && node ./scripts/test-pptx-export.mjs && node ./scripts/test-pptx-content-fidelity.mjs && node ./scripts/test-pptx-resource-guard.mjs && node ./scripts/test-server-integration.mjs && node ./scripts/test-pptx-assets.mjs",
