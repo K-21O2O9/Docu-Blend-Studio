@@ -8,6 +8,7 @@ on:
       - package-lock.json
       - scripts/verify-licenses.mjs
       - licenses/**
+      - licenses/publisher-statements.json
   workflow_dispatch:
 
 permissions:
