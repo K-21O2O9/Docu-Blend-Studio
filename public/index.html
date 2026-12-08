@@ -13138,6 +13138,213 @@ body[data-workspace-state="document"] #bottom-nav:not(.hidden){display:flex!impo
  body[data-workspace-state="empty"] #drop-zone{padding:30px 20px!important;border-radius:22px!important}
  body[data-workspace-state="empty"] #drop-zone p{font-size:13px!important}
 }
+
+/* =========================================================
+   RESPONSIVE EDITOR CHROME — K210209 Studios
+   Layout-only overrides: preserve existing controls and IDs.
+   ========================================================= */
+body > header {
+  height: auto !important;
+  min-height: 64px;
+  max-width: 100%;
+  flex-shrink: 0;
+  border-bottom-color: rgba(220,20,60,.28) !important;
+  background: rgba(8,7,11,.96) !important;
+}
+body > header > div:first-child { min-width: 0; }
+body > header .studio-identity { color: #fb718f !important; }
+body > header .bg-gradient-to-tr.from-cyan-700 {
+  background: linear-gradient(135deg,#a50f35,#e11d48) !important;
+  border-color: rgba(251,113,133,.35) !important;
+}
+body > header .border-cyan-950\/60,
+body > header .border-cyan-900\/40 { border-color: rgba(220,20,60,.28) !important; }
+body > header .text-cyan-300,
+body > header .text-cyan-400 { color: #fb718f !important; }
+#btn-open-right-drawer { display: inline-flex !important; }
+#pdf-zoom-controls, #write-history-controls { flex-shrink: 0; }
+#pdf-zoom-controls { min-height: 38px; }
+#pc-desktop-bar {
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  padding: 9px clamp(10px,2vw,22px);
+  gap: 10px;
+  border-bottom: 1px solid rgba(220,20,60,.18);
+  background: rgba(12,9,13,.97);
+}
+#pc-desktop-bar > * { min-width: 0; }
+#pc-desktop-bar .pc-desktop-btn,
+#pc-desktop-bar .pc-view-btn {
+  min-height: 40px;
+  border-radius: 11px;
+}
+#pc-desktop-bar .pc-desktop-primary {
+  background: linear-gradient(110deg,#a50f35,#dc143c) !important;
+  border-color: #dc143c !important;
+}
+#pc-desktop-bar .pc-view-btn[aria-pressed="true"],
+#pc-desktop-bar .pc-view-btn:hover { border-color: rgba(220,20,60,.75); color: #ff8da5; }
+#right-drawer-panel { max-width: min(390px,92vw); }
+#right-drawer-panel .tool-btn { min-height: 44px; }
+#uf-toolbar:not(.hidden) { max-width: 100%; }
+#uf-toolbar .uf-tool-btn { min-height: 38px; }
+@media (max-width: 760px) {
+  body > header {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px !important;
+    padding: max(9px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 9px max(10px,env(safe-area-inset-left)) !important;
+  }
+  body > header > div:first-child {
+    flex: 1 1 100%;
+    width: 100%;
+    min-width: 0;
+    justify-content: flex-start;
+  }
+  body > header > div:last-child {
+    flex: 1 1 100%;
+    width: 100%;
+    min-width: 0;
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 7px !important;
+  }
+  body > header > div:last-child > div { min-width: 0; }
+  body > header #pdf-zoom-controls { margin-left: auto; }
+  body > header #btn-open-right-drawer { width: 40px; height: 40px; flex: 0 0 40px; }
+  #pc-desktop-bar {
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) auto;
+    grid-template-rows: auto auto;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 10px;
+  }
+  #pc-desktop-bar > .pc-desktop-group:first-child {
+    grid-column: 1;
+    grid-row: 1;
+    display: flex;
+    flex-wrap: wrap;
+    min-width: 0;
+    width: 100%;
+    gap: 6px;
+  }
+  #pc-desktop-bar > .pc-desktop-group:nth-child(2) {
+    grid-column: 2;
+    grid-row: 1;
+    display: flex !important;
+    min-width: 0;
+    max-width: 34vw;
+    justify-self: end;
+  }
+  #pc-desktop-file-state {
+    max-width: 34vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  #pc-desktop-bar > .pc-view-controls {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: flex-start !important;
+    width: 100%;
+    min-width: 0;
+    gap: 6px !important;
+    padding: 0;
+  }
+  #pc-desktop-bar .pc-view-btn {
+    flex: 1 1 42px;
+    width: auto;
+    min-width: 42px;
+    min-height: 40px;
+    justify-content: center;
+    padding: 0 8px;
+  }
+  #pc-desktop-bar .pc-view-btn span { display: inline; font-size: 10px; }
+  #viewport-container {
+    min-width: 0;
+    max-width: 100%;
+    padding-left: max(8px,var(--pc-safe-left,0px));
+    padding-right: max(8px,var(--pc-safe-right,0px));
+  }
+  #universal-editor { width: 100%; min-width: 0; }
+  .uf-document-bar { flex-wrap: wrap; }
+  #uf-toolbar:not(.hidden) {
+    display: flex;
+    flex-wrap: wrap !important;
+    gap: 6px;
+    max-height: min(42dvh,360px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+  }
+}
+@media (max-width: 480px) {
+  body > header { gap: 7px !important; }
+  body > header .brand-title { font-size: 14px !important; }
+  body > header .studio-identity { font-size: 9px !important; }
+  body > header > div:last-child { justify-content: flex-start; }
+  body > header > div:last-child > div:first-child { display: none !important; }
+  body > header #pdf-zoom-controls { margin-left: 0; }
+  body > header #write-history-controls { margin-left: auto; }
+  #pc-desktop-bar {
+    grid-template-columns: minmax(0,1fr);
+    grid-template-rows: auto auto;
+  }
+  #pc-desktop-bar > .pc-desktop-group:first-child {
+    grid-column: 1;
+    grid-row: 1;
+    flex-wrap: nowrap;
+  }
+  #pc-desktop-bar > .pc-desktop-group:first-child .pc-desktop-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    justify-content: center;
+    padding: 0 8px;
+    font-size: 11px;
+  }
+  #pc-desktop-bar > .pc-desktop-group:nth-child(2) { display: none !important; }
+  #pc-desktop-bar > .pc-view-controls {
+    grid-column: 1;
+    grid-row: 2;
+    display: grid !important;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 6px !important;
+  }
+  #pc-desktop-bar .pc-view-btn {
+    width: 100%;
+    min-width: 0;
+    min-height: 39px;
+    flex: initial;
+    padding: 0 4px;
+  }
+  #pc-desktop-bar .pc-view-btn span { font-size: 9px; }
+  #right-drawer-panel { width: min(350px,94vw); }
+  #right-drawer-panel > div:nth-child(2) { padding: 12px; }
+  #uf-toolbar:not(.hidden) { max-height: 38dvh; }
+}
+@media (max-width: 360px) {
+  body > header .brand-mark { width: 32px !important; height: 32px !important; }
+  body > header #btn-open-left-drawer { width: 36px !important; height: 36px !important; }
+  body > header #pdf-zoom-controls { min-height: 34px; }
+  body > header #pdf-zoom-controls button { width: 27px; }
+  #pc-desktop-bar > .pc-view-controls { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media (min-width: 761px) {
+  body > header { flex-wrap: nowrap; }
+  #pc-desktop-bar { display: flex; align-items: center; justify-content: space-between; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body > header *, #pc-desktop-bar * { transition-duration: .01ms !important; }
+}
+
 </style>
 <script id="docu-workspace-entry-state">
 (function(){
