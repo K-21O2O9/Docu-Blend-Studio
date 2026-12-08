@@ -61,7 +61,8 @@ async function collectModuleGraph(rootUrl) {
     for (const specifier of specifiers) {
       // Some ESM bundles embed worker source as a quoted URL-like string.
       // It is part of the parent response hash, not a fetchable module import.
-      if (specifier.length > 300 || /[{}]/.test(specifier) || /%7b|%7d/i.test(specifier) || specifier.includes(":%")) continue;
+      const inlineWorkerTypes = new Set(["int8", "uint8", "int16", "uint16", "int32", "uint32", "int64", "uint64", "float16", "float32", "float64", "bfloat16", "bool", "string", "complex64", "complex128"]);
+      if (specifier.length > 300 || /[{}]/.test(specifier) || /%7b|%7d/i.test(specifier) || specifier.includes(":%") || inlineWorkerTypes.has(specifier)) continue;
       let resolved;
       try { resolved = new URL(specifier, result.finalUrl); }
       catch { unresolvedImports.push({ from: result.finalUrl, specifier, reason: "unresolvable-specifier" }); continue; }
