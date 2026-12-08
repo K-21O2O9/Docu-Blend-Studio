@@ -19,7 +19,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: runtime-asset-evidence-${{ github.ref }}
+  group: main-evidence-updates-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -50,6 +50,7 @@ jobs:
             echo "Evidence is unchanged."
           else
             git commit -m "Record runtime OCR and model asset hashes"
+            git pull --rebase origin main
             git pull --rebase origin main
             git push
           fi
