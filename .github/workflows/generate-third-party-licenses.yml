@@ -18,6 +18,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: main-evidence-updates-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   generate:
     runs-on: ubuntu-latest
@@ -51,5 +55,6 @@ jobs:
             echo "No generated licence or lockfile changes to commit."
           else
             git commit -m "Generate dependency lockfile and third-party licences"
+            git pull --rebase origin main
             git push
           fi
