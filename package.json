@@ -19,7 +19,8 @@
     "licenses:verify": "node ./scripts/verify-licenses.mjs",
     "licenses:fetch": "node ./scripts/verify-licenses.mjs --fetch-missing",
     "vendor:copy": "node scripts/copy-vendor-dependencies.mjs",
-    "security:audit": "npm audit --audit-level=high"
+    "security:audit": "npm audit --audit-level=high",
+    "test:vendor": "node ./scripts/test-vendor-dependencies.mjs"
   },
   "dependencies": {
     "@fortawesome/fontawesome-free": "6.4.0",
