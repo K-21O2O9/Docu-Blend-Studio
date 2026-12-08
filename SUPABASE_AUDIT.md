@@ -43,9 +43,20 @@ Supabase's security advisor reports **Leaked Password Protection Disabled**. Cur
 
 The live schema contained the folders/Terms acceptance objects from migration 20261208101500_studio_folders_and_terms_acceptance.sql, but that original version was absent from the remote migration-history listing. To reconcile safely, the idempotent migration was re-applied with the v2-compatible Terms trigger and recorded as 20261208161753_reconcile_studio_folders_terms_v2; that exact migration is now committed in the repository. The grant/trigger hardening is recorded as 20261208155514_harden_studio_file_grants_and_terms_v2. The original 20261208101500 version remains absent, but its current schema/policy state is represented by the new reconciliation migration. Keep migration files and remote history aligned on future changes.
 
-## Edge Function deployment drift
+## Edge Function source reconciliation
 
-The live studio-admin Edge Function is version 10. Its deployed source differs from the repository source in the account-deletion cleanup section: the live function also attempts legacy Supabase Storage object removal, while the repository version assumes Backblaze objects have already been removed by the authenticated /api/cloud/admin-user route. The bucket currently contains zero objects, and the current account UI removes Backblaze objects before calling the admin function. Preserve cleanup of any legacy Supabase Storage objects when reconciling and deploying function source. Verify the deployed function version and source after deployment.
+The deployed source was inspected and synchronized into this branch:
+
+- `studio-admin` is live at version 10. Its `authz` route, aggregate-only `stats` route, administrator allow-list, user management and legacy Supabase Storage cleanup are now represented in `supabase/functions/studio-admin/index.ts`. The account UI removes Backblaze B2 objects through the authenticated Docu Blend server before it calls the admin deletion endpoint; the Edge Function retains legacy Supabase Storage cleanup as a separate compatibility step.
+- `studio-stats` is live at version 1 and its deployed source matches `supabase/functions/studio-stats/index.ts` byte-for-byte.
+- `studio-expire-files` is live at version 6. Its complete deployed source is now committed as `supabase/functions/studio-expire-files/index.ts`.
+- `supabase/config.toml` records `verify_jwt = false` for these functions. This is intentional because each function performs its own authentication: verified Supabase bearer identity for admin/stats and a Vault-backed hashed cleanup token for expiry. Do not remove the in-function checks.
+
+## Scheduled expiry cleanup — timeout corrected
+
+The active `studio-expire-files` cron job runs hourly and reads its bearer secret from Supabase Vault. Recent `pg_net` response records showed repeated 5-second HTTP timeouts (13:00–16:00 UTC), despite the cron job itself recording a successful dispatch. One earlier run returned HTTP 200 and a successful Backblaze health check. The default `net.http_post` timeout was therefore too short for the function's B2 health and cleanup work.
+
+A migration was applied and committed as `supabase/migrations/20261208163930_extend_studio_expiry_http_timeout.sql`. It preserves the existing job and schedule, but sets `timeout_milliseconds := 120000`. The live `cron.job` row was verified to contain the new 120-second timeout and remain active. Verify the next scheduled response returns HTTP 200; this has not yet been observed after the timeout change.
 
 ## Not verified
 
