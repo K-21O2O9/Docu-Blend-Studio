@@ -59,7 +59,7 @@ Document editing and many document-processing operations run in the browser. Thi
 - Supabase Auth for Studio account authentication and Supabase database records for cloud-file metadata, folders and Terms acceptance.
 - Backblaze B2 for cloud-file object contents. Objects are stored under account-specific paths by the application. The live bucket's privacy settings, credentials and retention configuration still require independent production verification.
 - Render hosting for the deployed application and API runtime.
-- External font, CDN, OCR language-data and OCR/model hosts. The browser may request assets from Google Fonts, jsDelivr, unpkg, cdnjs, Tesseract data, AccuScan and PaddleOCR sources, depending on the feature used.
+- External font, CDN, OCR language-data and OCR/model hosts. The browser may request assets from Google Fonts, the pinned PaddleOCR.js 0.4.2 jsDelivr module, Tesseract language data, the pinned AccuScan model and PaddleOCR model hosting, depending on the feature used. Ordinary application libraries and embedded PDF Editor libraries load from local vendor files.
 - K2-X may send prompts and document content to the AI provider the user selects. The default WebLLM workflow is designed to run in the browser; a selected server AI provider processes submitted content on that provider's infrastructure. K2-X's policy describes the relevant possibilities.
 
 Cloud files are currently documented as expiring seven days after upload. The account interface has a 50 MiB per-account default allocation and a 50 MiB per-file maximum; quotas and actual scheduled cleanup must be checked in the deployed service before relying on them. Keep independent copies of important documents.
@@ -69,7 +69,7 @@ Cloud files are currently documented as expiring seven days after upload. The ac
 The asset proxy now **fails closed** when no host allowlist is configured. Set `ASSET_PROXY_ALLOWED_HOSTS` in the hosting environment to a comma-separated list of exact hostnames required by the features you actually deploy. The source currently references these external asset hosts:
 
 ```text
-fonts.googleapis.com,fonts.gstatic.com,cdn.jsdelivr.net,unpkg.com,cdnjs.cloudflare.com,raw.githubusercontent.com,paddle-model-ecology.bj.bcebos.com,huggingface.co
+fonts.googleapis.com,fonts.gstatic.com,cdn.jsdelivr.net,raw.githubusercontent.com,paddle-model-ecology.bj.bcebos.com,huggingface.co
 ```
 
 Only add a host after checking why the application needs it. The allowlist uses exact hostname matching, not wildcard subdomains. User-supplied URLs on other hosts will be rejected by the proxy. Do not add broad wildcards to make those requests work.
