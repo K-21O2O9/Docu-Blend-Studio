@@ -21,12 +21,13 @@ This is a release control list, not a legal opinion or certification. It applies
 - [ ] Confirm the generated proof manifest package-instance count exactly matches the committed lockfile.
 - [ ] Confirm custom SheetJS tarball integrity is verified from its exact lockfile URL, not incorrectly reported as an npm registry lookup failure.
 - [x] Record SHA-256 hashes for the six Tesseract language-pack mirror responses and the pinned AccuScan ONNX model (`licenses/runtime-asset-hashes.json`).
-- [ ] Compare each Tesseract mirror file byte-for-byte with the pinned tessdata_fast source revision; mirror hashes alone do not prove source equivalence.
+- [x] Compare all six Tesseract 4.0.0 gzip mirror files byte-for-byte with the immutable `naptha/tessdata` source commit `806cd9adc8c6e8abc11c782db1818c990576bebc`; all six SHA-256 comparisons match.
 - [x] Record the exact versioned jsDelivr +esm entry-response SHA-256 for PaddleOCR.js 0.4.2 (`licenses/runtime-asset-hashes.json`).
-- [ ] Capture and hash the complete resolved jsDelivr +esm transitive dependency graph for PaddleOCR.js 0.4.2.
+- [x] Capture and hash the complete five-module jsDelivr +esm graph for PaddleOCR.js 0.4.2; record Apache-2.0, BSL-1.0 and MIT licence texts for all four transitive packages, plus ONNX Runtime third-party notices.
 - [x] Record SHA-256 hashes and byte sizes for the four versioned PP-OCRv6 tiny/small detection and recognition archives (`licenses/runtime-asset-hashes.json`).
 - [x] Extract and hash the non-empty files inside all four Paddle model archives; record per-archive member counts and aggregate file-manifest hashes (`licenses/runtime-asset-hashes.json`).
-- [ ] Review the extracted model metadata, training provenance and applicable licence/NOTICE for each PP-OCRv6 model.
+- [x] Extract and retain each archive's exact `inference.yml` metadata and SHA-256.
+- [ ] Verify the PP-OCRv6 training provenance and confirm the applicable licence/NOTICE covers each exact model archive.
 - [x] Replace embedded PDF Editor CDN library tags with local vendor files matching the current package-lock versions.
 - [ ] Review generated licence texts, package versions, registry integrity, SPDX expressions and all bundled/transitive packages.
 - [ ] Review the non-npm asset register against every file actually shipped or fetched at runtime: Font Awesome, fonts, Tesseract data, AccuScan model, PaddleOCR package/models, ONNX runtime and embedded tools.
