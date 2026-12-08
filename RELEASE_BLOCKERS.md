@@ -13,7 +13,7 @@
 
 3. **Copyright ownership and permissions:** No automated tool can grant permission on behalf of an image/font/model/library author. Confirm actual ownership of each original work and obtain signed written permission wherever an asset's licence does not allow the intended use. Keep proof privately. A copyright notice cannot create ownership.
 
-4. **Third-party licence evidence:** K2-X's lockfile has 141 package instances; it contains an undeclared licence for png-js@1.1.0, and compound licence declarations for JSZip and pako. The previous exact-version comparison recorded 106 package notices still missing from the shared archive. No unknown licence has been invented or silently marked cleared. K2-X model weights also require exact repository/conversion provenance checks.
+4. **Third-party licence evidence:** K2-X's lockfile has 141 package instances: 140 declare a licence field and one has a documented fallback for png-js@1.1.0. The latest CI generated a register for 131 unique installed package versions with zero manual licence-file reviews; seven npm tarballs omit their own licence text but have fallback texts and provenance. The png-js fallback matches the current upstream project's MIT text and an independent third-party 1.1.0 notice, but the exact 1.1.0 tarball or immutable tag was not retrieved, so it remains a legal review blocker. Compound licence declarations for JSZip and pako still need review. No unknown licence has been invented or silently marked cleared. K2-X model weights also require exact repository/conversion provenance checks.
 
 5. **Backblaze key scope — high priority:** A live B2 health response showed the configured application key has account-level capabilities beyond file CRUD, including `deleteBuckets`, `writeKeys` and `bypassGovernance`. Replace it with a key restricted to the `Docu-Blend-Studio-Database` bucket and only `listFiles`, `readFiles`, `writeFiles` and `deleteFiles`. Update Render's `B2_KEY_ID` and `B2_APPLICATION_KEY`, rerun the B2 self-test, then revoke the old key. Do not paste either key into chat or GitHub.
 
@@ -25,7 +25,7 @@
 - Clarified that the current product is free, with no subscriptions, paid features or advertisements.
 - Documented actual provider categories identified in source: Supabase, Backblaze B2, Neon, Render, optional cloud AI providers, research services, fonts/CDNs and OCR/model downloads.
 - Corrected cloud-storage wording: Backblaze B2 stores file objects; Supabase provides auth/metadata functions; K2-X uses Neon for its app data.
-- Made the asset proxy fail closed without a configured exact-host allowlist, use HTTPS-only URLs, reject redirects and omit wildcard CORS.
+- Made the asset proxy fail closed without a configured exact-host allowlist, use HTTPS-only URLs, revalidate redirect destinations against the allowlist and omit wildcard CORS.
 - Added release and production checks that must remain open until verified.
 
 ## No guarantee
