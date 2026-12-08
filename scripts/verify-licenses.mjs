@@ -155,7 +155,6 @@ function candidateUrls(name, version, manifest) {
   const repo = normalizeRepoUrl(manifest.repository);
   if (repo) {
     for (const file of NOTICE_CANDIDATES) urls.push(`${repo}/raw/HEAD/${file}`);
-    urls.push(`${repo}/raw/HEAD/README.md`);
   }
   return urls;
 }
