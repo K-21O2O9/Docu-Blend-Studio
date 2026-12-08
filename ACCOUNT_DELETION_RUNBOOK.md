@@ -1,14 +1,14 @@
 # Cross-app account deletion runbook
 
-**Status:** Source implementation is staged in the legal/security release branches. Do not treat the cross-app automation as active until both K2-X and Docu Blend Studio branches are merged/deployed in the order below.
+**Status (8 December 2026):** K2-X's admin-only Neon cleanup endpoint is deployed on Render, Docu Blend Studio's matching `studio-admin` Edge Function v11 is deployed to Supabase, and the updated Docu Blend account UI is deployed on Render. The full workflow has not yet been tested end-to-end with a disposable account. Do not claim verified account-wide deletion until that test succeeds.
 
 ## Required deployment order
 
-1. Merge and deploy the K2-X release branch containing the admin-only route DELETE /api/admin/users/:id/data.
-2. Verify K2-X has the new deleteUserData implementation, and that the route is reachable with a verified Studio administrator bearer token. The route is intentionally exempted from the optional shared K2-X instance key; it still passes through Supabase identity verification and the admin check.
-3. Deploy the Docu Blend Studio Supabase studio-admin Edge Function source from the same release branch. It calls the K2-X route before deleting the Supabase Auth identity.
-4. Deploy the updated Docu Blend Studio account UI.
-5. Test with a disposable test account in a non-production environment before using the admin Delete action on a real account.
+1. Confirm the K2-X Render service is live on the merged commit and exposes the admin-only route DELETE /api/admin/users/:id/data.
+2. Confirm Supabase `studio-admin` is ACTIVE at version 11. It calls K2-X before deleting the shared Supabase Auth identity.
+3. Confirm the Docu Blend Studio account UI is live on the merged commit.
+4. Verify Render's `DATABASE_URL` uses the restricted `k2x_runtime` role, not a role with BYPASSRLS.
+5. Test the complete workflow with a disposable account in a non-production environment before using the admin Delete action on a real account. Production end-to-end deletion remains unverified.
 
 ## Automated admin deletion order
 
