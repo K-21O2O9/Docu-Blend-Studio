@@ -179,7 +179,7 @@
   const overlay = make("div",{id:"k2id-overlay",class:"k2id-overlay",hidden:"",role:"presentation"});
   overlay.innerHTML = [
     "<section class='k2id-dialog' role='dialog' aria-modal='true' aria-labelledby='k2id-title' tabindex='-1'>",
-    "<header class='k2id-header'><div><div class='k2id-brand'>K210209♤ STUDIOS</div><h2 id='k2id-title'>Your account</h2><p class='k2id-subtitle'>One account across your Studio apps</p></div><button class='k2id-close' type='button' aria-label='Close account panel'>×</button></header>",
+    "<header class='k2id-header'><div><div class='k2id-brand'>K210209♤ STUDIOS</div><h2 id='k2id-title'>Your account</h2><p class='k2id-subtitle'>One account across your Studio apps</p></div><button class='k2id-close' type='button' aria-label='Close panel'>×</button></header>",
     "<div class='k2id-notice' role='status' aria-live='polite' hidden></div>",
     "<div class='k2id-body'><section class='k2id-auth' data-view='auth'>",
     "<div class='k2id-auth-tabs' role='tablist' aria-label='Account access'><button type='button' class='active' data-tab='login' role='tab' aria-selected='true'>Sign in</button><button type='button' data-tab='register' role='tab' aria-selected='false'>Create account</button></div>",
@@ -192,10 +192,12 @@
     "<section class='k2id-account' data-view='account' hidden><div class='k2id-profile'><div class='k2id-avatar'>♤</div><div class='k2id-profile-copy'><strong data-email></strong><span>Verified Studio account</span></div><button class='k2id-quiet' type='button' data-action='logout'>Sign out</button></div>",
     "<section class='k2id-storage-card k2id-admin' data-admin hidden><div class='k2id-files-head'><div><span class='k2id-kicker'>STUDIO ADMINISTRATION</span><h3>Account management</h3></div><button type='button' class='k2id-quiet' data-admin-refresh>Refresh</button></div><label class='k2id-admin-search-label'>Find an account<input type='search' data-admin-search placeholder='Search by email' autocomplete='off'></label><button type='button' class='k2id-quiet' data-admin-search-button>Search accounts</button><div class='k2id-file-list' data-admin-users><div class='k2id-empty'>Loading administrator tools…</div></div><div class='k2id-admin-audit'><strong>Recent administrator activity</strong><div class='k2id-file-list' data-admin-audit></div></div></section>",
     "<section class='k2id-storage-card k2id-platform-stats' aria-label='Studio storage overview'><div class='k2id-files-head'><div><span class='k2id-kicker'>STUDIO OVERVIEW</span><h3>Platform capacity</h3></div><span class='k2id-file-meta' data-platform-updated>Live · updating</span></div><div class='k2id-platform-grid'><div><span>Total users</span><strong data-platform-users>—</strong></div><div><span>Total storage</span><strong data-platform-total>—</strong></div><div><span>Storage in use</span><strong data-platform-used>—</strong></div><div><span>Storage remaining</span><strong data-platform-remaining>—</strong></div></div></section><div class='k2id-storage-card'><div class='k2id-section-heading'><div><span class='k2id-kicker'>SHARED STORAGE</span><h3 data-quota-label>Your storage allowance</h3></div><strong data-usage>0 MB / 50 MB</strong></div><div class='k2id-meter' role='progressbar' aria-label='Shared storage used' aria-valuemin='0' aria-valuemax='100' aria-valuenow='0'><span data-bar></span></div><div class='k2id-storage-foot'><span data-remaining>50 MB available</span><span>Shared by both apps</span></div><p class='k2id-storage-note'>Files expire seven days after upload. Folders remain in your account until you remove them.</p></div>",
+    "</section>",
+    "<section class='k2id-account k2id-cloud-library' data-view='cloud' hidden>",
     "<div class='k2id-files-head'><div><span class='k2id-kicker'>YOUR FILES</span><h3>Cloud library</h3></div><div class='k2id-library-actions'><button type='button' class='k2id-quiet' data-folder-create>New folder</button><button type='button' class='k2id-quiet' data-action='refresh'>Refresh</button></div></div>",
     "<div class='k2id-library-tools'><label class='k2id-search-label'><span>Search files</span><input type='search' data-file-search placeholder='Find a document by name' autocomplete='off'></label><label class='k2id-folder-label'><span>Save uploads to</span><select data-upload-folder><option value=''>No folder</option></select></label><div class='k2id-folder-filter-wrap'><label class='k2id-folder-label'><span>Show</span><select data-folder-filter><option value='all'>All files</option><option value='unfiled'>Unfiled</option></select></label><button type='button' class='k2id-quiet danger' data-folder-delete disabled>Delete folder</button></div></div>",
     "<label class='k2id-file-label'><span class='k2id-plus'>＋</span><span><strong>Upload a file</strong><small>PDF, Office, text, CSV, JSON, PNG, JPG, WebP or GIF · max 50 MiB</small></span><input type='file' data-upload accept='.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.md,.csv,.json,.png,.jpg,.jpeg,.webp,.gif'></label>",
-    "<div class='k2id-file-list' data-files><div class='k2id-empty'>Loading your files…</div></div><div class='k2id-account-foot'>Private to your account · Folders do not expire · Files inside expire after seven days</div></section></div>",
+    "<div class='k2id-file-list' data-files><div class='k2id-empty'>Loading your files…</div></div><div class='k2id-account-foot'>Private to your account · Folders do not expire · Files inside expire after seven days</div></section></section></div>",
     "<footer class='k2id-footer'><span>Secure account services</span><span>K210209♤ Studios</span></footer></section>"
   ].join("");
   const menuContent = document.querySelector("#left-drawer-panel > .flex-1");
@@ -203,7 +205,7 @@
     const accountSection = make("section",{id:"k2id-menu-section",class:"space-y-2 mt-5"});
     const cloudButton=make("button",{id:"k2id-cloud-open",type:"button",class:"w-full flex items-center gap-3 px-3.5 py-3 rounded-xl bg-neutral-900/90 border border-neutral-800 text-neutral-200 text-xs font-semibold text-left"});
     cloudButton.innerHTML="<span class='k2id-launch-icon' aria-hidden='true'>☁</span><span>Open from cloud</span>";
-    cloudButton.addEventListener("click",()=>open(true));
+    cloudButton.addEventListener("click",()=>open("cloud"));
     accountSection.append(make("div",{class:"text-[10px] font-bold tracking-wider text-red-400/80 uppercase",text:"Account & files"}),cloudButton,launcher);
     menuContent.prepend(accountSection);
   }
@@ -211,11 +213,12 @@
   const termsGate=make("div",{id:"k2id-terms-gate",class:"k2id-terms-overlay",hidden:"",role:"presentation"});
   termsGate.innerHTML="<section class='k2id-terms-dialog' role='dialog' aria-modal='true' aria-labelledby='k2id-terms-title'><header class='k2id-terms-header'><span class='k2id-brand'>K210209 STUDIOS</span><h2 id='k2id-terms-title'>Terms and Conditions</h2><p data-terms-description>Review the Studio terms before accessing your account. Your decision is saved to your account and applies across Docu Blend Studio and K2-X.</p></header><div class='k2id-terms-checking' data-terms-checking hidden><span class='k2id-terms-spinner'></span><strong>Checking account acceptance</strong><span>Verifying your saved Terms and Conditions decision…</span></div><iframe class='k2id-terms-frame' src='/terms.html' title='Studio Terms and Conditions'></iframe><div class='k2id-terms-error' data-terms-error role='alert' hidden></div><label class='k2id-terms-check'><input type='checkbox' data-terms-check><span>I have read and agree to the Terms and Conditions.</span></label><footer class='k2id-terms-actions'><button type='button' class='k2id-quiet danger' data-terms-decline>I do not agree</button><button type='button' class='k2id-primary' data-terms-accept disabled>I agree and continue</button></footer></section>";
   document.body.append(termsGate);
-  const notice=overlay.querySelector(".k2id-notice"), auth=overlay.querySelector("[data-view=auth]"), account=overlay.querySelector("[data-view=account]");
+  const notice=overlay.querySelector(".k2id-notice"), auth=overlay.querySelector("[data-view=auth]"), account=overlay.querySelector("[data-view=account]"), cloud=overlay.querySelector("[data-view=cloud]");
   let busy=false;
   let platformLiveTimer=null;
   let folderItems=[];
   let storedFiles=[];
+  let requestedView="account";
   let currentUserId="";
   let termsMode="";
   let termsPayload=null;
@@ -336,7 +339,7 @@
   termsGate.querySelector("[data-terms-accept]").addEventListener("click",acceptTermsFromGate);
   termsGate.querySelector("[data-terms-decline]").addEventListener("click",declineTermsFromGate);
   function formShow(name){overlay.querySelectorAll("[data-form]").forEach(f=>f.hidden=f.dataset.form!==name);overlay.querySelectorAll("[data-tab]").forEach(b=>{const on=b.dataset.tab===name;b.classList.toggle("active",on);b.setAttribute("aria-selected",String(on));});say("");}
-  function showAuth(name){auth.hidden=false;account.hidden=true;formShow(name||"login");launcher.dataset.signedIn="false";}
+  function showAuth(name){auth.hidden=false;account.hidden=true;cloud.hidden=true;formShow(name||"login");launcher.dataset.signedIn="false";}
   function busySet(value){busy=value;overlay.querySelectorAll("button[type=submit],[data-upload]").forEach(b=>b.disabled=value);}
   function updateFolderControls(){
     const upload=overlay.querySelector("[data-upload-folder]");
@@ -466,7 +469,7 @@
     overlay.querySelector("[data-remaining]").textContent=bytes(Math.max(0,quota-used))+" available";
     overlay.querySelector("[data-bar]").style.width=percent+"%";
     overlay.querySelector(".k2id-meter").setAttribute("aria-valuenow",String(Math.round(percent)));
-    fileList(storedFiles);auth.hidden=true;account.hidden=false;launcher.dataset.signedIn="true";
+    fileList(storedFiles);auth.hidden=true;account.hidden=requestedView!=="account";cloud.hidden=requestedView!=="cloud";launcher.dataset.signedIn="true";
   }
   async function deleteFolder(button){
     const id=overlay.querySelector("[data-folder-filter]").value;
@@ -614,7 +617,10 @@
       overlay.querySelector("[data-upload]").value="";
     }
   }
-  async function open(scrollToFiles=false){
+  async function open(view="account"){
+    requestedView=(view===true||view==="cloud")?"cloud":"account";
+    overlay.querySelector("#k2id-title").textContent=requestedView==="cloud"?"Open from cloud":"Your account";
+    overlay.querySelector(".k2id-subtitle").textContent=requestedView==="cloud"?"Your private files and folders":"One account across your Studio apps";
     document.getElementById("btn-close-left-drawer")?.click();
     if(platformLiveTimer)clearInterval(platformLiveTimer);
     platformLiveTimer=setInterval(()=>{if(!overlay.hidden&&!document.hidden&&getToken())refreshPlatformStats().catch(()=>{});},10000);
@@ -624,14 +630,14 @@
         const me=(await api("/auth/v1/user")).data;
         if(await ensureTermsAccepted(me)){
           await refresh();
-          if(scrollToFiles)overlay.querySelector("[data-files]")?.scrollIntoView({behavior:"smooth",block:"start"});
+          overlay.querySelector(".k2id-body").scrollTop=0;
         }
       }catch(e){clearToken();showAuth("login");say(e.message,"error");}
     }else showAuth("login");
     overlay.querySelector(".k2id-close").focus({preventScroll:true});
   }
   function close(){overlay.hidden=true;if(platformLiveTimer){clearInterval(platformLiveTimer);platformLiveTimer=null;}document.body.classList.remove("k2id-lock-scroll");launcher.setAttribute("aria-expanded","false");if(launcher.isConnected)launcher.focus({preventScroll:true});}
-  launcher.addEventListener("click",open);
+  launcher.addEventListener("click",()=>open("account"));
   overlay.querySelector(".k2id-close").addEventListener("click",close);
   overlay.addEventListener("click",e=>{if(e.target===overlay)close();});
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!overlay.hidden)close();if(e.key==="Tab"&&!overlay.hidden){const f=[...overlay.querySelectorAll("button:not(:disabled),input:not(:disabled)")].filter(n=>!n.hidden);if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f[f.length-1].focus();}else if(!e.shiftKey&&document.activeElement===f[f.length-1]){e.preventDefault();f[0].focus();}}});
