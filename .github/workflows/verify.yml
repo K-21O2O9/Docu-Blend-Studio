@@ -30,3 +30,5 @@ jobs:
         run: npm run test:vendor
       - name: Run source and export regression checks
         run: npm run check
+      - name: Verify production build
+        run: npm run build
