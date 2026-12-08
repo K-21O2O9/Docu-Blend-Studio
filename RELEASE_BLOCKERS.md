@@ -43,3 +43,8 @@ The release branch's first clean-install workflow failed at `npm ci` before proj
 - `xlsx`: lock 0.18.5, manifest points to the SheetJS 0.20.3 tarball
 
 The workflow was changed back to `npm install` so the release-check pipeline is not falsely blocked by this pre-existing lockfile drift. This is a temporary compatibility measure, **not a completed lockfile repair**. Regenerate and review the lockfile against the exact manifest, run a clean `npm ci`, then rerun all project checks and production build before release.
+
+
+## Additional cross-app account deletion blocker
+
+The currently deployed Supabase studio-admin v10 function does not yet remove K2-X Neon documents/revisions/jobs or all Studio folders/quota/Terms metadata when deleting an account. The release branch stages the coordinated K2-X admin cleanup route and matching Supabase function changes, but these are not deployed. Do not use the current production admin Delete action as proof of complete cross-app deletion. Deployment order: merge/deploy K2-X, deploy the matching studio-admin Edge Function, deploy the updated account UI, then test with a disposable account. If the K2-X call fails, the new function stops before deleting the Auth identity; the preceding Backblaze cleanup may already have run. Follow ACCOUNT_DELETION_RUNBOOK.md.
