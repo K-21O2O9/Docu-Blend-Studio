@@ -220,7 +220,21 @@
     "proofUrl": null,
     "file": null,
     "distributed": false,
-    "note": "Fallback script tags load the same libraries from jsDelivr, cdnjs and unpkg. They are not redistributed by PageCraft, but the licence record for each library applies to those copies as well. cdnjs serves fabric 5.3.1 where the repository pins 5.3.0; both are MIT.",
+    "note": "Fallback script tags load the same libraries from jsDelivr, cdnjs and unpkg. Verify every exact URL/version against the current package inventory. The standalone public/pdf-editor.html currently references PDF.js 3.11.174, pdf-lib 1.17.1, JSZip 3.10.1 and Tesseract.js 5.0.5; these do not all match the current package.json/lockfile versions. It also previously documented Fabric 5.3.1 while the current dependency is Fabric 7.4.0. Do not assume version parity or that the fallback is cleared until each exact artifact and licence is recorded.",
+    "status": "pending-exact-cdn-fallback-version-inventory"
+  },
+  {
+    "id": "pdf-editor-embedded-cdn-libraries",
+    "name": "Standalone PDF Editor CDN libraries",
+    "version": "PDF.js 3.11.174; pdf-lib 1.17.1; JSZip 3.10.1; Tesseract.js 5.0.5",
+    "kind": "runtime-library-set",
+    "licence": "Mixed: Apache-2.0; MIT; MIT OR GPL-3.0-or-later",
+    "copyright": "Respective upstream authors",
+    "source": "https://cdnjs.cloudflare.com",
+    "proofUrl": null,
+    "file": null,
+    "distributed": false,
+    "note": "public/pdf-editor.html and its PDF.js worker load these exact versions from cdnjs at runtime. PDF.js 3.11.174 and Tesseract.js 5.0.5 do not match the current package.json/lockfile versions (pdfjs-dist 4.8.69 and tesseract.js 5.1.1). Confirm the actual CDN artifact licences, retain their exact notices and decide whether to align the HTML versions with the lockfile.",
     "status": "pending-exact-cdn-fallback-version-inventory"
   }
 ]
