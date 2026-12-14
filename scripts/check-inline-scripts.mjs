@@ -19,7 +19,7 @@ for (let index = 0; index < scripts.length; index += 1) {
     new vm.Script(source, { filename: "public/index.html:inline-script-" + index });
     checked += 1;
   } catch (error) {
-    failures.push({ index, message: error.message });
+    failures.push({ index, message: error.message, stack: error.stack });
   }
 }
 
@@ -29,7 +29,7 @@ if (checked === 0) {
 
 if (failures.length) {
   for (const failure of failures) {
-    console.error("[Docu Blend] Inline script " + failure.index + " is invalid: " + failure.message);
+    console.error("[Docu Blend] Inline script " + failure.index + " is invalid:\\n" + (failure.stack || failure.message));
   }
   process.exitCode = 1;
 } else {
