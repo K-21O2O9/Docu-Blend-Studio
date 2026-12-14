@@ -2,6 +2,8 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.120.0";
 
 const ALLOWED_ORIGINS = new Set([
   "https://k2-x.onrender.com",
+  "https://studio.k210209-studios.online",
+  "https://ai.k210209-studios.online",
   "https://docu-blend-studio.onrender.com",
   "http://localhost:3000",
   "http://127.0.0.1:3000"
